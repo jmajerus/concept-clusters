@@ -9,8 +9,6 @@
 // Only the LAN authoring server makes this call: the public Worker answers
 // 410 at /mcp, so MCP always terminates on the LAN.
 
-export const DEFAULT_PROVENANCE_STAMP_URL =
-  "http://provenance-mcp.localdomain:8000/api/stamp";
 export const PROVENANCE_STAMP_APP = "concept-clusters";
 const DEFAULT_TIMEOUT_MS = 2000;
 // Codex puts its model and reasoning effort here. The service reads no other
@@ -74,13 +72,16 @@ export function frameClientName(frame) {
     text(frame?.userAgent);
 }
 
+// baseUrl is the service root, e.g. http://provenance-mcp.localdomain:8000.
 export function createProvenanceStampService({
-  url = DEFAULT_PROVENANCE_STAMP_URL,
+  baseUrl,
   fetch: fetchImpl = globalThis.fetch,
   timeoutMs = DEFAULT_TIMEOUT_MS
 } = {}) {
+  if (!text(baseUrl)) throw new Error("provenance-mcp baseUrl is required");
   if (typeof fetchImpl !== "function") throw new Error("fetch is required");
-  const identifyUrl = new URL("./identify", url).href;
+  const url = new URL("/api/stamp", baseUrl).href;
+  const identifyUrl = new URL("/api/identify", baseUrl).href;
   async function post(target, body) {
     const response = await fetchImpl(target, {
       method: "POST",
@@ -124,14 +125,16 @@ export function createProvenanceStampService({
 }
 
 /**
- * The LAN server's stamping client. PROVENANCE_STAMP_URL overrides the
- * service address; "off" turns stamping off, so every write is deferred.
+ * The LAN server's stamping client, opt-in: PROVENANCE_MCP_URL names the
+ * service root (http://provenance-mcp.localdomain:8000 on the LAN). Unset or
+ * "off" means no client, so every write is deferred and nothing reaches a live
+ * service by default. tests/isolate-env.mjs pins it to "off".
  */
 export function provenanceStampServiceFromEnv(env = process.env, { fetch: fetchImpl } = {}) {
-  const configured = text(env?.PROVENANCE_STAMP_URL);
-  if (configured === "off") return null;
+  const configured = text(env?.PROVENANCE_MCP_URL);
+  if (!configured || configured === "off") return null;
   return createProvenanceStampService({
-    url: configured || DEFAULT_PROVENANCE_STAMP_URL,
+    baseUrl: configured,
     ...(fetchImpl ? { fetch: fetchImpl } : {})
   });
 }
