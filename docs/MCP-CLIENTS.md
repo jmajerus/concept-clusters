@@ -22,10 +22,11 @@ An agent authoring Concept Clusters puzzles connects to two servers:
 | Server | URL | Used for |
 |---|---|---|
 | Concept Clusters | `https://cc-authoring.majerus.us/mcp` | Everything about the puzzle: drafts, content, classification, pedagogy, validation, catalogues |
-| Authoring portal | `https://authoring.majerus.us/mcp` | Rich lesson texts only |
+| Authoring portal | `https://authoring.majerus.us/mcp` | Supporting services: reading the corpus, choosing references from Zotero, quotes, terminology, rich lesson texts |
 
 The portal carries the cross-client authoring-suite tools that any client
-application shares. It does not carry the Concept Clusters tools.
+application shares: whatever helps an agent research and write a puzzle. It
+does not carry the Concept Clusters tools.
 
 Do not enter a GitHub personal access token, Cloudflare service token, or
 Worker secret in an MCP client. A compatible client discovers Cloudflare's
