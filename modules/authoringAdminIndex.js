@@ -86,6 +86,7 @@ export function authoringAdminNav() {
     · <a href="/admin/drafts">Puzzles</a>
     · <a href="/admin/catalogues">Catalogues</a>
     · <a href="/admin/categories">Categories</a>
+    · <a href="/admin/link-health">Link health</a>
     | <a href="${CORPUS_MCP_ADMIN_URL}">Corpus</a>
     · <a href="${QUOTE_MCP_ADMIN_URL}">Quotes</a>`;
 }

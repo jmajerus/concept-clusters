@@ -5,6 +5,15 @@ function configuredBaseUrl(env = process.env) {
   return configured && configured !== "off" ? configured : null;
 }
 
+const EMPTY_MODEL_OFFERS = Object.freeze({
+  available: false,
+  labels: Object.freeze([]),
+  offersBySlug: Object.freeze({})
+});
+
+let cachedModelOffers = null;
+let modelOffersInFlight = null;
+
 export function provenanceSlugForHost(host) {
   const key = String(host || "").trim().toLowerCase();
   const mapped = {
@@ -29,35 +38,53 @@ export function provenanceSlugForHost(host) {
 
 export async function loadProvenanceModelOffers({
   env = process.env,
-  fetch: fetchImpl = globalThis.fetch
+  fetch: fetchImpl = globalThis.fetch,
+  timeoutMs = 750
 } = {}) {
+  if (cachedModelOffers) return cachedModelOffers;
+  if (modelOffersInFlight) return modelOffersInFlight;
   const baseUrl = configuredBaseUrl(env);
   if (!baseUrl || typeof fetchImpl !== "function") {
-    return { available: false, labels: [], offersBySlug: {} };
+    cachedModelOffers = EMPTY_MODEL_OFFERS;
+    return cachedModelOffers;
   }
-  const response = await fetchImpl(`${baseUrl.replace(/\/$/, "")}/api/overlay`, {
-    method: "GET",
-    headers: { accept: "application/json" },
-    signal: AbortSignal.timeout(5000)
-  });
-  if (!response.ok) {
-    throw new Error(`provenance-mcp model catalog answered ${response.status}`);
-  }
-  const catalog = await response.json();
-  const entries = Array.isArray(catalog?.entries) ? catalog.entries : [];
-  const labels = [...new Set(entries
-    .map(entry => typeof entry?.label === "string" ? entry.label.trim() : "")
-    .filter(Boolean))]
-    .sort((left, right) => left.localeCompare(right));
-  const offersBySlug = {};
-  for (const entry of entries) {
-    for (const slug of (Array.isArray(entry?.offeredTo) ? entry.offeredTo : [])) {
-      if (!offersBySlug[slug]) offersBySlug[slug] = [];
-      offersBySlug[slug].push(entry.label);
+  modelOffersInFlight = (async () => {
+    try {
+      const response = await fetchImpl(`${baseUrl.replace(/\/$/, "")}/api/overlay`, {
+        method: "GET",
+        headers: { accept: "application/json" },
+        signal: AbortSignal.timeout(timeoutMs)
+      });
+      if (!response.ok) {
+        throw new Error(`provenance-mcp model catalog answered ${response.status}`);
+      }
+      const catalog = await response.json();
+      const entries = Array.isArray(catalog?.entries) ? catalog.entries : [];
+      const labels = [...new Set(entries
+        .map(entry => typeof entry?.label === "string" ? entry.label.trim() : "")
+        .filter(Boolean))]
+        .sort((left, right) => left.localeCompare(right));
+      const offersBySlug = {};
+      for (const entry of entries) {
+        for (const slug of (Array.isArray(entry?.offeredTo) ? entry.offeredTo : [])) {
+          if (!offersBySlug[slug]) offersBySlug[slug] = [];
+          offersBySlug[slug].push(entry.label);
+        }
+      }
+      for (const [slug, offered] of Object.entries(offersBySlug)) {
+        offersBySlug[slug] = [...new Set(offered)].sort((left, right) => left.localeCompare(right));
+      }
+      cachedModelOffers = { available: true, labels, offersBySlug };
+      return cachedModelOffers;
+    } catch (error) {
+      throw error;
+    } finally {
+      modelOffersInFlight = null;
     }
+  })();
+  try {
+    return await modelOffersInFlight;
+  } catch (error) {
+    return EMPTY_MODEL_OFFERS;
   }
-  for (const [slug, offered] of Object.entries(offersBySlug)) {
-    offersBySlug[slug] = [...new Set(offered)].sort((left, right) => left.localeCompare(right));
-  }
-  return { available: true, labels, offersBySlug };
 }

@@ -11,6 +11,7 @@ import {
 } from "../modules/authoringAdminIndex.js";
 import { createLocalDevDraftHandler } from "../modules/localDevHttp.js";
 import { startServer, serverURL } from "./lib/server.mjs";
+import { loadProvenanceModelOffers } from "../modules/provenanceModelOffers.js";
 
 export const name = "authoring admin index: directory of drafts, catalogues, categories";
 
@@ -39,6 +40,18 @@ export async function run(page) {
   assert.match(pageHtml, /href="\/admin\/drafts"/);
   assert.match(pageHtml, /href="\/admin\/catalogues"/);
   assert.match(pageHtml, /href="\/admin\/categories"/);
+  assert.match(pageHtml, /href="\/admin\/link-health"/);
+
+  const down = await loadProvenanceModelOffers({
+    env: { PROVENANCE_MCP_URL: "http://provenance.test" },
+    fetch: async () => {
+      throw new Error("down");
+    },
+    timeoutMs: 20
+  });
+  assert.equal(down.available, false);
+  assert.deepEqual(down.labels, []);
+  assert.deepEqual(down.offersBySlug, {});
   assert.doesNotMatch(pageHtml, /href="\/\?admin"/);
   assert.match(pageHtml, /Play this server/);
   assert.match(pageHtml, /Publish writes the shared live/);
