@@ -298,6 +298,9 @@ export async function run() {
   await httpService.identify({ frame: codexFrame });
   assert.equal(posted[1].url, "http://stamp.test/api/identify");
   assert.deepEqual(posted[1].body, { frame: codexFrame });
+  // A replay re-asks without counting a sighting.
+  await httpService.identify({ frame: codexFrame, observe: false });
+  assert.deepEqual(posted[2].body, { frame: codexFrame, observe: false });
   await assert.rejects(
     createProvenanceStampService({ baseUrl: "http://stamp.test", fetch: async () => new Response("down", { status: 503 }) })
       .stamp({ creditWorthy: false }),

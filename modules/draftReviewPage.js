@@ -2546,11 +2546,16 @@ function unidentifiedClientNames(events = [], stamps = []) {
     if (reviewClientSystem(event)) continue;
     add(reviewClientName(event));
   }
-  for (const stamp of Array.isArray(stamps) ? stamps : []) {
+  const rows = Array.isArray(stamps) ? stamps : [];
+  const replayed = new Set(rows.map(row => row?.replayOf).filter(Boolean));
+  for (const stamp of rows) {
     // A stamp deferred while the service was unreachable was never asked
-    // about, so it is not unrecognized; one deferred as unidentified was.
+    // about, so it is not unrecognized; one deferred as unidentified was,
+    // until a later row resolved it (credited, dismissed, or already named
+    // by an editor). The resolving row itself is no report either.
     if (stamp?.system || stamp?.hostId) continue;
     if (stamp?.deferred && stamp.deferred.reason !== "unidentified") continue;
+    if (stamp?.replayOf || (stamp?.stampId && replayed.has(stamp.stampId))) continue;
     add(stamp?.clientName);
   }
   return names;

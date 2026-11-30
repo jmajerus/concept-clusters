@@ -178,7 +178,9 @@ export async function replayDeferredStamps(provenance, pendingStamps, {
   let current = provenance ?? null;
   const stampRecords = [];
   let reachable = Boolean(stampService);
-  // One question per client per pass, however many of its rows are pending.
+  // One question per distinct frame per pass. Keyed by the whole frame, not
+  // the client name: the service also identifies by user agent, metadata
+  // keys, and OAuth redirect host, so two rows sharing a name can differ.
   const answers = new Map();
   for (const pending of pendingStamps || []) {
     if (!reachable) break;
