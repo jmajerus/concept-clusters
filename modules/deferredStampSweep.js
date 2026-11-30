@@ -1,11 +1,14 @@
 // Replay deferred provenance stamps on drafts nobody writes to again.
 //
 // A stamp is deferred when provenance-mcp's stamping service cannot be
-// reached (mcpClientIdentity.js). A draft's next MCP write replays its
-// deferred rows, but a draft created while the service was down and never
-// touched again would keep no provenance: an AI-written board defaulting to
-// human authorship, the shadow-draft failure mode. This sweep closes that
-// gap on the LAN authoring server, at startup and then hourly.
+// reached, or answers without recognizing the client (mcpClientIdentity.js).
+// A draft's next MCP write replays its deferred rows, but a draft created
+// while the service was down and never touched again would keep no
+// provenance: an AI-written board defaulting to human authorship, the
+// shadow-draft failure mode. This sweep closes that gap on the LAN authoring
+// server, at startup and then hourly. An unidentified row is only re-asked
+// about, without counting as a sighting, until a rule or reviewer names its
+// client.
 import { AUTHORING_SETTINGS } from "./authoringSettings.js";
 import { canonicalizeDocumentProvenance } from "./authoringProvenance.js";
 import { buildAssistanceStampRecord } from "./authoringAssistanceLog.js";
@@ -45,6 +48,7 @@ export async function sweepDeferredStamps({
       const base = canonicalizeDocumentProvenance(draft.document, { settings });
       const replayed = await replayDeferredStamps(base.provenance, pending, {
         stampService,
+        settings,
         recordFor: fields => buildAssistanceStampRecord({
           draftId,
           puzzleId: typeof base.id === "string" ? base.id : null,

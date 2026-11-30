@@ -27,8 +27,13 @@ export function assistanceStampScopes(document, { domain = "complete" } = {}) {
 // `client` is what provenance-mcp's stamping service identified: { system
 // (generative-systems slug), hostId (the slug matched before the Claude-family
 // rule), via, model, reasoning, clientName }, or { unidentified, clientName }.
-// A deferred stamp (service unreachable) carries `deferred: { creditWorthy,
-// frame }` for replay; the row that later replays it carries `replayOf`.
+// A deferred stamp carries `deferred: { creditWorthy, frame }` for replay:
+// the service was unreachable, or (`reason: "unidentified"`, plus
+// `placeholderAdded` when that write added the unnamed placeholder) it did
+// not recognize the client. The row that later replays it carries `replayOf`;
+// one that closes it without stamping also carries `resolution`
+// ("dismissed": a reviewer settled the name as no system; "editorResolved":
+// an editor already named the placeholder).
 export function buildAssistanceStampRecord({
   client,
   role,
@@ -41,7 +46,8 @@ export function buildAssistanceStampRecord({
   provenance = null,
   scopes = ["puzzle"],
   deferred = null,
-  replayOf = null
+  replayOf = null,
+  resolution = null
 }) {
   // An unidentified client still gets a row: no system, no provenance credit,
   // but a durable record that something wrote here and what it called itself.
@@ -72,6 +78,7 @@ export function buildAssistanceStampRecord({
       },
     ...(deferred ? { deferred } : {}),
     ...(replayOf ? { replayOf } : {}),
+    ...(resolution ? { resolution } : {}),
     ...(provenance?.collaboration
       ? { provenance: { collaboration: provenance.collaboration } }
       : {}),
@@ -86,7 +93,7 @@ export function assistanceStampAnalyticsDataPoint(record) {
       "authoring_assistance_stamp",
       String(record.tool || "").slice(0, 64),
       String(record.client?.system
-        || (record.deferred ? "deferred" : "")
+        || (record.deferred && record.deferred.reason !== "unidentified" ? "deferred" : "")
         || (record.client?.unidentified ? "unidentified" : "")).slice(0, 128),
       String(record.role || "").slice(0, 16),
       (record.scopes || []).join(",").slice(0, 128),

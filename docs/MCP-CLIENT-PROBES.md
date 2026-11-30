@@ -163,6 +163,26 @@ sweeps every draft with unreplayed deferred rows at startup and hourly
 its provenance. "Generative assistance" is never written as a fallback, and a
 stamp never fails the authoring call.
 
+An unrecognized client is pending the same way. The service answered, so its
+provenance is stored, which may include the unnamed `generative assistance`
+placeholder the service adds when no AI contributor is on record. The row is
+deferred with `reason: "unidentified"` and its frame, plus `placeholderAdded`
+when that write added the placeholder. A replay first asks `POST /api/identify`
+with `observe: false`, which records no sighting:
+
+- **Still unknown:** the row stays pending.
+- **The name's sighting is `ignored` or `infrastructure`:** a closing row with
+  `resolution: "dismissed"` ends it, with no credit.
+- **Known now:** the write is stamped as it would have been. If it added the
+  placeholder, the client takes the placeholder's place. If the placeholder is
+  already gone, an editor named it first, so the editor's choice stands and a
+  closing row with `resolution: "editorResolved"` records who the client was.
+
+So adding a rule, or reviewing a sighting as a known system, credits the
+client's earlier writes on the next write to each draft or the next hourly
+sweep. Rows written before this rule existed carry no frame and stay as they
+are; credit those on the draft review page.
+
 Agent reviews ask `POST /api/identify` who called; it returns the same client
 shape and writes no stamp.
 

@@ -3,11 +3,15 @@
 // provenance-mcp's stamping service identifies the client and upserts the
 // contributor (provenanceStampService.js). This module keeps what is Concept
 // Clusters' own: which calls earn credit, the frame it sends, and the
-// draft_assistance_stamps audit, including stamps deferred while the service
-// is unreachable.
+// draft_assistance_stamps audit, including deferred stamps: ones the service
+// could not be reached for, and ones whose client it did not recognize. Both
+// replay later, the second once a rule or a reviewer names that client.
 import { AUTHORING_SETTINGS } from "./authoringSettings.js";
 import { CREDITED_WRITE_DOMAINS } from "./authoringChangeScore.js";
-import { canonicalizeDocumentProvenance } from "./authoringProvenance.js";
+import {
+  canonicalizeDocumentProvenance,
+  isUnidentifiedGenerativeContributor
+} from "./authoringProvenance.js";
 import {
   assistanceStampScopes,
   buildAssistanceStampRecord
@@ -112,41 +116,137 @@ export async function identifyMcpClientViaService({
   return result ? clientFromService(result.client) : null;
 }
 
+// A reviewer settled these names as never a generative system: an unidentified
+// stamp from one stops replaying.
+const SETTLED_UNIDENTIFIED_STATUSES = new Set(["ignored", "infrastructure"]);
+
+function placeholderIndex(provenance, settings) {
+  const contributors = Array.isArray(provenance?.contributors) ? provenance.contributors : [];
+  return contributors.findIndex(entry => isUnidentifiedGenerativeContributor(entry, settings));
+}
+
+/**
+ * Stamp a replay whose original write added the unnamed placeholder: the
+ * identified client takes the placeholder's place, the same as an editor
+ * choosing a drafting client for it, rather than becoming a second
+ * contributor beside it.
+ */
+async function stampInPlaceOfPlaceholder(stampService, request, settings) {
+  const index = placeholderIndex(request.provenance, settings);
+  if (index < 0) return callService(stampService, request);
+  const contributors = [...request.provenance.contributors];
+  contributors.splice(index, 1);
+  const result = await callService(stampService, {
+    ...request,
+    provenance: { ...request.provenance, contributors }
+  });
+  if (!result) return null;
+  const stamped = Array.isArray(result.provenance?.contributors)
+    ? [...result.provenance.contributors]
+    : [];
+  if (stamped.length === contributors.length + 1) {
+    stamped.splice(index, 0, stamped.pop());
+  }
+  // The placeholder is gone even when the service changed nothing else.
+  return {
+    ...result,
+    provenance: { ...result.provenance, contributors: stamped },
+    changed: true
+  };
+}
+
 /**
  * Replay a draft's deferred stamps, oldest first, each against the provenance
  * the previous one produced. Stops at the first failure (the service is still
  * down) and replays nothing further. `recordFor` builds each replay's audit
  * row, which names the deferred row it replays (`replayOf`).
+ *
+ * An unidentified stamp (`deferred.reason: "unidentified"`) first asks the
+ * service, without counting a sighting, whether its client is known now. Not
+ * yet: it stays pending. A name a reviewer marked ignored or infrastructure:
+ * a closing row ends it. Known: it is stamped as the original write would have
+ * been, unless that write added the placeholder and the placeholder is gone,
+ * meaning an editor already named that contributor; the editor's choice
+ * stands and a closing row records who it was.
  */
 export async function replayDeferredStamps(provenance, pendingStamps, {
   stampService = null,
   recordFor = () => null,
-  date = todayStamp()
+  date = todayStamp(),
+  settings = AUTHORING_SETTINGS
 } = {}) {
   let current = provenance ?? null;
   const stampRecords = [];
   let reachable = Boolean(stampService);
+  // One question per client per pass, however many of its rows are pending.
+  const answers = new Map();
   for (const pending of pendingStamps || []) {
     if (!reachable) break;
-    const result = await callService(stampService, {
+    const deferred = pending.deferred || {};
+    const frame = deferred.frame || {};
+    const rowFields = {
+      role: pending.role ?? "edited",
+      date: pending.date ?? date,
       tool: pending.tool ?? null,
-      creditWorthy: pending.deferred?.creditWorthy === true,
+      replayOf: pending.stampId,
+      scopes: Array.isArray(pending.scopes) ? pending.scopes : ["puzzle"]
+    };
+    const unidentified = deferred.reason === "unidentified";
+    if (unidentified) {
+      const key = JSON.stringify(frame);
+      if (!answers.has(key)) {
+        answers.set(key, await callService(stampService, {
+          tool: pending.tool ?? null,
+          frame,
+          observe: false
+        }, "identify"));
+      }
+      const answer = answers.get(key);
+      if (!answer) {
+        reachable = false;
+        break;
+      }
+      if (!answer.client?.system) {
+        if (SETTLED_UNIDENTIFIED_STATUSES.has(answer.sighting?.status)) {
+          const closed = recordFor({
+            ...rowFields,
+            client: clientFromService(answer.client),
+            provenance: current,
+            resolution: "dismissed"
+          });
+          if (closed) stampRecords.push(closed);
+        }
+        continue;
+      }
+      if (deferred.placeholderAdded && placeholderIndex(current, settings) < 0) {
+        const closed = recordFor({
+          ...rowFields,
+          client: clientFromService(answer.client),
+          provenance: current,
+          resolution: "editorResolved"
+        });
+        if (closed) stampRecords.push(closed);
+        continue;
+      }
+    }
+    const request = {
+      tool: pending.tool ?? null,
+      creditWorthy: deferred.creditWorthy === true,
       provenance: current,
-      frame: pending.deferred?.frame || {}
-    });
+      frame
+    };
+    const result = unidentified && deferred.placeholderAdded
+      ? await stampInPlaceOfPlaceholder(stampService, request, settings)
+      : await callService(stampService, request);
     if (!result) {
       reachable = false;
       break;
     }
     if (result.changed !== false) current = result.provenance;
     const replay = recordFor({
+      ...rowFields,
       client: clientFromService(result.client),
-      role: pending.role ?? "edited",
-      date: pending.date ?? date,
-      tool: pending.tool ?? null,
-      replayOf: pending.stampId,
-      provenance: current,
-      scopes: Array.isArray(pending.scopes) ? pending.scopes : ["puzzle"]
+      provenance: current
     });
     if (replay) stampRecords.push(replay);
   }
@@ -167,10 +267,12 @@ function todayStamp() {
  *
  * If the service fails or times out, provenance stays as it was and the call
  * is recorded as a deferred row carrying its filtered frame. Never "generative
- * assistance" as a fallback. Deferred rows passed in `pendingStamps` (this
- * draft's, from pendingDeferredStamps) are replayed first, oldest first, so a
- * draft catches up on its next write once the service is back. A stamp never
- * fails the authoring call.
+ * assistance" as a fallback. If the service answers but does not recognize
+ * the client, its provenance is stored and the row is deferred too, with
+ * `reason: "unidentified"`, so the write is credited once the client is named.
+ * Deferred rows passed in `pendingStamps` (this draft's, from
+ * pendingDeferredStamps) are replayed first, oldest first, so a draft catches
+ * up on its next write. A stamp never fails the authoring call.
  */
 export async function stampDocumentAssistanceFromMcp(document, {
   ctx = null,
@@ -203,7 +305,8 @@ export async function stampDocumentAssistanceFromMcp(document, {
   const replayed = await replayDeferredStamps(base.provenance, pendingStamps, {
     stampService,
     recordFor,
-    date
+    date,
+    settings
   });
   let provenance = replayed.provenance;
   const reachable = replayed.reachable;
@@ -221,6 +324,14 @@ export async function stampDocumentAssistanceFromMcp(document, {
     : null;
   // "changed: false" keeps CC's own copy, so a draft with no provenance does
   // not gain an empty one.
+  // An unrecognized client is pending like an unreachable service: the row
+  // keeps the frame so a later rule or review can still credit the write.
+  // It notes whether this write added the unnamed placeholder, which that
+  // replay then fills in place.
+  const unrecognized = result && !result.client?.system;
+  const placeholderAdded = Boolean(unrecognized && result.changed !== false &&
+    placeholderIndex(result.provenance, settings) >= 0 &&
+    placeholderIndex(provenance, settings) < 0);
   if (result && result.changed !== false) provenance = result.provenance;
 
   const next = provenance ? { ...base, provenance } : base;
@@ -231,7 +342,17 @@ export async function stampDocumentAssistanceFromMcp(document, {
         unidentified: true,
         clientName: frameClientName(frame) || observedMcpClientLabel({ ctx, server })
       },
-    ...(result ? {} : { deferred: { creditWorthy, frame } }),
+    ...(!result ? { deferred: { creditWorthy, frame } } : {}),
+    ...(unrecognized
+      ? {
+        deferred: {
+          creditWorthy,
+          frame,
+          reason: "unidentified",
+          ...(placeholderAdded ? { placeholderAdded: true } : {})
+        }
+      }
+      : {}),
     role,
     date,
     provenance: next.provenance ?? null,

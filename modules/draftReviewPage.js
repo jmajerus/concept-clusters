@@ -2547,8 +2547,10 @@ function unidentifiedClientNames(events = [], stamps = []) {
     add(reviewClientName(event));
   }
   for (const stamp of Array.isArray(stamps) ? stamps : []) {
-    // A deferred stamp was never asked about, so it is not unrecognized.
-    if (stamp?.system || stamp?.hostId || stamp?.deferred) continue;
+    // A stamp deferred while the service was unreachable was never asked
+    // about, so it is not unrecognized; one deferred as unidentified was.
+    if (stamp?.system || stamp?.hostId) continue;
+    if (stamp?.deferred && stamp.deferred.reason !== "unidentified") continue;
     add(stamp?.clientName);
   }
   return names;
