@@ -10,11 +10,14 @@ allowed by the server's Access policy.
 Use this exact Streamable HTTP endpoint:
 
 ```text
-https://mcp.majerus.us/mcp
+https://cc-authoring.majerus.us/mcp
 ```
 
-That is the client-facing portal. It fronts the LAN origin
-`https://cc-authoring.majerus.us/mcp`. Connect clients to the portal URL.
+That is the Concept Clusters server itself, the LAN authoring server behind
+Cloudflare Access. It is separate from the authoring-suite portal at
+`https://authoring.majerus.us/mcp`, which carries the cross-client tools
+(corpus, holdings, quote, terminology, Zotero, IASP) and not the Concept
+Clusters tools. Connect both when a session needs both.
 
 Do not enter a GitHub personal access token, Cloudflare service token, or
 Worker secret in an MCP client. A compatible client discovers Cloudflare's
@@ -142,7 +145,7 @@ Gemini CLI can register the endpoint at user scope:
 ```sh
 gemini mcp add --scope user --transport http \
   concept-clusters-authoring \
-  https://mcp.majerus.us/mcp
+  https://cc-authoring.majerus.us/mcp
 ```
 
 Start Gemini CLI and inspect or authenticate the connection:
@@ -196,7 +199,7 @@ Kimi Code is the most direct supported route for a Moonshot AI/Kimi API key:
    {
      "mcpServers": {
        "concept-clusters-authoring": {
-         "url": "https://mcp.majerus.us/mcp"
+         "url": "https://cc-authoring.majerus.us/mcp"
        }
      }
    }
@@ -240,7 +243,7 @@ places instead.
        },
        "concept-clusters-authoring": {
          "type": "streamableHttp",
-         "url": "https://mcp.majerus.us/mcp"
+         "url": "https://cc-authoring.majerus.us/mcp"
        }
      }
    }
@@ -382,7 +385,7 @@ connection or authentication error. The current Inspector requires Node.js
 
 ```sh
 npx @modelcontextprotocol/inspector \
-  --server-url https://mcp.majerus.us/mcp \
+  --server-url https://cc-authoring.majerus.us/mcp \
   --transport http
 ```
 
@@ -469,8 +472,8 @@ reaches a conversation only after each place has the new copy.
 
 1. The LAN authoring server defines the tools. Deploy Authoring restarts that
    process, which is what updates the definition.
-2. The portal at `https://mcp.majerus.us/mcp` stores its own copy of that
-   list. Cloudflare refreshes the stored copy on its own schedule, and a
+2. Cloudflare's MCP server entry for `https://cc-authoring.majerus.us/mcp`
+   stores its own copy of that list. Cloudflare refreshes the stored copy on its own schedule, and a
    maintainer can copy the LAN list in immediately with Sync MCP portal
    (`npm run mcp:portal:sync`, or the VS Code **MCP** menu). The server's
    tool page in the Cloudflare dashboard shows that stored copy. A call such
@@ -571,7 +574,7 @@ and advertises protected-resource metadata:
 
 ```sh
 curl --silent --show-error --dump-header - --output /dev/null \
-  https://mcp.majerus.us/mcp
+  https://cc-authoring.majerus.us/mcp
 ```
 
 The response should be HTTP `401` with a `WWW-Authenticate` header containing

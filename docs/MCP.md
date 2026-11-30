@@ -118,8 +118,8 @@ running; list or prune them with `npm run mcp:housekeep` or
 on startup: set `MCP_PRUNE_SIBLINGS=1` in `.env`. The `mcp:hosted:*`
 family deploys the Cloudflare authoring Worker. After
 `npm run mcp:hosted:release`, that Worker's `/mcp` and `/admin` answer 410.
-Remote MCP is the LAN server, usually through the portal at
-`https://mcp.majerus.us/mcp`. Until that release, the previous Worker still
+Remote MCP is the LAN server at
+`https://cc-authoring.majerus.us/mcp`. Until that release, the previous Worker still
 serves `https://concept-clusters-authoring.jmajerus.workers.dev/mcp`. The
 `authoring:d1:migrate:*` scripts select the local or remote D1 database.
 `authoring:postgres:*` selects the LAN working-copy database. Both are
