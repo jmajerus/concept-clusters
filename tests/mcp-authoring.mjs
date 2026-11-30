@@ -960,10 +960,11 @@ export async function run() {
       arguments: { label: "concept-clusters-tests" }
     });
     assert.equal(probe.result.structuredContent.probe.label, "concept-clusters-tests");
-    assert.equal(probe.result.structuredContent.probe.transport, "stdio");
-    assert.equal(probe.result.structuredContent.probe.clientVersion.name,
-      "concept-clusters-tests");
-    assert.equal(probe.result.structuredContent.probe.mcpReq.method, "tools/call");
+    assert.equal(probe.result.structuredContent.probe.client.name, "concept-clusters-tests");
+    assert.equal(probe.result.structuredContent.probe.userAgent, null);
+    assert.ok(probe.result.structuredContent.probe.protocolVersion);
+    // tests/isolate-env.mjs pins PROVENANCE_MCP_URL off, so nothing is relayed.
+    assert.equal(probe.result.structuredContent.forwarded.ok, false);
 
     const created = await request("tools/call", {
       name: "create_puzzle_draft",

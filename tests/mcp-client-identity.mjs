@@ -26,6 +26,7 @@ import {
   createProvenanceStampService,
   provenanceStampServiceFromEnv
 } from "../modules/provenanceStampService.js";
+import { buildStdioProbeRecord, forwardStdioProbe } from "../modules/mcpClientProbe.js";
 import { UNIDENTIFIED_GENERATIVE_SYSTEM } from "../modules/authoringProvenance.js";
 import { sweepDeferredStamps } from "../modules/deferredStampSweep.js";
 import { D1DraftRepository } from "../modules/d1DraftRepository.js";
@@ -307,6 +308,45 @@ export async function run() {
     ).url,
     "http://provenance-mcp.localdomain:8000/api/stamp"
   );
+  // A stdio probe is relayed to the service's probe store, client fields only.
+  const probe = buildStdioProbeRecord({
+    label: "codex",
+    now: new Date("2026-11-30T00:00:00Z"),
+    ctx: { mcpReq: { _meta: { progressToken: 1, "x-codex-turn-metadata": {} } } },
+    server: { server: {
+      getClientVersion: () => ({ name: "codex-mcp-client", title: "Codex", version: "1.0" }),
+      getNegotiatedProtocolVersion: () => "2025-11-25"
+    } }
+  });
+  assert.deepEqual(probe, {
+    capturedAt: "2026-11-30T00:00:00.000Z",
+    label: "codex",
+    client: { name: "codex-mcp-client", title: "Codex", version: "1.0" },
+    metaKeys: ["x-codex-turn-metadata"],
+    perRequestClientInfo: null,
+    userAgent: null,
+    protocolVersion: "2025-11-25",
+    access: null
+  });
+  const relayed = [];
+  const relay = createProvenanceStampService({
+    baseUrl: "http://stamp.test",
+    fetch: async (url, init) => {
+      relayed.push({ url, body: JSON.parse(init.body) });
+      return Response.json({ probe: { id: 9 } });
+    }
+  });
+  assert.deepEqual(await forwardStdioProbe(probe, relay), { ok: true, stored: { probe: { id: 9 } } });
+  assert.deepEqual(relayed, [{
+    url: "http://stamp.test/api/probes",
+    body: { probe, transport: "stdio", via: "concept-clusters" }
+  }]);
+  assert.equal((await forwardStdioProbe(probe, null)).ok, false);
+  const refused = await forwardStdioProbe(probe, createProvenanceStampService({
+    baseUrl: "http://stamp.test", fetch: async () => new Response("nope", { status: 404 })
+  }));
+  assert.equal(refused.ok, false);
+  assert.match(refused.reason, /404/);
   assert.throws(() => createProvenanceStampService({}), /baseUrl/);
   assert.equal(process.env.PROVENANCE_MCP_URL ?? "off", "off",
     "a test run must not name the live service");

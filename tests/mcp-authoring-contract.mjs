@@ -93,10 +93,19 @@ export async function run() {
       actor: { subject: "hosted-contract-test" }
     }), "hosted-contract-test");
 
-    const localSorted = [...local.tools]
+    // probe_mcp_client is stdio-only: it relays to provenance-mcp, which HTTP
+    // clients probe directly. Every other tool is shared.
+    assert.ok(local.tools.some(tool => tool.name === "probe_mcp_client"));
+    assert.ok(!hosted.tools.some(tool => tool.name === "probe_mcp_client"));
+    // Each server's catalogId hashes its own tool list, so it differs too.
+    const comparable = tools => tools
+      .filter(tool => tool.name !== "probe_mcp_client")
+      .map(tool => tool.name === "get_tool_catalog"
+        ? { ...tool, description: tool.description.replace(/fnv1a64:[0-9a-f]+/g, "fnv1a64:<id>") }
+        : tool)
       .sort((left, right) => left.name.localeCompare(right.name));
-    const hostedSorted = [...hosted.tools]
-      .sort((left, right) => left.name.localeCompare(right.name));
+    const localSorted = comparable(local.tools);
+    const hostedSorted = comparable(hosted.tools);
     assert.deepEqual(localSorted, hostedSorted);
 
     assert.deepEqual(

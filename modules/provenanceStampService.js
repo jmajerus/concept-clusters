@@ -1,5 +1,6 @@
-// Client for provenance-mcp's stamping service (POST /api/stamp, and
-// POST /api/identify for a lookup that writes no stamp).
+// Client for provenance-mcp's stamping service (POST /api/stamp,
+// POST /api/identify for a lookup that writes no stamp, and POST /api/probes
+// to relay a stdio probe_mcp_client record).
 //
 // provenance-mcp owns client identification (the generative-systems match
 // table) and the contributor upsert. Concept Clusters keeps its own credit
@@ -82,6 +83,7 @@ export function createProvenanceStampService({
   if (typeof fetchImpl !== "function") throw new Error("fetch is required");
   const url = new URL("/api/stamp", baseUrl).href;
   const identifyUrl = new URL("/api/identify", baseUrl).href;
+  const probeUrl = new URL("/api/probes", baseUrl).href;
   async function post(target, body) {
     const response = await fetchImpl(target, {
       method: "POST",
@@ -97,6 +99,12 @@ export function createProvenanceStampService({
   return {
     url,
     identifyUrl,
+    probeUrl,
+    // A stdio probe_mcp_client record (mcpClientProbe.js), relayed into the
+    // service's probe store because a stdio client cannot reach it.
+    async probe(record) {
+      return post(probeUrl, { probe: record, transport: "stdio", via: PROVENANCE_STAMP_APP });
+    },
     // Who the frame is, with no provenance and no stamp row. An unrecognized
     // name still reaches the service's sightings queue.
     async identify({ frame = {} } = {}) {
