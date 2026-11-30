@@ -19,8 +19,13 @@ import {
   identifyMcpClientViaService,
   isCreditWorthyStamp,
   pendingDeferredStamps,
+  replayDeferredStamps,
   stampDocumentAssistanceFromMcp
 } from "../modules/mcpClientIdentity.js";
+import {
+  assistanceStampAnalyticsDataPoint,
+  buildAssistanceStampRecord
+} from "../modules/authoringAssistanceLog.js";
 import {
   buildStampFrame,
   createProvenanceStampService,
@@ -293,6 +298,9 @@ export async function run() {
   await httpService.identify({ frame: codexFrame });
   assert.equal(posted[1].url, "http://stamp.test/api/identify");
   assert.deepEqual(posted[1].body, { frame: codexFrame });
+  // A replay re-asks without counting a sighting.
+  await httpService.identify({ frame: codexFrame, observe: false });
+  assert.deepEqual(posted[2].body, { frame: codexFrame, observe: false });
   await assert.rejects(
     createProvenanceStampService({ baseUrl: "http://stamp.test", fetch: async () => new Response("down", { status: 503 }) })
       .stamp({ creditWorthy: false }),
@@ -583,4 +591,173 @@ export async function run() {
   // No service, or a store without the query, sweeps nothing.
   assert.deepEqual(await sweepDeferredStamps({ draftRepository: swept, stampService: null }),
     { drafts: 0, replayed: 0, updated: 0, skipped: 0 });
+
+  // An unrecognized client is pending too: the service answered, but the
+  // write is credited only once a rule or a reviewer names that client.
+  // `known` lists the names the stand-in recognizes; `statuses` holds a
+  // reviewer's sighting status for the others. Like the service, it adds the
+  // unnamed placeholder for an unknown credit-worthy writer when no
+  // generative contributor is on record.
+  function namingService({ known = new Set(), statuses = {} } = {}) {
+    const service = {
+      known,
+      statuses,
+      fail: false,
+      stamps: [],
+      asked: [],
+      async identify({ frame, observe }) {
+        if (this.fail) throw new Error("connect ECONNREFUSED");
+        const name = frame?.clientInfo?.name || null;
+        this.asked.push({ name, observe });
+        if (name && this.known.has(name)) {
+          return { client: { system: name, matched: name, via: "clientInfo", clientName: name } };
+        }
+        return {
+          client: { unidentified: true, clientName: name },
+          ...(this.statuses[name] ? { sighting: { status: this.statuses[name] } } : {})
+        };
+      },
+      async stamp(request) {
+        if (this.fail) throw new Error("connect ECONNREFUSED");
+        this.stamps.push(structuredClone(request));
+        const name = request.frame?.clientInfo?.name || null;
+        const contributors = [...(request.provenance?.contributors || [])];
+        // Stored contributors may be compacted to bare names; the only human
+        // in these boards is Jane Doe.
+        const isAi = entry => (entry?.name ?? entry) !== "Jane Doe";
+        let changed = false;
+        if (request.creditWorthy && name && this.known.has(name)) {
+          if (!contributors.some(entry => (entry?.name ?? entry) === name)) {
+            contributors.push({ name });
+            changed = true;
+          }
+        } else if (request.creditWorthy && !contributors.some(isAi)) {
+          contributors.push({ name: UNIDENTIFIED_GENERATIVE_SYSTEM, kind: "generative" });
+          changed = true;
+        }
+        return {
+          client: name && this.known.has(name)
+            ? { system: name, matched: name, via: "clientInfo", clientName: name }
+            : { unidentified: true, clientName: name },
+          provenance: changed ? { ...(request.provenance || {}), contributors } : (request.provenance || {}),
+          changed,
+          creditLine: null,
+          warnings: []
+        };
+      }
+    };
+    return service;
+  }
+
+  // An unrecognized writer on a human-only board: the service adds the
+  // placeholder, CC stores it, and the row stays pending with its frame.
+  const naming = namingService();
+  const humanBoard = {
+    id: "unknown-board",
+    provenance: { collaboration: "human", contributors: [{ name: "Jane Doe", kind: "human" }] }
+  };
+  const unknownWrite = await stampDocumentAssistanceFromMcp(humanBoard, {
+    ctx: frameFor("github/autopilot"), role: "edited", substantial: true, domain: "lesson",
+    stampService: naming, log: { tool: "save_puzzle_draft", draftId: "unknown-board" }
+  });
+  assert.deepEqual(unknownWrite.document.provenance.contributors.map(entry => entry.name),
+    ["Jane Doe", UNIDENTIFIED_GENERATIVE_SYSTEM]);
+  assert.deepEqual(unknownWrite.stampRecord.client, { unidentified: true, clientName: "github/autopilot" });
+  assert.deepEqual(unknownWrite.stampRecord.deferred, {
+    creditWorthy: true,
+    frame: { clientInfo: { name: "github/autopilot" } },
+    reason: "unidentified",
+    placeholderAdded: true
+  });
+  assert.equal(assistanceStampAnalyticsDataPoint(unknownWrite.stampRecord).blobs[2], "unidentified");
+
+  const named = new D1DraftRepository(createSqliteD1());
+  const editor = { subject: "naming-owner" };
+  await named.create({ draftId: "unknown-board", document: unknownWrite.document, actor: editor });
+  for (const record of unknownWrite.stampRecords) await named.recordAssistanceStamp({ record, actor: editor });
+  assert.deepEqual(await named.listDraftsWithDeferredStamps(),
+    [{ draftId: "unknown-board", ownerSubject: "naming-owner" }]);
+
+  // Still unknown: the sweep only re-asks, without counting a sighting, and
+  // nothing is written.
+  assert.deepEqual(await sweepDeferredStamps({ draftRepository: named, stampService: naming }),
+    { drafts: 1, replayed: 0, updated: 0, skipped: 0 });
+  assert.deepEqual(naming.asked, [{ name: "github/autopilot", observe: false }]);
+  assert.equal(naming.stamps.length, 1);
+
+  // A rule lands: the replay credits the client in the placeholder's place,
+  // not as a second contributor beside it.
+  naming.known.add("github/autopilot");
+  assert.deepEqual(await sweepDeferredStamps({ draftRepository: named, stampService: naming }),
+    { drafts: 1, replayed: 1, updated: 1, skipped: 0 });
+  const credited = await named.get({ draftId: "unknown-board", actor: editor });
+  assert.deepEqual(credited.document.provenance.contributors.map(entry => entry.name ?? entry),
+    ["Jane Doe", "github/autopilot"]);
+  assert.equal(naming.stamps.at(-1).creditWorthy, true);
+  assert.equal(naming.stamps.at(-1).provenance.contributors.some(entry =>
+    entry.name === UNIDENTIFIED_GENERATIVE_SYSTEM), false);
+  assert.deepEqual(await named.listDraftsWithDeferredStamps(), []);
+
+  // An editor named the placeholder before the rule landed: their choice
+  // stands, and a closing row records who the client turned out to be.
+  const editorFirst = namingService();
+  const beforeRule = await stampDocumentAssistanceFromMcp(humanBoard, {
+    ctx: frameFor("github/autopilot"), role: "drafted", stampService: editorFirst,
+    log: { tool: "create_puzzle_draft", draftId: "unknown-board" }
+  });
+  editorFirst.known.add("github/autopilot");
+  const editorNamed = {
+    collaboration: "aiPrimary",
+    contributors: [{ name: "Jane Doe", kind: "human" }, { name: "Codex", kind: "generative" }]
+  };
+  const respected = await replayDeferredStamps(editorNamed, [beforeRule.stampRecord], {
+    stampService: editorFirst,
+    recordFor: fields => buildAssistanceStampRecord({ draftId: "unknown-board", ...fields })
+  });
+  assert.deepEqual(respected.provenance, editorNamed);
+  assert.equal(editorFirst.stamps.length, 1, "no second stamp");
+  assert.equal(respected.stampRecords[0].resolution, "editorResolved");
+  assert.equal(respected.stampRecords[0].replayOf, beforeRule.stampRecord.stampId);
+  assert.equal(respected.stampRecords[0].client.system, "github/autopilot");
+
+  // A board that already credits an agent gets no placeholder; once named,
+  // the client is simply added, and one question covers all its rows.
+  const agentBoard = { id: "agent-board", provenance: { collaboration: "ai", contributors: [{ name: "Codex", kind: "generative" }] } };
+  const repeat = namingService();
+  const rows = [];
+  for (const tool of ["save_puzzle_draft", "save_puzzle_draft"]) {
+    const write = await stampDocumentAssistanceFromMcp(agentBoard, {
+      ctx: frameFor("github/autopilot"), role: "edited", substantial: true, domain: "lesson",
+      stampService: repeat, log: { tool, draftId: "agent-board" }
+    });
+    assert.equal(write.stampRecord.deferred.placeholderAdded, undefined);
+    rows.push(write.stampRecord);
+  }
+  repeat.known.add("github/autopilot");
+  repeat.asked.length = 0;
+  const caughtUp = await replayDeferredStamps(agentBoard.provenance, rows, {
+    stampService: repeat,
+    recordFor: fields => buildAssistanceStampRecord({ draftId: "agent-board", ...fields })
+  });
+  assert.deepEqual(caughtUp.provenance.contributors.map(entry => entry.name),
+    ["Codex", "github/autopilot"]);
+  assert.equal(repeat.asked.length, 1);
+  assert.equal(caughtUp.stampRecords.length, 2);
+
+  // A name a reviewer settled as no system closes its rows without credit.
+  const ignoring = namingService({ statuses: { "github/autopilot": "ignored" } });
+  const dismissed = await replayDeferredStamps(agentBoard.provenance, rows, {
+    stampService: ignoring,
+    recordFor: fields => buildAssistanceStampRecord({ draftId: "agent-board", ...fields })
+  });
+  assert.deepEqual(dismissed.provenance, agentBoard.provenance);
+  assert.deepEqual(dismissed.stampRecords.map(row => row.resolution), ["dismissed", "dismissed"]);
+  assert.equal(ignoring.stamps.length, 0);
+
+  // Service down while re-asking: stop, as for any deferred row.
+  const asleep = namingService();
+  asleep.fail = true;
+  const halted = await replayDeferredStamps(agentBoard.provenance, rows, { stampService: asleep });
+  assert.equal(halted.reachable, false);
+  assert.deepEqual(halted.stampRecords, []);
 }

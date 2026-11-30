@@ -1591,6 +1591,25 @@ export async function run() {
   assert.match(unidentifiedProvenancePage, /id="provenance-identify"/);
   assert.match(unidentifiedProvenancePage, /called itself <code>mcp-client<\/code>/);
   assert.match(unidentifiedProvenancePage, /Choose that agent on the drafting client row/);
+  // A pending unidentified stamp is still reported; once a later row
+  // resolves it, neither row is.
+  const pendingRow = {
+    stampId: "first", clientName: "github/autopilot",
+    deferred: { reason: "unidentified", creditWorthy: true, frame: {} }
+  };
+  const reviewNoteFor = assistanceStamps => renderDraftPage({
+    ...baseDraft,
+    document: {
+      ...baseDraft.document,
+      provenance: { collaboration: "ai", contributors: [{ name: "generative assistance", kind: "generative" }] }
+    },
+    assistanceStamps
+  }, { actor: { name: "Jane Doe", email: "jane@example.com" } });
+  assert.match(reviewNoteFor([pendingRow]), /called itself <code>github\/autopilot<\/code>/);
+  assert.doesNotMatch(reviewNoteFor([pendingRow, { clientName: "github/autopilot", replayOf: "first" }]),
+    /called itself/);
+  assert.doesNotMatch(reviewNoteFor([{ clientName: "offline", deferred: { creditWorthy: true, frame: {} } }]),
+    /called itself/);
   // The unnamed row's client is chosen in the browser, so its model list is
   // the whole catalog (like the add row), not the placeholder name's offers.
   const unidentifiedWithOffersPage = renderDraftPage({

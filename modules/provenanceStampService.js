@@ -106,9 +106,11 @@ export function createProvenanceStampService({
       return post(probeUrl, { probe: record, transport: "stdio", via: PROVENANCE_STAMP_APP });
     },
     // Who the frame is, with no provenance and no stamp row. An unrecognized
-    // name still reaches the service's sightings queue.
-    async identify({ frame = {} } = {}) {
-      const result = await post(identifyUrl, { frame });
+    // name still reaches the service's sightings queue, except with
+    // observe: false: a replay re-asking about a frame the service already
+    // saw, whose answer then carries the name's `sighting.status`.
+    async identify({ frame = {}, observe = true } = {}) {
+      const result = await post(identifyUrl, { frame, ...(observe === false ? { observe: false } : {}) });
       if (!plainObject(result?.client)) {
         throw new Error("provenance identify returned no client");
       }
