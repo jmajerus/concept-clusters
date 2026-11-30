@@ -292,6 +292,8 @@ export const PUZZLES = [
       join(uninstallRoot, "puzzles", "domains.js"),
       "export const DOMAINS = {};\n"
     );
+    // The uninstall above pruned the emptied category folder.
+    await mkdir(join(uninstallRoot, "puzzles", "science"), { recursive: true });
     await writeFile(
       join(uninstallRoot, "puzzles", "science", "domains.js"),
       "export default { id: 'domains' };\n"

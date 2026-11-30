@@ -19,6 +19,10 @@ export const name = "MCP authoring: tools, drafts, validation, and approval-gate
 async function verifyStdioEntrypoint() {
   const child = spawn(process.execPath, ["tools/mcp-server.mjs"], {
     cwd: process.cwd(),
+    // isolate-env blanks the developer's AUTHORING_OWNER_SUBJECT, which the
+    // stdio server needs to accept a connection. Only initialize is sent, so
+    // this owner never reaches a draft store.
+    env: { ...process.env, AUTHORING_OWNER_SUBJECT: "stdio-entrypoint-test" },
     stdio: ["pipe", "pipe", "pipe"]
   });
   let stdout = "";
