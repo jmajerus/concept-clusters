@@ -13,11 +13,19 @@ Use this exact Streamable HTTP endpoint:
 https://cc-authoring.majerus.us/mcp
 ```
 
-That is the Concept Clusters server itself, the LAN authoring server behind
-Cloudflare Access. It is separate from the authoring-suite portal at
-`https://authoring.majerus.us/mcp`, which carries the cross-client tools
-(corpus, holdings, quote, terminology, Zotero, IASP) and not the Concept
-Clusters tools. Connect both when a session needs both.
+That is Cloudflare's Concept Clusters MCP server endpoint, which reaches the
+LAN authoring server through the tunnel. It is the primary server for puzzle
+authoring.
+
+An agent authoring Concept Clusters puzzles connects to two servers:
+
+| Server | URL | Used for |
+|---|---|---|
+| Concept Clusters | `https://cc-authoring.majerus.us/mcp` | Everything about the puzzle: drafts, content, classification, pedagogy, validation, catalogues |
+| Authoring portal | `https://authoring.majerus.us/mcp` | Rich lesson texts only |
+
+The portal carries the cross-client authoring-suite tools that any client
+application shares. It does not carry the Concept Clusters tools.
 
 Do not enter a GitHub personal access token, Cloudflare service token, or
 Worker secret in an MCP client. A compatible client discovers Cloudflare's
@@ -472,8 +480,8 @@ reaches a conversation only after each place has the new copy.
 
 1. The LAN authoring server defines the tools. Deploy Authoring restarts that
    process, which is what updates the definition.
-2. Cloudflare's MCP server entry for `https://cc-authoring.majerus.us/mcp`
-   stores its own copy of that list. Cloudflare refreshes the stored copy on its own schedule, and a
+2. Cloudflare's Concept Clusters MCP server endpoint,
+   `https://cc-authoring.majerus.us/mcp`, stores its own copy of that list. Cloudflare refreshes the stored copy on its own schedule, and a
    maintainer can copy the LAN list in immediately with Sync MCP portal
    (`npm run mcp:portal:sync`, or the VS Code **MCP** menu). The server's
    tool page in the Cloudflare dashboard shows that stored copy. A call such
