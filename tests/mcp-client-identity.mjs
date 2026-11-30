@@ -264,7 +264,7 @@ export async function run() {
   // The HTTP client sends CC's fixed options and returns the service's answer.
   const posted = [];
   const httpService = createProvenanceStampService({
-    url: "http://stamp.test/api/stamp",
+    baseUrl: "http://stamp.test",
     fetch: async (url, init) => {
       posted.push({ url, body: JSON.parse(init.body), signal: init.signal });
       return Response.json({
@@ -293,15 +293,23 @@ export async function run() {
   assert.equal(posted[1].url, "http://stamp.test/api/identify");
   assert.deepEqual(posted[1].body, { frame: codexFrame });
   await assert.rejects(
-    createProvenanceStampService({ fetch: async () => new Response("down", { status: 503 }) })
+    createProvenanceStampService({ baseUrl: "http://stamp.test", fetch: async () => new Response("down", { status: 503 }) })
       .stamp({ creditWorthy: false }),
     /503/
   );
-  assert.equal(provenanceStampServiceFromEnv({ PROVENANCE_STAMP_URL: "off" }), null);
+  // Opt-in only: no variable, no client, so nothing reaches a live service.
+  assert.equal(provenanceStampServiceFromEnv({}), null);
+  assert.equal(provenanceStampServiceFromEnv({ PROVENANCE_MCP_URL: "off" }), null);
   assert.equal(
-    provenanceStampServiceFromEnv({}, { fetch: async () => null }).url,
+    provenanceStampServiceFromEnv(
+      { PROVENANCE_MCP_URL: "http://provenance-mcp.localdomain:8000" },
+      { fetch: async () => null }
+    ).url,
     "http://provenance-mcp.localdomain:8000/api/stamp"
   );
+  assert.throws(() => createProvenanceStampService({}), /baseUrl/);
+  assert.equal(process.env.PROVENANCE_MCP_URL ?? "off", "off",
+    "a test run must not name the live service");
 
   // A stand-in for the service: credits the frame's client by name on a
   // credit-worthy call, and records what it was asked.

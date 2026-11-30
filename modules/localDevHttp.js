@@ -31,7 +31,6 @@ import { ensureAuthoringWorkspace } from "./authoringWorkspacePaths.js";
 import { createContentInterchangeService } from "./contentInterchangeService.js";
 import { createDefaultLocalDraftReviewHandler } from "./localDraftReview.js";
 import { createDefaultLocalCatalogueReviewHandler } from "./localCatalogueReview.js";
-import { handleLocalModelSuggestions } from "./modelSuggestionsAdminPage.js";
 import { guardLocalAdmin } from "./localAdminAuth.js";
 import { withD1Timing } from "./d1RequestTiming.js";
 import { d1LargeColumnCacheEnabled } from "./d1LargeColumnCache.js";
@@ -310,7 +309,6 @@ export function createLocalDevDraftHandler(repositoryRoot = DEFAULT_ROOT) {
       }
     });
     if (admin) return true;
-    if (await handleLocalModelSuggestions(req, res, { repositoryRoot })) return true;
     if (await play(req, res)) return true;
     if (await catalogues(req, res)) return true;
     return drafts(req, res);
@@ -403,6 +401,15 @@ function authoringReadyExtras({ host, port, repositoryRoot, env = process.env })
     if (!env.AUTHORING_DRAFT_REVIEW_URL?.trim()) {
       extras.push("Set AUTHORING_DRAFT_REVIEW_URL to the LAN drafts URL MCP should print.");
     }
+    // Without it every MCP write is only deferred: no contributor lands until
+    // the URL is set and the deferred-stamp sweep replays them.
+    const stampUrl = env.PROVENANCE_MCP_URL?.trim();
+    extras.push(!stampUrl
+      ? "Provenance stamping disabled (PROVENANCE_MCP_URL unset): MCP writes are deferred. " +
+        "Set it to http://provenance-mcp.localdomain:8000."
+      : stampUrl === "off"
+      ? "Provenance stamping off (PROVENANCE_MCP_URL=off): MCP writes are deferred."
+      : `Provenance stamping: ${stampUrl}`);
   }
   return extras;
 }

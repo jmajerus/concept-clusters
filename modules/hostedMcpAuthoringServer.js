@@ -102,7 +102,6 @@ import {
 } from "./ontologyAuthoringQueries.js";
 import { CC, ONTOLOGY_PUZZLE_GRAPH_PREFIX, ONTOLOGY_TAXONOMY_GRAPH } from "./ontologyGraph.js";
 import { OntologyStoreError } from "./ontologyStore.js";
-import { D1ModelSuggestionRepository } from "./d1ModelSuggestionRepository.js";
 import { openPuzzleWorkingCopy, upsertCatalogueDraft, upsertCategoryDraft } from "./contentDocumentSeed.js";
 import { matchReviewIssue, nextReviewIssueId, publishedRowOrNull } from "./contentDocumentRepository.js";
 import {
@@ -744,13 +743,7 @@ export function createAuthoringMcpServer({
   if (!actor?.subject) throw new Error("authenticated actor is required");
 
   async function provenanceSettings() {
-    const repository = contentDocuments?.modelSuggestions
-      || (contentDocuments?.database
-        ? new D1ModelSuggestionRepository(contentDocuments.database)
-        : null);
-    if (!repository) return AUTHORING_SETTINGS;
-    const modelSuggestions = await repository.listForRuntime();
-    return { ...AUTHORING_SETTINGS, modelSuggestions };
+    return AUTHORING_SETTINGS;
   }
 
   function requireD1ContentDocuments(operation = "read") {

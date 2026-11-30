@@ -7,7 +7,6 @@ export function createSplitContentDocuments({
   drafts,
   published,
   reviewEvents,
-  modelSuggestions = null,
   freezeRepository = null
 }) {
   if (!drafts || !published || !reviewEvents) {
@@ -29,7 +28,6 @@ export function createSplitContentDocuments({
 
   return {
     database: published.database,
-    modelSuggestions,
     freezeRepository,
     getDraft: input => drafts.getDraft(input),
     createDraft: input => drafts.createDraft(input),

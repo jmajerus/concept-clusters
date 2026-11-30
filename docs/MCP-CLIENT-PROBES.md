@@ -144,8 +144,7 @@ when needed to disambiguate). The native Muse Code runtime uses Meta's exact
 expose a **model** in the call frame today.
 
 On draft create/save, the server sends the call frame to provenance-mcp's
-stamping service (`POST http://provenance-mcp.localdomain:8000/api/stamp`,
-from `modules/mcpClientIdentity.js` via `modules/provenanceStampService.js`).
+stamping service (`POST <PROVENANCE_MCP_URL>/api/stamp`, from `modules/mcpClientIdentity.js` via `modules/provenanceStampService.js`).
 The service identifies the client against its match table and returns the
 draft's updated `provenance`; Concept Clusters stores it and writes the
 `draft_assistance_stamps` row. Concept Clusters decides only whether the call
@@ -155,8 +154,12 @@ credited write domain).
 The frame carries client-describing fields only: `clientInfo`, the HTTP
 user-agent, the `_meta` key names, Codex's `x-codex-turn-metadata`, and the
 Cloudflare Access token's `oauth` claim (client id and redirect URI). Never the
-Access subject or email. `PROVENANCE_STAMP_URL` overrides the service address;
-`off` turns stamping off.
+Access subject or email.
+
+Stamping is opt-in: `PROVENANCE_MCP_URL` names the service root
+(`http://provenance-mcp.localdomain:8000` on the LAN authoring server). Unset
+or `off`, every write is deferred. `tests/isolate-env.mjs` pins it to `off` so a test
+run never reaches the live service.
 
 If the service is unreachable (2 s timeout), provenance is left unchanged and
 the call is logged as a deferred stamp row carrying its frame. The draft's next

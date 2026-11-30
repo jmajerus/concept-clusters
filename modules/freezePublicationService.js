@@ -2,7 +2,7 @@ import { GIT_SEED_ACTOR, isPendingFreezeCue } from "./contentFreezePlan.js";
 import { nonCryptographicHash } from "./nonCryptographicHash.js";
 
 function stablePlan(plan = {}) {
-  const kinds = ["puzzles", "catalogues", "categories", "modelSuggestions"];
+  const kinds = ["puzzles", "catalogues", "categories"];
   return Object.fromEntries(kinds.map(kind => [kind, {
     add: [...(plan[kind]?.add || [])].sort(),
     update: [...(plan[kind]?.update || [])].sort(),
@@ -18,8 +18,7 @@ function changesFor(plan = {}) {
   for (const [kind, label] of [
     ["puzzles", "puzzle"],
     ["catalogues", "catalogue"],
-    ["categories", "category"],
-    ["modelSuggestions", "model suggestion"]
+    ["categories", "category"]
   ]) {
     for (const [action, verb] of verbs) {
       const ids = plan[kind]?.[action] || [];

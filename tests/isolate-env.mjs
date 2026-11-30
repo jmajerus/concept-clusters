@@ -25,3 +25,5 @@ process.env.ONTOLOGY_SPARQL_BASE = "off";
 // Likewise the LAN terminology-mcp server; the subjects sync stays off.
 process.env.TERMINOLOGY_BASE = "off";
 delete process.env.SUBJECTS_SYNC;
+// provenance-mcp's stamping service records every stamp; tests use a stub.
+process.env.PROVENANCE_MCP_URL = "off";

@@ -7,10 +7,8 @@ import { CATEGORIES, slugify } from "../puzzles/categories.js";
 import { puzzleFromAuthoredDocument } from "./simplifiedPuzzleSchema.js";
 import { puzzleForCanonicalPublication } from "./puzzleSimplified.js";
 import { layoutDocumentForMode, liftLegacyBoard } from "./layoutDocument.js";
-import { D1ModelSuggestionRepository } from "./d1ModelSuggestionRepository.js";
 import { domainsRegistryFromDocuments } from "./domainRegistry.js";
 import { renderDomainsSource } from "./domainsSnapshot.js";
-import { replaceAuthoringModelSuggestionsSource } from "./authoringModelSuggestions.js";
 import {
   formattedJson,
   generatedCatalogueModule,
@@ -258,23 +256,6 @@ export async function applyContentFreeze({
       ...(gitRecord?.previousNames || [])
     ];
     categoriesSource = unregisterCategorySource(categoriesSource, name, previousNames);
-  }
-
-  if (freezePlanKindCount(plan.modelSuggestions)) {
-    if (!contentDocuments.modelSuggestions && !contentDocuments.database) {
-      throw new Error("Freezing model suggestions requires the authoring database");
-    }
-    const modelSuggestionsPath = join(repositoryRoot, "modules", "authoringModelSuggestions.js");
-    const modelSuggestionsSource = await currentFile(modelSuggestionsPath);
-    if (modelSuggestionsSource == null) {
-      throw new Error("Missing modules/authoringModelSuggestions.js");
-    }
-    const labels = contentDocuments.modelSuggestions
-      ? await contentDocuments.modelSuggestions.list()
-      : await new D1ModelSuggestionRepository(contentDocuments.database).list();
-    await remember(modelSuggestionsPath);
-    queueWrite(files, modelSuggestionsPath,
-      replaceAuthoringModelSuggestionsSource(modelSuggestionsSource, labels));
   }
 
   // Domains have no cue of their own: every Freeze rewrites the snapshot

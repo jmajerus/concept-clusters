@@ -68,7 +68,7 @@ import {
   renderProvenanceL2
 } from "./authoringProvenance.js";
 import { AUTHORING_SETTINGS } from "./authoringSettings.js";
-import { modelSuggestionsForHost } from "./authoringModelSuggestions.js";
+import { provenanceSlugForHost } from "./provenanceModelOffers.js";
 import { REPEATABLE_LIST_ELEMENT_SCRIPT } from "./repeatableListElement.js";
 import { CLASSIFICATION_EDITOR_SCRIPT } from "./classificationEditorElement.js";
 import { PROVENANCE_CLIENTS_TAG, PROVENANCE_LAST_USED_SCRIPT } from "./provenanceLastUsedElement.js";
@@ -2569,15 +2569,13 @@ function renderProvenanceOverride({
   edit,
   document,
   actor,
-  customModelSuggestions = null,
+  provenanceModelOffers = null,
   assistanceStamps = [],
   reviewEvents = []
 }) {
   if (!edit?.draftId) return "";
 
-  const provenanceSettings = Array.isArray(customModelSuggestions)
-    ? { ...AUTHORING_SETTINGS, modelSuggestions: customModelSuggestions }
-    : AUTHORING_SETTINGS;
+  const provenanceSettings = AUTHORING_SETTINGS;
   const current = document?.provenance?.collaboration || "";
   const author = authorDisplayName(actor) || AUTHORING_SETTINGS.credit?.defaultAuthorName || "";
   const l2 = renderProvenanceL2(document?.provenance, provenanceSettings);
@@ -2590,15 +2588,22 @@ function renderProvenanceOverride({
     return `<option value="${escapeHtml(mode)}"${selected}>${escapeHtml(mode)}</option>`;
   }).join("");
   const generativeHosts = listGenerativeContributorsForEdit(document, provenanceSettings);
-  const modelSuggestions = modelSuggestionsForHost(customModelSuggestions, {
-    authoritative: Array.isArray(customModelSuggestions)
-  });
+  const offersBySlug = provenanceModelOffers?.available
+    ? (provenanceModelOffers.offersBySlug || {})
+    : {};
+  const offeredLabels = provenanceModelOffers?.available
+    ? (provenanceModelOffers.labels || [])
+    : [];
 
-  // A drafting client is confirmed by the MCP probe (or added here); model
-  // names come from the complete D1 list, or the frozen snapshot offline.
-  function modelSelectOptions(current) {
+  // Model names come from provenance-mcp's catalog and per-system offers.
+  // Concept Clusters has no independent provider model curation.
+  function modelSelectOptions(current, host = "") {
     const trimmed = typeof current === "string" ? current.trim() : "";
     const trimmedLower = trimmed.toLowerCase();
+    const slug = provenanceSlugForHost(host);
+    const modelSuggestions = slug
+      ? (offersBySlug[slug] || [])
+      : offeredLabels;
     const known = modelSuggestions.some(option => option.toLowerCase() === trimmedLower);
     const extra = trimmed && !known ? [trimmed] : [];
     return [
@@ -2670,7 +2675,7 @@ function renderProvenanceOverride({
       <input${form} type="hidden" name="${prefix}reasoningHost" value="${escapeHtml(key)}">
       <input${form} type="hidden" name="${prefix}switchHost" value="${escapeHtml(key)}">
       <label class="field-label" for="${modelId}">model</label>
-      <select${form} id="${modelId}" name="${prefix}modelValue" data-provenance-field="model">${modelSelectOptions(model)}</select>
+      <select${form} id="${modelId}" name="${prefix}modelValue" data-provenance-field="model">${modelSelectOptions(model, host)}</select>
       <label class="field-label" for="${reasoningId}">reasoning</label>
       <select${form} id="${reasoningId}" name="${prefix}reasoningValue" data-provenance-field="reasoning">${levelSelectOptions(AUTHORING_PROVENANCE_REASONING_LEVELS, AUTHORING_PROVENANCE_REASONING_LABELS, reasoning)}</select>
       <label class="field-label" for="${switchId}">switch</label>
@@ -2695,9 +2700,10 @@ function renderProvenanceOverride({
   // through the general add row. Left blank, it adds nothing; a model the
   // existing row already has merges into it. The frame's hint sits here, once.
   const creditsClaude = generativeHosts.some(({ rowKey }) => rowKey);
+  const hostForClaudeRow = "Claude";
   const addClaudeRow = creditsClaude ? `<div class="provenance-client-row provenance-client-add-claude" data-provenance-row data-provenance-add data-host-key="claude">
       <label class="field-label" for="provenance-add-claude-model">another Claude model</label>
-      <select${form} id="provenance-add-claude-model" name="${prefix}addClaudeModel" data-provenance-field="model">${modelSelectOptions("")}</select>
+      <select${form} id="provenance-add-claude-model" name="${prefix}addClaudeModel" data-provenance-field="model">${modelSelectOptions("", hostForClaudeRow)}</select>
       <label class="field-label" for="provenance-add-claude-code"><input${form} type="checkbox" id="provenance-add-claude-code" name="${prefix}addClaudeCode" value="1" data-provenance-field="claudeCode"> Claude Code</label>
       ${useLastButton}${claudeReportedBy ? `
       <span class="meta provenance-reported-by">reported by: ${claudeReportedBy}</span>` : ""}
@@ -2962,7 +2968,7 @@ function renderPublicationNotice(notice) {
 export function renderDraftPage(draft, {
   variant = "hosted",
   actor = null,
-  customModelSuggestions = null,
+  provenanceModelOffers = null,
   relatedPuzzleOptions = [],
   categoryRegistry,
   notice = null,
@@ -2978,9 +2984,7 @@ export function renderDraftPage(draft, {
     );
   }
   const document = draft.document || {};
-  const provenanceSettings = Array.isArray(customModelSuggestions)
-    ? { ...AUTHORING_SETTINGS, modelSuggestions: customModelSuggestions }
-    : AUTHORING_SETTINGS;
+  const provenanceSettings = AUTHORING_SETTINGS;
   const clusters = document.clusters || [];
   const bridges = document.bridges || [];
   const clusterNameById = new Map(clusters.map(cluster => [cluster.id, cluster.name]));
@@ -3041,7 +3045,7 @@ export function renderDraftPage(draft, {
       edit,
       document,
       actor,
-      customModelSuggestions,
+      provenanceModelOffers,
       assistanceStamps: draft.assistanceStamps,
       reviewEvents: draft.reviewEvents
     })}

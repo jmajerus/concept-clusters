@@ -122,27 +122,6 @@ export function canonicalModelLabel(model, additionalLabels = null) {
   return trimmed;
 }
 
-/**
- * Shared suggestion strings for any generative host's model field. When a
- * D1 list is supplied it is complete and authoritative; otherwise use the
- * frozen snapshot for offline/local fallback.
- */
-export function modelSuggestionsForHost(configuredLabels = null, { authoritative = false } = {}) {
-  if (!Array.isArray(configuredLabels)) {
-    return modelSuggestionSnapshotLabels(AUTHORING_MODEL_SUGGESTIONS);
-  }
-  if (authoritative) return modelSuggestionSnapshotLabels(configuredLabels);
-
-  // Preserve the historical helper contract for callers that pass only
-  // additions. Runtime D1 callers pass the complete-catalog flag.
-  const merged = new Map(configuredModelLabels(AUTHORING_MODEL_SUGGESTIONS)
-    .map(label => [modelToHostSlug(label), label]));
-  for (const label of configuredModelLabels(configuredLabels)) {
-    merged.set(modelToHostSlug(label), label);
-  }
-  return modelSuggestionSnapshotLabels([...merged.values()]);
-}
-
 /** Replace only the exported array in this file, preserving the formatter. */
 export function replaceAuthoringModelSuggestionsSource(source, labels = []) {
   const marker = "export const AUTHORING_MODEL_SUGGESTIONS = Object.freeze(";

@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import { PGlite } from "@electric-sql/pglite";
 import { DraftConflictError } from "../modules/draftRepository.js";
 import { PostgresDraftRepository } from "../modules/postgresDraftRepository.js";
-import { PostgresModelSuggestionRepository } from "../modules/postgresModelSuggestionRepository.js";
 import { postgresConnectionDropped, withTransaction } from "../modules/postgresPool.js";
 import { createHostedAuthoringContentService } from "../modules/hostedAuthoringContentService.js";
 import { applyPostgresMigrations } from "../tools/postgres-migrate.mjs";
@@ -321,12 +320,5 @@ export async function run() {
   assert.equal(popped.revision, 4);
   assert.equal(popped.document.title, "Two");
 
-  const models = new PostgresModelSuggestionRepository(pool);
-  await models.add("Muse Spark 9");
-  assert.equal(await models.listForFreeze(), null);
-  await pool.query(
-    "INSERT INTO authoring_model_suggestion_catalog (id, version) VALUES (1, 1)"
-  );
-  assert.deepEqual(await models.listForFreeze(), ["Muse Spark 9"]);
   await db.close();
 }
