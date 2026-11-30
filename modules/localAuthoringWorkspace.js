@@ -2,7 +2,6 @@ import { createSubscriptionStore } from "./subjectsSubscriber.js";
 import { D1DraftRepository } from "./d1DraftRepository.js";
 import { D1ContentDocumentRepository } from "./contentDocumentRepository.js";
 import { D1FreezePublicationRepository } from "./d1FreezePublicationRepository.js";
-import { D1ModelSuggestionRepository } from "./d1ModelSuggestionRepository.js";
 import { draftContentHash } from "./draftRepository.js";
 import { createHttpD1Database } from "./httpD1Database.js";
 import { createLargeColumnCachedD1Database, d1LargeColumnCacheEnabled } from "./d1LargeColumnCache.js";
@@ -20,7 +19,6 @@ import { createSplitContentDocuments } from "./authoringContentDocuments.js";
 import { PostgresContentDraftRepository } from "./postgresContentDraftRepository.js";
 import { PostgresDraftRepository } from "./postgresDraftRepository.js";
 import { PostgresFreezePublicationRepository } from "./postgresFreezePublicationRepository.js";
-import { PostgresModelSuggestionRepository } from "./postgresModelSuggestionRepository.js";
 import { PostgresReviewEventStore } from "./postgresReviewEvents.js";
 import { PostgresCitationSourceRepository } from "./postgresCitationSourceRepository.js";
 import { PostgresCitationUsagePilot } from "./postgresCitationUsagePilot.js";
@@ -177,7 +175,6 @@ export async function resolveLocalAuthoringWorkspace({
     const d1 = database || await createLocalD1Database({ env, repositoryRoot });
     const repository = new D1DraftRepository(d1);
     const contentDocuments = new D1ContentDocumentRepository(d1);
-    contentDocuments.modelSuggestions = new D1ModelSuggestionRepository(d1);
     contentDocuments.freezeRepository = new D1FreezePublicationRepository(d1);
     return {
       actor: resolvedActor,
@@ -186,8 +183,7 @@ export async function resolveLocalAuthoringWorkspace({
       contentDocuments,
       wikiLinkStore: createD1WikiLinkCheckStore(d1),
       siteSettings: createD1SiteSettingsStore(d1),
-      freezeRepository: contentDocuments.freezeRepository,
-      modelSuggestions: contentDocuments.modelSuggestions
+      freezeRepository: contentDocuments.freezeRepository
     };
   }
   const pool = getAuthoringPool(databaseUrl);
@@ -198,7 +194,6 @@ export async function resolveLocalAuthoringWorkspace({
     drafts: new PostgresContentDraftRepository(pool),
     published,
     reviewEvents: new PostgresReviewEventStore(pool),
-    modelSuggestions: new PostgresModelSuggestionRepository(pool),
     freezeRepository: new PostgresFreezePublicationRepository(pool)
   });
   const repository = new PostgresDraftRepository({
@@ -216,7 +211,6 @@ export async function resolveLocalAuthoringWorkspace({
       replicate: enqueueSiteSettingsReplica
     }),
     freezeRepository: contentDocuments.freezeRepository,
-    modelSuggestions: contentDocuments.modelSuggestions,
     citationSources,
     // The subjects subscriber's term map (null before its first bootstrap):
     // which categories terminology-mcp owns, for the category editor.

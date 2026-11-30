@@ -86,8 +86,6 @@ export function authoringAdminNav() {
     · <a href="/admin/drafts">Puzzles</a>
     · <a href="/admin/catalogues">Catalogues</a>
     · <a href="/admin/categories">Categories</a>
-    · <a href="/admin/link-health">Link health</a>
-    · <a href="/admin/model-suggestions">Model suggestions</a>
     | <a href="${CORPUS_MCP_ADMIN_URL}">Corpus</a>
     · <a href="${QUOTE_MCP_ADMIN_URL}">Quotes</a>`;
 }
@@ -418,9 +416,6 @@ export function renderFreezePlanLists(plan = emptyContentFreezePlan()) {
     ["Categories add", plan.categories?.add],
     ["Categories update", plan.categories?.update],
     ["Categories remove", plan.categories?.remove],
-    ["Model suggestions add", plan.modelSuggestions?.add],
-    ["Model suggestions update", plan.modelSuggestions?.update],
-    ["Model suggestions remove", plan.modelSuggestions?.remove],
     ["Puzzles published, not cued", plan.held?.puzzles, puzzleDetails],
     ["Catalogues published, not cued", plan.held?.catalogues],
     ["Categories published, not cued", plan.held?.categories]

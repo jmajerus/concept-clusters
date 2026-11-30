@@ -1605,11 +1605,42 @@ export async function run() {
         contributors: [{ name: "Codex (GPT-5.6 Sol)" }]
       }
     }
-  }, { actor: { name: "Jane Doe", email: "jane@example.com" } });
+  }, {
+    actor: { name: "Jane Doe", email: "jane@example.com" },
+    provenanceModelOffers: {
+      available: true,
+      labels: ["GPT-5.6 Sol"],
+      offersBySlug: { codex: ["GPT-5.6 Sol"] }
+    }
+  });
   assert.match(stampedProvenancePage, /id="provenance-model-codex"[\s\S]*?<option value="GPT-5\.6 Sol" selected>GPT-5\.6 Sol<\/option>/);
   assert.match(stampedProvenancePage, /add drafting client/);
   assert.doesNotMatch(stampedProvenancePage, /<option value="Codex"[^>]*>Codex<\/option>/);
   assert.match(stampedProvenancePage, /<option value="Muse Code"[^>]*>Muse Code<\/option>/);
+
+  const copilotOffers = {
+    available: true,
+    labels: ["Claude Sonnet 5", "GPT-5.6 Sol"],
+    offersBySlug: {
+      copilot: ["Claude Sonnet 5", "GPT-5.6 Sol"],
+      codex: ["GPT-5.6 Sol"]
+    }
+  };
+  const copilotPage = renderDraftPage({
+    ...baseDraft,
+    document: {
+      ...baseDraft.document,
+      provenance: {
+        collaboration: "ai",
+        contributors: [{ name: "GitHub Copilot" }]
+      }
+    }
+  }, {
+    actor: { name: "Jane Doe" },
+    provenanceModelOffers: copilotOffers
+  });
+  assert.match(copilotPage, /id="provenance-model-github-copilot"[\s\S]*?<option value="Claude Sonnet 5">Claude Sonnet 5<\/option>/);
+  assert.doesNotMatch(copilotPage, /id="provenance-model-github-copilot"[\s\S]*?<option value="GPT-5\.6 Terra">GPT-5\.6 Terra<\/option>/);
   // Only Claude rows carry the Claude Code checkbox, addressed by the row's
   // full name and checked when the row already says Claude Code.
   assert.doesNotMatch(stampedProvenancePage, /name="[^"]*claudeCodeHost"/);
@@ -1669,7 +1700,14 @@ export async function run() {
         contributors: [{ name: "Codex (gpt-5.6 sol)", model: "gpt-5.6 sol" }]
       }
     }
-  }, { actor: { name: "Jane Doe", email: "jane@example.com" } });
+  }, {
+    actor: { name: "Jane Doe", email: "jane@example.com" },
+    provenanceModelOffers: {
+      available: true,
+      labels: ["GPT-5.6 Sol"],
+      offersBySlug: { codex: ["GPT-5.6 Sol"] }
+    }
+  });
   assert.match(caseInsensitiveModelPage, /<option value="GPT-5\.6 Sol" selected>GPT-5\.6 Sol<\/option>/);
   assert.doesNotMatch(caseInsensitiveModelPage, /\(not in list\)/);
 
@@ -1715,7 +1753,17 @@ export async function run() {
         content: { text: "Intro body." }
       }
     }
-  }, { actor: { name: "Jane Doe", email: "jane@example.com" } });
+  }, {
+    actor: { name: "Jane Doe", email: "jane@example.com" },
+    provenanceModelOffers: {
+      available: true,
+      labels: ["GPT-5.6 Sol", "Composer 2.5"],
+      offersBySlug: {
+        codex: ["GPT-5.6 Sol"],
+        cursor: ["Composer 2.5"]
+      }
+    }
+  });
   assert.match(modelEditorPage, /Confirmed by the MCP probe/);
   assert.match(modelEditorPage, /field" value="editor"/);
   // The model editor retains the contributor's exact client surface.

@@ -36,7 +36,14 @@ export async function run(page, baseURL) {
   const load = async contributors => {
     html = renderDraftPage(draftWith(contributors), {
       categoryRegistry: CATEGORIES,
-      actor: { name: "Jane Doe" }
+      actor: { name: "Jane Doe" },
+      provenanceModelOffers: {
+        available: true,
+        labels: ["GPT-5.6 Sol", "GPT-5.6 Luna"],
+        offersBySlug: {
+          codex: ["GPT-5.6 Sol", "GPT-5.6 Luna"]
+        }
+      }
     });
     await page.goto(`${baseURL}/__provenance-fixture`);
   };

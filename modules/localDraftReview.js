@@ -37,8 +37,8 @@ import {
   renderStaleReviewPage,
   renderUndecidedProposalsPage
 } from "./draftReviewPage.js";
-import { D1ModelSuggestionRepository } from "./d1ModelSuggestionRepository.js";
 import { AUTHORING_SETTINGS } from "./authoringSettings.js";
+import { loadProvenanceModelOffers } from "./provenanceModelOffers.js";
 import { LocalD1ConfigError } from "./localD1Config.js";
 import { HttpD1Error } from "./httpD1Database.js";
 import { resolveLocalAuthoringWorkspace } from "./localAuthoringWorkspace.js";
@@ -174,16 +174,6 @@ function formatActionError(error) {
     return `${error.message}\n${error.errors.join("\n")}`;
   }
   return error.message;
-}
-
-async function provenanceModelSettings(contentDocuments) {
-  const repository = contentDocuments?.modelSuggestions
-    || (contentDocuments?.database
-      ? new D1ModelSuggestionRepository(contentDocuments.database)
-      : null);
-  if (!repository) return AUTHORING_SETTINGS;
-  const modelSuggestions = await repository.listForRuntime();
-  return { ...AUTHORING_SETTINGS, modelSuggestions };
 }
 
 const RECORDED_STATUSES = new Set([
@@ -668,6 +658,7 @@ export function createLocalDraftReviewHandler({
   contentDocuments = null,
   publicationActor = null,
   repositoryRoot,
+  env = process.env,
   // Link check for the draft page's flags. Pass null to render offline;
   // the default keeps the page responsive on a slow network by giving up
   // after a few seconds and saying so. A store makes D1 the cache for
@@ -1297,7 +1288,7 @@ export function createLocalDraftReviewHandler({
         try {
           const record = await draftStore.getDraft(draftId);
           const expectedRevision = Number.parseInt(params.get("expected_revision"), 10);
-          const settings = await provenanceModelSettings(contentDocuments);
+          const settings = AUTHORING_SETTINGS;
           const categoryRegistry = await loadMergedCategoryRegistry({
             contentDocuments,
             contentService,
@@ -1355,7 +1346,7 @@ export function createLocalDraftReviewHandler({
           const puzzleId = typeof record.document?.id === "string"
             ? record.document.id
             : record.puzzleId || null;
-          const settings = await provenanceModelSettings(contentDocuments);
+          const settings = AUTHORING_SETTINGS;
           const categoryRegistry = await loadMergedCategoryRegistry({
             contentDocuments,
             contentService,
@@ -2356,7 +2347,7 @@ export function createLocalDraftReviewHandler({
         publishedRow,
         draft,
         githubSnapshot,
-        customModelSuggestions,
+        provenanceModelOffers,
         reviewEvents,
         reviewIssues,
         boardLimitWaiverRequests,
@@ -2366,11 +2357,10 @@ export function createLocalDraftReviewHandler({
         publishedRowLoad,
         draftLoad,
         loadOrHydrateGithubProductionManifest({ repositoryRoot }),
-        contentDocuments?.modelSuggestions
-          ? contentDocuments.modelSuggestions.listForRuntime()
-          : contentDocuments?.database
-            ? new D1ModelSuggestionRepository(contentDocuments.database).listForRuntime()
-            : null,
+        loadProvenanceModelOffers({ env }).catch(error => {
+          console.warn(`Provenance model offers unavailable: ${error?.message || error}`);
+          return { available: false, labels: [], offersBySlug: {} };
+        }),
         puzzleId && contentDocuments?.listPuzzleReviewEvents
           ? contentDocuments.listPuzzleReviewEvents({ id: puzzleId })
           : [],
@@ -2428,7 +2418,7 @@ export function createLocalDraftReviewHandler({
       }, {
         variant: "local",
         actor: publicationActor || null,
-        customModelSuggestions,
+        provenanceModelOffers,
         relatedPuzzleOptions: [...(contentService.knownPuzzleIds || [])],
         categoryRegistry,
         notice: draftPublicationNoticeFromSearch(
@@ -2474,7 +2464,8 @@ export function createDefaultLocalDraftReviewHandler({
     return createLocalDraftReviewHandler({
       draftStore: remnantStore,
       contentService,
-      repositoryRoot
+      repositoryRoot,
+      env
     });
   }
   let workspacePromise;
@@ -2490,6 +2481,7 @@ export function createDefaultLocalDraftReviewHandler({
         contentService,
         contentDocuments: resolved.contentDocuments,
         repositoryRoot,
+        env,
         publicationActor: resolved.actor,
         wikiLinkStore: resolved.wikiLinkStore || null,
         citationSourceStatus: resolved.citationSourceStatus || null,
