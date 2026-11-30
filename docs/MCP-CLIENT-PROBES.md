@@ -4,6 +4,19 @@ Use this when calibrating authorship attribution: which identity each MCP
 host sends in the call frame (`clientInfo`, `_meta`, HTTP headers), not the
 language model name.
 
+Calibration belongs to provenance-mcp: its probe store, `initialize`
+check-ins, sightings queue, and the admin page that drafts match rules from
+them. Clients probe it in one of two ways:
+
+- **HTTP clients** (Claude on the web, the Authoring MCP Portal, anything
+  remote) call provenance-mcp's own `probe_mcp_client`. Concept Clusters'
+  HTTP server has no probe.
+- **Local stdio clients** call Concept Clusters' `probe_mcp_client`. It builds
+  provenance-mcp's probe record from the stdio frame and relays it to
+  `POST <PROVENANCE_MCP_URL>/api/probes` (`modules/mcpClientProbe.js`), marked
+  `transport: "stdio"`, `via: "concept-clusters"`. With `PROVENANCE_MCP_URL`
+  unset or `off`, the tool returns the record and says it was not recorded.
+
 ## Capture workflow
 
 1. Start from a clean stdio slate: `npm run dev` (runs `mcp:prune` first) or
@@ -16,15 +29,8 @@ language model name.
    ```
 
 4. Repeat for each host (labels below).
-5. Summarize local captures:
-
-   ```sh
-   npm run mcp:probe-report
-   ```
-
-Local stdio probes append to gitignored `.mcp-client-probes.jsonl` and also
-log one JSON line to stderr (`[mcp-client-probe] …`). Hosted probes return the
-same JSON in the tool result; stderr appears in Wrangler logs when applicable.
+5. Review the captures on provenance-mcp's admin page (probes and sightings),
+   and name the system for each new client there.
 
 ## Clients to probe
 
@@ -36,7 +42,7 @@ same JSON in the tool result; stderr appears in Wrangler logs when applicable.
 | `gemini` / `gemini-cli` | stdio | user MCP | Gemini CLI MCP config (stdio → `tools/mcp-server.mjs`) |
 | `copilot` | stdio | VS Code Copilot MCP | Copilot MCP settings (stdio → `tools/mcp-server.mjs`) |
 | `kilo-code` | stdio | project MCP | `.kilo/kilo.json` (local → `tools/mcp-server.mjs`) |
-| `claude-web` | hosted HTTP | portal | Claude web custom connector → `https://mcp.majerus.us/mcp` |
+| `claude-web` | HTTP | provenance-mcp | Claude web connector to provenance-mcp (directly or through the portal) |
 
 ### Cursor
 
@@ -100,17 +106,17 @@ Observed (2026-09-14, CLI 7.6.2): the native client sends
 not `kilo-code` — and an empty per-call `_meta` besides a generic
 `progressToken`. No model in the frame.
 
-### Claude Web (hosted)
+### Claude Web and other HTTP clients
 
-Connect the remote custom connector documented in [MCP-CLIENTS.md](MCP-CLIENTS.md).
-Complete Cloudflare Access OAuth. Then:
+Connect the client to provenance-mcp (its own connector or the Authoring MCP
+Portal). Then:
 
 > Call `probe_mcp_client` with `{ "label": "claude-web" }`.
 
-Copy the `probe` object from the tool result; it is not written to the local
-`.mcp-client-probes.jsonl` file.
+provenance-mcp stores the probe and pairs it with the client's `initialize`
+check-in when the call itself carries no `clientInfo` (2025-era protocols).
 
-## Observed captures (2026-08-26 onward, after `ctx` fix)
+## Observed captures
 
 | Label | Transport | `clientVersion` | Extra signal | Model? |
 |---|---|---|---|---|
@@ -119,22 +125,10 @@ Copy the `probe` object from the tool result; it is not written to the local
 | `claude-code` | stdio | `claude-code` / title **Claude Code** | `claudecode/toolUseId` | No |
 | `copilot` | stdio | `Visual Studio Code` @ `1.134.0` | `vscode.conversationId`, `vscode.requestId` | No |
 | `gemini` | stdio | `gemini-cli-mcp-client` | `progressToken` | No |
-| `claude-web` | hosted | `Anthropic/ClaudeAI` @ `1.0.0` | modern envelope `2026-07-28`; `http.user-agent: Claude-User`; Access email on actor/http | No |
+| `claude-web` | HTTP | `Anthropic/ClaudeAI` @ `1.0.0` | per-request `clientInfo` (`2026-07-28`); user agent `Claude-User` | No |
 | `muse-code` | stdio | `tbh` @ `0.1.0` | Native Muse Code runtime frame; Meta internal codename | No |
 | `kilo-code` | stdio | `kilo` @ `7.6.2` | `meta.progressToken`; probes as plain `kilo`, not `kilo-code` | No |
 | `harness` | stdio | `mcp-call` @ `1` | control from `tools/mcp-call.mjs` | No |
-
-### Hosted Claude Web (verified)
-
-After forwarding `(args, ctx)` through `track` / `safe` and redeploying, Claude
-Web returns a full frame: `mcpReq.method` is `tools/call`,
-`envelope["io.modelcontextprotocol/clientInfo"]` is `Anthropic/ClaudeAI`,
-and `http` includes `user-agent: Claude-User`, `mcp-protocol-version`, and
-`cf-access-authenticated-user-email`. Actor includes Access `subject` and
-`email`. No model name.
-
-Earlier null `http` / `mcpReq` on this path was our wrappers dropping
-`ServerContext`, not the Worker failing to thread the Request.
 
 ### Attribution takeaway
 
@@ -178,8 +172,8 @@ shape and writes no stamp.
   sightings queue for unrecognized clients are provenance-mcp's (its
   `tables/match-table.json` and conformance suite). A new client is added
   there, not here.
-- **Recognition is live-frame only.** The probe log (`.mcp-client-probes.jsonl`)
-  is write-only telemetry; nothing reads it back. Identity is decided per call
+- **Recognition is live-frame only.** Probes feed the admin page's draft
+  rules for a human to review; nothing turns a probe into a rule by itself. Identity is decided per call
   from the frame. There is no ingestion step, and adding one would promote
   self-declared labels into identity — do not do this.
 - **Unrecognized means unnamed, never guessed.** An unrecognized frame is
@@ -217,33 +211,33 @@ That names the drafting tool first and keeps the human as accountable editor
 (COPE/CASRAI: AI tools are not legal authors). Humans still own and apply the
 freeform lesson credit; agents must not write it.
 
-## What the probe returns
+## What the stdio probe returns
 
 ```json
 {
-  "capturedAt": "2026-08-25T…",
-  "transport": "stdio",
-  "label": "cursor",
-  "actor": { "subject": "…", "email": "…", "name": "…" },
-  "clientVersion": { "name": "…", "version": "…", "title": "…" },
-  "mcpReq": {
-    "method": "tools/call",
-    "envelope": { "io.modelcontextprotocol/clientInfo": { … } },
-    "meta": { … }
+  "probe": {
+    "capturedAt": "2026-11-30T…",
+    "label": "cursor",
+    "client": { "name": "…", "title": "…", "version": "…" },
+    "metaKeys": ["…"],
+    "perRequestClientInfo": null,
+    "userAgent": null,
+    "protocolVersion": "2025-11-25",
+    "access": null
   },
-  "http": { "user-agent": "…" }
+  "forwarded": { "ok": true, "stored": { … } }
 }
 ```
 
-- **`clientVersion`** / **`envelope`**: self-reported MCP client (usually the
-  host app, not the model).
-- **`meta`**: vendor-specific keys the host put on `_meta`.
-- **`actor`**: Cloudflare Access identity on hosted MCP; local stdio owner
-  from D1 config (`AUTHORING_OWNER_SUBJECT` / `CF_ACCESS_JWT`).
-- **`http`**: present on hosted HTTP only (after the `ctx`-forwarding fix).
+- **`probe`**: provenance-mcp's probe record shape. `client` comes from the
+  per-request `clientInfo` when the client sends it (2026-07-28), otherwise
+  from `initialize`. `userAgent` and `access` are always null on stdio.
+- **`metaKeys`**: names of the vendor keys the host put on `_meta`, without
+  `progressToken`. Values are not sent.
+- **`forwarded`**: whether provenance-mcp recorded it, with its reply, or the
+  reason it did not.
 
-Expect hosts to identify themselves differently. The goal is to record what
-each actually sends before designing automatic assistance metadata.
+The record never carries the user, the session id, or request content.
 
 On `create_puzzle_draft` / `save_puzzle_draft`, the server upserts the MCP
 host into puzzle-level `provenance` (Codex may include model in the contributor
@@ -307,8 +301,7 @@ Apply migration `0008_draft_assistance_stamps` locally with
 | Script | Purpose |
 |---|---|
 | `npm run mcp:prune` | Stop extra stdio servers; keep newest |
-| `npm run mcp:probe-report` | Summarize `.mcp-client-probes.jsonl` |
-| `node tools/mcp-call.mjs probe_mcp_client '{"label":"harness"}'` | One-shot stdio probe from terminal |
+| `node tools/mcp-call.mjs probe_mcp_client '{"label":"harness"}'` | One-shot stdio probe from terminal (relayed when `PROVENANCE_MCP_URL` is set) |
 | `node .agents/skills/author-puzzle/scripts/plan-split-boards.mjs --plan plans/<id>-split-plan.json --pass fit` | Emit one-board-at-a-time contract; default transport `mcp-call` |
 
 For **split boards**, never fit or complete two boards in one MCP burst. Run the

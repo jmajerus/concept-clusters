@@ -55,8 +55,8 @@ import {
   classificationAssignmentErrors
 } from "./categoryValidation.js";
 import {
-  buildMcpClientProbeRecord,
-  emitMcpClientProbe
+  buildStdioProbeRecord,
+  forwardStdioProbe
 } from "./mcpClientProbe.js";
 import {
   identifyMcpClientViaService,
@@ -718,7 +718,8 @@ export function createAuthoringMcpServer({
   contentDocuments = null,
   analytics,
   serverName = "concept-clusters-hosted-authoring",
-  clientProbeLogRoot = null,
+  // "stdio" also registers probe_mcp_client, which relays to provenance-mcp.
+  // HTTP clients probe provenance-mcp directly.
   clientProbeTransport = "hosted",
   contentDocumentsConfigured = true,
   fetch: fetchImpl = globalThis.fetch,
@@ -1031,29 +1032,26 @@ export function createAuthoringMcpServer({
     })
   );
 
-  server.registerTool("probe_mcp_client", {
-    title: "Probe MCP client identity",
-    description:
-      "Return and log the calling MCP host identity from the request call frame (clientInfo / _meta). Call once per client when calibrating authorship attribution; label is any short client name you choose (for example cursor, codex, claude-code, gemini-cli, claude-web, kilo-code, or zcode); attribution reads the call frame, not the label.",
-    inputSchema: z.object({
-      label: z.string().min(1).max(100).optional()
-    }),
-    annotations: READ_ONLY
-  }, tracked("probe_mcp_client", async (args, ctx) => {
-    try {
-      const record = buildMcpClientProbeRecord({
-        transport: clientProbeTransport,
-        ctx,
-        server,
-        actor,
-        label: args?.label?.trim() || null
-      });
-      emitMcpClientProbe(record, { logRoot: clientProbeLogRoot });
-      return success("Captured MCP client call frame.", { probe: record });
-    } catch (error) {
-      return failure(error instanceof Error ? error : new Error(String(error)));
-    }
-  }));
+  if (clientProbeTransport === "stdio") {
+    server.registerTool("probe_mcp_client", {
+      title: "Probe MCP client identity",
+      description:
+        "Record how this MCP client identifies itself (clientInfo, request metadata keys) in provenance-mcp's probe store, for calibrating authorship attribution. Call once per client; label is any short client name you choose (for example cursor, codex, claude-code, gemini-cli, kilo-code, or zcode); attribution reads the call frame, not the label. Nothing about you or your session is sent.",
+      inputSchema: z.object({
+        label: z.string().min(1).max(100).optional()
+      }),
+      annotations: { readOnlyHint: true, idempotentHint: false, openWorldHint: true }
+    }, tracked("probe_mcp_client", async (args, ctx) => {
+      const probe = buildStdioProbeRecord({ ctx, server, label: args?.label?.trim() || null });
+      const forwarded = await forwardStdioProbe(probe, stampService);
+      return success(
+        forwarded.ok
+          ? "Captured MCP client call frame and recorded it in provenance-mcp."
+          : `Captured MCP client call frame; provenance-mcp did not record it (${forwarded.reason}).`,
+        { probe, forwarded }
+      );
+    }));
+  }
 
   server.registerTool("list_puzzles", {
     title: "List puzzles",

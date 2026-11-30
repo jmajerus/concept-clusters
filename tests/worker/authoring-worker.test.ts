@@ -119,7 +119,8 @@ describe("hosted authoring Worker", () => {
     expect(names).toContain("create_puzzle_draft");
     expect(names).toContain("delete_puzzle_draft");
     expect(names).toContain("list_categories");
-    expect(names).toContain("probe_mcp_client");
+    // HTTP clients probe provenance-mcp directly; only stdio relays a probe.
+    expect(names).not.toContain("probe_mcp_client");
     expect(names).toContain("get_category");
     expect(names).not.toContain("compare_draft_revisions");
     expect(names).toContain("get_authoring_guidance");
@@ -154,40 +155,6 @@ describe("hosted authoring Worker", () => {
       ?.annotations?.destructiveHint).toBe(true);
     expect(listing.result.tools.find(tool => tool.name === "create_puzzle_draft")
       ?.description).toMatch(/complete document/);
-
-    const probeResponse = await rpc({
-      jsonrpc: "2.0",
-      id: 23,
-      method: "tools/call",
-      params: {
-        name: "probe_mcp_client",
-        arguments: { label: "worker-test" }
-      }
-    }, { "User-Agent": "concept-clusters-worker-test/1.0" });
-    expect(probeResponse.status).toBe(200);
-    const probePayload = await rpcJson(probeResponse) as {
-      result: {
-        structuredContent: {
-          probe: {
-            transport: string;
-            label: string;
-            mcpReq: {
-              method: string | null;
-              envelope: Record<string, unknown> | null;
-              meta: Record<string, unknown> | null;
-            };
-            http: { "user-agent"?: string } | null;
-          };
-        };
-      };
-    };
-    const probe = probePayload.result.structuredContent.probe;
-    expect(probe.transport).toBe("hosted");
-    expect(probe.label).toBe("worker-test");
-    // track/safe must forward ServerContext so hosted HTTP probes see the
-    // Request and JSON-RPC method. Without that, http and mcpReq stay null.
-    expect(probe.mcpReq.method).toBe("tools/call");
-    expect(probe.http?.["user-agent"]).toBe("concept-clusters-worker-test/1.0");
 
     const resourceListResponse = await rpc({
       jsonrpc: "2.0",

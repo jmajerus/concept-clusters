@@ -190,7 +190,6 @@ export function createConceptClustersMcpServer({
     contentService: localContentService(contentService),
     actor,
     serverName: "concept-clusters-authoring",
-    clientProbeLogRoot: repositoryRoot,
     clientProbeTransport: "stdio",
     wikiLinkStore: sharedWikiLinkStore,
     referencePilot: authoringDatabaseUrl(env) && !remnantDraftStore
