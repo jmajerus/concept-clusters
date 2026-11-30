@@ -118,22 +118,22 @@ check-in when the call itself carries no `clientInfo` (2025-era protocols).
 
 ## Observed captures
 
-| Label | Transport | `clientVersion` | Extra signal | Model? |
+| Label | Transport | `client` | `metaKeys` / other signal | Model? |
 |---|---|---|---|---|
-| `cursor` | stdio | `cursor-vscode` @ `1.0.0` | `meta.progressToken` | No |
+| `cursor` | stdio | `cursor-vscode` @ `1.0.0` | none | No |
 | `codex` | stdio | `codex-mcp-client` / title **Codex** | `x-codex-turn-metadata` (incl. `model`) | **Yes** (`model` in turn metadata) |
 | `claude-code` | stdio | `claude-code` / title **Claude Code** | `claudecode/toolUseId` | No |
 | `copilot` | stdio | `Visual Studio Code` @ `1.134.0` | `vscode.conversationId`, `vscode.requestId` | No |
-| `gemini` | stdio | `gemini-cli-mcp-client` | `progressToken` | No |
+| `gemini` | stdio | `gemini-cli-mcp-client` | none | No |
 | `claude-web` | HTTP | `Anthropic/ClaudeAI` @ `1.0.0` | per-request `clientInfo` (`2026-07-28`); user agent `Claude-User` | No |
 | `muse-code` | stdio | `tbh` @ `0.1.0` | Native Muse Code runtime frame; Meta internal codename | No |
-| `kilo-code` | stdio | `kilo` @ `7.6.2` | `meta.progressToken`; probes as plain `kilo`, not `kilo-code` | No |
+| `kilo-code` | stdio | `kilo` @ `7.6.2` | none; probes as plain `kilo`, not `kilo-code` | No |
 | `harness` | stdio | `mcp-call` @ `1` | control from `tools/mcp-call.mjs` | No |
 
 ### Attribution takeaway
 
-Map **host** from `clientVersion.name` (and vendor `_meta` / `http.user-agent`
-when needed to disambiguate). The native Muse Code runtime uses Meta's exact
+Map **host** from `client.name` (and vendor `metaKeys` / user agent when
+needed to disambiguate). The native Muse Code runtime uses Meta's exact
 `tbh` codename; match that name, not a broad prefix. Only Codex is known to
 expose a **model** in the call frame today.
 
