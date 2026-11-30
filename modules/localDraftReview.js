@@ -2359,7 +2359,7 @@ export function createLocalDraftReviewHandler({
         loadOrHydrateGithubProductionManifest({ repositoryRoot }),
         loadProvenanceModelOffers({ env }).catch(error => {
           console.warn(`Provenance model offers unavailable: ${error?.message || error}`);
-          return { available: false, labels: [], offersBySlug: {} };
+          return { available: false, labels: [], offersByName: {} };
         }),
         puzzleId && contentDocuments?.listPuzzleReviewEvents
           ? contentDocuments.listPuzzleReviewEvents({ id: puzzleId })

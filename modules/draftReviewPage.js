@@ -68,7 +68,6 @@ import {
   renderProvenanceL2
 } from "./authoringProvenance.js";
 import { AUTHORING_SETTINGS } from "./authoringSettings.js";
-import { provenanceSlugForHost } from "./provenanceModelOffers.js";
 import { REPEATABLE_LIST_ELEMENT_SCRIPT } from "./repeatableListElement.js";
 import { CLASSIFICATION_EDITOR_SCRIPT } from "./classificationEditorElement.js";
 import { PROVENANCE_CLIENTS_TAG, PROVENANCE_LAST_USED_SCRIPT } from "./provenanceLastUsedElement.js";
@@ -2588,8 +2587,8 @@ function renderProvenanceOverride({
     return `<option value="${escapeHtml(mode)}"${selected}>${escapeHtml(mode)}</option>`;
   }).join("");
   const generativeHosts = listGenerativeContributorsForEdit(document, provenanceSettings);
-  const offersBySlug = provenanceModelOffers?.available
-    ? (provenanceModelOffers.offersBySlug || {})
+  const offersByName = provenanceModelOffers?.available
+    ? (provenanceModelOffers.offersByName || {})
     : {};
   const offeredLabels = provenanceModelOffers?.available
     ? (provenanceModelOffers.labels || [])
@@ -2600,9 +2599,9 @@ function renderProvenanceOverride({
   function modelSelectOptions(current, host = "") {
     const trimmed = typeof current === "string" ? current.trim() : "";
     const trimmedLower = trimmed.toLowerCase();
-    const slug = provenanceSlugForHost(host);
-    const modelSuggestions = slug
-      ? (offersBySlug[slug] || [])
+    const hostName = String(host || "").trim().toLowerCase();
+    const modelSuggestions = hostName
+      ? (offersByName[hostName] || offeredLabels)
       : offeredLabels;
     const known = modelSuggestions.some(option => option.toLowerCase() === trimmedLower);
     const extra = trimmed && !known ? [trimmed] : [];
@@ -2675,7 +2674,7 @@ function renderProvenanceOverride({
       <input${form} type="hidden" name="${prefix}reasoningHost" value="${escapeHtml(key)}">
       <input${form} type="hidden" name="${prefix}switchHost" value="${escapeHtml(key)}">
       <label class="field-label" for="${modelId}">model</label>
-      <select${form} id="${modelId}" name="${prefix}modelValue" data-provenance-field="model">${modelSelectOptions(model, host)}</select>
+      <select${form} id="${modelId}" name="${prefix}modelValue" data-provenance-field="model">${modelSelectOptions(model, unnamed ? "" : host)}</select>
       <label class="field-label" for="${reasoningId}">reasoning</label>
       <select${form} id="${reasoningId}" name="${prefix}reasoningValue" data-provenance-field="reasoning">${levelSelectOptions(AUTHORING_PROVENANCE_REASONING_LEVELS, AUTHORING_PROVENANCE_REASONING_LABELS, reasoning)}</select>
       <label class="field-label" for="${switchId}">switch</label>

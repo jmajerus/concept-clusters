@@ -40,7 +40,7 @@ export async function run(page, baseURL) {
       provenanceModelOffers: {
         available: true,
         labels: ["GPT-5.6 Sol", "GPT-5.6 Luna"],
-        offersBySlug: {
+        offersByName: {
           codex: ["GPT-5.6 Sol", "GPT-5.6 Luna"]
         }
       }

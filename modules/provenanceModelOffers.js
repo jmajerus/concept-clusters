@@ -2,39 +2,20 @@ function configuredBaseUrl(env = process.env) {
   const configured = typeof env?.PROVENANCE_MCP_URL === "string"
     ? env.PROVENANCE_MCP_URL.trim()
     : "";
-  return configured && configured !== "off" ? configured : null;
+  // Reading the model catalog is a harmless GET, so unset falls back to the
+  // LAN service (stamping stays opt-in). "off" disables it -- tests pin that.
+  if (configured === "off") return null;
+  return configured || "http://provenance-mcp.localdomain:8000";
 }
 
 const EMPTY_MODEL_OFFERS = Object.freeze({
   available: false,
   labels: Object.freeze([]),
-  offersBySlug: Object.freeze({})
+  offersByName: Object.freeze({})
 });
 
 let cachedModelOffers = null;
 let modelOffersInFlight = null;
-
-export function provenanceSlugForHost(host) {
-  const key = String(host || "").trim().toLowerCase();
-  const mapped = {
-    "github copilot": "copilot",
-    "github copilot cli": "copilot-cli",
-    "claude": "claude",
-    "claude code": "claude-code",
-    "codex": "codex",
-    "chatgpt": "chatgpt",
-    "cursor": "cursor",
-    "gemini": "gemini",
-    "gemini cli": "gemini-cli",
-    "kimi": "kimi",
-    "kimi code": "kimi-code",
-    "kilo code": "kilo-code",
-    "muse": "muse",
-    "muse code": "muse-code",
-    "zcode": "zcode"
-  };
-  return mapped[key] || key.replace(/\s+/g, "-");
-}
 
 export async function loadProvenanceModelOffers({
   env = process.env,
@@ -50,15 +31,34 @@ export async function loadProvenanceModelOffers({
   }
   modelOffersInFlight = (async () => {
     try {
-      const response = await fetchImpl(`${baseUrl.replace(/\/$/, "")}/api/overlay`, {
+      const root = baseUrl.replace(/\/$/, "");
+      const [systemsResponse, overlayResponse] = await Promise.all([
+        fetchImpl(`${root}/api/systems`, {
+          method: "GET",
+          headers: { accept: "application/json" },
+          signal: AbortSignal.timeout(timeoutMs)
+        }),
+        fetchImpl(`${root}/api/overlay`, {
         method: "GET",
         headers: { accept: "application/json" },
         signal: AbortSignal.timeout(timeoutMs)
-      });
-      if (!response.ok) {
-        throw new Error(`provenance-mcp model catalog answered ${response.status}`);
+        })
+      ]);
+      if (!systemsResponse.ok) {
+        throw new Error(`provenance-mcp systems catalog answered ${systemsResponse.status}`);
       }
-      const catalog = await response.json();
+      if (!overlayResponse.ok) {
+        throw new Error(`provenance-mcp model catalog answered ${overlayResponse.status}`);
+      }
+      const [systemsCatalog, catalog] = await Promise.all([
+        systemsResponse.json(),
+        overlayResponse.json()
+      ]);
+      const systemNameBySlug = new Map(
+        (Array.isArray(systemsCatalog?.systems) ? systemsCatalog.systems : [])
+          .map(system => [String(system?.slug || "").trim().toLowerCase(), String(system?.label || "").trim()])
+          .filter(([slug, label]) => slug && label)
+      );
       const entries = Array.isArray(catalog?.entries) ? catalog.entries : [];
       const labels = [...new Set(entries
         .map(entry => typeof entry?.label === "string" ? entry.label.trim() : "")
@@ -74,7 +74,12 @@ export async function loadProvenanceModelOffers({
       for (const [slug, offered] of Object.entries(offersBySlug)) {
         offersBySlug[slug] = [...new Set(offered)].sort((left, right) => left.localeCompare(right));
       }
-      cachedModelOffers = { available: true, labels, offersBySlug };
+      const offersByName = {};
+      for (const [slug, offered] of Object.entries(offersBySlug)) {
+        const name = systemNameBySlug.get(slug);
+        if (name) offersByName[name.toLowerCase()] = offered;
+      }
+      cachedModelOffers = { available: true, labels, offersBySlug, offersByName };
       return cachedModelOffers;
     } catch (error) {
       throw error;

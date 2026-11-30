@@ -1591,6 +1591,26 @@ export async function run() {
   assert.match(unidentifiedProvenancePage, /id="provenance-identify"/);
   assert.match(unidentifiedProvenancePage, /called itself <code>mcp-client<\/code>/);
   assert.match(unidentifiedProvenancePage, /Choose that agent on the drafting client row/);
+  // The unnamed row's client is chosen in the browser, so its model list is
+  // the whole catalog (like the add row), not the placeholder name's offers.
+  const unidentifiedWithOffersPage = renderDraftPage({
+    ...baseDraft,
+    document: {
+      ...baseDraft.document,
+      provenance: {
+        collaboration: "ai",
+        contributors: [{ name: "generative assistance", kind: "generative" }]
+      }
+    }
+  }, {
+    actor: { name: "Jane Doe" },
+    provenanceModelOffers: {
+      available: true,
+      labels: ["Claude Sonnet 5", "GPT-5.6 Sol"],
+      offersByName: { "github copilot": ["Claude Sonnet 5", "GPT-5.6 Sol"] }
+    }
+  });
+  assert.match(unidentifiedWithOffersPage, /provenance-client-unnamed(?:(?!data-provenance-field="model")[\s\S])*data-provenance-field="model"><option value="">\(unspecified\)<\/option><option value="Claude Sonnet 5">/);
   assert.match(blankProvenancePage, /<option value="Muse Code"[^>]*>Muse Code<\/option>/);
 
   // A host already stamped (MCP auto-stamp or a prior manual add) gets one
@@ -1610,7 +1630,7 @@ export async function run() {
     provenanceModelOffers: {
       available: true,
       labels: ["GPT-5.6 Sol"],
-      offersBySlug: { codex: ["GPT-5.6 Sol"] }
+      offersByName: { codex: ["GPT-5.6 Sol"] }
     }
   });
   assert.match(stampedProvenancePage, /id="provenance-model-codex"[\s\S]*?<option value="GPT-5\.6 Sol" selected>GPT-5\.6 Sol<\/option>/);
@@ -1621,8 +1641,8 @@ export async function run() {
   const copilotOffers = {
     available: true,
     labels: ["Claude Sonnet 5", "GPT-5.6 Sol"],
-    offersBySlug: {
-      copilot: ["Claude Sonnet 5", "GPT-5.6 Sol"],
+    offersByName: {
+      "github copilot": ["Claude Sonnet 5", "GPT-5.6 Sol"],
       codex: ["GPT-5.6 Sol"]
     }
   };
@@ -1705,7 +1725,7 @@ export async function run() {
     provenanceModelOffers: {
       available: true,
       labels: ["GPT-5.6 Sol"],
-      offersBySlug: { codex: ["GPT-5.6 Sol"] }
+      offersByName: { codex: ["GPT-5.6 Sol"] }
     }
   });
   assert.match(caseInsensitiveModelPage, /<option value="GPT-5\.6 Sol" selected>GPT-5\.6 Sol<\/option>/);
@@ -1758,7 +1778,7 @@ export async function run() {
     provenanceModelOffers: {
       available: true,
       labels: ["GPT-5.6 Sol", "Composer 2.5"],
-      offersBySlug: {
+      offersByName: {
         codex: ["GPT-5.6 Sol"],
         cursor: ["Composer 2.5"]
       }
