@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Author a Concept Clusters puzzle
 
-Skill rev `862c9de1` · 2026-12-01
+Skill rev `f022b554` · 2026-12-01
 
 Use the repository's local stdio MCP against the same D1 drafts as the hosted
 authoring MCP. `save_puzzle_draft` writes the working copy only. The human
@@ -205,9 +205,14 @@ What's next?
 
 When the Authoring Portal tools are listed (names ending in `find_work`,
 `search_corpus`, `add_quote`, `cite_quote`), the owner's own books are a
-source alongside the web. They are read-only research aids on every pass,
-including inventory; they never replace a concept-clusters MCP call. Without
-them, research the usual way.
+source alongside the web. They never replace a concept-clusters MCP call.
+Without them, research the usual way.
+
+- **Survey before the lesson.** Board terms need no library search. Before
+  writing the lesson, follow the suite's `source-survey` skill on the
+  subject, write from what it finds, and use the web for the rest. Citing or
+  quoting from it is your judgment, never a quota. In the handoff, say what
+  the survey found and what you used.
 
 - **Check a reference.** `find_work` (holdings) says whether a work is owned
   and in what form. When it has a text holding, `search_corpus` and

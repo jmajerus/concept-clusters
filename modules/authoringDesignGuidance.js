@@ -355,7 +355,9 @@ export const AUTHORING_DESIGN_GUIDANCE = `## Design judgment (not just schema va
   default set. Add a term link
   only when the lesson depends on a source that exists only on a term.
   Add a source for a claim that lives only in the lesson and has no node.
-  Do not start a new source hunt. The same URL may stay on its node. Do
+  The board needs no new search for this list. The lesson itself is written
+  from the owner's library first when the portal tools are listed (see the
+  lesson pass). The same URL may stay on its node. Do
   not also put it on learningIntroduction.links or puzzle info.links.
 - Do not submit \`provenance\`, \`creator\`, \`license\`, or \`derivedFrom\` in
   MCP puzzle documents. They are protected metadata outside the agent authoring
@@ -683,12 +685,25 @@ const LESSON_PHASE_GUIDANCE = `## Lesson pass
   union combines both domains onto the puzzle (existing board citations appear
   in \`context.info.citations\`) and flags field disagreements or near-match
   duplicates for review. Do not put a second list on the lesson.
+- Survey the owner's library before writing the lesson, when the Authoring
+  Portal tools are listed (names ending in find_work, search_corpus,
+  search_quotes). Follow the suite's source-survey skill (suite get_skill)
+  on the subject. Board terms and their short descriptions need no such
+  search; any good source serves them. Write the lesson from what the
+  survey finds and use the web for what the library lacks. How much of the
+  library to use is a judgment about the lesson, not a quota: cite a book
+  where it supports a claim (corpus cite_passage gives the printed page),
+  and an occasional short quoted passage is welcome where the author's own
+  words carry the idea better than a paraphrase, never required. Save a
+  quote with quote add_quote before it appears and cite it with cite_quote.
+  When you hand the lesson back, say what the survey found and what you
+  used, including "nothing" when the library was thin.
 - File the work behind a quote in this same save. Copy a cluster link the
   lesson text relies on into the same list. Add a term link only when the
   lesson depends on a source that exists only on a term. Add a source for a
-  claim that lives only in the lesson and has no node. Do not start a new
-  source hunt, and do not copy every term link. The same URL may remain on
-  its node. Do not also put it on learningIntroduction.links.
+  claim that lives only in the lesson and has no node. Do not copy every
+  term link. The same URL may remain on its node. Do not also put it on
+  learningIntroduction.links.
 - A lesson may embed Markdown in \`content.text\`, link a full external essay
   via \`article\` (\`{ url, title?, summary?, estimatedMinutes? }\`, such as a
   Ghost article authored with the full IASP pipeline), or provide both (a

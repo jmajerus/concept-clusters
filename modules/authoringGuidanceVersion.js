@@ -219,7 +219,11 @@
 // via article ({ url, title?, summary?, estimatedMinutes? }) — for example a
 // Ghost article rendered through the full IASP pipeline — either alongside
 // embedded content.text (expanded lesson) or alone with optional/recommended.
+// 6.26: same review bar. With the portal tools listed, the lesson pass
+// surveys the owner's library first (source-survey) and reports what it
+// found and used; citing or quoting from it stays the writer's judgment.
+// Board terms need no new search.
 export const AUTHORING_GUIDANCE_VERSION = Object.freeze({
   major: 6,
-  minor: 25
+  minor: 26
 });
