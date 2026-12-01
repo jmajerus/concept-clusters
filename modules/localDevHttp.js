@@ -56,6 +56,7 @@ import {
 } from "./localDevHousekeep.js";
 import { startServer, serverURL } from "../tests/lib/server.mjs";
 import { ContentDocumentNotFoundError } from "./contentDocumentRepository.js";
+import { provenanceStampServiceStatus } from "./provenanceStampService.js";
 
 const DEFAULT_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const DEFAULT_HOST = "127.0.0.1";
@@ -184,6 +185,7 @@ export function createLocalDevDraftHandler(repositoryRoot = DEFAULT_ROOT) {
       loadServerRevision: () => revisions.refresh({ fetchRemote: true }),
       subscribeServerRevision: listener => revisions.subscribe(listener),
       loadMcpHealth: () => authoringMcpHealth(),
+      loadProvenanceService: () => provenanceStampServiceStatus(process.env),
       loadReplicaStatus: async () => {
         const databaseUrl = authoringDatabaseUrl();
         if (!databaseUrl) return null;

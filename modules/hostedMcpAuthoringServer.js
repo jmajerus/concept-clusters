@@ -489,7 +489,9 @@ function clipClientLabel(value) {
 }
 
 // Who filed an agent review, as provenance-mcp identifies the frame. Only the
-// raw client name when the service is unreachable.
+// raw client name when no service is configured or it did not answer, with
+// clientUnchecked saying which, so the review page does not call the agent
+// unrecognized when nobody asked.
 async function reviewClientStamp(ctx, mcpServer, {
   actor = null,
   stampService = null,
@@ -509,7 +511,8 @@ async function reviewClientStamp(ctx, mcpServer, {
   return {
     clientSystem: clipClientLabel(system),
     clientModel: clipClientLabel(client?.model || null),
-    clientName: clipClientLabel(client?.clientName || observedMcpClientLabel({ ctx, server: mcpServer }))
+    clientName: clipClientLabel(client?.clientName || observedMcpClientLabel({ ctx, server: mcpServer })),
+    clientUnchecked: client ? null : stampService ? "unreachable" : "noService"
   };
 }
 
@@ -2967,6 +2970,7 @@ export {
   READ_ONLY as MCP_READ_ONLY,
   WRITE as MCP_WRITE,
   documentSchema as mcpDocumentSchema,
+  reviewClientStamp as mcpReviewClientStamp,
   draftIdSchema as mcpDraftIdSchema,
   safe as mcpSafe,
   success as mcpSuccess

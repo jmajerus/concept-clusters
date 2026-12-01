@@ -318,6 +318,45 @@ function mcpCount(count, label) {
   return `${count} ${label}${count === 1 ? "" : "s"}`;
 }
 
+/**
+ * provenance-mcp, which names the agent behind each MCP write and review
+ * (provenanceStampServiceStatus). Absent when the page has no status.
+ */
+export function renderProvenanceServiceSection(status) {
+  if (!status) return "";
+  const warn = body => `<section class="mcp-health mcp-health-warn">
+      <h2>Provenance service</h2>
+      ${body}
+    </section>`;
+  const consequence = "Agent writes and reviews are stored without asking who the agent is. Writes catch up once the service answers; reviews keep the raw client name.";
+  if (status.error && status.configured === undefined) {
+    return warn(`<p><strong>Could not check the provenance service</strong> (${escapeHtml(status.error)}).</p>`);
+  }
+  if (!status.configured) {
+    const why = status.off
+      ? "<code>PROVENANCE_MCP_URL</code> is <code>off</code> in this server's <code>.env</code>."
+      : "<code>PROVENANCE_MCP_URL</code> is not set in this server's <code>.env</code>.";
+    return warn(`<p><strong>Not connected.</strong> ${why}</p>
+      <p class="meta">${consequence} Copy the settings with <code>npm run authoring:deploy -- --env</code>, which also restarts the server.</p>`);
+  }
+  const last = status.lastCall;
+  const lastNote = last && last.ok === false
+    ? `<p class="meta">The last call, ${escapeHtml(formatAdminWhen(last.at))}, failed (${escapeHtml(last.error || "no detail")}).</p>`
+    : last?.ok
+      ? `<p class="meta">Last call ${escapeHtml(formatAdminWhen(last.at))} succeeded.</p>`
+      : "";
+  if (!status.reachable) {
+    return warn(`<p><strong>Cannot reach</strong> <code>${escapeHtml(status.url)}</code> (${escapeHtml(status.error || "no detail")}).</p>
+      <p class="meta">${consequence}</p>
+      ${lastNote}`);
+  }
+  return `<section class="mcp-health">
+      <h2>Provenance service</h2>
+      <p>Connected to <code>${escapeHtml(status.url)}</code>${status.version ? ` (${escapeHtml(status.version)})` : ""}.</p>
+      ${lastNote}
+    </section>`;
+}
+
 /** Remote /mcp on this process. Absent when the page has no health snapshot. */
 export function renderMcpHealthSection(health) {
   if (!health) return "";
@@ -592,7 +631,8 @@ function renderGithubProductionSection({
  *     rejected?: number,
  *     lastAccepted?: { at?: string, method?: string | null, client?: string | null } | null,
  *     lastRejected?: { at?: string, reason?: string } | null
- *   } | null
+ *   } | null,
+ *   provenanceService?: Awaited<ReturnType<import("./provenanceStampService.js").provenanceStampServiceStatus>> | { error: string } | null
  * }} [options]
  */
 export function renderAdminIndexPage({
@@ -604,7 +644,8 @@ export function renderAdminIndexPage({
   linkHealth = null,
   serverRevision = null,
   replicaStatus = null,
-  mcpHealth = null
+  mcpHealth = null,
+  provenanceService = null
 } = {}) {
   const intro = replicaStatus
     ? "Published rows live on the LAN. The public site follows them."
@@ -614,6 +655,7 @@ export function renderAdminIndexPage({
     ${authoringAdminNav()}</p>
     ${renderServerRevisionSection(serverRevision)}
     ${renderMcpHealthSection(mcpHealth)}
+    ${renderProvenanceServiceSection(provenanceService)}
     ${renderReplicaSyncSection(replicaStatus)}
     ${renderFreezeSection({ freezePlan, canApplyFreeze, canCueAllPublished })}
     ${renderGithubProductionSection({ githubProduction, canRefreshGithubProduction })}
@@ -826,7 +868,8 @@ export async function handleAuthoringAdminIndex(req, res, {
   loadServerRevision = null,
   subscribeServerRevision = null,
   loadReplicaStatus = null,
-  loadMcpHealth = null
+  loadMcpHealth = null,
+  loadProvenanceService = null
 } = {}) {
   const urlPath = (req.url || "").split("?")[0];
   if (urlPath === LINK_HEALTH_PATH) {
@@ -1035,6 +1078,14 @@ export async function handleAuthoringAdminIndex(req, res, {
       };
     }
   }
+  let provenanceService = null;
+  if (loadProvenanceService && req.method !== "HEAD") {
+    try {
+      provenanceService = await loadProvenanceService();
+    } catch (error) {
+      provenanceService = { error: error instanceof Error ? error.message : String(error) };
+    }
+  }
   let replicaStatus = null;
   if (loadReplicaStatus && req.method !== "HEAD") {
     try {
@@ -1058,7 +1109,8 @@ export async function handleAuthoringAdminIndex(req, res, {
     linkHealth,
     serverRevision,
     replicaStatus,
-    mcpHealth
+    mcpHealth,
+    provenanceService
   }));
   return true;
 }

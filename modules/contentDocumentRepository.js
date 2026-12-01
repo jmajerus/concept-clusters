@@ -179,6 +179,7 @@ export function reviewEventRecord(row) {
     ...(row.client_system ? { clientSystem: row.client_system } : {}),
     ...(row.client_model ? { clientModel: row.client_model } : {}),
     ...(row.client_name ? { clientName: row.client_name } : {}),
+    ...(row.client_unchecked ? { clientUnchecked: row.client_unchecked } : {}),
     ...(row.source_event_id == null
       ? {}
       : { sourceEventId: Number(row.source_event_id) })
@@ -213,6 +214,7 @@ export function reviewEventInput({
   clientSystem = null,
   clientModel = null,
   clientName = null,
+  clientUnchecked = null,
   sourceEventId = null
 }) {
   if (!['agent', 'human'].includes(reviewerKind)) {
@@ -264,7 +266,8 @@ export function reviewEventInput({
   const client = {
     clientSystem: boundedClientLabel(clientSystem, "clientSystem"),
     clientModel: boundedClientLabel(clientModel, "clientModel"),
-    clientName: boundedClientLabel(clientName, "clientName")
+    clientName: boundedClientLabel(clientName, "clientName"),
+    clientUnchecked: reviewClientUnchecked(clientUnchecked)
   };
   let proposalJson = null;
   if (proposalEvent) {
@@ -302,20 +305,34 @@ function boundedClientLabel(value, name) {
   return value;
 }
 
+// Why a review's agent was not identified: this server had no provenance
+// service ("noService") or the call failed ("unreachable"). Null when the
+// service was asked, whatever it answered.
+export const REVIEW_CLIENT_UNCHECKED = Object.freeze(["noService", "unreachable"]);
+
+function reviewClientUnchecked(value) {
+  if (value == null) return null;
+  if (!REVIEW_CLIENT_UNCHECKED.includes(value)) {
+    throw new Error(`clientUnchecked must be ${REVIEW_CLIENT_UNCHECKED.join(" or ")}`);
+  }
+  return value;
+}
+
 function reviewEventInsertStatement(database, puzzleId, reviewedAt, event) {
   return database.prepare(`
       INSERT INTO puzzle_review_events (
         puzzle_id, reviewer_kind, reviewed_at, comments, outcome,
         draft_revision, guidance_major, guidance_minor, issue_id, event_type,
         proposal_json, base_published_revision, published_revision,
-        client_system, client_model, client_name, source_event_id
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        client_system, client_model, client_name, client_unchecked, source_event_id
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `).bind(
       puzzleId, event.reviewerKind, reviewedAt, event.comments, event.outcome,
       event.draftRevision, event.guidance?.major ?? null, event.guidance?.minor ?? null,
       event.issueId, event.eventType,
       event.proposalJson, event.basePublishedRevision, event.publishedRevision,
-      event.clientSystem, event.clientModel, event.clientName, event.sourceEventId
+      event.clientSystem, event.clientModel, event.clientName, event.clientUnchecked,
+      event.sourceEventId
     );
 }
 
@@ -338,6 +355,7 @@ function storedReviewEventRow(eventId, puzzleId, reviewedAt, event) {
     client_system: event.clientSystem,
     client_model: event.clientModel,
     client_name: event.clientName,
+    client_unchecked: event.clientUnchecked,
     source_event_id: event.sourceEventId
   };
 }
@@ -696,6 +714,7 @@ export class D1ContentDocumentRepository {
     clientSystem = null,
     clientModel = null,
     clientName = null,
+    clientUnchecked = null,
     sourceEventId = null
   }) {
     assertDraftId(id);
@@ -705,7 +724,7 @@ export class D1ContentDocumentRepository {
     const event = reviewEventInput({
       reviewerKind, comments, outcome, draftRevision, guidance, issueId, eventType,
       proposal, basePublishedRevision, publishedRevision,
-      clientSystem, clientModel, clientName, sourceEventId
+      clientSystem, clientModel, clientName, clientUnchecked, sourceEventId
     });
     const insertEvent = reviewEventInsertStatement(this.database, id, reviewedAt, event);
     if (event.eventType !== "review") {
@@ -1412,6 +1431,7 @@ export function createMemoryContentDocumentRepository() {
       clientSystem = null,
       clientModel = null,
       clientName = null,
+      clientUnchecked = null,
       sourceEventId = null
     }) {
       assertDraftId(id);
@@ -1421,7 +1441,7 @@ export function createMemoryContentDocumentRepository() {
       const event = reviewEventInput({
         reviewerKind, comments, outcome, draftRevision, guidance, issueId, eventType,
         proposal, basePublishedRevision, publishedRevision,
-        clientSystem, clientModel, clientName, sourceEventId
+        clientSystem, clientModel, clientName, clientUnchecked, sourceEventId
       });
       const key = publishedKey("puzzle", id);
       const existing = published.get(key);

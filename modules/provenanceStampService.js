@@ -16,6 +16,24 @@ const DEFAULT_TIMEOUT_MS = 2000;
 // _meta value, so no other value is sent.
 const CODEX_TURN_METADATA = "x-codex-turn-metadata";
 
+// The last call any stamping client in this process made, for /admin. A
+// client is built per request, so this lives at module level.
+const lastServiceCall = { at: null, ok: null, error: null };
+
+/** Test hook: forget the last call. */
+export function resetStampServiceCallStatus() {
+  Object.assign(lastServiceCall, { at: null, ok: null, error: null });
+}
+
+// Node's fetch says only "fetch failed"; the cause names the network error
+// (ECONNREFUSED, ENOTFOUND, a timeout).
+function describeError(error) {
+  if (!(error instanceof Error)) return String(error);
+  const cause = error.cause;
+  const detail = cause instanceof Error ? (cause.code ? `${cause.code}: ${cause.message}` : cause.message) : null;
+  return detail && detail !== error.message ? `${error.message} (${detail})` : error.message;
+}
+
 function text(value) {
   return typeof value === "string" && value.trim() ? value.trim() : null;
 }
@@ -85,16 +103,27 @@ export function createProvenanceStampService({
   const identifyUrl = new URL("/api/identify", baseUrl).href;
   const probeUrl = new URL("/api/probes", baseUrl).href;
   async function post(target, body) {
-    const response = await fetchImpl(target, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify(body),
-      signal: AbortSignal.timeout(timeoutMs)
-    });
-    if (!response.ok) {
-      throw new Error(`provenance stamp service answered ${response.status}`);
+    try {
+      const response = await fetchImpl(target, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(body),
+        signal: AbortSignal.timeout(timeoutMs)
+      });
+      if (!response.ok) {
+        throw new Error(`provenance stamp service answered ${response.status}`);
+      }
+      const result = await response.json();
+      Object.assign(lastServiceCall, { at: new Date().toISOString(), ok: true, error: null });
+      return result;
+    } catch (error) {
+      Object.assign(lastServiceCall, {
+        at: new Date().toISOString(),
+        ok: false,
+        error: describeError(error)
+      });
+      throw error;
     }
-    return response.json();
   }
   return {
     url,
@@ -147,4 +176,43 @@ export function provenanceStampServiceFromEnv(env = process.env, { fetch: fetchI
     baseUrl: configured,
     ...(fetchImpl ? { fetch: fetchImpl } : {})
   });
+}
+
+/**
+ * For /admin: whether this server is set up to ask provenance-mcp who its
+ * agents are, whether the service answers now (GET /api/health), and how the
+ * last real call went. `configured: false` means every agent write is stored
+ * without asking (deferred, reason "noService").
+ */
+export async function provenanceStampServiceStatus(env = process.env, {
+  fetch: fetchImpl = globalThis.fetch,
+  timeoutMs = DEFAULT_TIMEOUT_MS
+} = {}) {
+  const configured = text(env?.PROVENANCE_MCP_URL);
+  const lastCall = lastServiceCall.at ? { ...lastServiceCall } : null;
+  if (!configured || configured === "off") {
+    return { configured: false, off: configured === "off", lastCall };
+  }
+  let healthUrl;
+  try {
+    healthUrl = new URL("/api/health", configured).href;
+  } catch {
+    return { configured: true, url: configured, reachable: false, error: "PROVENANCE_MCP_URL is not a URL", lastCall };
+  }
+  try {
+    const response = await fetchImpl(healthUrl, { signal: AbortSignal.timeout(timeoutMs) });
+    if (!response.ok) {
+      return { configured: true, url: configured, reachable: false, error: `health answered ${response.status}`, lastCall };
+    }
+    const health = await response.json().catch(() => ({}));
+    return { configured: true, url: configured, reachable: true, version: text(health?.version), lastCall };
+  } catch (error) {
+    return {
+      configured: true,
+      url: configured,
+      reachable: false,
+      error: describeError(error),
+      lastCall
+    };
+  }
 }

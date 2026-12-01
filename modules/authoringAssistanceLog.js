@@ -27,8 +27,9 @@ export function assistanceStampScopes(document, { domain = "complete" } = {}) {
 // `client` is what provenance-mcp's stamping service identified: { system
 // (generative-systems slug), hostId (the slug matched before the Claude-family
 // rule), via, model, reasoning, clientName }, or { unidentified, clientName }.
-// A deferred stamp carries `deferred: { creditWorthy, frame }` for replay:
-// the service was unreachable, or (`reason: "unidentified"`, plus
+// A deferred stamp carries `deferred: { creditWorthy, frame, reason }` for
+// replay: no service was configured (`reason: "noService"`; rows before that
+// reason existed have none), the service was unreachable ("unreachable"), or (`reason: "unidentified"`, plus
 // `placeholderAdded` when that write added the unnamed placeholder) it did
 // not recognize the client. The row that later replays it carries `replayOf`;
 // one that closes it without stamping also carries `resolution`

@@ -155,8 +155,10 @@ Stamping is opt-in: `PROVENANCE_MCP_URL` names the service root
 or `off`, every write is deferred. `tests/isolate-env.mjs` pins it to `off` so a test
 run never reaches the live service.
 
-If the service is unreachable (2 s timeout), provenance is left unchanged and
-the call is logged as a deferred stamp row carrying its frame. The draft's next
+If the service is unreachable (2 s timeout), or this server has no
+`PROVENANCE_MCP_URL`, provenance is left unchanged and the call is logged as a
+deferred stamp row carrying its frame, with `reason: "unreachable"` or
+`"noService"` (rows from before the reason existed have none). The draft's next
 MCP write replays its deferred rows, oldest first, and the LAN authoring server
 sweeps every draft with unreplayed deferred rows at startup and hourly
 (`modules/deferredStampSweep.js`), so a draft nobody touches again still gets
@@ -184,7 +186,14 @@ sweep. Rows written before this rule existed carry no frame and stay as they
 are; credit those on the draft review page.
 
 Agent reviews ask `POST /api/identify` who called; it returns the same client
-shape and writes no stamp.
+shape and writes no stamp. A review filed while the service was not configured
+or did not answer stores `client_unchecked` (`noService` or `unreachable`) next
+to the raw client name. Reviews are not replayed, so the review page labels it
+an unchecked agent, with the reason, rather than an unrecognized one.
+
+The **Provenance service** section on the LAN `/admin` page shows whether
+`PROVENANCE_MCP_URL` is set, whether `GET /api/health` answers now, and how the
+last real call went. Unset or unreachable shows as a warning.
 
 ### Recognition doctrine (read before adding rules)
 

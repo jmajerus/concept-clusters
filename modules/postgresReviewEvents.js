@@ -11,12 +11,12 @@ const INSERT_SQL = `
     puzzle_id, reviewer_kind, reviewed_at, comments, outcome,
     draft_revision, guidance_major, guidance_minor, issue_id, event_type,
     proposal_json, base_published_revision, published_revision,
-    client_system, client_model, client_name, source_event_id
+    client_system, client_model, client_name, client_unchecked, source_event_id
   ) VALUES (
     $1, $2, $3, $4, $5,
     $6, $7, $8, $9, $10,
     $11, $12, $13,
-    $14, $15, $16, $17
+    $14, $15, $16, $17, $18
   )
   RETURNING *
 `;
@@ -49,6 +49,7 @@ function insertValues(puzzleId, reviewedAt, event) {
     event.clientSystem,
     event.clientModel,
     event.clientName,
+    event.clientUnchecked,
     event.sourceEventId
   ];
 }

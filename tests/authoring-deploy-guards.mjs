@@ -6,6 +6,7 @@ import { join } from "node:path";
 
 import {
   handleAuthoringAdminIndex,
+  renderProvenanceServiceSection,
   renderServerRevisionSection,
   SERVER_REVISION_EVENTS_PATH,
   SERVER_REVISION_PATH,
@@ -27,6 +28,11 @@ import {
   formatEnvComparison
 } from "../modules/authoringEnvSync.js";
 import { EventEmitter } from "node:events";
+import {
+  createProvenanceStampService,
+  provenanceStampServiceStatus,
+  resetStampServiceCallStatus
+} from "../modules/provenanceStampService.js";
 import {
   createServerRevisionMonitor,
   githubPollSeconds,
@@ -330,8 +336,49 @@ function checkEnvSync() {
   }
 }
 
+async function checkProvenanceServiceStatus() {
+  resetStampServiceCallStatus();
+  const unset = await provenanceStampServiceStatus({});
+  assert.equal(unset.configured, false);
+  const unsetHtml = renderProvenanceServiceSection(unset);
+  assert.match(unsetHtml, /mcp-health-warn/);
+  assert.match(unsetHtml, /PROVENANCE_MCP_URL<\/code> is not set/);
+  assert.match(unsetHtml, /authoring:deploy -- --env/);
+  assert.match(renderProvenanceServiceSection(await provenanceStampServiceStatus({ PROVENANCE_MCP_URL: "off" })),
+    /is <code>off<\/code>/);
+
+  const env = { PROVENANCE_MCP_URL: "http://provenance.test:8000" };
+  const healthy = await provenanceStampServiceStatus(env, {
+    fetch: async url => {
+      assert.equal(url, "http://provenance.test:8000/api/health");
+      return new Response(JSON.stringify({ ok: true, version: "0.1.0" }));
+    }
+  });
+  assert.equal(healthy.reachable, true);
+  const healthyHtml = renderProvenanceServiceSection(healthy);
+  assert.match(healthyHtml, /Connected to <code>http:\/\/provenance.test:8000<\/code> \(0.1.0\)/);
+  assert.doesNotMatch(healthyHtml, /mcp-health-warn/);
+
+  const refused = Object.assign(new Error("fetch failed"), {
+    cause: Object.assign(new Error("connect ECONNREFUSED"), { code: "ECONNREFUSED" })
+  });
+  const down = await provenanceStampServiceStatus(env, { fetch: async () => { throw refused; } });
+  assert.equal(down.reachable, false);
+  assert.match(down.error, /ECONNREFUSED/);
+  assert.match(renderProvenanceServiceSection(down), /Cannot reach/);
+
+  // A failed real call shows even when the health check now passes.
+  const client = createProvenanceStampService({ baseUrl: env.PROVENANCE_MCP_URL, fetch: async () => { throw refused; } });
+  await assert.rejects(client.identify({ frame: {} }));
+  const after = await provenanceStampServiceStatus(env, { fetch: async () => new Response("{}") });
+  assert.equal(after.lastCall.ok, false);
+  assert.match(renderProvenanceServiceSection(after), /The last call, .*, failed \(fetch failed \(ECONNREFUSED/);
+  resetStampServiceCallStatus();
+}
+
 export async function run() {
   checkEnvSync();
+  await checkProvenanceServiceStatus();
   checkStatusProbe();
   checkUnverifiedComparison();
   await checkWebhook();

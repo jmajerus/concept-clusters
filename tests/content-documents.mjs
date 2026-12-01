@@ -492,6 +492,10 @@ export async function run() {
   assert.equal(afterProposal.revision, beforeProposals.revision);
   assert.equal(filed.eventType, "proposed");
   assert.equal(filed.clientSystem, "Codex gpt-5.4");
+  assert.equal(filed.clientUnchecked, undefined);
+  await assert.rejects(repo.recordPuzzleAgentReview({
+    id: "old-git-puzzle", eventType: "review", clientUnchecked: "maybe"
+  }), /clientUnchecked must be/);
   assert.deepEqual(filed.proposal, proposal);
   const rival = await repo.recordPuzzleAgentReview({
     id: "old-git-puzzle",
@@ -618,7 +622,8 @@ export async function run() {
             client_system: params[13],
             client_model: params[14],
             client_name: params[15],
-            source_event_id: params[16]
+            client_unchecked: params[16],
+            source_event_id: params[17]
           });
           proposalRows.push({
             ...proposalRows.at(-1),

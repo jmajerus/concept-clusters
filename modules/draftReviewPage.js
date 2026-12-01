@@ -1647,19 +1647,37 @@ function reviewClientName(event) {
   return typeof event?.clientName === "string" ? event.clientName.trim() : "";
 }
 
+// clientUnchecked: the server never got an answer from the provenance
+// service, so the agent was not looked up at all -- not the same as a name
+// the service does not recognize.
+const UNCHECKED_REASONS = Object.freeze({
+  noService: "provenance service off",
+  unreachable: "provenance service unreachable"
+});
+
+function reviewUncheckedReason(event) {
+  return reviewClientSystem(event) ? "" : UNCHECKED_REASONS[event?.clientUnchecked] || "";
+}
+
+// "unchecked" when nobody asked who the agent was, "unidentified" when the
+// service was asked and did not know the name.
+function unnamedAgentNoun(event) {
+  return reviewUncheckedReason(event) ? "unchecked agent" : "unidentified agent";
+}
+
 // clientSystem is set only when the call frame matched a known agent.
 // A raw clientInfo name such as "mcp-client" is the protocol default, not
 // that agent, so it must not be shown as who reviewed.
 function reviewCandidateLabel(event) {
   const system = reviewClientSystem(event);
   if (system) return system;
-  if (reviewClientName(event)) return "Unidentified agent";
+  if (reviewClientName(event)) return reviewUncheckedReason(event) ? "Unchecked agent" : "Unidentified agent";
   return "Unnamed agent";
 }
 
 function unidentifiedClientPhrase(event) {
   const name = reviewClientSystem(event) ? "" : reviewClientName(event);
-  return name ? `an unidentified agent's proposal (client name ${name})` : null;
+  return name ? `an ${unnamedAgentNoun(event)}'s proposal (client name ${name})` : null;
 }
 
 function publishedWinnerPhrase(winnerSource, loserSource) {
@@ -1671,7 +1689,7 @@ function publishedWinnerPhrase(winnerSource, loserSource) {
     && reviewClientName(loserSource) === reviewClientName(winnerSource);
   if (rawName) {
     const kind = sameAgent ? "other proposal" : "proposal";
-    return `an unidentified agent's ${kind} (client name ${rawName})`;
+    return `an ${unnamedAgentNoun(winnerSource)}'s ${kind} (client name ${rawName})`;
   }
   return sameAgent ? `${label}'s other proposal` : `${label}'s proposal`;
 }
@@ -1797,8 +1815,9 @@ function renderReviewChoice(draft, variant = "hosted") {
     const play = proposalPlayLink(draftId, event, variant, unresolvedLegacy);
     const proposalId = escapeHtml(String(event.id));
     const rawName = reviewClientSystem(event) ? "" : reviewClientName(event);
+    const unchecked = reviewUncheckedReason(event);
     const heading = rawName
-      ? `${reviewCandidateLabel(event)} (${rawName})`
+      ? `${reviewCandidateLabel(event)} (${rawName}${unchecked ? `; ${unchecked}` : ""})`
       : reviewCandidateLabel(event);
     return `<article class="review-candidate">
       <h3>${escapeHtml(heading)}</h3>
@@ -2543,7 +2562,7 @@ function unidentifiedClientNames(events = [], stamps = []) {
     if (text && !names.includes(text)) names.push(text);
   };
   for (const event of Array.isArray(events) ? events : []) {
-    if (reviewClientSystem(event)) continue;
+    if (reviewClientSystem(event) || reviewUncheckedReason(event)) continue;
     add(reviewClientName(event));
   }
   const rows = Array.isArray(stamps) ? stamps : [];
@@ -2559,6 +2578,33 @@ function unidentifiedClientNames(events = [], stamps = []) {
     add(stamp?.clientName);
   }
   return names;
+}
+
+// Writes and reviews recorded while this server could not ask the provenance
+// service. Their agents were never looked up, so they are not "unrecognized";
+// the fix is the service, not a rule. A write is pending until a later row
+// replays it; a review keeps its unchecked mark.
+function uncheckedClientReasons(events = [], stamps = []) {
+  const reasons = new Set();
+  for (const event of Array.isArray(events) ? events : []) {
+    if (reviewUncheckedReason(event)) reasons.add(event.clientUnchecked);
+  }
+  const rows = Array.isArray(stamps) ? stamps : [];
+  const replayed = new Set(rows.map(row => row?.replayOf).filter(Boolean));
+  for (const stamp of rows) {
+    const reason = stamp?.deferred?.reason;
+    if (!UNCHECKED_REASONS[reason]) continue;
+    if (stamp?.stampId && replayed.has(stamp.stampId)) continue;
+    reasons.add(reason);
+  }
+  return [...reasons];
+}
+
+function uncheckedReviewNote(events, stamps) {
+  const reasons = uncheckedClientReasons(events, stamps);
+  if (!reasons.length) return "";
+  const why = reasons.map(reason => UNCHECKED_REASONS[reason]).join(", then ");
+  return `<p class="meta">Some agent writes or reviews here were recorded with the ${escapeHtml(why)}, so the server never asked who the agent was. That is a server setting, not an unrecognized agent: see Provenance service on <a href="/admin">Admin</a>. Writes are credited once the service answers; reviews keep the client name they reported.</p>`;
 }
 
 function unidentifiedReviewNote(events, stamps, hasUnnamed) {
@@ -2752,7 +2798,7 @@ function renderProvenanceOverride({
       <input${form} type="hidden" name="${prefix}authorName" value="${escapeHtml(author)}">
       <${PROVENANCE_CLIENTS_TAG} class="provenance-clients" data-form="${WORKING_COPY_FORM_ID}">
         <p class="field-label">Drafting client</p>
-        <p class="meta">Confirmed by the MCP probe when a client identifies itself, or added here. Model, reasoning, and switch are optional -- set them only when you're confident what ran; they concatenate into the derived byline after the model (for example Grok 4.6 High Fast). A "use last" button fills a row's blank fields with what you last saved for that client in this browser; nothing is filled until you click it.</p>${hasUnnamed ? `<p class="meta">This puzzle records an agent that could not be named when it was written. Choosing a drafting client above fills that blank in place -- it does not add a second contributor. Leave it unidentified unless you have evidence of which client ran. A client the MCP probe confirmed is not editable here; correcting one of those is a removal, not a rename.</p>` : ""}${unidentifiedReviewNote(reviewEvents, assistanceStamps, hasUnnamed)}
+        <p class="meta">Confirmed by the MCP probe when a client identifies itself, or added here. Model, reasoning, and switch are optional -- set them only when you're confident what ran; they concatenate into the derived byline after the model (for example Grok 4.6 High Fast). A "use last" button fills a row's blank fields with what you last saved for that client in this browser; nothing is filled until you click it.</p>${hasUnnamed ? `<p class="meta">This puzzle records an agent that could not be named when it was written. Choosing a drafting client above fills that blank in place -- it does not add a second contributor. Leave it unidentified unless you have evidence of which client ran. A client the MCP probe confirmed is not editable here; correcting one of those is a removal, not a rename.</p>` : ""}${unidentifiedReviewNote(reviewEvents, assistanceStamps, hasUnnamed)}${uncheckedReviewNote(reviewEvents, assistanceStamps)}
         ${clientRows}
         ${addClaudeRow}
         ${addClientRow}

@@ -267,8 +267,9 @@ function todayStamp() {
  * service only identifies the client and upserts the contributor. Its
  * returned provenance is stored as is.
  *
- * If the service fails or times out, provenance stays as it was and the call
- * is recorded as a deferred row carrying its filtered frame. Never "generative
+ * If the service fails or times out (or none is configured), provenance stays
+ * as it was and the call is recorded as a deferred row carrying its filtered
+ * frame and `reason` "unreachable" (or "noService"). Never "generative
  * assistance" as a fallback. If the service answers but does not recognize
  * the client, its provenance is stored and the row is deferred too, with
  * `reason: "unidentified"`, so the write is credited once the client is named.
@@ -344,7 +345,12 @@ export async function stampDocumentAssistanceFromMcp(document, {
         unidentified: true,
         clientName: frameClientName(frame) || observedMcpClientLabel({ ctx, server })
       },
-    ...(!result ? { deferred: { creditWorthy, frame } } : {}),
+    // Why the service was not asked or did not answer: "noService" when this
+    // server has no stamping client (PROVENANCE_MCP_URL unset), "unreachable"
+    // when the call failed. Both replay the same way.
+    ...(!result
+      ? { deferred: { creditWorthy, frame, reason: stampService ? "unreachable" : "noService" } }
+      : {}),
     ...(unrecognized
       ? {
         deferred: {

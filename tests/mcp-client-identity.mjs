@@ -34,6 +34,7 @@ import {
 import { buildStdioProbeRecord, forwardStdioProbe } from "../modules/mcpClientProbe.js";
 import { UNIDENTIFIED_GENERATIVE_SYSTEM } from "../modules/authoringProvenance.js";
 import { sweepDeferredStamps } from "../modules/deferredStampSweep.js";
+import { mcpReviewClientStamp } from "../modules/hostedMcpAuthoringServer.js";
 import { D1DraftRepository } from "../modules/d1DraftRepository.js";
 import { createSqliteD1 } from "./lib/sqlite-d1.mjs";
 
@@ -458,7 +459,8 @@ export async function run() {
   assert.deepEqual(deferred.stampRecord.client, { unidentified: true, clientName: "some-unreleased-agent" });
   assert.deepEqual(deferred.stampRecord.deferred, {
     creditWorthy: true,
-    frame: { clientInfo: { name: "some-unreleased-agent" } }
+    frame: { clientInfo: { name: "some-unreleased-agent" } },
+    reason: "unreachable"
   });
   // No service configured at all behaves the same, without trying.
   const unconfigured = await stampDocumentAssistanceFromMcp({ id: "offline-board" }, {
@@ -467,6 +469,7 @@ export async function run() {
   });
   assert.equal(unconfigured.document.provenance, undefined);
   assert.equal(unconfigured.stampRecord.deferred.creditWorthy, true);
+  assert.equal(unconfigured.stampRecord.deferred.reason, "noService");
   // Without a log envelope there is nothing to write to.
   assert.deepEqual(
     (await stampDocumentAssistanceFromMcp({ id: "no-log" }, { role: "drafted", stampService: service })).stampRecords,
@@ -552,6 +555,15 @@ export async function run() {
   assert.deepEqual(reviewer.identified, [{ clientInfo: { name: "codex" } }]);
   assert.equal(reviewer.requests.length, 0);
   assert.equal(await identifyMcpClientViaService({ ctx: frameFor("codex") }), null);
+  // A review whose agent was never looked up says why, so the review page
+  // does not call it unrecognized.
+  assert.equal((await mcpReviewClientStamp(frameFor("codex"), null, { stampService: reviewer })).clientUnchecked, null);
+  const offReview = await mcpReviewClientStamp(frameFor("github/autopilot"), null, {});
+  assert.equal(offReview.clientUnchecked, "noService");
+  assert.equal(offReview.clientSystem, null);
+  assert.equal((await mcpReviewClientStamp(frameFor("codex"), null, {
+    stampService: fakeService({ fail: true })
+  })).clientUnchecked, "unreachable");
 
   // The sweep replays deferred stamps on drafts nobody writes to again: a
   // board created while the service was down gets its provenance anyway.

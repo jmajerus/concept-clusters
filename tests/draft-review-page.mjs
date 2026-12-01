@@ -1282,6 +1282,17 @@ export async function run() {
     ]
   });
   assert.match(unidentifiedHistory, /Accepted an unidentified agent&#39;s proposal \(client name mcp-client\) onto the working copy/);
+  const uncheckedHistory = renderPuzzleReviewIssuesPage({
+    draft: { draftId: "review-fixture", title: "Review Fixture", document: { title: "Review Fixture" } },
+    events: [
+      { id: 2, reviewerKind: "human", reviewedAt: "2026-10-22T07:21:00.000Z", issueId: null, eventType: "accepted", sourceEventId: 1 },
+      {
+        id: 1, reviewerKind: "agent", reviewedAt: "2026-10-22T07:20:30.545Z", issueId: null,
+        eventType: "proposed", clientName: "github/autopilot", clientUnchecked: "noService", comments: "Filed."
+      }
+    ]
+  });
+  assert.match(uncheckedHistory, /Accepted an unchecked agent&#39;s proposal \(client name github\/autopilot\)/);
   assert.doesNotMatch(unidentifiedHistory, /mcp-client's proposal/);
   const losingUnidentified = renderPuzzleReviewIssuesPage({
     draft: { draftId: "review-fixture", title: "Review Fixture", document: { title: "Review Fixture" } },
@@ -1610,6 +1621,23 @@ export async function run() {
     /called itself/);
   assert.doesNotMatch(reviewNoteFor([{ clientName: "offline", deferred: { creditWorthy: true, frame: {} } }]),
     /called itself/);
+  // A write deferred because no service was set up is a server setting, not
+  // an unrecognized agent, until a later row replays it.
+  const offRow = {
+    stampId: "off", clientName: "github/autopilot",
+    deferred: { reason: "noService", creditWorthy: true, frame: {} }
+  };
+  assert.match(reviewNoteFor([offRow]), /recorded with the provenance service off/);
+  assert.doesNotMatch(reviewNoteFor([offRow]), /called itself/);
+  assert.doesNotMatch(reviewNoteFor([offRow, { clientName: "github/autopilot", system: "GitHub Copilot", replayOf: "off" }]),
+    /provenance service off/);
+  const uncheckedReviewPage = renderDraftPage({
+    ...baseDraft,
+    document: { ...baseDraft.document, provenance: { collaboration: "ai", contributors: [] } },
+    reviewEvents: [{ eventType: "review", clientName: "github/autopilot", clientUnchecked: "unreachable" }]
+  }, { actor: { name: "Jane Doe", email: "jane@example.com" } });
+  assert.match(uncheckedReviewPage, /recorded with the provenance service unreachable/);
+  assert.doesNotMatch(uncheckedReviewPage, /called itself/);
   // The unnamed row's client is chosen in the browser, so its model list is
   // the whole catalog (like the add row), not the placeholder name's offers.
   const unidentifiedWithOffersPage = renderDraftPage({
