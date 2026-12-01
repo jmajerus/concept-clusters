@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Review a Concept Clusters puzzle
 
-Skill rev `11e8afa6` · 2026-10-21
+Skill rev `7d252e28` · 2026-12-01
 
 Run **one** planner. Treat its JSON as the contract. Do not improvise a search.
 
