@@ -37,7 +37,7 @@ Modes (--mode, default: load if ids else pick):
   pick     Choose due ids (optional --category/--subcategory/--count)
   due      Print the due map; write nothing
   review   Design-judgment pass on already-loaded ids (requires ids)
-  record   Write review-log.json (--record <id> [--unchanged|--authored])
+  record   Write review-log.json (--record <id> [--unchanged])
   loop     Bounded author/critic pass (requires ids; --rounds n, default 3)
 
 Flags:
@@ -45,7 +45,7 @@ Flags:
   --gate / --no-gate     Stop after load (default: on for load/pick)
   --dry-run              Plan only; no MCP, no log writes
   --category <slug>      --subcategory <id>  --count <n>
-  --record <id>          --unchanged  --authored  --comments <text>
+  --record <id>          --unchanged  --comments <text>
   --budget <n>           Max MCP calls per id (default: 9 for review, 3 otherwise)
   --rounds <n>           Max critic/author rounds for --mode loop (default 3)`);
   process.exit(message ? 1 : 0);
@@ -60,7 +60,6 @@ function parseArgs(raw) {
     else if (arg === "--no-gate") values.gate = false;
     else if (arg === "--dry-run") values.dryRun = true;
     else if (arg === "--unchanged") values.unchanged = true;
-    else if (arg === "--authored") values.authored = true;
     else if (arg === "--continue") {
       values.mode = "review";
       values.gate = false;
@@ -189,7 +188,6 @@ async function build() {
     const recorded = await runSuggest({
       record: args.record || args.ids[0],
       unchanged: args.unchanged,
-      authored: args.authored,
       comments: args.comments,
       dryRun: args.dryRun
     });

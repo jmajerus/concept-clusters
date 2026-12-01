@@ -319,18 +319,17 @@ staged workflow instead.
    Include sourced puzzle `info` and `termInfo` in the same working document.
 4. **Verify every lens against the board** per the profile deltas; repeat
    after any lens revision.
-5. **Check, create once, validate, record, stop.** Run the checker, then create
+5. **Check, create once, validate, stop.** Run the checker, then create
    the entire draft in one `create_puzzle_draft` call — never a cluster-only
    skeleton with lenses saved later. If this session already holds
    `draft.revision` for the id, `save_puzzle_draft` with that
-   `expected_revision` instead of creating again. Then `validate_puzzle_draft`,
-   record the authored review, and stop at the
+   `expected_revision` instead of creating again. Then `validate_puzzle_draft`
+   and stop at the
    [Integrated profile gate](#integrated-profile-gate). Never publish unless
    the human asks.
 
 ```sh
 node .agents/skills/author-puzzle/scripts/check-completeness.mjs --level integrated working/<id>.json
-node .agents/skills/review-puzzle/scripts/suggest-review.mjs --record <id> --authored
 ```
 
 **Vocabulary-context deltas**
@@ -497,11 +496,7 @@ node .agents/skills/author-puzzle/scripts/check-completeness.mjs --level fit \
   working/<id>.json --ledger ledgers/<id>-fit.json
 ```
 
-Fix `blocking` until `ok: true`. Then `validate_puzzle_draft`. Then:
-
-```sh
-node .agents/skills/review-puzzle/scripts/suggest-review.mjs --record <id> --authored
-```
+Fix `blocking` until `ok: true`. Then `validate_puzzle_draft`.
 
 Stop-gate for a single board: board + loss ledger review on `/admin/drafts`. A split does not stop here; the planner's last-fit gate is the review, after every board is fitted.
 
@@ -513,7 +508,7 @@ Retrieve latest draft. Add puzzle `info`, `termInfo`, bridge help, and lenses. P
 node .agents/skills/author-puzzle/scripts/check-completeness.mjs --level complete working/<id>.json
 ```
 
-Fix `blocking` → `validate_puzzle_draft` → `--record --authored` → stop-gate.
+Fix `blocking` → `validate_puzzle_draft` → stop-gate.
 
 ### 5. Ship (only after human asks)
 

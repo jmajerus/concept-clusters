@@ -134,8 +134,7 @@ function fitSteps({
     }, { kiloNative }),
     `First write for "${boardId}" in this session. If create_puzzle_draft reports the draft already exists, get_puzzle_draft and merge this fit's clusters and bridges into that document, preserving notes, lenses, and every other field, then save_puzzle_draft with that expected_revision. Do not replace the stored document with the clusters-only working file, and do not create again.`,
     `node .agents/skills/author-puzzle/scripts/check-completeness.mjs --level fit ${draftPath} --ledger ${ledgerPath}`,
-    dryRun ? `(dry-run) skip MCP` : mcpCall(transport, "validate_puzzle_draft", { draft_id: boardId }, { kiloNative }),
-    `node .agents/skills/review-puzzle/scripts/suggest-review.mjs --record ${boardId} --authored`
+    dryRun ? `(dry-run) skip MCP` : mcpCall(transport, "validate_puzzle_draft", { draft_id: boardId }, { kiloNative })
   ];
   steps.push(nextBoard
     ? `Validated. In a new burst, run \`${plannerCommand(planPath, "fit", boardId, transport, { advance: true })}\`. Do not present a human gate. Do not add notes or lenses.`
@@ -154,8 +153,7 @@ function completeSteps({ boardId, transport, kiloNative, draftPath, dryRun, plan
       document: `<merged draft from ${draftPath} or get_puzzle_draft>`
     }, { kiloNative }),
     `node .agents/skills/author-puzzle/scripts/check-completeness.mjs --level complete ${draftPath}`,
-    dryRun ? `(dry-run) skip MCP` : mcpCall(transport, "validate_puzzle_draft", { draft_id: boardId }, { kiloNative }),
-    `node .agents/skills/review-puzzle/scripts/suggest-review.mjs --record ${boardId} --authored`
+    dryRun ? `(dry-run) skip MCP` : mcpCall(transport, "validate_puzzle_draft", { draft_id: boardId }, { kiloNative })
   ];
   steps.push(nextBoard
     ? `Validated. In a new burst, run \`${plannerCommand(planPath, "complete", boardId, transport, { advance: true })}\`. Do not present a human gate.`

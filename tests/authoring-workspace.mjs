@@ -90,7 +90,7 @@ export async function run() {
     try {
       const recorded = await runSuggest({
         record: "energy-flow",
-        authored: true
+        unchanged: true
       }, { contentDocuments: { recordPuzzleAgentReview: async () => ({}) } });
       assert.equal(recorded.wrote, true);
       assert.equal(recorded.durable, true);
@@ -98,10 +98,10 @@ export async function run() {
       assert.match(recorded.where, /Wrote the local review log at/);
       assert.match(recorded.where, /draft repository accepted the review/);
       const log = JSON.parse(readFileSync(recorded.path, "utf8"));
-      assert.equal(log.puzzles["energy-flow"].outcome, "authored");
+      assert.equal(log.puzzles["energy-flow"].outcome, "unchanged");
       const missed = await runSuggest({
         record: "not-a-published-puzzle",
-        authored: true
+        unchanged: true
       }, {
         contentDocuments: {
           recordPuzzleAgentReview: async () => {

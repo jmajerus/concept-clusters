@@ -32,7 +32,7 @@ function usage(message = "") {
   node .agents/skills/review-puzzle/scripts/suggest-review.mjs --due
        [--category <slug>] [--subcategory <id>] [--dry-run]
   node .agents/skills/review-puzzle/scripts/suggest-review.mjs
-       --record <id> [--unchanged|--authored] [--comments <text>] [--dry-run]`);
+       --record <id> [--unchanged] [--comments <text>] [--dry-run]`);
   process.exit(message ? 1 : 0);
 }
 
@@ -41,7 +41,6 @@ function parseArgs(raw) {
   for (let index = 0; index < raw.length; index++) {
     const arg = raw[index];
     if (arg === "--unchanged") values.unchanged = true;
-    else if (arg === "--authored") values.authored = true;
     else if (arg === "--due") values.due = true;
     else if (arg === "--dry-run") values.dryRun = true;
     else if (arg === "--help" || arg === "-h") usage();
@@ -193,11 +192,9 @@ function puzzleId(value) {
   return value;
 }
 
+// Older log entries may carry outcome "authored" from the retired
+// author-puzzle step; they still read as a review under their guidance.
 function recordOutcome(args) {
-  if (args.authored && args.unchanged) {
-    usage("--authored and --unchanged cannot be combined.");
-  }
-  if (args.authored) return "authored";
   if (args.unchanged) return "unchanged";
   return "changed";
 }
@@ -266,7 +263,6 @@ export function assertSuggestArgs(args) {
     throw new Error("--record cannot be combined with pick flags.");
   }
   if (args.unchanged && !args.record) throw new Error("--unchanged requires --record <id>.");
-  if (args.authored && !args.record) throw new Error("--authored requires --record <id>.");
   if (args.subcategory && !args.category) throw new Error("--subcategory requires --category.");
   if (args.count && args.due) throw new Error("--count cannot be combined with --due.");
 }

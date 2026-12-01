@@ -828,9 +828,9 @@ function check(document, level = "complete", { ledger = null, inventoryPath = nu
       ? "Fit OK. Stop for human board review (term set + loss ledger). Do not write term notes or lenses until the human says continue / fill / complete."
       : "Board OK. Stop for human review of terms and organization. Do not write term notes or lenses until the human says continue / fill / complete.";
   } else if (level === "integrated") {
-    stopGate = "Integrated profile cycle OK. Create/save the complete draft, validate_puzzle_draft, record review, then stop-gate for human copy review.";
+    stopGate = "Integrated profile cycle OK. Create/save the complete draft, validate_puzzle_draft, then stop-gate for human copy review.";
   } else {
-    stopGate = "Completeness OK. validate_puzzle_draft, then --record --authored, then stop-gate report.";
+    stopGate = "Completeness OK. validate_puzzle_draft, then stop-gate report.";
   }
 
   return {

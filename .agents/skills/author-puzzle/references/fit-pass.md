@@ -111,5 +111,5 @@ node .agents/skills/author-puzzle/scripts/check-completeness.mjs --level fit \
   working/<id>.json --ledger ledgers/<id>-fit.json
 ```
 
-Then `validate_puzzle_draft`, `--record --authored`, stop-gate for **board**
+Then `validate_puzzle_draft`, then stop-gate for **board**
 review on `/admin/drafts/<id>`.

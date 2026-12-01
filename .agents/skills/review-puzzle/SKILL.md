@@ -163,7 +163,7 @@ Call MCP `record_agent_puzzle_review` with its default `action="complete"` only 
 
 For unfinished work—during creation or review—call the same tool with `action="open"` and non-empty comments. It creates a durable unresolved handoff without requiring a valid draft or advancing either review timestamp. `list_puzzle_review_issues` returns only actionable open issues by default. The tracking id is a small integer per puzzle, starting at 1. Pass that `number` as `issue_id` before `note` or `resolve`, and refer to the issue by that number. Set `include_resolved: true` only to audit history or select an issue to `reopen`. Do not treat a completed review as resolving an issue.
 
-`suggest-review.mjs --record` remains a local fallback for non-native workflows; do not commit its local log. `--authored` is for author-puzzle, not this skill.
+`suggest-review.mjs --record` remains a local fallback for non-native workflows; do not commit its local log.
 
 ## Context
 
