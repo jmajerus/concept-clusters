@@ -99,6 +99,12 @@
       "problemMatcher": []
     },
     {
+      "label": "Deploy Authoring: env",
+      "type": "shell",
+      "command": "npm run authoring:deploy -- --env",
+      "problemMatcher": []
+    },
+    {
       "label": "Test: Standard",
       "type": "npm",
       "script": "test",

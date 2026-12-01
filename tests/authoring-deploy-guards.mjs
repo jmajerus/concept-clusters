@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -17,6 +17,15 @@ import {
   buildAuthoringDeployScript,
   parseAuthoringDeployArgs
 } from "../modules/authoringDeployPlan.js";
+import {
+  buildEnvDigestScript,
+  buildEnvWriteScript,
+  compareEnvDigests,
+  envComparisonSame,
+  envDigests,
+  envForHost,
+  formatEnvComparison
+} from "../modules/authoringEnvSync.js";
 import { EventEmitter } from "node:events";
 import {
   createServerRevisionMonitor,
@@ -280,7 +289,49 @@ async function checkMonitor(root) {
   }
 }
 
+function checkEnvSync() {
+  const local = [
+    "# comment",
+    "A=1",
+    "AUTHORING_DEPLOY_PASSWORD=secret",
+    "export B=\"two words\"",
+    "C=same",
+    ""
+  ].join("\n");
+  const sent = envForHost(local);
+  assert.ok(!sent.includes("AUTHORING_DEPLOY_PASSWORD"));
+  assert.ok(sent.includes("# comment") && sent.includes("export B="));
+  const comparison = compareEnvDigests(envDigests(sent), envDigests("C=same\nA=0\nOLD=x\n"));
+  assert.deepEqual(comparison, { added: ["B"], removed: ["OLD"], changed: ["A"], unchanged: 1 });
+  const report = formatEnvComparison(comparison);
+  assert.match(report, /New on the server: B/);
+  assert.match(report, /Removed from the server: OLD/);
+  assert.match(report, /Changed value: A/);
+  assert.ok(!report.includes("same") && !report.includes("two words"), "values never shown");
+  assert.equal(envComparisonSame(compareEnvDigests(envDigests(sent), envDigests(sent))), true);
+
+  const dir = mkdtempSync(join(tmpdir(), "cc-env-sync-"));
+  try {
+    const empty = spawnSync("sh", ["-c", buildEnvDigestScript({ checkout: dir })], { encoding: "utf8" });
+    assert.equal(empty.status, 0, empty.stderr);
+    assert.deepEqual(JSON.parse(empty.stdout), {});
+    writeFileSync(join(dir, ".env"), "OLD=x\n", { mode: 0o640 });
+    const write = spawnSync("sh", ["-c", buildEnvWriteScript(sent, { checkout: dir, restartCommand: "true" })], {
+      encoding: "utf8"
+    });
+    assert.equal(write.status, 0, write.stderr);
+    assert.equal(readFileSync(join(dir, ".env"), "utf8"), sent);
+    assert.equal(statSync(join(dir, ".env")).mode & 0o777, 0o640, "keeps the server file's mode");
+    const read = spawnSync("sh", ["-c", buildEnvDigestScript({ checkout: dir })], { encoding: "utf8" });
+    assert.equal(read.status, 0, read.stderr);
+    assert.deepEqual(JSON.parse(read.stdout), envDigests(sent), "server and local hash alike");
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 export async function run() {
+  checkEnvSync();
   checkStatusProbe();
   checkUnverifiedComparison();
   await checkWebhook();
@@ -301,6 +352,10 @@ export async function run() {
   assert.equal(parseAuthoringDeployArgs(["--pr=7"]).pr, 7);
   assert.throws(() => parseAuthoringDeployArgs(["--pr"]), /pull request number/);
   assert.throws(() => parseAuthoringDeployArgs(["main"]), /Unknown argument/);
+  assert.equal(parseAuthoringDeployArgs(["--env"]).env, true);
+  assert.equal(parseAuthoringDeployArgs(["--env", "--yes"]).yes, true);
+  assert.throws(() => parseAuthoringDeployArgs(["--env", "--main"]), /settings only/);
+  assert.throws(() => parseAuthoringDeployArgs(["--yes"]), /only applies to --env/);
   assert.equal(
     branchFromPullRequest(5, { state: "OPEN", headRefName: "feature/x", isCrossRepository: false }),
     "feature/x"

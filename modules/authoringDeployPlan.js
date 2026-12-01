@@ -12,23 +12,37 @@ export const AUTHORING_RESTART_COMMAND =
 // starts against a schema it does not match.
 export const AUTHORING_MIGRATE_COMMAND = "node tools/postgres-migrate.mjs";
 
-const USAGE = "Usage: npm run authoring:deploy [-- --main | --pr <number>]\n"
+const USAGE = "Usage: npm run authoring:deploy [-- --main | --pr <number> | --env [--yes]]\n"
   + "  (no option)    redeploy the branch the server is on\n"
   + "  --main         switch to main\n"
-  + "  --pr <number>  switch to that open pull request's branch";
+  + "  --pr <number>  switch to that open pull request's branch\n"
+  + "  --env          copy this machine's .env to the server (all but\n"
+  + "                 AUTHORING_DEPLOY_PASSWORD), after showing which names\n"
+  + "                 change, then restart; --yes skips the question";
 
 /**
  * `[]` redeploys the server's current branch, `["--main"]` switches to main,
  * and `["--pr", "123"]` or `["--pr=123"]` switches to that pull request.
+ * `["--env"]` syncs the server's .env instead of deploying code.
  */
 export function parseAuthoringDeployArgs(argv = []) {
   let pr = null;
   let main = false;
+  let env = false;
+  let yes = false;
   for (let index = 0; index < argv.length; index += 1) {
     const arg = argv[index];
     if (arg === "--help" || arg === "-h") return { help: true, usage: USAGE };
     if (arg === "--main") {
       main = true;
+      continue;
+    }
+    if (arg === "--env") {
+      env = true;
+      continue;
+    }
+    if (arg === "--yes" || arg === "-y") {
+      yes = true;
       continue;
     }
     let value;
@@ -41,7 +55,9 @@ export function parseAuthoringDeployArgs(argv = []) {
     pr = Number(value);
   }
   if (main && pr) throw new Error(`Choose --main or --pr, not both. ${USAGE}`);
-  return { pr, main, usage: USAGE };
+  if (env && (main || pr)) throw new Error(`--env syncs settings only; deploy code separately. ${USAGE}`);
+  if (yes && !env) throw new Error(`--yes only applies to --env. ${USAGE}`);
+  return { pr, main, env, yes, usage: USAGE };
 }
 
 /** Accepts `gh pr view --json state,headRefName,isCrossRepository` output. */
