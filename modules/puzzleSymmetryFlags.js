@@ -8,10 +8,8 @@ import { lensSpansClusters, normalizedLensMode } from "./lensEngine.js";
 // to MCP validation and to the draft-review page. A cluster count that
 // repeats the same number is a further sentence on that prompt, not a
 // second flag. Attachment — bridges joining clusters — is a normal result
-// of concept-gathering and is not flagged. The even-count message still
-// asks, separately, whether a board with no bridge left a real relationship
-// off. That question is not its own flag and is not a reason to add a
-// bridge. A copied bridge relationKind and an even lens-target count stay
+// of concept-gathering and is not flagged; its absence is (no-bridge), as a
+// question rather than a request to add one. A copied bridge relationKind and an even lens-target count stay
 // on the draft-review page only. A puzzle whose lenses all stay inside one
 // cluster raises no-spanning-lens on MCP validation. Quiz mode is exempt.
 //
@@ -75,7 +73,7 @@ export function computeStructuralRegularity(puzzle) {
         "That is not a licence to add or drop terms just to break an even count. " +
         "If this board never had a concept-gathering pass, write that map and stop for human approval before fitting it onto the board. Keep the map in the conversation. A checkout session may store the same map at inventories/<id>.json. Do not leave that inventory as an open issue. " +
         "Keep even counts when the sourced map supports them, and do not change bridges because of this prompt. " +
-        "An even count is not a reason to add or remove a bridge. Separately, a board with no bridge is a reason to ask whether a real relationship was left off. Do not add a bridge in order to change this flag.",
+        "An even count is not a reason to add or remove a bridge.",
       signature: result.signature
     });
   }
@@ -273,6 +271,28 @@ export function computeSpanningLensFlags(puzzle) {
   }];
 }
 
+// Bridges are optional, and a board whose clusters are genuinely separate is
+// valid. But a multi-cluster board with none is worth one question: did a
+// concept that belongs to two clusters get filed under one, or a relationship
+// between them get left off? A one-cluster board cannot have a bridge, and a
+// quiz board is told not to invent them, so neither is asked.
+export function computeNoBridgeFlags(puzzle) {
+  if (!puzzle || typeof puzzle !== "object") return [];
+  if (normalizedLensMode(puzzle) === "quiz" || puzzle.puzzleKind === "trivia-quiz") return [];
+  const clusters = Array.isArray(puzzle.clusters) ? puzzle.clusters : [];
+  if (clusters.length < 2) return [];
+  const bridges = Array.isArray(puzzle.bridges) ? puzzle.bridges : [];
+  if (bridges.length) return [];
+  return [{
+    id: "no-bridge",
+    message: `No bridge joins any of the ${clusters.length} clusters. ` +
+      "Worth asking whether a real relationship between them was left off: a concept that belongs to two clusters at once, " +
+      "or a term in one cluster that works on, depends on, or is defined against a term in another. " +
+      "A board whose clusters are genuinely separate is valid. " +
+      "Do not invent a bridge, or move a term, to clear this flag."
+  }];
+}
+
 // MCP+user flags: surfaced to both an authoring agent (validate_puzzle_draft)
 // and the human draft review page. lens-reasons-coverage lives here, not in
 // computeUserOnlyAuthoringFlags below -- an incomplete reasons map usually
@@ -283,6 +303,7 @@ export function computeAuthoringFlags(puzzle) {
     ...computeStructuralRegularity(puzzle).mcpFlags,
     ...computeLensShapeFlags(puzzle),
     ...computeSpanningLensFlags(puzzle),
+    ...computeNoBridgeFlags(puzzle),
     ...computeLensReasonCoverageFlags(puzzle),
     ...computeRelatedPuzzleViaFlags(puzzle)
   ];

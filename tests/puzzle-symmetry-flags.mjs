@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import { puzzleFromAuthoredDocument } from "../modules/simplifiedPuzzleSchema.js";
 import {
-  computeAuthoringFlags,
+  computeAuthoringFlags as allAuthoringFlags,
   computeLensReasonCoverageFlags,
+  computeNoBridgeFlags,
   computeLensShapeFlags,
   computeStructuralRegularity,
   computeUserOnlyAuthoringFlags
@@ -15,11 +16,35 @@ export const name = "puzzle symmetry flags: even term counts and audience filter
 // are not part of the prompt. A cluster count that repeats the term count
 // is a sentence on the same flag.
 
+// These fixtures are about the other flags and mostly have no bridges;
+// no-bridge has its own checks below.
+const computeAuthoringFlags = puzzle =>
+  allAuthoringFlags(puzzle).filter(flag => flag.id !== "no-bridge");
+
 function cluster(termCount) {
   return { terms: Array.from({ length: termCount }, (_, i) => `term-${i}`) };
 }
 
+function checkNoBridge() {
+  const two = { clusters: [cluster(3), cluster(4)] };
+  const flags = allAuthoringFlags(two).filter(flag => flag.id === "no-bridge");
+  assert.equal(flags.length, 1);
+  assert.match(flags[0].message, /No bridge joins any of the 2 clusters/);
+  assert.match(flags[0].message, /Do not invent a bridge, or move a term, to clear this flag/);
+  // One bridge anywhere answers the question.
+  assert.deepEqual(computeNoBridgeFlags({
+    ...two, bridges: [{ term: "shared", clusters: [0, 1] }]
+  }), []);
+  // A one-cluster board cannot have a bridge; quiz boards are told not to
+  // invent them.
+  assert.deepEqual(computeNoBridgeFlags({ clusters: [cluster(4)] }), []);
+  assert.deepEqual(computeNoBridgeFlags({ ...two, lensMode: "quiz" }), []);
+  assert.deepEqual(computeNoBridgeFlags({ ...two, puzzleKind: "trivia-quiz" }), []);
+  assert.deepEqual(computeNoBridgeFlags(null), []);
+}
+
 export async function run() {
+  checkNoBridge();
   // Nothing to flag: no puzzle, or a puzzle whose counts don't converge.
   assert.deepEqual(computeAuthoringFlags(null), []);
   assert.deepEqual(computeAuthoringFlags({
@@ -52,8 +77,7 @@ export async function run() {
   assert.match(clusterFlags[0].message, /inventories\/<id>\.json/);
   assert.match(clusterFlags[0].message, /do not change bridges/i);
   assert.match(clusterFlags[0].message, /An even count is not a reason to add or remove a bridge/);
-  assert.match(clusterFlags[0].message, /a board with no bridge is a reason to ask whether a real relationship was left off/);
-  assert.match(clusterFlags[0].message, /Do not add a bridge in order to change this flag/);
+  assert.doesNotMatch(clusterFlags[0].message, /no bridge/, "the no-bridge question is its own flag");
   // A partial match (3 of 4 clusters share a count, one doesn't) still
   // isn't the same signal as "every cluster".
   assert.deepEqual(computeAuthoringFlags({
