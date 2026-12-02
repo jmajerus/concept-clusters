@@ -114,7 +114,7 @@ export async function run() {
     assert.equal(list.status, 200);
     assert.match(rowFor(list.body, "bulk-lesson"), /data-publishable="1"/);
     assert.match(rowFor(list.body, "bulk-lesson"), /data-lesson-href="\/admin\/drafts\/bulk-lesson\/lesson"/);
-    assert.match(list.body, /data-bulk-select value="bulk-lesson"/);
+    assert.match(list.body, /data-bulk-select autocomplete="off" value="bulk-lesson"/);
     assert.match(rowFor(list.body, "bulk-same"), /data-publishable="0"/);
     assert.doesNotMatch(rowFor(list.body, "bulk-same"), /data-lesson-href/);
     assert.match(rowFor(list.body, "bulk-pending"), /data-publishable="0"/);

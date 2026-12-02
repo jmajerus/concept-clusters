@@ -1304,7 +1304,7 @@ function renderCorpusRow(item, variant, { includeCategory = false } = {}) {
   const publishable = local && isBulkPublishable(item);
   const selectCell = local
     ? `<td class="select-col">${publishable
-      ? `<input type="checkbox" data-bulk-select value="${escapeHtml(item.draftId)}" aria-label="Select ${escapeHtml(item.title || item.id)} for publishing">`
+      ? `<input type="checkbox" data-bulk-select autocomplete="off" value="${escapeHtml(item.draftId)}" aria-label="Select ${escapeHtml(item.title || item.id)} for publishing">`
       : ""}</td>`
     : "";
   const lessonHref = local && item.hasLesson ? lessonReviewHref(hrefId) : "";
@@ -1407,7 +1407,8 @@ const CORPUS_FILTER_SCRIPT = `
   var RECENCY = ["today", "week", "month", "older", "undated"];
   var bulkForm = root.querySelector("[data-bulk-publish]");
   // Where the editor left the list, per browser tab: Show, Updated, the
-  // text filter, the arrangement, and the scroll position. Restored on the
+  // text filter, the arrangement, the Publish selected ticks, and the
+  // scroll position. Restored on the
   // next load, so returning from a puzzle, a lesson, or a publish result
   // lands where they were.
   var STATE_KEY = "cc-admin-puzzle-list";
@@ -1428,6 +1429,7 @@ const CORPUS_FILTER_SCRIPT = `
         arrange: selectedValue("puzzle-corpus-arrange", "recent"),
         recency: (recencySelect && recencySelect.value) || "any",
         query: (search && search.value) || "",
+        selected: Object.keys(selected),
         scrollY: window.scrollY
       }));
     } catch (error) {
@@ -1547,6 +1549,7 @@ const CORPUS_FILTER_SCRIPT = `
       input.value = id;
       ids.appendChild(input);
     });
+    saveState();
   }
   root.addEventListener("change", function (event) {
     var box = event.target.closest && event.target.closest("[data-bulk-select]");
@@ -1599,6 +1602,12 @@ const CORPUS_FILTER_SCRIPT = `
     if (recencySelect && recencySelect.selectedIndex === -1) recencySelect.value = "any";
     if (search && typeof saved.query === "string") search.value = saved.query;
     if (!location.hash && saved.arrange === "category") setArrange("category");
+    // The browser's own form restore is off for these boxes (autocomplete),
+    // so this list is the one record of the selection; syncBulk drops any id
+    // whose row is no longer shown or no longer offers a checkbox.
+    if (Array.isArray(saved.selected)) {
+      saved.selected.forEach(function (id) { selected[String(id)] = true; });
+    }
   }
   if (location.hash === "#category") setArrange("category");
   window.addEventListener("pagehide", function () { saveState(); });
