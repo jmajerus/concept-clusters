@@ -8,6 +8,21 @@
       {
         "href": "wiki:Literary criticism"
       }
+    ],
+    "citations": [
+      {
+        "title": "How to Be a Critical Reader",
+        "author": "The Open University",
+        "publisher": "The Open University",
+        "year": "2016",
+        "pages": "40–42"
+      },
+      {
+        "title": "A Brief Guide to Writing the English Paper",
+        "author": "Harvard College Writing Center",
+        "publisher": "Harvard University",
+        "url": "https://www.writingcenter.fas.harvard.edu/files/hwp/files/bg_writing_english.pdf"
+      }
     ]
   },
   "clusters": [
@@ -325,12 +340,25 @@
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "From a detail to an interpretation",
+    "summary": "Build a reading from patterns in a text, its context, and a plausible counterreading.",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "Imagine a story that begins with a door described as *open*, returns to the door during a quarrel, and ends with it *ajar*. Those details give a reader something to investigate. Does the ending leave open the possibility of reconciliation? Or does the repeated door show how precarious that possibility has become?\n\n**Close reading** starts by noticing what the text does. *Diction* is the choice of words. Here, “ajar” names a smaller opening than “open.” Imagery makes passages available to the senses, and a **motif** is a detail or pattern that recurs and accumulates significance. Structure matters too. A detail placed at the end may give readers a reason to revisit what it meant earlier.\n\n**Contextualization** asks what readers can learn from the conditions in which a text was produced and received. Genre shapes expectations about what matters. A door in a horror story can promise danger, while a door in a reconciliation scene can invite contact. Historical setting, authorship, and intended audience can help explain associations that a reader might otherwise miss. A contextual claim becomes persuasive when it explains details in the text.\n\nAn interpretation becomes an argument when it offers a **thesis**, points to textual evidence, and makes its **inference** explicit. A reader could argue that the final opening is a qualified invitation, then explain why its narrowness matters. A **counterreading** might take the narrow opening as a sign that trust has run out. The stronger reading explains more of the story, including the details the rival reading explains well."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "generative assistance",
         "kind": "generative"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

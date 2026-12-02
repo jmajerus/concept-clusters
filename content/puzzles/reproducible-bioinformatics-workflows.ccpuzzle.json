@@ -418,11 +418,20 @@
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "What makes an analysis repeatable?",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "Two analysts count records in the same public sequence collection and obtain different totals. Before comparing code, check what each run actually read. An input manifest identifies the files, a reference dataset provides the comparison baseline, and a parameter set records choices such as filtering thresholds. A quality-control checkpoint can flag a count that falls unexpectedly after filtering.\n\nSoftware versions also affect results. An environment lockfile records resolved dependencies. A container image captures an executable environment, and an immutable image identifier helps distinguish builds that share a name. Version control preserves the workflow definition describing the tasks and their dependencies. The workflow engine uses that definition to schedule tasks with appropriate compute resources and apply the retry policy.\n\nA run log records what happened on this occasion. A checksum helps establish whether two files contain the same bytes. Intermediate artifacts show where totals first diverged, and a results manifest identifies the final outputs. Together these records establish provenance, the chain connecting a reported result to its inputs, software and execution."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Codex"
+        "name": "Codex (GPT-6.2 Astra)",
+        "reasoning": "medium"
       }
     ]
   }

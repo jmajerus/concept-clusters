@@ -16,7 +16,95 @@
     "poetry"
   ],
   "info": {
-    "text": "A landscape of the written case against war -- profiteering pamphlets, front-line poetry, absurdist satire, and firsthand testimony -- spanning more than a century of writers who refused to let war's violence go unnamed."
+    "text": "A landscape of the written case against war -- profiteering pamphlets, front-line poetry, absurdist satire, and firsthand testimony -- spanning more than a century of writers who refused to let war's violence go unnamed.",
+    "citations": [
+      {
+        "title": "War Is a Racket",
+        "author": "Smedley D. Butler",
+        "publisher": "Round Table Press",
+        "year": "1935",
+        "url": "https://gutenberg.ca/ebooks/butlersd-warisaracket/butlersd-warisaracket-00-h.html"
+      },
+      {
+        "title": "Merchants of Death: A Study of the International Armament Industry",
+        "author": "H. C. Engelbrecht and F. C. Hanighen",
+        "publisher": "Dodd, Mead",
+        "year": "1934",
+        "url": "https://www.routledge.com/Merchants-of-Death-A-Study-of-the-International-Armament-Industry/Engelbrecht-Hanighen/p/book/9780367612214"
+      },
+      {
+        "title": "Unfinished Fragment on the State",
+        "author": "Randolph Bourne",
+        "publisher": "In Untimely Papers, B. W. Huebsch",
+        "year": "1919",
+        "url": "https://www.gutenberg.org/files/68626/68626-h/68626-h.htm"
+      },
+      {
+        "title": "Dulce et Decorum Est",
+        "author": "Wilfred Owen",
+        "publisher": "In Poems, edited by Siegfried Sassoon, Chatto & Windus",
+        "year": "1920",
+        "url": "https://www.poetryfoundation.org/poems/46560/dulce-et-decorum-est"
+      },
+      {
+        "title": "All Quiet on the Western Front",
+        "author": "Erich Maria Remarque, translated by A. W. Wheen",
+        "publisher": "G. P. Putnam’s Sons",
+        "year": "1929",
+        "url": "https://en.wikisource.org/wiki/All_Quiet_on_the_Western_Front"
+      },
+      {
+        "title": "Johnny Got His Gun",
+        "author": "Dalton Trumbo",
+        "publisher": "J. B. Lippincott",
+        "year": "1939",
+        "pages": "Book II, ch. XIII",
+        "url": "https://www.themorgan.org/printed-books/99014"
+      },
+      {
+        "title": "The Good Soldier Švejk",
+        "author": "Jaroslav Hašek, translated by Cecil Parrott",
+        "publisher": "Everyman’s Library",
+        "year": "1993",
+        "url": "https://www.penguinrandomhouse.com/books/76666/the-good-soldier-svejk-by-jaroslav-hasek-translated-and-introduced-by-cecil-parrott/"
+      },
+      {
+        "title": "Catch-22",
+        "author": "Joseph Heller",
+        "publisher": "Simon & Schuster",
+        "year": "1961",
+        "url": "https://www.simonandschuster.com/books/Catch-22/Joseph-Heller/9781451621174"
+      },
+      {
+        "title": "Slaughterhouse-Five",
+        "author": "Kurt Vonnegut",
+        "publisher": "Delacorte Press",
+        "year": "1969",
+        "pages": "Ch. 4",
+        "url": "https://assets.penguinrandomhouse.com/book-resumes/VonnegutKurt_SlaughterhouseFive.pdf"
+      },
+      {
+        "title": "Testament of Youth",
+        "author": "Vera Brittain",
+        "publisher": "Victor Gollancz",
+        "year": "1933",
+        "url": "https://library.mcmaster.ca/node/23900"
+      },
+      {
+        "title": "The Things They Carried",
+        "author": "Tim O’Brien",
+        "publisher": "Houghton Mifflin",
+        "year": "1990",
+        "url": "https://www.arts.gov/initiatives/nea-big-read/things-they-carried"
+      },
+      {
+        "title": "A Soldier’s Declaration",
+        "author": "Siegfried Sassoon",
+        "publisher": "Cambridge University Library, MS Add. 9852/1/11",
+        "year": "1917",
+        "url": "https://specialcollections-blog.lib.cam.ac.uk/?p=8790"
+      }
+    ]
   },
   "clusters": [
     {
@@ -276,11 +364,24 @@
       ]
     }
   ],
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "What the official account leaves out",
+    "summary": "Twelve works that follow war’s profits, attend to injured bodies, expose absurd rules, or reckon with loss and dissent.",
+    "estimatedMinutes": 4,
+    "content": {
+      "text": "The word *sacrifice* can name something freely given. It can also be spoken on behalf of someone who never agreed to give it. The works collected here ask who gets to speak about war and what the familiar language of duty and victory leaves out. Each form of writing gives the reader a different way to investigate the answer.\n\n## Follow the profit and the power\n\nIn *War Is a Racket*, retired Marine general Smedley Butler asks who comes out ahead when the soldiers and the public pay the bill. H. C. Engelbrecht and F. C. Hanighen’s *Merchants of Death* follows the arms business across national frontiers, where the interests of a supplier may bear little resemblance to the loyalties demanded of its customers. Randolph Bourne’s unfinished *The State* asks what wartime solidarity gives the state itself. It can give authorities a stronger claim on citizens’ obedience and make disagreement sound like betrayal. The financial ledger and the political one record different gains.\n\n## Let the injured person speak\n\nWilfred Owen’s *Dulce et Decorum Est* sets the intimate memory of a soldier’s death against a maxim about dying for one’s country. In Erich Maria Remarque’s *All Quiet on the Western Front*, soldiers’ daily experience exposes how inadequate the language of the adults who sent them has become. Dalton Trumbo gives *Johnny Got His Gun* to the consciousness of a severely wounded survivor. Officials come to award Joe Bonham a medal. Once they leave, he works out how he might make himself heard by tapping in Morse code. The ceremony could recognize his service without hearing anything he had to say.\n\n## Let the rules indict themselves\n\nJaroslav Hašek’s Švejk meets orders with an obedience so literal that it exposes the institution issuing them. Joseph Heller’s *Catch-22* takes a rule that makes any appeal against it confirm the reason for denying it. Kurt Vonnegut rearranges time in *Slaughterhouse-Five*. In one passage Billy Pilgrim watches a war movie backward and sees a burning city restored as the bombers take their bombs back. The reversal makes destruction imaginable as a series of human acts that could have gone otherwise.\n\n## Answering for the war afterward, or while it is still being fought\n\nVera Brittain’s *Testament of Youth* traces what wartime nursing and bereavement did to her generation’s plans. Tim O’Brien’s *The Things They Carried* revisits Vietnam through stories that return to the same experiences in different forms, asking what fiction can convey about remembering. Siegfried Sassoon made his refusal public in 1917 while still an officer. He argued that the war was being prolonged after its purposes had changed. At Craiglockhart, where he was sent for treatment, he met Owen. An open political accusation and a poem about what a body endures came from two men whose paths crossed in a hospital. Each makes a claim on a reader that the word *sacrifice* cannot settle on its own."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "Claude"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

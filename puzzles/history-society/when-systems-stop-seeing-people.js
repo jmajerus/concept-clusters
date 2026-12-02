@@ -3,16 +3,30 @@
 
 import { definePuzzle } from "../../modules/puzzleManifest.js";
 
-export default definePuzzle(import.meta.url, {
+const puzzle = definePuzzle(import.meta.url, {
   "id": "when-systems-stop-seeing-people",
   "title": "When systems stop seeing people",
   "category": "history-society",
-  "large": true,
   "info": {
     "text": "How administrative representations, institutional roles, and procedural routines can obscure human consequences—and how corrective capacity restores judgment.",
     "links": [
       {
         "href": "wiki:Dehumanization"
+      }
+    ],
+    "citations": [
+      {
+        "title": "The Struggle Against Dehumanization in the Age of AI",
+        "author": "Majerus, John",
+        "year": "2025",
+        "pages": "257–259, 266"
+      },
+      {
+        "title": "Administrative Burden: Policymaking by Other Means",
+        "author": "Herd, Pamela, and Donald P. Moynihan",
+        "publisher": "Russell Sage Foundation",
+        "year": "2018",
+        "url": "https://doi.org/10.7758/9781610448789"
       }
     ]
   },
@@ -406,13 +420,362 @@ export default definePuzzle(import.meta.url, {
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "Keeping people visible in administrative decisions",
+    "summary": "Trace how one eligibility decision can lose sight of a person and how review can restore judgment.",
+    "estimatedMinutes": 2,
+    "content": {
+      "mediaType": "text/markdown",
+      "text": "Imagine a household applying for emergency housing. The office records an eligibility category, asks a worker to check documents, and measures how quickly cases are processed. Each practice helps manage a large caseload. A problem arises when a missing document is enough to close the case even though the reason it is missing could be essential to judging eligibility fairly.\n\n**Administrative abstraction** means representing people through records, categories, or statistics. It makes consistent decisions easier and leaves out details that someone must sometimes recover. **Role insulation** occurs when work is divided so that each person sees only their assigned step. The clerk checks the form, a supervisor tracks processing time, and nobody sees what the denial means for the household. Together, an incomplete record and divided responsibility can create **moral distance** from the consequences.\n\n**Procedural dominance** occurs when completing a checklist or documenting compliance substitutes for judging the result. John Majerus calls one form of this **proceduralized moral abdication**. People hand over their own responsibility for foreseeable harm to an approved procedure. The same rule can be applied consistently and still produce a result that deserves review.\n\n**Corrective capacity** is the ability to receive contrary evidence and act on it. A usable appeal lets the household explain the missing document. A reviewer with bounded discretion can consider alternate evidence and give reasons others can examine. Protected dissent lets staff report recurring problems, and a feedback loop carries those findings back to the people who can revise the rule. **Accountability** asks how the decision was made, what happened to the people affected, and who has authority to correct it."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "generative assistance",
         "kind": "generative"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }
 });
+puzzle.layout = {
+  "schemaVersion": 1,
+  "modes": {
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "when-systems-stop-seeing-people",
+      "puzzleRevision": "fnv1a32:ffd2c7fb",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:case number": {
+          "x": 509.73,
+          "y": 468.86,
+          "pinned": false
+        },
+        "term:eligibility category": {
+          "x": 653.82,
+          "y": 447.6,
+          "pinned": false
+        },
+        "term:performance metric": {
+          "x": 571.61,
+          "y": 593.75,
+          "pinned": false
+        },
+        "term:population aggregate": {
+          "x": 405.53,
+          "y": 570.61,
+          "pinned": false
+        },
+        "term:assigned duty": {
+          "x": 211.57,
+          "y": 309.11,
+          "pinned": false
+        },
+        "term:chain of command": {
+          "x": 72.4,
+          "y": 313.82,
+          "pinned": false
+        },
+        "term:divided responsibility": {
+          "x": 338.85,
+          "y": 403.1,
+          "pinned": false
+        },
+        "term:professional detachment": {
+          "x": 158.31,
+          "y": 461.46,
+          "pinned": false
+        },
+        "term:rule compliance": {
+          "x": 712.48,
+          "y": 300.63,
+          "pinned": false
+        },
+        "term:checklist completion": {
+          "x": 847.64,
+          "y": 218.33,
+          "pinned": false
+        },
+        "term:standardized treatment": {
+          "x": 844.66,
+          "y": 398.61,
+          "pinned": false
+        },
+        "term:documentation requirement": {
+          "x": 679.86,
+          "y": 129.73,
+          "pinned": false
+        },
+        "term:appeal process": {
+          "x": 300.65,
+          "y": 210.32,
+          "pinned": false
+        },
+        "term:protected dissent": {
+          "x": 255.13,
+          "y": 71.95,
+          "pinned": false
+        },
+        "term:discretionary review": {
+          "x": 415.98,
+          "y": 106.62,
+          "pinned": false
+        },
+        "term:feedback loop": {
+          "x": 169.83,
+          "y": 186.09,
+          "pinned": false
+        },
+        "term:moral distance": {
+          "x": 252.57,
+          "y": 596.33,
+          "pinned": false
+        },
+        "term:proceduralized moral abdication": {
+          "x": 520.04,
+          "y": 287.47,
+          "pinned": false
+        },
+        "term:accountability": {
+          "x": 546.54,
+          "y": 23,
+          "pinned": false
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 3443.33,
+        "score": 3443.3269597709887
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T00:38:33.032Z"
+    },
+    "sets": {
+      "schemaVersion": 1,
+      "puzzleId": "when-systems-stop-seeing-people",
+      "puzzleRevision": "fnv1a32:ffd2c7fb",
+      "board": {
+        "width": 1050,
+        "height": 780
+      },
+      "stripHeight": 16,
+      "circles": {
+        "cluster:0": {
+          "x": 254.45,
+          "y": 398,
+          "pinned": false
+        },
+        "cluster:1": {
+          "x": 525,
+          "y": 227.43,
+          "pinned": false
+        },
+        "cluster:2": {
+          "x": 525,
+          "y": 568.57,
+          "pinned": false
+        },
+        "cluster:3": {
+          "x": 795.55,
+          "y": 398,
+          "pinned": false
+        }
+      },
+      "bridges": {
+        "term:moral distance": {
+          "x": 316.19,
+          "y": 239.18,
+          "pinned": false
+        },
+        "term:proceduralized moral abdication": {
+          "x": 525,
+          "y": 398,
+          "pinned": false
+        },
+        "term:accountability": {
+          "x": 756.44,
+          "y": 579.45,
+          "pinned": false
+        }
+      },
+      "clusterTerms": {
+        "cluster:0": [
+          "case number",
+          "eligibility category",
+          "performance metric",
+          "population aggregate"
+        ],
+        "cluster:1": [
+          "assigned duty",
+          "chain of command",
+          "divided responsibility",
+          "professional detachment"
+        ],
+        "cluster:2": [
+          "rule compliance",
+          "checklist completion",
+          "standardized treatment",
+          "documentation requirement"
+        ],
+        "cluster:3": [
+          "appeal process",
+          "protected dissent",
+          "discretionary review",
+          "feedback loop"
+        ]
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "circleOverlaps": 0,
+        "headingOverlaps": 0,
+        "bridgeCircleOverlaps": 0,
+        "bridgeHeadingOverlaps": 0,
+        "bridgeBridgeOverlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "lineHeadingIntersections": 0,
+        "lineCircleIntersections": 0,
+        "totalLength": 297.2988258480634
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T00:38:35.037Z"
+    },
+    "star": {
+      "schemaVersion": 1,
+      "puzzleId": "when-systems-stop-seeing-people",
+      "puzzleRevision": "fnv1a32:ffd2c7fb",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:case number": {
+          "x": 481.86,
+          "y": 159.65
+        },
+        "term:eligibility category": {
+          "x": 831.06,
+          "y": 22
+        },
+        "term:performance metric": {
+          "x": 619.22,
+          "y": 203.47
+        },
+        "term:population aggregate": {
+          "x": 726.66,
+          "y": 77
+        },
+        "term:assigned duty": {
+          "x": 859.6,
+          "y": 499.92
+        },
+        "term:chain of command": {
+          "x": 726.5,
+          "y": 315.33
+        },
+        "term:divided responsibility": {
+          "x": 831.93,
+          "y": 598
+        },
+        "term:professional detachment": {
+          "x": 867.55,
+          "y": 407.8
+        },
+        "term:rule compliance": {
+          "x": 280.7,
+          "y": 598
+        },
+        "term:checklist completion": {
+          "x": 160.1,
+          "y": 416.67
+        },
+        "term:standardized treatment": {
+          "x": 207.29,
+          "y": 505.78
+        },
+        "term:documentation requirement": {
+          "x": 530.52,
+          "y": 452.53
+        },
+        "term:appeal process": {
+          "x": 235.71,
+          "y": 280.18
+        },
+        "term:protected dissent": {
+          "x": 164.47,
+          "y": 105.02
+        },
+        "term:discretionary review": {
+          "x": 83,
+          "y": 252.68
+        },
+        "term:feedback loop": {
+          "x": 277.67,
+          "y": 22
+        },
+        "term:moral distance": {
+          "x": 776.06,
+          "y": 178.06
+        },
+        "term:proceduralized moral abdication": {
+          "x": 577.98,
+          "y": 598
+        },
+        "term:accountability": {
+          "x": 333.55,
+          "y": 396.1
+        },
+        "cluster:0": {
+          "x": 631.4,
+          "y": 22
+        },
+        "cluster:1": {
+          "x": 722.33,
+          "y": 472.41
+        },
+        "cluster:2": {
+          "x": 336.77,
+          "y": 452.53
+        },
+        "cluster:3": {
+          "x": 328.04,
+          "y": 150.98
+        }
+      },
+      "metrics": {
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "overlaps": 0
+      },
+      "source": "auto",
+      "savedAt": "2026-10-08T00:38:37.490Z"
+    }
+  },
+  "board": {
+    "sizeFactor": 1,
+    "source": "auto",
+    "savedAt": "2026-10-08T00:38:30.846Z"
+  }
+};
+puzzle.starLayout = puzzle.layout?.modes?.star || null;
+export default puzzle;

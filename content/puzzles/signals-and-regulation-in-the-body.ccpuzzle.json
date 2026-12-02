@@ -8,6 +8,36 @@
       {
         "href": "wiki:Cell signaling"
       }
+    ],
+    "citations": [
+      {
+        "title": "Communication Between Neurons",
+        "author": "OpenStax",
+        "publisher": "Anatomy and Physiology 2e",
+        "year": "2022",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-5-communication-between-neurons"
+      },
+      {
+        "title": "Hormones",
+        "author": "OpenStax",
+        "publisher": "Anatomy and Physiology 2e",
+        "year": "2022",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-2-hormones"
+      },
+      {
+        "title": "The Adaptive Immune Response: T Lymphocytes and Their Functional Types",
+        "author": "OpenStax",
+        "publisher": "Anatomy and Physiology 2e",
+        "year": "2022",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/21-3-the-adaptive-immune-response-t-lymphocytes-and-their-functional-types"
+      },
+      {
+        "title": "The Adaptive Immune Response: B-Lymphocytes and Antibodies",
+        "author": "OpenStax",
+        "publisher": "Anatomy and Physiology 2e",
+        "year": "2022",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/21-4-the-adaptive-immune-response-b-lymphocytes-and-antibodies"
+      }
     ]
   },
   "clusters": [
@@ -381,12 +411,25 @@
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "Three ways cells send and receive messages",
+    "summary": "Compare local neural messages, circulating hormones, and communication among immune cells.",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "When your hand touches a hot surface, a signal can reach muscles quickly enough for you to pull away. Other messages coordinate activity over longer distances or across many cells. The route a signal takes helps explain who can receive it and how it changes the body’s response.\n\nA **neuron** can carry an electrical pulse called an **action potential** along its membrane. At a chemical **synapse**, the pulse triggers release of a **neurotransmitter**. The transmitter crosses a small gap and binds to receptors on another cell, which might be a neuron, a muscle cell, or a gland cell. The connections make this kind of signaling selective.\n\nAn **endocrine gland** releases a **hormone** into circulation. The **bloodstream** can carry it to many organs. A **target cell** responds when it has a suitable **receptor** and the machinery to act on the signal. Hormones and nerves can work together in a **feedback loop**. As conditions change, incoming signals can adjust later output.\n\nImmune cells also exchange information. An **antigen-presenting cell** displays a small piece of material that certain **lymphocytes** can recognize. **Cytokines** are signaling molecules that can direct or coordinate the actions of other cells. Some lymphocytes can develop into cells that make **antibodies**, proteins that bind particular targets. **Signal amplification** occurs when a small initial signal produces a larger response. A hormone can start a series of reactions inside a target cell. An immune signal can lead responsive cells to multiply. The overall response depends on how cells receive signals and influence one another."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "generative assistance",
         "kind": "generative"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

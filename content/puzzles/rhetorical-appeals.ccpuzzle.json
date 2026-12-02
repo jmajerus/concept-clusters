@@ -17,6 +17,19 @@
         "year": "2022",
         "pages": "§2, §5",
         "url": "https://plato.stanford.edu/entries/aristotle-rhetoric/"
+      },
+      {
+        "title": "Rhetoric",
+        "author": "Aristotle",
+        "publisher": "Internet Classics Archive, translated by W. Rhys Roberts",
+        "pages": "Book I, Chapter 2",
+        "url": "https://classics.mit.edu/Aristotle/rhetoric.1.i.html"
+      },
+      {
+        "title": "Elements of Rhetorical Situations",
+        "author": "Purdue Online Writing Lab",
+        "publisher": "Purdue University",
+        "url": "https://owl.purdue.edu/owl/general_writing/academic_writing/rhetorical_situation/elements_of_rhetorical_situations.html"
       }
     ]
   },
@@ -27,15 +40,9 @@
       "color": "teal",
       "fact": "Ethos persuades through the speaker's credibility and character: the audience's sense that this person is worth believing on this subject.",
       "termInfo": {
-        "character": {
-          "text": "The moral person the speech presents the speaker as being. Aristotle held that this character has to come through in the speech itself, not from a prior reputation."
-        },
-        "credibility": {
-          "text": "The audience's judgment that the speaker can be believed on this subject — Aristotle's first job for ethos."
-        },
-        "speaker's goodwill": {
-          "text": "Eunoia: the speaker seeming to wish the audience well. Together with practical wisdom and virtue, it is one of Aristotle's three sources of ethos — a quality of the speaker, not a feeling stirred in the hearers."
-        }
+        "character": "The moral person the speech presents the speaker as being. Aristotle held that this character has to come through in the speech itself, not from a prior reputation.",
+        "credibility": "The audience's judgment that the speaker can be believed on this subject — Aristotle's first job for ethos.",
+        "speaker's goodwill": "Eunoia: the speaker seeming to wish the audience well. Together with practical wisdom and virtue, it is one of Aristotle's three sources of ethos — a quality of the speaker, not a feeling stirred in the hearers."
       },
       "info": {
         "links": [
@@ -63,9 +70,7 @@
       "color": "blue",
       "fact": "Pathos persuades by putting the audience into an emotional state, so they judge from sympathy rather than from a cool distance.",
       "termInfo": {
-        "emotion": {
-          "text": "A feeling that changes how people judge. Aristotle's point is not that speeches should be tearful, but that hearers do not decide the same way when they are angry, afraid, or pleased."
-        },
+        "emotion": "A feeling that changes how people judge. Aristotle's point is not that speeches should be tearful, but that hearers do not decide the same way when they are angry, afraid, or pleased.",
         "loaded language": {
           "text": "Words chosen to provoke feeling rather than to name a thing neutrally — a local technique of pathos, not a property of the speaker or of the argument's structure.",
           "links": [
@@ -74,9 +79,7 @@
             }
           ]
         },
-        "sympathy": {
-          "text": "Fellow-feeling with someone else's situation — one English descendant of pathos, and a common target of emotional appeal."
-        }
+        "sympathy": "Fellow-feeling with someone else's situation — one English descendant of pathos, and a common target of emotional appeal."
       },
       "info": {
         "links": [
@@ -112,12 +115,8 @@
             }
           ]
         },
-        "evidence": {
-          "text": "The material a claim is asked to rest on — facts, figures, and other support offered as proof inside the argument."
-        },
-        "reasoning": {
-          "text": "The inferential structure of the speech: connecting a conclusion to facts or to convictions the audience already holds."
-        }
+        "evidence": "The material a claim is asked to rest on — facts, figures, and other support offered as proof inside the argument.",
+        "reasoning": "The inferential structure of the speech: connecting a conclusion to facts or to convictions the audience already holds."
       },
       "info": {
         "links": [
@@ -145,15 +144,9 @@
       "color": "magenta",
       "fact": "Kairos is the occasion of persuasion: whether this is the time and situation for the speech to land, rather than a proof the speech itself produces.",
       "termInfo": {
-        "occasion": {
-          "text": "The situation that makes this speech fitting or unfitting: the event, place, and audience already gathered, not a proof invented inside the speech."
-        },
-        "opportune moment": {
-          "text": "The window when those proofs can actually land — kairos as the right time, not merely a time."
-        },
-        "timing": {
-          "text": "When the speech happens — clock time, not the order of the argument or the pacing of a feeling."
-        }
+        "occasion": "The situation that makes this speech fitting or unfitting: the event, place, and audience already gathered, not a proof invented inside the speech.",
+        "opportune moment": "The window when those proofs can actually land — kairos as the right time, not merely a time.",
+        "timing": "When the speech happens — clock time, not the order of the argument or the pacing of a feeling."
       },
       "info": {
         "links": [
@@ -239,11 +232,26 @@
       ]
     }
   ],
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "How a case persuades an audience",
+    "summary": "Distinguish ethos, pathos, and logos, and see how the occasion shapes all three.",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "Imagine someone asking a town council to improve a crossing near a school. They explain how they observed the crossing, describe what it feels like to cross there at dismissal, and present counts of the people who use it. Each part can contribute something different to the same case.\n\n**Ethos** is the credibility and character an audience finds in a speaker. A speaker can demonstrate competence, fairness, and **goodwill** by explaining how observations were made and acknowledging what those observations can support. **Pathos** appeals to the audience’s emotions. A story about a child trying to cross a busy road may make a concern easier to imagine. A description can invite sympathy, anger, or hope, and **loaded language** can steer how a listener feels about the subject.\n\n**Logos** concerns the reasoning in the case. An argument connects evidence to a conclusion. An **enthymeme** is a rhetorical argument that often relies on a premise the audience can supply. “Hundreds of children cross here each week, so this crossing should be a priority” relies on the idea that frequent use by children matters when deciding which crossings to improve.\n\nAristotle treats ethos, pathos, and logos as **artistic proofs**, means of persuasion that a speaker can develop through the speech. **Kairos** concerns the occasion. The same evidence may have a different effect during a budget hearing than after a decision has already been made. Timing gives the audience a chance to hear and act on a case. The force of the speech depends on how its appeals fit that moment."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Cursor"
+        "name": "Cursor (Grok 4.6)",
+        "model": "Cursor Grok 4.6",
+        "reasoning": "high"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

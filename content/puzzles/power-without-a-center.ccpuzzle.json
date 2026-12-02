@@ -16,6 +16,24 @@
       {
         "href": "wiki:Michel Foucault"
       }
+    ],
+    "citations": [
+      {
+        "title": "The History of Sexuality, Volume 1: An Introduction",
+        "author": "Foucault, Michel",
+        "publisher": "Pantheon Books, translated by Robert Hurley",
+        "year": "1978",
+        "pages": "Part Four, Method",
+        "url": "https://wellcomecollection.org/works/a5g7efpm"
+      },
+      {
+        "title": "Truth and Power",
+        "author": "Foucault, Michel",
+        "publisher": "Power/Knowledge: Selected Interviews and Other Writings, 1972–1977, Pantheon Books",
+        "year": "1980",
+        "pages": "109–133",
+        "url": "https://www.ikhtyar.org/wp-content/uploads/2014/06/Foucault-Michel-Truth-and-Power.pdf"
+      }
     ]
   },
   "clusters": [
@@ -176,11 +194,24 @@
       }
     }
   ],
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "How power works through ordinary relationships",
+    "summary": "Use one institutional example to connect Foucault’s account of dispersed power, knowledge, and resistance.",
+    "estimatedMinutes": 3,
+    "content": {
+      "text": "Imagine a school that records lateness, grades, and behavior. A government may set some rules, but teachers, administrators, families, and students also help give the records their force. Michel Foucault analyzes **power** through relationships and practices like these. Where people can shape what others do, power is being exercised.\n\nPower can be organized through a **net-like** arrangement. A rule depends on people who interpret it, enforce it, negotiate it, and sometimes change how it is applied. Foucault calls attention to the **capillary** reach of power, the way it operates through small, ordinary encounters. These relationships can still become concentrated in institutions or support persistent inequalities.\n\nPower can be **productive**. Records and categories can make new kinds of knowledge possible and shape how people understand themselves. A label such as “at risk” can organize assistance, scrutiny, or both. **Power/knowledge** names this connection between ways of governing and ways of knowing. A **discourse** is a patterned way of speaking and reasoning about a subject. A **regime of truth** includes the procedures and authorities through which claims come to count as credible.\n\n**Resistance** can arise inside the same relationships. Students may contest what a label means, teachers may question how records are used, and families may organize around a different rule. These are **points of resistance**. They are **immanent** to the relationships they contest, meaning they arise in those relationships. **Strategic codification** is the coordination of dispersed points of resistance into a wider effort. Foucault’s questions direct attention to how power works in a particular setting and where its arrangements can be challenged."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "Claude"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

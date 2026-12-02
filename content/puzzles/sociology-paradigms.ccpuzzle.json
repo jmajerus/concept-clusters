@@ -2,6 +2,24 @@
   "id": "sociology-paradigms",
   "title": "Sociological paradigms",
   "category": "sociology",
+  "info": {
+    "citations": [
+      {
+        "title": "Theoretical Perspectives in Sociology",
+        "author": "OpenStax",
+        "publisher": "Introduction to Sociology 3e",
+        "year": "2021",
+        "url": "https://openstax.org/books/introduction-sociology-3e/pages/1-3-theoretical-perspectives-in-sociology"
+      },
+      {
+        "title": "The Presentation of Self in Everyday Life",
+        "author": "Goffman, Erving",
+        "publisher": "Doubleday Anchor Books",
+        "year": "1959",
+        "pages": "Chapter 1"
+      }
+    ]
+  },
   "clusters": [
     {
       "id": "structural-functionalism",
@@ -220,11 +238,24 @@
       }
     }
   ],
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "One school, three sociological questions",
+    "summary": "See how functionalism, conflict theory, and interactionism explain different aspects of the same institution.",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "A school teaches students, distributes opportunities, and gives people labels that affect daily life. Three sociological traditions can investigate the same school while asking different questions about what is happening.\n\n**Structural functionalism** asks how parts of society work together and what consequences they have for the larger system. A **manifest function** is intended and recognized, such as teaching reading. A **latent function** is an unintended or less recognized contribution, such as creating lasting friendships across neighborhoods. Schools can foster **social cohesion** by teaching shared practices. A routine can also have harmful consequences that a functional analysis must take into account.\n\n**Conflict theory** asks how power and inequality shape institutions. If advanced classes bring opportunities but entry depends on access to tutoring, the school may help reproduce an existing advantage. **Class struggle** is one form of conflict over resources and control. In the Marxist tradition, **false consciousness** describes an understanding that obscures the relations of power shaping a person’s interests. Where a functionalist sees **socialization** teaching shared norms, a conflict theorist may ask whose norms are taught and whom they benefit.\n\n**Symbolic interactionism** follows meaning as people make it in everyday encounters. A label such as “gifted” or “disruptive” can affect how a teacher responds and how a student understands their place. **Dramaturgy**, associated with Erving Goffman, treats interaction as a kind of performance in which people manage the impressions they give. When studying **deviance**, a conflict theorist might ask who has the power to define a behavior as deviant. An interactionist might follow what happens to someone once that label enters their daily relationships."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "Claude (Sonnet 5)"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

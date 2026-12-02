@@ -2,12 +2,26 @@
   "id": "revolutions-as-a-process",
   "title": "Revolutions as a process",
   "category": "history-society",
-  "large": true,
   "info": {
     "text": "Revolutions develop through interacting crises, mobilization, institutional change, conflict, and state-building rather than following one universal sequence.",
     "links": [
       {
         "href": "wiki:Revolution"
+      }
+    ],
+    "citations": [
+      {
+        "title": "Making Sense of World History",
+        "author": "Szostak, Rick",
+        "publisher": "Routledge",
+        "year": "2021",
+        "pages": "1169–1171, 1190–1192"
+      },
+      {
+        "title": "The Haitian Revolution: Symbol and Heritage",
+        "author": "Bibliothèque nationale de France",
+        "publisher": "Patrimoines partagés",
+        "url": "https://heritage.bnf.fr/france-ameriques/en/haitian-revolution-symbol-and-heritage"
       }
     ]
   },
@@ -461,12 +475,25 @@
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "How a revolution takes shape",
+    "summary": "Distinguish the pressures, collective action, institutional changes, and struggles that reshape a political order.",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "A government can survive shortages or a crisis in its finances. A revolutionary situation emerges when pressures such as these weaken its ability to govern and enough people begin to treat a different order as possible. A **legitimacy crisis** occurs when existing institutions lose acceptance as rightful authorities. In France, royal debt and disputes over taxation helped bring the Estates-General together in 1789. What followed depended on how people organized and what they demanded.\n\n**Mobilization** turns grievances into collective pressure. Pamphlet networks let arguments travel. Assemblies and parties coordinate demands. In Saint-Domingue, organized action by enslaved people made emancipation a political force. Popular participation in public struggles over power is a form of **mass politics**. Participants may agree that an existing order should end while pursuing different visions for what comes next.\n\n**Transformation** occurs when these demands change legal status, ownership, or institutions. **Emancipation** ends an imposed condition of enslavement. Land redistribution changes who holds land, and **nationalization** transfers private assets to state ownership. The ability to carry out a decree depends on administration and authority. A **revolutionary state** has to collect resources, enforce decisions, and establish who can act in its name.\n\nAfter a regime breaks, constitutions may formalize new authority, while **counterrevolution**, civil war, or struggles among allies can change which reforms survive. These processes overlap. A crisis can deepen after mobilization begins, and a new government can face challenges to its legitimacy as it consolidates power. Compare revolutions by asking who organized, what actually changed, and which changes held."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "generative assistance",
         "kind": "generative"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

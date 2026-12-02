@@ -812,6 +812,141 @@ puzzle.layout = {
       "fixed": true,
       "source": "author",
       "savedAt": "2026-10-15T21:49:21.846Z"
+    },
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "bacterial-architectures",
+      "puzzleRevision": "fnv1a32:000be036",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:coccus": {
+          "x": 505.1,
+          "y": 105.61,
+          "pinned": true
+        },
+        "term:bacillus": {
+          "x": 398.54,
+          "y": 134.11,
+          "pinned": false
+        },
+        "term:vibrio": {
+          "x": 405.23,
+          "y": 34.3,
+          "pinned": false
+        },
+        "term:spirillum": {
+          "x": 497.84,
+          "y": 22,
+          "pinned": false
+        },
+        "term:spirochete": {
+          "x": 630.23,
+          "y": 91.7,
+          "pinned": true
+        },
+        "term:flagellum": {
+          "x": 787.03,
+          "y": 284.69,
+          "pinned": true
+        },
+        "term:pilus": {
+          "x": 692.23,
+          "y": 321.59,
+          "pinned": true
+        },
+        "term:fimbria": {
+          "x": 785.49,
+          "y": 184.11,
+          "pinned": false
+        },
+        "term:ribosome": {
+          "x": 626.56,
+          "y": 415.29,
+          "pinned": false
+        },
+        "term:plasmid": {
+          "x": 531.07,
+          "y": 454.39,
+          "pinned": false
+        },
+        "term:nucleoid": {
+          "x": 636.98,
+          "y": 521.16,
+          "pinned": false
+        },
+        "term:inclusion body": {
+          "x": 744.57,
+          "y": 457.14,
+          "pinned": false
+        },
+        "term:endospore": {
+          "x": 430.5,
+          "y": 489.01,
+          "pinned": false
+        },
+        "term:germination": {
+          "x": 356.21,
+          "y": 579.96,
+          "pinned": true
+        },
+        "term:calcium dipicolinate": {
+          "x": 283.23,
+          "y": 493.58,
+          "pinned": false
+        },
+        "term:sporulation": {
+          "x": 385.41,
+          "y": 378.92,
+          "pinned": false
+        },
+        "term:conjugation": {
+          "x": 385.02,
+          "y": 249.11,
+          "pinned": false
+        },
+        "term:transformation": {
+          "x": 262.47,
+          "y": 305,
+          "pinned": false
+        },
+        "term:transduction": {
+          "x": 261.68,
+          "y": 179.97,
+          "pinned": true
+        },
+        "term:flagella placement": {
+          "x": 650.85,
+          "y": 189.41,
+          "pinned": false
+        },
+        "term:conjugative transfer": {
+          "x": 524.49,
+          "y": 313.52,
+          "pinned": false
+        },
+        "term:the spore core": {
+          "x": 524.59,
+          "y": 576.34,
+          "pinned": false
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 3189.37,
+        "score": 3189.370961731927
+      },
+      "solutionLayout": null,
+      "capturedSolved": true,
+      "fixed": true,
+      "source": "author",
+      "savedAt": "2026-12-02T06:46:57.434Z"
     }
   }
 };

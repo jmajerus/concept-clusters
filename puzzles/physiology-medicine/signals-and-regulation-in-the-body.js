@@ -3,7 +3,7 @@
 
 import { definePuzzle } from "../../modules/puzzleManifest.js";
 
-export default definePuzzle(import.meta.url, {
+const puzzle = definePuzzle(import.meta.url, {
   "id": "signals-and-regulation-in-the-body",
   "title": "Signals and regulation in the body",
   "category": "physiology-medicine",
@@ -12,6 +12,36 @@ export default definePuzzle(import.meta.url, {
     "links": [
       {
         "href": "wiki:Cell signaling"
+      }
+    ],
+    "citations": [
+      {
+        "title": "Communication Between Neurons",
+        "author": "OpenStax",
+        "publisher": "Anatomy and Physiology 2e",
+        "year": "2022",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-5-communication-between-neurons"
+      },
+      {
+        "title": "Hormones",
+        "author": "OpenStax",
+        "publisher": "Anatomy and Physiology 2e",
+        "year": "2022",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-2-hormones"
+      },
+      {
+        "title": "The Adaptive Immune Response: T Lymphocytes and Their Functional Types",
+        "author": "OpenStax",
+        "publisher": "Anatomy and Physiology 2e",
+        "year": "2022",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/21-3-the-adaptive-immune-response-t-lymphocytes-and-their-functional-types"
+      },
+      {
+        "title": "The Adaptive Immune Response: B-Lymphocytes and Antibodies",
+        "author": "OpenStax",
+        "publisher": "Anatomy and Physiology 2e",
+        "year": "2022",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/21-4-the-adaptive-immune-response-b-lymphocytes-and-antibodies"
       }
     ]
   },
@@ -374,13 +404,311 @@ export default definePuzzle(import.meta.url, {
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "Three ways cells send and receive messages",
+    "summary": "Compare local neural messages, circulating hormones, and communication among immune cells.",
+    "estimatedMinutes": 2,
+    "content": {
+      "mediaType": "text/markdown",
+      "text": "When your hand touches a hot surface, a signal can reach muscles quickly enough for you to pull away. Other messages coordinate activity over longer distances or across many cells. The route a signal takes helps explain who can receive it and how it changes the body’s response.\n\nA **neuron** can carry an electrical pulse called an **action potential** along its membrane. At a chemical **synapse**, the pulse triggers release of a **neurotransmitter**. The transmitter crosses a small gap and binds to receptors on another cell, which might be a neuron, a muscle cell, or a gland cell. The connections make this kind of signaling selective.\n\nAn **endocrine gland** releases a **hormone** into circulation. The **bloodstream** can carry it to many organs. A **target cell** responds when it has a suitable **receptor** and the machinery to act on the signal. Hormones and nerves can work together in a **feedback loop**. As conditions change, incoming signals can adjust later output.\n\nImmune cells also exchange information. An **antigen-presenting cell** displays a small piece of material that certain **lymphocytes** can recognize. **Cytokines** are signaling molecules that can direct or coordinate the actions of other cells. Some lymphocytes can develop into cells that make **antibodies**, proteins that bind particular targets. **Signal amplification** occurs when a small initial signal produces a larger response. A hormone can start a series of reactions inside a target cell. An immune signal can lead responsive cells to multiply. The overall response depends on how cells receive signals and influence one another."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "generative assistance",
         "kind": "generative"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }
 });
+puzzle.layout = {
+  "schemaVersion": 1,
+  "modes": {
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "signals-and-regulation-in-the-body",
+      "puzzleRevision": "fnv1a32:06a7e5a4",
+      "board": {
+        "width": 640,
+        "height": 460
+      },
+      "nodes": {
+        "term:neuron": {
+          "x": 361.37,
+          "y": 324.63,
+          "pinned": false
+        },
+        "term:action potential": {
+          "x": 394.98,
+          "y": 437,
+          "pinned": false
+        },
+        "term:synapse": {
+          "x": 289.93,
+          "y": 271.65,
+          "pinned": false
+        },
+        "term:neurotransmitter": {
+          "x": 254.89,
+          "y": 386.87,
+          "pinned": false
+        },
+        "term:endocrine gland": {
+          "x": 487.04,
+          "y": 184.11,
+          "pinned": false
+        },
+        "term:hormone": {
+          "x": 595.95,
+          "y": 141.09,
+          "pinned": false
+        },
+        "term:bloodstream": {
+          "x": 529.23,
+          "y": 60.58,
+          "pinned": false
+        },
+        "term:target cell": {
+          "x": 583.3,
+          "y": 271.32,
+          "pinned": false
+        },
+        "term:antigen-presenting cell": {
+          "x": 160.33,
+          "y": 212.42,
+          "pinned": false
+        },
+        "term:cytokine": {
+          "x": 139.18,
+          "y": 68.31,
+          "pinned": false
+        },
+        "term:antibody": {
+          "x": 300.27,
+          "y": 172.05,
+          "pinned": false
+        },
+        "term:lymphocyte": {
+          "x": 242.58,
+          "y": 84.67,
+          "pinned": false
+        },
+        "term:receptor": {
+          "x": 377.37,
+          "y": 233.93,
+          "pinned": false
+        },
+        "term:feedback loop": {
+          "x": 469.33,
+          "y": 319.16,
+          "pinned": false
+        },
+        "term:signal amplification": {
+          "x": 383.63,
+          "y": 64.33,
+          "pinned": false
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 2309.97,
+        "score": 2309.9669984823367
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T00:31:27.092Z"
+    },
+    "sets": {
+      "schemaVersion": 1,
+      "puzzleId": "signals-and-regulation-in-the-body",
+      "puzzleRevision": "fnv1a32:06a7e5a4",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "stripHeight": 16,
+      "circles": {
+        "cluster:0": {
+          "x": 706.13,
+          "y": 252.26,
+          "pinned": false
+        },
+        "cluster:1": {
+          "x": 480,
+          "y": 449.48,
+          "pinned": false
+        },
+        "cluster:2": {
+          "x": 253.87,
+          "y": 252.26,
+          "pinned": false
+        }
+      },
+      "bridges": {
+        "term:receptor": {
+          "x": 480,
+          "y": 318,
+          "pinned": false
+        },
+        "term:feedback loop": {
+          "x": 665.13,
+          "y": 380.72,
+          "pinned": false
+        },
+        "term:signal amplification": {
+          "x": 270.85,
+          "y": 390.67,
+          "pinned": false
+        }
+      },
+      "clusterTerms": {
+        "cluster:0": [
+          "neuron",
+          "action potential",
+          "synapse",
+          "neurotransmitter"
+        ],
+        "cluster:1": [
+          "endocrine gland",
+          "hormone",
+          "bloodstream",
+          "target cell"
+        ],
+        "cluster:2": [
+          "antigen-presenting cell",
+          "cytokine",
+          "antibody",
+          "lymphocyte"
+        ]
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "circleOverlaps": 0,
+        "headingOverlaps": 0,
+        "bridgeCircleOverlaps": 0,
+        "bridgeHeadingOverlaps": 0,
+        "bridgeBridgeOverlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "lineHeadingIntersections": 0,
+        "lineCircleIntersections": 0,
+        "totalLength": 544.674997257386
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T00:31:30.141Z"
+    },
+    "star": {
+      "schemaVersion": 1,
+      "puzzleId": "signals-and-regulation-in-the-body",
+      "puzzleRevision": "fnv1a32:06a7e5a4",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:neuron": {
+          "x": 775.37,
+          "y": 323.13
+        },
+        "term:action potential": {
+          "x": 814.74,
+          "y": 437.86
+        },
+        "term:synapse": {
+          "x": 779.5,
+          "y": 557.21
+        },
+        "term:neurotransmitter": {
+          "x": 655.45,
+          "y": 567.16
+        },
+        "term:endocrine gland": {
+          "x": 303.62,
+          "y": 566.1
+        },
+        "term:hormone": {
+          "x": 183.58,
+          "y": 548.76
+        },
+        "term:bloodstream": {
+          "x": 150.74,
+          "y": 445.15
+        },
+        "term:target cell": {
+          "x": 179.78,
+          "y": 327.38
+        },
+        "term:antigen-presenting cell": {
+          "x": 558.9,
+          "y": 22
+        },
+        "term:cytokine": {
+          "x": 708.54,
+          "y": 22
+        },
+        "term:antibody": {
+          "x": 782.39,
+          "y": 92.79
+        },
+        "term:lymphocyte": {
+          "x": 757.96,
+          "y": 198.71
+        },
+        "term:receptor": {
+          "x": 559.75,
+          "y": 328.72
+        },
+        "term:feedback loop": {
+          "x": 481.01,
+          "y": 417.92
+        },
+        "term:signal amplification": {
+          "x": 432.71,
+          "y": 269.63
+        },
+        "cluster:0": {
+          "x": 661.09,
+          "y": 411.34
+        },
+        "cluster:1": {
+          "x": 302.76,
+          "y": 407
+        },
+        "cluster:2": {
+          "x": 624.9,
+          "y": 183.81
+        }
+      },
+      "metrics": {
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "overlaps": 0
+      },
+      "source": "auto",
+      "savedAt": "2026-10-08T00:31:33.687Z"
+    }
+  },
+  "board": {
+    "sizeFactor": 1,
+    "source": "auto",
+    "savedAt": "2026-10-08T00:31:24.250Z"
+  }
+};
+puzzle.starLayout = puzzle.layout?.modes?.star || null;
+export default puzzle;

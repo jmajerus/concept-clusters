@@ -3,16 +3,30 @@
 
 import { definePuzzle } from "../../modules/puzzleManifest.js";
 
-export default definePuzzle(import.meta.url, {
+const puzzle = definePuzzle(import.meta.url, {
   "id": "revolutions-as-a-process",
   "title": "Revolutions as a process",
   "category": "history-society",
-  "large": true,
   "info": {
     "text": "Revolutions develop through interacting crises, mobilization, institutional change, conflict, and state-building rather than following one universal sequence.",
     "links": [
       {
         "href": "wiki:Revolution"
+      }
+    ],
+    "citations": [
+      {
+        "title": "Making Sense of World History",
+        "author": "Szostak, Rick",
+        "publisher": "Routledge",
+        "year": "2021",
+        "pages": "1169–1171, 1190–1192"
+      },
+      {
+        "title": "The Haitian Revolution: Symbol and Heritage",
+        "author": "Bibliothèque nationale de France",
+        "publisher": "Patrimoines partagés",
+        "url": "https://heritage.bnf.fr/france-ameriques/en/haitian-revolution-symbol-and-heritage"
       }
     ]
   },
@@ -451,13 +465,362 @@ export default definePuzzle(import.meta.url, {
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "How a revolution takes shape",
+    "summary": "Distinguish the pressures, collective action, institutional changes, and struggles that reshape a political order.",
+    "estimatedMinutes": 2,
+    "content": {
+      "mediaType": "text/markdown",
+      "text": "A government can survive shortages or a crisis in its finances. A revolutionary situation emerges when pressures such as these weaken its ability to govern and enough people begin to treat a different order as possible. A **legitimacy crisis** occurs when existing institutions lose acceptance as rightful authorities. In France, royal debt and disputes over taxation helped bring the Estates-General together in 1789. What followed depended on how people organized and what they demanded.\n\n**Mobilization** turns grievances into collective pressure. Pamphlet networks let arguments travel. Assemblies and parties coordinate demands. In Saint-Domingue, organized action by enslaved people made emancipation a political force. Popular participation in public struggles over power is a form of **mass politics**. Participants may agree that an existing order should end while pursuing different visions for what comes next.\n\n**Transformation** occurs when these demands change legal status, ownership, or institutions. **Emancipation** ends an imposed condition of enslavement. Land redistribution changes who holds land, and **nationalization** transfers private assets to state ownership. The ability to carry out a decree depends on administration and authority. A **revolutionary state** has to collect resources, enforce decisions, and establish who can act in its name.\n\nAfter a regime breaks, constitutions may formalize new authority, while **counterrevolution**, civil war, or struggles among allies can change which reforms survive. These processes overlap. A crisis can deepen after mobilization begins, and a new government can face challenges to its legitimacy as it consolidates power. Compare revolutions by asking who organized, what actually changed, and which changes held."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "generative assistance",
         "kind": "generative"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }
 });
+puzzle.layout = {
+  "schemaVersion": 1,
+  "modes": {
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "revolutions-as-a-process",
+      "puzzleRevision": "fnv1a32:2bff83f1",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:fiscal crisis": {
+          "x": 897.05,
+          "y": 404.22,
+          "pinned": false
+        },
+        "term:food shortage": {
+          "x": 897.05,
+          "y": 274.32,
+          "pinned": false
+        },
+        "term:political exclusion": {
+          "x": 763.22,
+          "y": 339.29,
+          "pinned": false
+        },
+        "term:imperial war": {
+          "x": 796.33,
+          "y": 481.11,
+          "pinned": false
+        },
+        "term:pamphlet networks": {
+          "x": 388.67,
+          "y": 84.5,
+          "pinned": false
+        },
+        "term:popular assemblies": {
+          "x": 490.23,
+          "y": 205.87,
+          "pinned": false
+        },
+        "term:slave uprising": {
+          "x": 635.68,
+          "y": 174.39,
+          "pinned": false
+        },
+        "term:revolutionary party": {
+          "x": 546.61,
+          "y": 51.29,
+          "pinned": false
+        },
+        "term:abolition of privilege": {
+          "x": 197.99,
+          "y": 454.06,
+          "pinned": false
+        },
+        "term:emancipation": {
+          "x": 256.08,
+          "y": 310.26,
+          "pinned": false
+        },
+        "term:land redistribution": {
+          "x": 110.81,
+          "y": 299.83,
+          "pinned": false
+        },
+        "term:nationalization": {
+          "x": 214,
+          "y": 184.04,
+          "pinned": false
+        },
+        "term:constitution": {
+          "x": 521.42,
+          "y": 429.06,
+          "pinned": false
+        },
+        "term:counterrevolution": {
+          "x": 572.65,
+          "y": 558.64,
+          "pinned": false
+        },
+        "term:civil war": {
+          "x": 634.52,
+          "y": 444.43,
+          "pinned": false
+        },
+        "term:new governing elite": {
+          "x": 414.25,
+          "y": 527.68,
+          "pinned": false
+        },
+        "term:legitimacy crisis": {
+          "x": 603.46,
+          "y": 316.43,
+          "pinned": false
+        },
+        "term:mass politics": {
+          "x": 345.3,
+          "y": 220.24,
+          "pinned": false
+        },
+        "term:revolutionary state": {
+          "x": 392.44,
+          "y": 361.4,
+          "pinned": false
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 3134.82,
+        "score": 3134.821897091446
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T00:30:54.813Z"
+    },
+    "sets": {
+      "schemaVersion": 1,
+      "puzzleId": "revolutions-as-a-process",
+      "puzzleRevision": "fnv1a32:2bff83f1",
+      "board": {
+        "width": 1050,
+        "height": 780
+      },
+      "stripHeight": 16,
+      "circles": {
+        "cluster:0": {
+          "x": 759.04,
+          "y": 241.44,
+          "pinned": false
+        },
+        "cluster:1": {
+          "x": 759.04,
+          "y": 554.56,
+          "pinned": false
+        },
+        "cluster:2": {
+          "x": 290.96,
+          "y": 554.56,
+          "pinned": false
+        },
+        "cluster:3": {
+          "x": 290.96,
+          "y": 241.44,
+          "pinned": false
+        }
+      },
+      "bridges": {
+        "term:legitimacy crisis": {
+          "x": 759.04,
+          "y": 398,
+          "pinned": false
+        },
+        "term:mass politics": {
+          "x": 525,
+          "y": 554.56,
+          "pinned": false
+        },
+        "term:revolutionary state": {
+          "x": 290.96,
+          "y": 398,
+          "pinned": false
+        }
+      },
+      "clusterTerms": {
+        "cluster:0": [
+          "fiscal crisis",
+          "food shortage",
+          "political exclusion",
+          "imperial war"
+        ],
+        "cluster:1": [
+          "pamphlet networks",
+          "popular assemblies",
+          "slave uprising",
+          "revolutionary party"
+        ],
+        "cluster:2": [
+          "abolition of privilege",
+          "emancipation",
+          "land redistribution",
+          "nationalization"
+        ],
+        "cluster:3": [
+          "constitution",
+          "counterrevolution",
+          "civil war",
+          "new governing elite"
+        ]
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "circleOverlaps": 0,
+        "headingOverlaps": 0,
+        "bridgeCircleOverlaps": 0,
+        "bridgeHeadingOverlaps": 0,
+        "bridgeBridgeOverlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "lineHeadingIntersections": 0,
+        "lineCircleIntersections": 0,
+        "totalLength": 354.5638159684044
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T00:30:57.441Z"
+    },
+    "star": {
+      "schemaVersion": 1,
+      "puzzleId": "revolutions-as-a-process",
+      "puzzleRevision": "fnv1a32:2bff83f1",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:fiscal crisis": {
+          "x": 727.01,
+          "y": 479.83
+        },
+        "term:food shortage": {
+          "x": 680.04,
+          "y": 598
+        },
+        "term:political exclusion": {
+          "x": 400.42,
+          "y": 598
+        },
+        "term:imperial war": {
+          "x": 549.69,
+          "y": 598
+        },
+        "term:pamphlet networks": {
+          "x": 101.32,
+          "y": 459.13
+        },
+        "term:popular assemblies": {
+          "x": 249.11,
+          "y": 525.37
+        },
+        "term:slave uprising": {
+          "x": 69.33,
+          "y": 312.93
+        },
+        "term:revolutionary party": {
+          "x": 79.85,
+          "y": 157.13
+        },
+        "term:abolition of privilege": {
+          "x": 262.28,
+          "y": 22
+        },
+        "term:emancipation": {
+          "x": 420.38,
+          "y": 22
+        },
+        "term:land redistribution": {
+          "x": 569.63,
+          "y": 22
+        },
+        "term:nationalization": {
+          "x": 727.83,
+          "y": 22
+        },
+        "term:constitution": {
+          "x": 630.48,
+          "y": 304.36
+        },
+        "term:counterrevolution": {
+          "x": 830.21,
+          "y": 127.57
+        },
+        "term:civil war": {
+          "x": 911.65,
+          "y": 214.89
+        },
+        "term:new governing elite": {
+          "x": 879.97,
+          "y": 500.13
+        },
+        "term:legitimacy crisis": {
+          "x": 384.14,
+          "y": 437.08
+        },
+        "term:mass politics": {
+          "x": 227.46,
+          "y": 180.36
+        },
+        "term:revolutionary state": {
+          "x": 668.49,
+          "y": 160.92
+        },
+        "cluster:0": {
+          "x": 561.95,
+          "y": 448.62
+        },
+        "cluster:1": {
+          "x": 231.92,
+          "y": 342.88
+        },
+        "cluster:2": {
+          "x": 440.3,
+          "y": 215.66
+        },
+        "cluster:3": {
+          "x": 802.99,
+          "y": 318.89
+        }
+      },
+      "metrics": {
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "overlaps": 0
+      },
+      "source": "auto",
+      "savedAt": "2026-10-08T00:30:59.525Z"
+    }
+  },
+  "board": {
+    "sizeFactor": 1,
+    "source": "auto",
+    "savedAt": "2026-10-08T00:30:52.271Z"
+  }
+};
+puzzle.starLayout = puzzle.layout?.modes?.star || null;
+export default puzzle;

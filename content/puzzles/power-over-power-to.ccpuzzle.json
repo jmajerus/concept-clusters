@@ -40,9 +40,7 @@
         "productiveness": "Fromm's term, from Man for Himself, for the healthy exercise of a person's own faculties -- thinking, loving, working -- as ends in themselves, not as transactions with anyone else.",
         "self-realization": "Growth in a person's own capacities, independent of anyone else's submission, authority, or control."
       },
-      "info": {
-        "text": "Power as capacity and ability -- what a person can actually do, exercised for its own sake rather than over anyone else."
-      },
+      "info": "Power as capacity and ability -- what a person can actually do, exercised for its own sake rather than over anyone else.",
       "seeds": [
         "potency",
         "mastery"
@@ -67,9 +65,7 @@
         "flight from aloneness": "Fromm's claim, from Escape from Freedom, that the drive to dominate is rooted in weakness, not strength -- an attempt to escape the anxiety of individual separateness by fusing with and controlling another person.",
         "sadism": "For Fromm, the most destructive form the flight from aloneness can take: needing another person's submission not incidentally but as the whole point."
       },
-      "info": {
-        "text": "Power as domination -- control over another person, which Fromm read as compensation for a lack rather than an expression of real strength."
-      },
+      "info": "Power as domination -- control over another person, which Fromm read as compensation for a lack rather than an expression of real strength.",
       "seeds": [
         "domination",
         "exploitation"
@@ -100,24 +96,10 @@
           ]
         },
         "conformity": "The outcome anonymous authority produces: adjustment to the group not because anyone commanded it, but because standing apart starts to feel unthinkable.",
-        "irrational authority": {
-          "links": [
-            {
-              "href": "wiki:Traditional authority"
-            }
-          ]
-        },
-        "rational authority": {
-          "links": [
-            {
-              "href": "wiki:Rational-legal authority"
-            }
-          ]
-        }
+        "irrational authority": "Authority grounded in power over people: it forbids criticism, demands submission, and keeps the subordinate dependent, because that dependence is what sustains it.",
+        "rational authority": "Fromm's term, from Man for Himself, for authority grounded in competence: it holds between fundamental equals, welcomes scrutiny, and is meant to shrink as the other person's own competence grows."
       },
-      "info": {
-        "text": "Fromm's classification of authority by what actually sustains obedience to it -- competence, extracted submission, or invisible conformity."
-      },
+      "info": "Fromm's classification of authority by what actually sustains obedience to it -- competence, extracted submission, or invisible conformity.",
       "seeds": [
         "rational authority",
         "irrational authority"
@@ -216,17 +198,27 @@
         "id": "power-authority-and-the-state",
         "reason": "Compare Weber's legitimacy-based authority and French and Raven's five power bases against Fromm's own two-part reading of power, and his separate account of what makes an authority rational, irrational, or anonymous.",
         "via": [
-          "legitimacy",
-          "obedience"
+          "rational authority",
+          "irrational authority"
         ]
       }
     ]
+  },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "content": {
+      "text": "## Two meanings in one word\r\n\r\nWe say a pianist has power and a dictator has power, and the single word hides how little the two have in common. In *Escape from Freedom* (1941), Erich Fromm separated them. One is power *to* do something: the capacity to act, to be able, to be potent. The other is power *over* someone: the ability to dominate another person.\r\n\r\nThe first kind is complete in itself. A carpenter's skill, a scientist's grasp of a problem, a person's ability to love or think clearly: none of these requires anyone else's defeat. In *Man for Himself* (1947), Fromm developed this idea as productiveness, a person using their own powers of reason, love, and work as expressions of who they are.\r\n\r\nThe second kind depends entirely on another person. Domination exists only while someone is being dominated, so it has to be renewed constantly. Fromm's most provocative claim concerned its source: the lust for power, he argued, grows out of weakness. A person unable to stand on their own seeks to bind someone else to them, and control stands in for a strength they lack. He read sadism, in his broad sense of the term, as this impulse at full strength, the wish to make another person an instrument of one's will. He linked it closely to exploitation, the use of others for one's own ends.\r\n\r\n## The fear behind domination\r\n\r\nFromm placed both kinds of power inside a larger story about modern freedom. As the fixed bonds of medieval society dissolved, people gained freedom *from* traditional constraint but were left alone with it, isolated and anxious. He described several ways of escaping that aloneness: submitting to a stronger power, dominating a weaker one, or dissolving into the crowd through what he called automaton conformity. The alternative was to meet separateness through one's own productive activity. The two kinds of power are opposite answers to the same predicament. One develops a free person's capacities; the other flees the burden of being free.\r\n\r\n## Three kinds of authority\r\n\r\nFromm applied the same test to authority. **Rational authority** rests on competence. A good teacher or physician is followed because they actually know more. The relationship holds between fundamental equals, it can be questioned, and it is meant to shrink as the learner grows. **Irrational authority** rests on power over people. It forbids criticism, demands submission, and keeps the subordinate dependent, because dependence is what sustains it.\r\n\r\nA third form, **anonymous authority**, issues no commands at all. No person, office, or law gives the order; the pressure comes from public opinion, common sense, and what everyone else appears to be doing. Fromm considered it the hardest form to resist, since there is no visible commander to defy. People conform and experience the result as their own choice.\r\n\r\n## Why the distinction matters\r\n\r\nBecause one word covers both meanings, domination can borrow the respectability of capability. A demand for obedience can present itself as expertise, and an urge to control can present itself as strength. Fromm's distinction supplies a working question for any relationship of authority: does it aim to make the other person more capable, or more dependent?"
+    }
   },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "Claude"
+      },
+      {
+        "name": "Claude (Opus 5.5)",
+        "model": "Claude Opus 5.5"
       }
     ]
   }

@@ -2,7 +2,6 @@
   "id": "classical-narrative-architecture",
   "title": "Classical narrative architecture",
   "category": "literary-theory-poetics",
-  "large": true,
   "info": {
     "text": "Aristotelian dramatic mechanics, Homeric epic conventions, and monomythic hero arcs offer three durable ways of describing how classical narratives are built.",
     "links": [
@@ -17,6 +16,36 @@
         "href": "http://www.perseus.tufts.edu/hopper/",
         "label": "Perseus Digital Library"
       }
+    ],
+    "citations": [
+      {
+        "title": "Poetics",
+        "author": "Aristotle",
+        "publisher": "Internet Classics Archive",
+        "pages": "Chapters VI, VIII, XI, and XIII",
+        "url": "https://classics.mit.edu/Aristotle/poetics.1.1.html"
+      },
+      {
+        "title": "The Odyssey",
+        "author": "Homer",
+        "publisher": "Project Gutenberg, translated by Samuel Butler",
+        "pages": "Books I–IV and XI",
+        "url": "https://www.gutenberg.org/ebooks/1727"
+      },
+      {
+        "title": "Studies in the Epic Technique of Oral Verse-Making: I. Homer and Homeric Style",
+        "author": "Parry, Milman",
+        "publisher": "Harvard Studies in Classical Philology",
+        "year": "1930",
+        "url": "https://chs.harvard.edu/curated-article/milman-parry-studies-in-the-epic-technique-of-oral-verse-making-i-homer-and-homeric-style/"
+      },
+      {
+        "title": "The Hero with a Thousand Faces",
+        "author": "Campbell, Joseph",
+        "publisher": "New World Library",
+        "year": "2008",
+        "url": "https://www.jcf.org/learn/joseph-campbell-heros-journey"
+      }
     ]
   },
   "clusters": [
@@ -25,24 +54,6 @@
       "name": "Aristotelian dramatic poetics",
       "color": "teal",
       "fact": "Aristotle's Poetics treats tragedy as a unified imitation of an action that moves through recognition and reversal toward pity, fear, and emotional purgation.",
-      "seeds": [
-        "anagnorisis",
-        "catharsis"
-      ],
-      "floatingTerms": [
-        "hamartia",
-        "peripeteia",
-        "classical unities",
-        "hubris"
-      ],
-      "terms": [
-        "anagnorisis",
-        "catharsis",
-        "hamartia",
-        "peripeteia",
-        "classical unities",
-        "hubris"
-      ],
       "termInfo": {
         "anagnorisis": {
           "text": "A critical discovery or recognition that changes what the protagonist understands about identity, situation, or past action.",
@@ -99,31 +110,31 @@
             "href": "wiki:Poetics (Aristotle)"
           }
         ]
-      }
+      },
+      "seeds": [
+        "anagnorisis",
+        "catharsis"
+      ],
+      "floatingTerms": [
+        "hamartia",
+        "peripeteia",
+        "classical unities",
+        "hubris"
+      ],
+      "terms": [
+        "anagnorisis",
+        "catharsis",
+        "hamartia",
+        "peripeteia",
+        "classical unities",
+        "hubris"
+      ]
     },
     {
       "id": "cluster-homeric-epic-conventions",
       "name": "Homeric epic conventions",
       "color": "blue",
       "fact": "Classical epic uses elevated register, formulaic oral technique, and structural openings that place the audience inside a long heroic history already underway.",
-      "seeds": [
-        "in medias res",
-        "invocation of the Muse"
-      ],
-      "floatingTerms": [
-        "dactylic hexameter",
-        "formulaic epithets",
-        "Telemachy",
-        "epic catalog"
-      ],
-      "terms": [
-        "in medias res",
-        "invocation of the Muse",
-        "dactylic hexameter",
-        "formulaic epithets",
-        "Telemachy",
-        "epic catalog"
-      ],
       "termInfo": {
         "in medias res": {
           "text": "Beginning a narrative in the middle of the action rather than at chronological origin.",
@@ -180,31 +191,31 @@
             "href": "wiki:Epic poetry"
           }
         ]
-      }
+      },
+      "seeds": [
+        "in medias res",
+        "invocation of the Muse"
+      ],
+      "floatingTerms": [
+        "dactylic hexameter",
+        "formulaic epithets",
+        "Telemachy",
+        "epic catalog"
+      ],
+      "terms": [
+        "in medias res",
+        "invocation of the Muse",
+        "dactylic hexameter",
+        "formulaic epithets",
+        "Telemachy",
+        "epic catalog"
+      ]
     },
     {
       "id": "cluster-monomythic-archetypal-journey",
       "name": "Monomythic hero arc",
       "color": "amber",
       "fact": "Joseph Campbell's monomyth describes a recurring pattern in which a hero leaves the ordinary world, undergoes initiation, and returns transformed.",
-      "seeds": [
-        "call to adventure",
-        "crossing the threshold"
-      ],
-      "floatingTerms": [
-        "meeting with the mentor",
-        "belly of the whale",
-        "apotheosis",
-        "ultimate boon"
-      ],
-      "terms": [
-        "call to adventure",
-        "crossing the threshold",
-        "meeting with the mentor",
-        "belly of the whale",
-        "apotheosis",
-        "ultimate boon"
-      ],
       "termInfo": {
         "call to adventure": {
           "text": "The summons that draws the hero out of ordinary life toward a larger ordeal.",
@@ -261,7 +272,25 @@
             "href": "wiki:Hero's journey"
           }
         ]
-      }
+      },
+      "seeds": [
+        "call to adventure",
+        "crossing the threshold"
+      ],
+      "floatingTerms": [
+        "meeting with the mentor",
+        "belly of the whale",
+        "apotheosis",
+        "ultimate boon"
+      ],
+      "terms": [
+        "call to adventure",
+        "crossing the threshold",
+        "meeting with the mentor",
+        "belly of the whale",
+        "apotheosis",
+        "ultimate boon"
+      ]
     }
   ],
   "bridges": [
@@ -402,6 +431,15 @@
       }
     }
   ],
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "How tragedy, epic, and the hero’s journey organize action",
+    "summary": "Distinguish Aristotle’s account of tragic plot, Homeric storytelling conventions, and Campbell’s comparative model.",
+    "estimatedMinutes": 3,
+    "content": {
+      "text": "A tragedy can tighten around one decisive change. An epic can open deep into a story and reveal earlier events later. A hero’s journey can organize a story around departure, ordeal, and return. Each approach gives a different account of how actions acquire meaning.\n\nIn the *Poetics*, Aristotle gives special weight to the **unity of action**. The events should form a whole in which one development makes another intelligible. Later critics codified the familiar **classical unities** of action, time, and place. A **peripeteia** is a reversal, and an **anagnorisis** is a recognition, a change from ignorance to knowledge. The two can coincide. In *Oedipus*, information meant to reassure the king helps reveal who he is. When the audience knows what a character has yet to discover, the gap can create **dramatic irony**. **Hamartia** is an error or misstep that can matter to a tragic outcome. Aristotle connects tragedy with pity, fear, and **catharsis**, whose precise meaning remains debated.\n\nHomeric epic has a different scale. The *Odyssey* invokes the **Muse** and starts **in medias res**, after much of Odysseus’s wandering has already happened. Its opening books follow his son Telemachus, a sequence known as the **Telemachy**. In the Greek, **dactylic hexameter** gives the verse a six-foot pattern. **Formulaic epithets** are recurring descriptions that can fit regular positions in that verse. An epic can also use catalogs to evoke the wider world of the story.\n\nJoseph Campbell’s **monomyth** is a later model for comparing stories. Its broad movements are departure, initiation, and return. A call may set the journey in motion. Crossing a threshold can bring a mentor or an ordeal. The **ultimate boon** is a gain the hero can carry back. **Katabasis**, a descent to the underworld, is one way a story can stage an encounter with death. The same episode can serve a particular epic plot and also invite comparison with a pattern found elsewhere."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
@@ -410,6 +448,10 @@
       },
       {
         "name": "Cursor"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

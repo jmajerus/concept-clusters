@@ -21,8 +21,8 @@ const puzzle = definePuzzle(import.meta.url, {
       },
       {
         "title": "Five \"Key Strategies\" for Effective Formative Assessment",
-        "author": "Dylan Wiliam and Marnie Thompson",
-        "publisher": "NCTM Research Brief",
+        "author": "Dylan Wiliam",
+        "publisher": "National Council of Teachers of Mathematics (Research Brief)",
         "year": "2007"
       },
       {

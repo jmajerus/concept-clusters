@@ -17,6 +17,38 @@
       {
         "href": "wiki:Dehumanization"
       }
+    ],
+    "citations": [
+      {
+        "title": "The Struggle Against Dehumanization",
+        "author": "Majerus, John",
+        "publisher": "Manuscript",
+        "pages": "503–505, 531–534"
+      },
+      {
+        "title": "Moral Exclusion and Injustice: An Introduction",
+        "author": "Opotow, Susan",
+        "publisher": "Journal of Social Issues",
+        "year": "1990",
+        "pages": "1–20",
+        "url": "https://doi.org/10.1111/j.1540-4560.1990.tb00268.x"
+      },
+      {
+        "title": "When Group Membership Gets Personal: A Theory of Identity Fusion",
+        "author": "Swann, William B., Jr., et al.",
+        "publisher": "Psychological Review",
+        "year": "2012",
+        "pages": "441–456",
+        "url": "https://doi.org/10.1037/a0028589"
+      },
+      {
+        "title": "Moral Disengagement in the Perpetration of Inhumanities",
+        "author": "Bandura, Albert",
+        "publisher": "Personality and Social Psychology Review",
+        "year": "1999",
+        "pages": "193–209",
+        "url": "https://doi.org/10.1207/s15327957pspr0303_3"
+      }
     ]
   },
   "clusters": [
@@ -424,12 +456,25 @@
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "How a distorted judgment gets amplified",
+    "summary": "Trace how misleading information, narrowed moral concern, official routines, and loyalty can reinforce one another.",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "Suppose a neighborhood association circulates a short video of an argument at a public meeting. The clip leaves out how the argument began. As it spreads, a claim about one person becomes a claim about an entire group. Soon the association begins treating extra scrutiny of that group as ordinary procedure.\n\n**Epistemic distortion** concerns what people are in a position to know. The missing context matters because it could change how the incident is understood. Information isolation limits access to other accounts. A **threat narrative** can turn uncertainty into apparent proof that an outsider or dissenter endangers the group.\n\n**Moral distortion** concerns whose account and welfare matter, and how much harm is treated as acceptable. **Moral exclusion** places some people beyond the ordinary reach of fairness. **Moral disengagement** helps people excuse a harmful decision, for example by shifting responsibility elsewhere. A judgment can be morally distorted even when the underlying facts are understood.\n\n**Institutional magnification** gives judgments reach through official roles, repeated procedures, and technical language. If each official handles one step and assumes someone else reviews the result, responsibility is diffused. Repetition can **normalize** a decision until it seems unremarkable. **Identity magnification** adds pressure through belonging. Dissent can be heard as betrayal, outsiders can start to look interchangeable, and in **identity fusion** a person’s bond with the group can make a perceived attack on it feel personal.\n\nInstitutional approval can give a group’s judgment apparent legitimacy, while loyalty supplies people willing to enforce it. The same case can therefore call for several kinds of inquiry. What evidence is missing? Whose interests have lost weight? Which procedure or loyalty makes the judgment harder to revisit?"
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "generative assistance",
         "kind": "generative"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

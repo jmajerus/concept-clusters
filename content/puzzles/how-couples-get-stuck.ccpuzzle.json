@@ -26,7 +26,29 @@
         "title": "Fight Right: How Successful Couples Turn Conflict into Connection",
         "author": "John Gottman and Julie Schwartz Gottman",
         "publisher": "Harmony",
-        "year": "2024"
+        "year": "2024",
+        "url": "https://www.gottman.com/product/fight-right/"
+      },
+      {
+        "title": "Marital Processes Predictive of Later Dissolution: Behavior, Physiology, and Health",
+        "author": "John M. Gottman and Robert W. Levenson",
+        "publisher": "Journal of Personality and Social Psychology",
+        "year": "1992",
+        "pages": "221–233",
+        "url": "https://doi.org/10.1037/0022-3514.63.2.221"
+      },
+      {
+        "title": "The 5 Types of Couples",
+        "author": "John Gottman",
+        "publisher": "The Gottman Institute",
+        "year": "2014",
+        "url": "https://www.gottman.com/blog/the-5-couple-types/"
+      },
+      {
+        "title": "The Four Horsemen: The Antidotes",
+        "author": "The Gottman Institute",
+        "year": "2013",
+        "url": "https://www.gottman.com/blog/the-four-horsemen-the-antidotes/"
       }
     ]
   },
@@ -392,11 +414,24 @@
       }
     }
   ],
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "How a fight becomes a pattern",
+    "summary": "The Gottmans’ account of escalating conflict, what makes repair possible, and why some differences stay in a relationship.",
+    "estimatedMinutes": 3,
+    "content": {
+      "text": "One partner wants to talk through a remark made on the way home. The other thinks that making an evening of it will give the remark more weight than it deserves. John and Julie Schwartz Gottman describe several ways couples can handle differences and still do well. **Conflict-avoiding** partners may let a disagreement rest. **Validating** partners talk it through and acknowledge what each person is feeling. **Volatile** partners may argue with real heat and show affection just as freely. When styles differ, one person’s way of trying to help can strike the other as pressure or indifference.\n\n## When each reply gives the next one its shape\n\n“Could you text if you’re going to be late?” raises something the partner can answer. “You’re always so selfish” makes it a matter of character. That is **criticism** in the Gottmans’ vocabulary. Mockery and moral superiority bring **contempt**. A counteraccusation can express **defensiveness** by sending the complaint straight back. **Stonewalling** is the withdrawal of response. These moves can reinforce one another until each person is braced for the next attack. Bringing earlier grievances into the present fight, sometimes called **kitchen sinking**, makes it harder to say which complaint either person is trying to answer.\n\nJohn Gottman and Robert Levenson studied conflict as something couples did together over time, recording behaviour and physiological measures during their conversations. The Gottmans use **flooding** for the experience of becoming so aroused and overwhelmed that it is hard to take in what the other person says. A pause with an agreed time to return gives both people a chance to settle their bodies and gives the person waiting a reason to expect the conversation to resume.\n\nRepair can start in a single sentence. A **gentle start-up** gives the other person a specific concern to hear. Taking responsibility for even part of a complaint can interrupt the impulse to send it back. Appreciation outside an argument matters too. A history of ordinary warmth gives each person some evidence that an awkward attempt to repair is worth taking seriously.\n\n## A problem can come back without the conversation failing\n\nAn appointment that was never put on the calendar may be a **solvable problem**. A difference over how much of the weekend belongs to family may be a **perpetual problem**, rooted in enduring needs. Repeated attempts to force a final settlement can harden it into **gridlock**, where each position comes to stand for what is wrong with the other person. Asking what each person is trying to protect can make the difference discussable again. One may be preserving a rare stretch of quiet, the other a sense of belonging. They can make a plan for this weekend and revisit it next month with a clearer idea of what each change costs."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "Claude"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

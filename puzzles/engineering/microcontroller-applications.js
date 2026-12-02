@@ -3,14 +3,13 @@
 
 import { definePuzzle } from "../../modules/puzzleManifest.js";
 
-export default definePuzzle(import.meta.url, {
+const puzzle = definePuzzle(import.meta.url, {
   "id": "microcontroller-applications",
   "title": "Microcontroller Applications",
   "category": "engineering",
   "subcategories": {
     "engineering": "electronics"
   },
-  "large": true,
   "tags": [
     "electronics",
     "embedded systems",
@@ -394,12 +393,357 @@ export default definePuzzle(import.meta.url, {
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "A temperature-controlled fan",
+    "estimatedMinutes": 2,
+    "content": {
+      "mediaType": "text/markdown",
+      "text": "A microcontroller in a fan controller has several jobs with different deadlines. It can poll a sensor, sample an analog voltage with an analog-to-digital converter and calibrate the reading into temperature units. Threshold detection decides when the reading crosses a limit. A timer interrupt can keep sampling regular even while the main program updates a display.\n\nPulse-width modulation (PWM) varies the fraction of each cycle for which an output is active. A controller can use it to request a fan speed, then use feedback from measured speed to correct the request. Motor commutation sequences motor phases, and a safety interlock can inhibit operation in a fault state. A finite-state machine makes transitions among idle, running and fault explicit.\n\nKey scanning and capacitive touch accept user input. Display multiplexing shares drive lines over time, while an audible alert calls attention to a fault. I2C transactions can read a local sensor, UART framing carries serial data, and CAN messages can connect devices on a shared bus. Telemetry reports conditions elsewhere. Nonvolatile logging preserves selected readings across power loss."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Codex (GPT-5.6 Sol)"
+        "name": "Codex (GPT-6.2 Astra)",
+        "reasoning": "medium"
       }
     ]
   }
 });
+puzzle.layout = {
+  "schemaVersion": 1,
+  "modes": {
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "microcontroller-applications",
+      "puzzleRevision": "fnv1a32:671da2de",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:ADC sampling": {
+          "x": 464.89,
+          "y": 156.88,
+          "pinned": false
+        },
+        "term:sensor polling": {
+          "x": 548.43,
+          "y": 57.41,
+          "pinned": false
+        },
+        "term:calibration": {
+          "x": 422.38,
+          "y": 44.19,
+          "pinned": false
+        },
+        "term:threshold detection": {
+          "x": 604.41,
+          "y": 198.66,
+          "pinned": false
+        },
+        "term:PWM output": {
+          "x": 274.53,
+          "y": 449.64,
+          "pinned": false
+        },
+        "term:motor commutation": {
+          "x": 201.76,
+          "y": 561.01,
+          "pinned": false
+        },
+        "term:feedback control": {
+          "x": 398.53,
+          "y": 410.96,
+          "pinned": false
+        },
+        "term:safety interlock": {
+          "x": 353.48,
+          "y": 552.78,
+          "pinned": false
+        },
+        "term:key scanning": {
+          "x": 661.24,
+          "y": 519.12,
+          "pinned": false
+        },
+        "term:display multiplexing": {
+          "x": 608.01,
+          "y": 380.18,
+          "pinned": false
+        },
+        "term:capacitive touch": {
+          "x": 789.79,
+          "y": 564.11,
+          "pinned": false
+        },
+        "term:audible alert": {
+          "x": 751.51,
+          "y": 430.13,
+          "pinned": false
+        },
+        "term:UART framing": {
+          "x": 270.78,
+          "y": 332.41,
+          "pinned": false
+        },
+        "term:I2C transactions": {
+          "x": 154.1,
+          "y": 262.14,
+          "pinned": false
+        },
+        "term:CAN messaging": {
+          "x": 164.28,
+          "y": 401.11,
+          "pinned": false
+        },
+        "term:nonvolatile data logging": {
+          "x": 304.45,
+          "y": 174.57,
+          "pinned": false
+        },
+        "term:timer interrupt": {
+          "x": 478.5,
+          "y": 289.23,
+          "pinned": false
+        },
+        "term:finite-state machine": {
+          "x": 512.59,
+          "y": 525.69,
+          "pinned": false
+        },
+        "term:telemetry": {
+          "x": 313.43,
+          "y": 23,
+          "pinned": false
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 3157.57,
+        "score": 3157.5671819252098
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T00:41:08.174Z"
+    },
+    "sets": {
+      "schemaVersion": 1,
+      "puzzleId": "microcontroller-applications",
+      "puzzleRevision": "fnv1a32:671da2de",
+      "board": {
+        "width": 1050,
+        "height": 780
+      },
+      "stripHeight": 16,
+      "circles": {
+        "cluster:0": {
+          "x": 525,
+          "y": 234.45,
+          "pinned": false
+        },
+        "cluster:1": {
+          "x": 525,
+          "y": 561.55,
+          "pinned": false
+        },
+        "cluster:2": {
+          "x": 801.3,
+          "y": 398,
+          "pinned": false
+        },
+        "cluster:3": {
+          "x": 248.7,
+          "y": 398,
+          "pinned": false
+        }
+      },
+      "bridges": {
+        "term:timer interrupt": {
+          "x": 591.23,
+          "y": 408.72,
+          "pinned": false
+        },
+        "term:finite-state machine": {
+          "x": 759.31,
+          "y": 575.94,
+          "pinned": false
+        },
+        "term:telemetry": {
+          "x": 460.39,
+          "y": 389.77,
+          "pinned": false
+        }
+      },
+      "clusterTerms": {
+        "cluster:0": [
+          "ADC sampling",
+          "sensor polling",
+          "calibration",
+          "threshold detection"
+        ],
+        "cluster:1": [
+          "PWM output",
+          "motor commutation",
+          "feedback control",
+          "safety interlock"
+        ],
+        "cluster:2": [
+          "key scanning",
+          "display multiplexing",
+          "capacitive touch",
+          "audible alert"
+        ],
+        "cluster:3": [
+          "UART framing",
+          "I2C transactions",
+          "CAN messaging",
+          "nonvolatile data logging"
+        ]
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "circleOverlaps": 0,
+        "headingOverlaps": 0,
+        "bridgeCircleOverlaps": 0,
+        "bridgeHeadingOverlaps": 0,
+        "bridgeBridgeOverlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "lineHeadingIntersections": 0,
+        "lineCircleIntersections": 0,
+        "totalLength": 422.77860946394145
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T00:41:10.245Z"
+    },
+    "star": {
+      "schemaVersion": 1,
+      "puzzleId": "microcontroller-applications",
+      "puzzleRevision": "fnv1a32:671da2de",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:ADC sampling": {
+          "x": 508.65,
+          "y": 406.84
+        },
+        "term:sensor polling": {
+          "x": 685.87,
+          "y": 598
+        },
+        "term:calibration": {
+          "x": 399.39,
+          "y": 466.72
+        },
+        "term:threshold detection": {
+          "x": 337.98,
+          "y": 598
+        },
+        "term:PWM output": {
+          "x": 838.33,
+          "y": 230.99
+        },
+        "term:motor commutation": {
+          "x": 886.45,
+          "y": 437.61
+        },
+        "term:feedback control": {
+          "x": 652.23,
+          "y": 456.21
+        },
+        "term:safety interlock": {
+          "x": 703.76,
+          "y": 197.23
+        },
+        "term:key scanning": {
+          "x": 572.31,
+          "y": 149.23
+        },
+        "term:display multiplexing": {
+          "x": 459.47,
+          "y": 251.67
+        },
+        "term:capacitive touch": {
+          "x": 263.08,
+          "y": 22
+        },
+        "term:audible alert": {
+          "x": 590.54,
+          "y": 22
+        },
+        "term:UART framing": {
+          "x": 68.41,
+          "y": 443.85
+        },
+        "term:I2C transactions": {
+          "x": 77.43,
+          "y": 303.93
+        },
+        "term:CAN messaging": {
+          "x": 82.38,
+          "y": 160.55
+        },
+        "term:nonvolatile data logging": {
+          "x": 233.71,
+          "y": 443.84
+        },
+        "term:timer interrupt": {
+          "x": 609.21,
+          "y": 313.12
+        },
+        "term:finite-state machine": {
+          "x": 745.36,
+          "y": 37.37
+        },
+        "term:telemetry": {
+          "x": 364.03,
+          "y": 358.1
+        },
+        "cluster:0": {
+          "x": 519.76,
+          "y": 570.09
+        },
+        "cluster:1": {
+          "x": 759.1,
+          "y": 342.81
+        },
+        "cluster:2": {
+          "x": 432.04,
+          "y": 66.53
+        },
+        "cluster:3": {
+          "x": 254.7,
+          "y": 225.71
+        }
+      },
+      "metrics": {
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "overlaps": 0
+      },
+      "source": "auto",
+      "savedAt": "2026-10-08T00:41:12.254Z"
+    }
+  },
+  "board": {
+    "sizeFactor": 1,
+    "source": "auto",
+    "savedAt": "2026-10-08T00:41:06.129Z"
+  }
+};
+puzzle.starLayout = puzzle.layout?.modes?.star || null;
+export default puzzle;

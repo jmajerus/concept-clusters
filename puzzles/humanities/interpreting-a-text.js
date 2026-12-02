@@ -3,7 +3,7 @@
 
 import { definePuzzle } from "../../modules/puzzleManifest.js";
 
-export default definePuzzle(import.meta.url, {
+const puzzle = definePuzzle(import.meta.url, {
   "id": "interpreting-a-text",
   "title": "Interpreting a text",
   "category": "humanities",
@@ -12,6 +12,21 @@ export default definePuzzle(import.meta.url, {
     "links": [
       {
         "href": "wiki:Literary criticism"
+      }
+    ],
+    "citations": [
+      {
+        "title": "How to Be a Critical Reader",
+        "author": "The Open University",
+        "publisher": "The Open University",
+        "year": "2016",
+        "pages": "40–42"
+      },
+      {
+        "title": "A Brief Guide to Writing the English Paper",
+        "author": "Harvard College Writing Center",
+        "publisher": "Harvard University",
+        "url": "https://www.writingcenter.fas.harvard.edu/files/hwp/files/bg_writing_english.pdf"
       }
     ]
   },
@@ -318,13 +333,297 @@ export default definePuzzle(import.meta.url, {
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "From a detail to an interpretation",
+    "summary": "Build a reading from patterns in a text, its context, and a plausible counterreading.",
+    "estimatedMinutes": 2,
+    "content": {
+      "mediaType": "text/markdown",
+      "text": "Imagine a story that begins with a door described as *open*, returns to the door during a quarrel, and ends with it *ajar*. Those details give a reader something to investigate. Does the ending leave open the possibility of reconciliation? Or does the repeated door show how precarious that possibility has become?\n\n**Close reading** starts by noticing what the text does. *Diction* is the choice of words. Here, “ajar” names a smaller opening than “open.” Imagery makes passages available to the senses, and a **motif** is a detail or pattern that recurs and accumulates significance. Structure matters too. A detail placed at the end may give readers a reason to revisit what it meant earlier.\n\n**Contextualization** asks what readers can learn from the conditions in which a text was produced and received. Genre shapes expectations about what matters. A door in a horror story can promise danger, while a door in a reconciliation scene can invite contact. Historical setting, authorship, and intended audience can help explain associations that a reader might otherwise miss. A contextual claim becomes persuasive when it explains details in the text.\n\nAn interpretation becomes an argument when it offers a **thesis**, points to textual evidence, and makes its **inference** explicit. A reader could argue that the final opening is a qualified invitation, then explain why its narrowness matters. A **counterreading** might take the narrow opening as a sign that trust has run out. The stronger reading explains more of the story, including the details the rival reading explains well."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "generative assistance",
         "kind": "generative"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }
 });
+puzzle.layout = {
+  "schemaVersion": 1,
+  "modes": {
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "interpreting-a-text",
+      "puzzleRevision": "fnv1a32:b7b5f2a7",
+      "board": {
+        "width": 640,
+        "height": 460
+      },
+      "nodes": {
+        "term:diction": {
+          "x": 419.85,
+          "y": 236.03,
+          "pinned": false
+        },
+        "term:imagery": {
+          "x": 371.23,
+          "y": 157.81,
+          "pinned": false
+        },
+        "term:structure": {
+          "x": 515.2,
+          "y": 260.33,
+          "pinned": false
+        },
+        "term:recurring motif": {
+          "x": 487.16,
+          "y": 139.96,
+          "pinned": false
+        },
+        "term:historical setting": {
+          "x": 78.7,
+          "y": 167.07,
+          "pinned": false
+        },
+        "term:genre": {
+          "x": 155.22,
+          "y": 74.08,
+          "pinned": false
+        },
+        "term:authorship": {
+          "x": 70.2,
+          "y": 31.14,
+          "pinned": false
+        },
+        "term:intended audience": {
+          "x": 236.66,
+          "y": 158.49,
+          "pinned": false
+        },
+        "term:thesis": {
+          "x": 235.71,
+          "y": 394.03,
+          "pinned": false
+        },
+        "term:textual evidence": {
+          "x": 303.99,
+          "y": 298.66,
+          "pinned": false
+        },
+        "term:inference": {
+          "x": 150.73,
+          "y": 437,
+          "pinned": false
+        },
+        "term:counterreading": {
+          "x": 338.04,
+          "y": 437,
+          "pinned": false
+        },
+        "term:close reading": {
+          "x": 435.06,
+          "y": 345.98,
+          "pinned": false
+        },
+        "term:contextualization": {
+          "x": 152.28,
+          "y": 307.15,
+          "pinned": false
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 1942.73,
+        "score": 1942.7329671453897
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T00:29:05.119Z"
+    },
+    "sets": {
+      "schemaVersion": 1,
+      "puzzleId": "interpreting-a-text",
+      "puzzleRevision": "fnv1a32:b7b5f2a7",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "stripHeight": 16,
+      "circles": {
+        "cluster:0": {
+          "x": 258.38,
+          "y": 259.59,
+          "pinned": false
+        },
+        "cluster:1": {
+          "x": 701.62,
+          "y": 259.59,
+          "pinned": false
+        },
+        "cluster:2": {
+          "x": 480,
+          "y": 434.82,
+          "pinned": false
+        }
+      },
+      "bridges": {
+        "term:close reading": {
+          "x": 442.73,
+          "y": 273.67,
+          "pinned": false
+        },
+        "term:contextualization": {
+          "x": 686.98,
+          "y": 443.37,
+          "pinned": false
+        }
+      },
+      "clusterTerms": {
+        "cluster:0": [
+          "diction",
+          "imagery",
+          "structure",
+          "recurring motif"
+        ],
+        "cluster:1": [
+          "historical setting",
+          "genre",
+          "authorship",
+          "intended audience"
+        ],
+        "cluster:2": [
+          "thesis",
+          "textual evidence",
+          "inference",
+          "counterreading"
+        ]
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "circleOverlaps": 0,
+        "headingOverlaps": 0,
+        "bridgeCircleOverlaps": 0,
+        "bridgeHeadingOverlaps": 0,
+        "bridgeBridgeOverlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "lineHeadingIntersections": 0,
+        "lineCircleIntersections": 0,
+        "totalLength": 240.19400854518136
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T00:29:07.765Z"
+    },
+    "star": {
+      "schemaVersion": 1,
+      "puzzleId": "interpreting-a-text",
+      "puzzleRevision": "fnv1a32:b7b5f2a7",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:diction": {
+          "x": 391.69,
+          "y": 105.41
+        },
+        "term:imagery": {
+          "x": 342,
+          "y": 22
+        },
+        "term:structure": {
+          "x": 444.33,
+          "y": 22
+        },
+        "term:recurring motif": {
+          "x": 639.86,
+          "y": 22
+        },
+        "term:historical setting": {
+          "x": 506.29,
+          "y": 307.29
+        },
+        "term:genre": {
+          "x": 853.85,
+          "y": 360.8
+        },
+        "term:authorship": {
+          "x": 823.96,
+          "y": 520.47
+        },
+        "term:intended audience": {
+          "x": 708.57,
+          "y": 598
+        },
+        "term:thesis": {
+          "x": 381.13,
+          "y": 331.91
+        },
+        "term:textual evidence": {
+          "x": 270.34,
+          "y": 133.54
+        },
+        "term:inference": {
+          "x": 101.28,
+          "y": 305.73
+        },
+        "term:counterreading": {
+          "x": 133.35,
+          "y": 185.47
+        },
+        "term:close reading": {
+          "x": 384.76,
+          "y": 220
+        },
+        "term:contextualization": {
+          "x": 425.71,
+          "y": 447.92
+        },
+        "cluster:0": {
+          "x": 525.39,
+          "y": 136.6
+        },
+        "cluster:1": {
+          "x": 692.24,
+          "y": 396.02
+        },
+        "cluster:2": {
+          "x": 247.61,
+          "y": 300.64
+        }
+      },
+      "metrics": {
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "overlaps": 0
+      },
+      "source": "auto",
+      "savedAt": "2026-10-08T00:29:10.275Z"
+    }
+  },
+  "board": {
+    "sizeFactor": 1,
+    "source": "auto",
+    "savedAt": "2026-10-08T00:29:02.562Z"
+  }
+};
+puzzle.starLayout = puzzle.layout?.modes?.star || null;
+export default puzzle;

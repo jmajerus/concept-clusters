@@ -2,12 +2,37 @@
   "id": "integumentary-system",
   "title": "The integumentary system",
   "category": "physiology-medicine",
+  "info": {
+    "citations": [
+      {
+        "title": "Layers of the Skin",
+        "author": "OpenStax",
+        "publisher": "Anatomy and Physiology 2e",
+        "year": "2022",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin"
+      },
+      {
+        "title": "Accessory Structures of the Skin",
+        "author": "OpenStax",
+        "publisher": "Anatomy and Physiology 2e",
+        "year": "2022",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-2-accessory-structures-of-the-skin"
+      },
+      {
+        "title": "Functions of the Integumentary System",
+        "author": "OpenStax",
+        "publisher": "Anatomy and Physiology 2e",
+        "year": "2022",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-3-functions-of-the-integumentary-system"
+      }
+    ]
+  },
   "clusters": [
     {
       "id": "skin-layers",
       "name": "Skin layers",
       "color": "teal",
-      "fact": "Skin has three main layers: the epidermis forms the outer barrier, the dermis supports glands, follicles and sensation, and the fatty hypodermis cushions and insulates.",
+      "fact": "The skin proper has two main layers. The epidermis forms the outer barrier, and the dermis contains vessels, nerves, glands, and follicles. The hypodermis lies below the dermis and provides cushioning and insulation.",
       "termInfo": {
         "epidermis": {
           "text": "The outermost skin layer, made largely of keratin-producing cells that create a protective, water-resistant surface.",
@@ -21,7 +46,7 @@
           ]
         },
         "dermis": {
-          "text": "The thick middle skin layer containing connective tissue, blood vessels, nerves, hair follicles and glands.",
+          "text": "The connective-tissue layer beneath the epidermis. It contains blood vessels, nerves, hair follicles, and glands.",
           "links": [
             {
               "href": "wiki:Dermis"
@@ -32,7 +57,7 @@
           ]
         },
         "hypodermis": {
-          "text": "The fatty layer beneath the dermis that cushions deeper tissues, stores energy and helps insulate the body.",
+          "text": "The subcutaneous layer beneath the skin. Its loose connective tissue and fat help anchor, cushion, and insulate.",
           "links": [
             {
               "href": "wiki:Subcutaneous tissue"
@@ -182,7 +207,7 @@
           ]
         },
         "vitamin D synthesis": {
-          "text": "Ultraviolet light begins a chemical process in the skin that allows the body to produce vitamin D.",
+          "text": "Ultraviolet B light initiates vitamin D synthesis in the epidermis. Later processing occurs elsewhere in the body.",
           "links": [
             {
               "href": "wiki:Vitamin D"
@@ -270,12 +295,25 @@
       }
     }
   ],
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "What skin does beyond covering the body",
+    "summary": "Connect the layers of the skin and its accessory structures to protection, sensation, and temperature control.",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "Skin has to hold water in, limit what gets in from the environment, sense changes, and help regulate body temperature. Different layers and structures share those jobs.\n\nThe **epidermis** is the outer layer. Its cells make **keratin**, a protein that helps strengthen the barrier. The outermost cells and the lipids around them help limit water loss. Beneath the epidermis, the **dermis** is a layer of connective tissue that contains blood vessels, nerves, hair follicles, and glands. Sensory structures in and around the skin help detect touch, pressure, pain, and temperature. Beneath the dermis lies the **hypodermis**, a subcutaneous layer rich in loose connective tissue and fat. It anchors the skin to underlying structures and provides cushioning and insulation.\n\n**Hair** and **nails** are accessory structures rich in hardened keratin. Hair can protect certain areas and help detect movement at the skin. Nails protect the tips of fingers and toes and support delicate movements. **Sebaceous glands** release an oily secretion called **sebum**, which helps lubricate the skin and hair. **Sweat glands** release fluid onto the skin. Evaporation takes heat from the surface, which is how **sweating** helps cool the body. Changing blood flow near the skin can also change how much heat the body loses.\n\nThe skin also begins **vitamin D synthesis** when ultraviolet B light reaches a precursor in the epidermis. Later steps occur elsewhere in the body. Each function depends on how the surface, underlying tissues, and accessory structures are arranged."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "generative assistance",
         "kind": "generative"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

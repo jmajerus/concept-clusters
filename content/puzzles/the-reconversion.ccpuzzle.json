@@ -24,6 +24,25 @@
         "author": "A. J. Muste",
         "publisher": "Harper & Brothers",
         "year": "1940"
+      },
+      {
+        "title": "To Howard Thurman from A. J. Muste",
+        "author": "A. J. Muste",
+        "publisher": "The Howard Thurman Papers Project",
+        "year": "1940",
+        "pages": "September 9, 1940",
+        "url": "https://www.thurmanpapersproject.org/documents/642"
+      },
+      {
+        "title": "A. J. Muste Papers",
+        "publisher": "Swarthmore College Peace Collection",
+        "pages": "DG 050, biographical note",
+        "url": "https://archives.tricolib.brynmawr.edu/repositories/8/resources/7385"
+      },
+      {
+        "title": "Muste, Abraham Johannes",
+        "publisher": "The Martin Luther King, Jr. Research and Education Institute",
+        "url": "https://kinginstitute.stanford.edu/muste-abraham-johannes"
       }
     ]
   },
@@ -208,11 +227,24 @@
       }
     }
   ],
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "What came back with Muste’s pacifism",
+    "summary": "A. J. Muste’s return to Christian nonviolence after years in the labor movement and revolutionary politics, and what those years contributed to the work he did next.",
+    "estimatedMinutes": 3,
+    "content": {
+      "text": "A. J. Muste lost a pulpit over his opposition to the First World War. A generation later he was helping to persuade civil rights organizers that nonviolence was something people could learn and practice together. Between those two commitments he spent years on picket lines, ran a labor college, and led a revolutionary workers’ party. His return to pacifism matters in part because he had learned so much about conflict in the meantime.\n\n## From the pulpit to the picket line\n\nMuste’s refusal to give up his pacifism during the war led to his resignation from his Congregational church in Newtonville, Massachusetts. In 1919 he became a leader in the **Lawrence textile strike**. The work involved holding together workers across divisions of language and background while they pressed for a different bargain with the mills. At **Brookwood Labor College**, Muste helped prepare workers to organize in their own workplaces. The experience gave him a practical understanding of how people who have little power individually can act together.\n\n## The reconversion\n\nMuste moved toward revolutionary Marxism during the interwar years. His **American Workers Party** merged with the Trotskyist Communist League of America in 1934. He had come to doubt that the labor movement could get far enough by bargaining within the existing order. In 1936, while traveling in Europe, he returned to Christianity and pacifism. His **reconversion** settled a question about the means he could live with while leaving the conflicts that had drawn him into labor politics very much alive.\n\n## The work after returning\n\nMuste became executive secretary of the **Fellowship of Reconciliation** in 1940, the year he published *Nonviolence in an Aggressive World*. The title poses the problem he had come back to. How can people resist coercion in a world where they cannot count on being treated decently? His work at the Fellowship gave younger organizers, including Bayard Rustin, a place to learn and develop nonviolent action. It joined a religious commitment to the practical work of bringing people into an organization and preparing them to face opposition together.\n\nIn the 1960s Muste helped build the movement against the Vietnam War and chaired the **Spring Mobilization Committee**. In early 1967 he traveled to Hanoi to speak with North Vietnamese leaders about ending the war. The same person could help organize public opposition at home and seek a conversation across the conflict abroad. His return to the Fellowship had given the experience of the picket line somewhere new to go."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "Claude"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

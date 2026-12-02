@@ -2,12 +2,28 @@
   "id": "restorative-patterns",
   "title": "Restorative patterns",
   "category": "humanities",
-  "large": true,
   "info": {
     "text": "Repeatable practices that preserve human regard, restrain harmful action, keep institutions open to correction, and repair relationships after harm.",
     "links": [
       {
         "href": "wiki:Humanism"
+      }
+    ],
+    "citations": [
+      {
+        "title": "Justpeace Ethics: A Guide to Restorative Justice and Peacebuilding",
+        "author": "Sawatsky, Jarem",
+        "publisher": "Cascade Books",
+        "year": "2009",
+        "pages": "Chapter 2",
+        "url": "https://wipfandstock.com/9781556352997/justpeace-ethics/"
+      },
+      {
+        "title": "Handbook on Restorative Justice Programmes",
+        "author": "United Nations Office on Drugs and Crime",
+        "publisher": "United Nations",
+        "year": "2020",
+        "url": "https://www.unodc.org/documents/justice-and-prison-reform/20-01146_Handbook_on_Restorative_Justice_Programmes.pdf"
       }
     ]
   },
@@ -414,12 +430,25 @@
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "What repair asks of people and institutions",
+    "summary": "Follow a shared-resource dispute from recognition and restraint to accountability and repair.",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "Suppose someone takes equipment from a community workshop and returns it damaged. Others lose access to a tool they rely on, and anger spreads through the group. A restorative response starts by asking who was affected, what the damage cost them, and what the person responsible can do to put things right.\n\n**Recognition** means allowing the people involved to describe their particular circumstances. The borrower’s intentions matter, and so do the costs borne by the people who needed the equipment. **Moral imagination** makes those consequences vivid enough to influence the response. **Restraint** means choosing a proportionate response while the facts are still being established. The group could secure the equipment and make alternate tools available while hearing from people with different accounts.\n\n**Institutional integrity** concerns how the group uses its authority. Someone with a stake in the dispute should have a clear role, people should be able to disagree without penalty, and the decision should have reasons that others can examine. This is a practical form of **accountability**. A response can be reviewed and corrected when new information comes to light.\n\n**Restorative justice** focuses on harm, needs, and obligations. In a suitable process, affected people can choose whether to participate. The borrower might acknowledge specific harms and agree to pay for repairs or provide replacements. **Reintegration** means making responsible participation possible again when conditions allow it. Restored participation does not require anyone to forgive or resume a relationship. What matters is whether the commitments address the harm and can be followed through."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "generative assistance",
         "kind": "generative"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

@@ -28,6 +28,27 @@ const puzzle = definePuzzle(import.meta.url, {
         "title": "Transcriptome Fact Sheet",
         "author": "National Human Genome Research Institute",
         "url": "https://www.genome.gov/about-genomics/fact-sheets/Transcriptome-Fact-Sheet"
+      },
+      {
+        "title": "Eukaryotic Transcription",
+        "author": "Mary Ann Clark, Matthew Douglas, and Jung Choi",
+        "publisher": "OpenStax",
+        "year": "2018",
+        "url": "https://openstax.org/books/biology-2e/pages/15-3-eukaryotic-transcription"
+      },
+      {
+        "title": "RNA Processing in Eukaryotes",
+        "author": "Mary Ann Clark, Matthew Douglas, and Jung Choi",
+        "publisher": "OpenStax",
+        "year": "2018",
+        "url": "https://openstax.org/books/biology-2e/pages/15-4-rna-processing-in-eukaryotes"
+      },
+      {
+        "title": "Ribosomes and Protein Synthesis",
+        "author": "Mary Ann Clark, Matthew Douglas, and Jung Choi",
+        "publisher": "OpenStax",
+        "year": "2018",
+        "url": "https://openstax.org/books/biology-2e/pages/15-5-ribosomes-and-protein-synthesis"
       }
     ]
   },
@@ -427,11 +448,22 @@ const puzzle = definePuzzle(import.meta.url, {
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "What a cell makes from information in DNA",
+    "summary": "Trace how a eukaryotic cell makes an RNA and how some RNAs guide protein synthesis.",
+    "estimatedMinutes": 2,
+    "content": {
+      "mediaType": "text/markdown",
+      "text": "Many cell types in an organism have essentially the same **DNA** and carry out different jobs. They use different parts of that information at different times. **Gene expression** is the process by which information in a gene gives rise to a functional RNA or protein.\n\nDNA in a eukaryotic nucleus is organized into **chromosomes**. A genome contains regions that encode gene products and other regions, including **regulatory sequences** that affect when or where a gene is used. **Noncoding** describes sequence that does not specify a protein. Some noncoding sequences regulate expression, and some are transcribed into RNAs that have functions of their own.\n\nDuring **transcription**, **RNA polymerase** uses a strand of DNA as a template to make RNA. The **promoter** is a region of DNA where proteins and polymerase assemble to initiate transcription. The first RNA made from the template is the **primary transcript**. A eukaryotic protein-coding transcript commonly acquires a cap and a tail and undergoes **splicing**, in which intervening sections called introns are removed and the remaining segments are joined. The resulting **mature messenger RNA** can carry the message to a ribosome. Other mature RNAs, such as transfer RNAs, carry out their roles without being translated.\n\nIn **translation**, a **ribosome** reads the messenger RNA in groups of three letters called **codons**. For a codon that specifies an amino acid, a **transfer RNA** matches the codon and brings the corresponding **amino acid**. The ribosome links amino acids in the order specified by the message. The chain can then fold and, in some cases, be modified to become a functional protein."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Codex"
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

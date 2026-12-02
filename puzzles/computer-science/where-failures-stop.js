@@ -3,14 +3,13 @@
 
 import { definePuzzle } from "../../modules/puzzleManifest.js";
 
-export default definePuzzle(import.meta.url, {
+const puzzle = definePuzzle(import.meta.url, {
   "id": "where-failures-stop",
   "title": "Where failures stop",
   "category": "computer-science",
   "subcategories": {
     "computer-science": "programming-languages"
   },
-  "large": true,
   "tags": [
     "programming languages",
     "error handling",
@@ -67,7 +66,7 @@ export default definePuzzle(import.meta.url, {
   },
   "clusters": [
     {
-      "id": "cluster-representing-and-forwarding-failure",
+      "id": "representing-and-forwarding-failure",
       "name": "Representing and forwarding failure",
       "color": "teal",
       "fact": "Rust's Result makes anticipated failure explicit; Err carries the error, the question-mark operator returns it early, and From-based conversion adapts it to the enclosing function's error type.",
@@ -117,7 +116,7 @@ export default definePuzzle(import.meta.url, {
       }
     },
     {
-      "id": "cluster-handling-with-context",
+      "id": "handling-with-context",
       "name": "Handling with context",
       "color": "blue",
       "fact": "Handling begins when code uses local context to choose rather than merely forward: inspect the error, add diagnostic context, retry under a policy, or return a defined fallback value.",
@@ -167,7 +166,7 @@ export default definePuzzle(import.meta.url, {
       }
     },
     {
-      "id": "cluster-containing-system-impact",
+      "id": "containing-system-impact",
       "name": "Containing system impact",
       "color": "amber",
       "fact": "System safety depends on blast-radius decisions: recovery boundaries choose responses, supervisors isolate tasks, circuit breakers stop amplification, and degraded modes preserve useful service.",
@@ -217,7 +216,7 @@ export default definePuzzle(import.meta.url, {
       }
     },
     {
-      "id": "cluster-hardening-current-systems",
+      "id": "hardening-current-systems",
       "name": "Hardening current systems",
       "color": "magenta",
       "fact": "Existing Rust systems can be hardened through scoped lint policy, panic-reachability analysis, injected failures, and restricted profiles that turn safety expectations into repeatable checks.",
@@ -267,7 +266,7 @@ export default definePuzzle(import.meta.url, {
       }
     },
     {
-      "id": "cluster-exploring-language-level-alternatives",
+      "id": "exploring-language-level-alternatives",
       "name": "Exploring language-level alternatives",
       "color": "olive",
       "fact": "Longer-term designs could track failure as an effect, delimit it with handlers or structured regions, and attach checked restart or escalation policies to supervised tasks.",
@@ -319,7 +318,7 @@ export default definePuzzle(import.meta.url, {
   ],
   "bridges": [
     {
-      "id": "bridge-unwrap",
+      "id": "unwrap",
       "term": "unwrap",
       "clusters": [
         0,
@@ -349,7 +348,7 @@ export default definePuzzle(import.meta.url, {
       }
     },
     {
-      "id": "bridge-failure-policy",
+      "id": "failure-policy",
       "term": "failure policy",
       "clusters": [
         1,
@@ -376,7 +375,7 @@ export default definePuzzle(import.meta.url, {
       }
     },
     {
-      "id": "bridge-staged-evolution",
+      "id": "staged-evolution",
       "term": "staged evolution",
       "clusters": [
         2,
@@ -421,14 +420,14 @@ export default definePuzzle(import.meta.url, {
     {
       "id": "limiting-the-blast-radius",
       "prompt": "Which concepts express where failure should stop or what limited behavior should follow?",
-      "explanation": "Boundaries contain propagation, supervision isolates and restarts work, circuit breakers stop repeated calls, degraded modes preserve selected functions, and proposed language mechanisms could make those scopes and policies checkable.",
+      "explanation": "Boundaries contain propagation, supervision isolates and restarts work, circuit breakers stop repeated calls, degraded modes preserve selected functions, a proposed structured region could make that scope checkable, and a failure policy is the explicit rule choosing among all of these.",
       "targets": [
         "recovery boundary",
         "task supervision",
         "circuit breaker",
         "degraded mode",
         "structured failure region",
-        "typed supervision policy"
+        "failure policy"
       ],
       "reasons": {
         "recovery boundary": "It is the point with enough context and authority to choose a response.",
@@ -436,7 +435,7 @@ export default definePuzzle(import.meta.url, {
         "circuit breaker": "It prevents repeated calls from amplifying an already observed downstream failure.",
         "degraded mode": "It preserves a deliberate subset of service rather than collapsing entirely.",
         "structured failure region": "It would delimit the scope within which failure may propagate.",
-        "typed supervision policy": "It would make permitted restart, disable, or escalation behavior part of a checked contract."
+        "failure policy": "It is the explicit rule mapping a class of failure to which of these limited behaviors should follow."
       }
     },
     {
@@ -516,12 +515,408 @@ export default definePuzzle(import.meta.url, {
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "Who decides what happens after an error?",
+    "estimatedMinutes": 2,
+    "content": {
+      "mediaType": "text/markdown",
+      "text": "Suppose a report generator cannot read an optional chart file. In Rust, a function returning Result<T, E> can return an Err value. The question-mark operator propagates the error to the caller, converting the error type when appropriate. A higher-level caller may know which report and chart were involved and can add that context. Calling unwrap on the error would instead take a panic path.\n\nThe report generator is a recovery boundary if it can make a meaningful decision there. It might supply a fallback chart or issue a partial report in degraded mode. A bounded retry policy helps with transient failures. Task supervision can contain a failed job, while a circuit breaker can temporarily stop calls to a dependency that repeatedly fails.\n\nA deny-unwrap lint can rule out a particular risky operation in checked code. Panic-path analysis and fault injection examine other ways failure can spread. Language research asks whether failure effects, handlers or typed supervision policies could make parts of this policy explicit and checkable. The practical design question stays the same throughout. Which caller has enough context and authority to recover?"
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Codex"
+        "name": "Codex (GPT-6.2 Astra)",
+        "reasoning": "medium"
       }
     ]
   }
 });
+puzzle.layout = {
+  "schemaVersion": 1,
+  "modes": {
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "where-failures-stop",
+      "puzzleRevision": "fnv1a32:19cc3796",
+      "board": {
+        "width": 1010,
+        "height": 650
+      },
+      "nodes": {
+        "term:Result<T, E>": {
+          "x": 275.67,
+          "y": 324.11,
+          "pinned": false
+        },
+        "term:Err value": {
+          "x": 388.5,
+          "y": 349.46,
+          "pinned": false
+        },
+        "term:question-mark operator": {
+          "x": 374.41,
+          "y": 204.51,
+          "pinned": false
+        },
+        "term:error conversion": {
+          "x": 206.72,
+          "y": 205.09,
+          "pinned": false
+        },
+        "term:pattern match": {
+          "x": 149.16,
+          "y": 332,
+          "pinned": false
+        },
+        "term:context enrichment": {
+          "x": 78.7,
+          "y": 459.44,
+          "pinned": false
+        },
+        "term:retry policy": {
+          "x": 219.43,
+          "y": 437.48,
+          "pinned": false
+        },
+        "term:fallback value": {
+          "x": 66.1,
+          "y": 228.09,
+          "pinned": false
+        },
+        "term:recovery boundary": {
+          "x": 427.65,
+          "y": 476.19,
+          "pinned": false
+        },
+        "term:task supervision": {
+          "x": 490.57,
+          "y": 614.49,
+          "pinned": false
+        },
+        "term:circuit breaker": {
+          "x": 575.13,
+          "y": 495.91,
+          "pinned": false
+        },
+        "term:degraded mode": {
+          "x": 352.31,
+          "y": 597.13,
+          "pinned": false
+        },
+        "term:deny-unwrap lint": {
+          "x": 763.32,
+          "y": 204.58,
+          "pinned": false
+        },
+        "term:panic-path analysis": {
+          "x": 872.28,
+          "y": 319.37,
+          "pinned": false
+        },
+        "term:fault injection": {
+          "x": 904.2,
+          "y": 167.6,
+          "pinned": false
+        },
+        "term:restricted safety profile": {
+          "x": 691.77,
+          "y": 366.63,
+          "pinned": false
+        },
+        "term:failure effect": {
+          "x": 417.49,
+          "y": 48.97,
+          "pinned": false
+        },
+        "term:effect handler": {
+          "x": 551.17,
+          "y": 23,
+          "pinned": false
+        },
+        "term:structured failure region": {
+          "x": 586.78,
+          "y": 189.97,
+          "pinned": false
+        },
+        "term:typed supervision policy": {
+          "x": 718.33,
+          "y": 36.23,
+          "pinned": false
+        },
+        "term:unwrap": {
+          "x": 322.26,
+          "y": 417.87,
+          "pinned": false
+        },
+        "term:failure policy": {
+          "x": 222.63,
+          "y": 567.34,
+          "pinned": false
+        },
+        "term:staged evolution": {
+          "x": 515.22,
+          "y": 352.02,
+          "pinned": false
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 3938.12,
+        "score": 3938.124518451684
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T00:36:14.421Z"
+    },
+    "sets": {
+      "schemaVersion": 1,
+      "puzzleId": "where-failures-stop",
+      "puzzleRevision": "fnv1a32:19cc3796",
+      "board": {
+        "width": 1100,
+        "height": 820
+      },
+      "stripHeight": 16,
+      "circles": {
+        "cluster:0": {
+          "x": 891.96,
+          "y": 347.68,
+          "pinned": false
+        },
+        "cluster:1": {
+          "x": 338.66,
+          "y": 602.1,
+          "pinned": false
+        },
+        "cluster:2": {
+          "x": 761.34,
+          "y": 602.1,
+          "pinned": false
+        },
+        "cluster:3": {
+          "x": 208.04,
+          "y": 347.68,
+          "pinned": false
+        },
+        "cluster:4": {
+          "x": 550,
+          "y": 190.44,
+          "pinned": false
+        }
+      },
+      "bridges": {
+        "term:unwrap": {
+          "x": 754.59,
+          "y": 445.04,
+          "pinned": false
+        },
+        "term:failure policy": {
+          "x": 550,
+          "y": 602.1,
+          "pinned": false
+        },
+        "term:staged evolution": {
+          "x": 486.66,
+          "y": 360.28,
+          "pinned": false
+        }
+      },
+      "clusterTerms": {
+        "cluster:0": [
+          "Result<T, E>",
+          "Err value",
+          "question-mark operator",
+          "error conversion"
+        ],
+        "cluster:1": [
+          "pattern match",
+          "context enrichment",
+          "retry policy",
+          "fallback value"
+        ],
+        "cluster:2": [
+          "recovery boundary",
+          "task supervision",
+          "circuit breaker",
+          "degraded mode"
+        ],
+        "cluster:3": [
+          "deny-unwrap lint",
+          "panic-path analysis",
+          "fault injection",
+          "restricted safety profile"
+        ],
+        "cluster:4": [
+          "failure effect",
+          "effect handler",
+          "structured failure region",
+          "typed supervision policy"
+        ]
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "circleOverlaps": 0,
+        "headingOverlaps": 0,
+        "bridgeCircleOverlaps": 0,
+        "bridgeHeadingOverlaps": 0,
+        "bridgeBridgeOverlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "lineHeadingIntersections": 0,
+        "lineCircleIntersections": 0,
+        "totalLength": 660.5428060021443
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T00:36:16.474Z"
+    },
+    "star": {
+      "schemaVersion": 1,
+      "puzzleId": "where-failures-stop",
+      "puzzleRevision": "fnv1a32:19cc3796",
+      "board": {
+        "width": 1010,
+        "height": 650
+      },
+      "nodes": {
+        "term:Result<T, E>": {
+          "x": 701.69,
+          "y": 61.79
+        },
+        "term:Err value": {
+          "x": 395.82,
+          "y": 180.35
+        },
+        "term:question-mark operator": {
+          "x": 553.61,
+          "y": 22
+        },
+        "term:error conversion": {
+          "x": 381.55,
+          "y": 22
+        },
+        "term:pattern match": {
+          "x": 949.05,
+          "y": 260.61
+        },
+        "term:context enrichment": {
+          "x": 933.3,
+          "y": 135.56
+        },
+        "term:retry policy": {
+          "x": 842.55,
+          "y": 309.91
+        },
+        "term:fallback value": {
+          "x": 824.71,
+          "y": 22
+        },
+        "term:recovery boundary": {
+          "x": 523.51,
+          "y": 511.33
+        },
+        "term:task supervision": {
+          "x": 754.05,
+          "y": 614.34
+        },
+        "term:circuit breaker": {
+          "x": 750.98,
+          "y": 356.34
+        },
+        "term:degraded mode": {
+          "x": 922.71,
+          "y": 555.6
+        },
+        "term:deny-unwrap lint": {
+          "x": 70.4,
+          "y": 536.17
+        },
+        "term:panic-path analysis": {
+          "x": 514.84,
+          "y": 556.12
+        },
+        "term:fault injection": {
+          "x": 385.84,
+          "y": 628
+        },
+        "term:restricted safety profile": {
+          "x": 120.54,
+          "y": 483.83
+        },
+        "term:failure effect": {
+          "x": 124.13,
+          "y": 22
+        },
+        "term:effect handler": {
+          "x": 64.1,
+          "y": 137.87
+        },
+        "term:structured failure region": {
+          "x": 181.27,
+          "y": 389.55
+        },
+        "term:typed supervision policy": {
+          "x": 356.26,
+          "y": 263.75
+        },
+        "term:unwrap": {
+          "x": 589.71,
+          "y": 401.41
+        },
+        "term:failure policy": {
+          "x": 865.27,
+          "y": 426.78
+        },
+        "term:staged evolution": {
+          "x": 480.81,
+          "y": 400.18
+        },
+        "cluster:0": {
+          "x": 579.21,
+          "y": 223.07
+        },
+        "cluster:1": {
+          "x": 805.99,
+          "y": 175.49
+        },
+        "cluster:2": {
+          "x": 692.05,
+          "y": 488.82
+        },
+        "cluster:3": {
+          "x": 330.04,
+          "y": 483.83
+        },
+        "cluster:4": {
+          "x": 136.55,
+          "y": 335.7
+        }
+      },
+      "metrics": {
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "overlaps": 0
+      },
+      "source": "auto",
+      "savedAt": "2026-10-08T00:36:18.324Z"
+    }
+  },
+  "board": {
+    "sizeFactor": 1.05,
+    "source": "auto",
+    "savedAt": "2026-10-08T00:36:12.096Z"
+  }
+};
+puzzle.starLayout = puzzle.layout?.modes?.star || null;
+export default puzzle;

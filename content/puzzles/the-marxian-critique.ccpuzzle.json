@@ -1,0 +1,396 @@
+{
+  "id": "the-marxian-critique",
+  "title": "The Marxian Critique — Reading the Same Economy Against the Grain",
+  "category": "economics",
+  "subcategories": {
+    "economics": "macroeconomics"
+  },
+  "info": {
+    "text": "The Marxian tradition reads the same economy the orthodox boards measure — money, growth, cycles, wages — as a class system built on exploitation: value extracted at the core, misted over by the commodity form, accumulated until it breaks, and contested by a struggle whose proposed resolution is socialism.",
+    "citations": [
+      {
+        "title": "Karl Marx",
+        "publisher": "Stanford Encyclopedia of Philosophy",
+        "url": "https://plato.stanford.edu/entries/marx/"
+      },
+      {
+        "title": "Alienation",
+        "publisher": "Stanford Encyclopedia of Philosophy",
+        "url": "https://plato.stanford.edu/entries/alienation/"
+      },
+      {
+        "title": "Socialism",
+        "publisher": "Stanford Encyclopedia of Philosophy",
+        "url": "https://plato.stanford.edu/entries/socialism/"
+      },
+      {
+        "title": "Monopoly Capital: An Essay on the American Economic and Social Order (the Monthly Review school's monopoly-stagnation heir to this critique)",
+        "author": "Paul A. Baran and Paul M. Sweezy",
+        "publisher": "Monthly Review Press",
+        "year": "1966",
+        "url": "https://en.wikipedia.org/wiki/Monopoly_Capital"
+      }
+    ]
+  },
+  "clusters": [
+    {
+      "id": "value-exploitation",
+      "name": "Value and exploitation",
+      "color": "teal",
+      "fact": "For Marx, exploitation is not cheating but the wage system working exactly as designed. The worker sells labor power — the ability to work — as a commodity, is paid its cost, and produces more value than that cost: necessary labor covers the wage, and the rest is surplus value, the source of profit.",
+      "termInfo": {
+        "exploitation": "In the technical Marxian sense: the appropriation of surplus labor. Not fraud, but the normal operation of a wage relation between capital and those who own only their capacity to work.",
+        "labor power": "The worker's ability to work, treated as a commodity — the one commodity, the tradition notes, that produces more value than it costs.",
+        "necessary labor": "The portion of the working day that reproduces the wage; everything beyond it is surplus labor.",
+        "surplus value": "The value workers produce beyond the cost of their labor power — the tradition's name for the source of profit."
+      },
+      "info": {
+        "links": [
+          {
+            "href": "https://plato.stanford.edu/entries/marx/",
+            "label": "SEP: Karl Marx"
+          }
+        ]
+      },
+      "seeds": [
+        "surplus value",
+        "exploitation"
+      ],
+      "floatingTerms": [
+        "labor power",
+        "necessary labor"
+      ],
+      "terms": [
+        "labor power",
+        "surplus value",
+        "exploitation",
+        "necessary labor"
+      ]
+    },
+    {
+      "id": "mystification",
+      "name": "Mystification",
+      "color": "blue",
+      "fact": "Capitalism's social relations, the tradition holds, necessarily appear upside down: relations between people present themselves as relations between things — commodity fetishism; work becomes alienated, forced and unappreciated rather than self-realizing; and the ruling ideas of every age are the ideas of its ruling class, experienced as common sense.",
+      "termInfo": {
+        "alienation": "The worker's estrangement — from the product, from the act of work, from others, and from human possibility: forced labor that is not self-realization.",
+        "commodity fetishism": "The inversion in which relations between people appear as relations between things — market prices hiding the labor and the classes behind them.",
+        "ruling ideas": "From The German Ideology: 'the ideas of the ruling class are in every epoch the ruling ideas' — experienced as common sense rather than as one class's outlook."
+      },
+      "info": {
+        "links": [
+          {
+            "href": "https://plato.stanford.edu/entries/alienation/",
+            "label": "SEP: Alienation"
+          },
+          {
+            "href": "wiki:Commodity fetishism"
+          }
+        ]
+      },
+      "seeds": [
+        "alienation",
+        "commodity fetishism"
+      ],
+      "floatingTerms": [
+        "ruling ideas"
+      ],
+      "terms": [
+        "commodity fetishism",
+        "alienation",
+        "ruling ideas"
+      ]
+    },
+    {
+      "id": "accumulation",
+      "name": "Accumulation and its shadow labor market",
+      "color": "amber",
+      "fact": "Accumulation is capital's compulsion, not a choice: surplus value is reinvested on an ever larger scale. The system holds a reserve army of labor — unemployment as structure, disciplining wages — and, in Lenin's extension, exports its surplus-seeking expansion as imperialism.",
+      "termInfo": {
+        "accumulation": "The reinvestment of surplus value on an ever larger scale — growth, in this account, as capital's compulsion rather than a social choice.",
+        "imperialism": "Lenin's extension: accumulation exported, as capital seeks outlets abroad and the great powers carve up the world.",
+        "reserve army of labor": "The unemployed as a structural requirement: an industrial reserve that disciplines wages and absorbs each boom, however cruel to those inside it."
+      },
+      "info": {
+        "links": [
+          {
+            "href": "https://en.wikipedia.org/wiki/Reserve_army_of_labour",
+            "label": "Reserve army of labour"
+          }
+        ]
+      },
+      "seeds": [
+        "accumulation",
+        "reserve army of labor"
+      ],
+      "floatingTerms": [
+        "imperialism"
+      ],
+      "terms": [
+        "accumulation",
+        "reserve army of labor",
+        "imperialism"
+      ]
+    },
+    {
+      "id": "crisis",
+      "name": "Crisis tendencies",
+      "color": "magenta",
+      "fact": "Why accumulation keeps breaking down: mechanization raises the constant-capital share, and Marx predicts the rate of profit will tend to fall; meanwhile capital produces more than markets can absorb, and the pile-up devalues — overproduction.",
+      "termInfo": {
+        "falling rate of profit": "Marx's prediction that mechanization raises the constant-capital share, so the rate of profit tends to fall — squeezing accumulation from inside.",
+        "overproduction": "Capital producing more than markets can absorb — the glut that turns into devaluation and slump."
+      },
+      "info": {
+        "links": [
+          {
+            "href": "https://plato.stanford.edu/entries/marx/",
+            "label": "SEP: Karl Marx"
+          }
+        ]
+      },
+      "seeds": [
+        "falling rate of profit"
+      ],
+      "floatingTerms": [
+        "overproduction"
+      ],
+      "terms": [
+        "falling rate of profit",
+        "overproduction"
+      ]
+    },
+    {
+      "id": "socialist-answer",
+      "name": "The socialist answer",
+      "color": "olive",
+      "fact": "The answer the tradition proposes: the means of production under social, democratic control. Its institutional spectrum runs from central planning through market socialism and worker self-management; social democracy stays inside capitalism, taming it with welfare states — and draws left criticism for exactly that.",
+      "termInfo": {
+        "central planning": "The top-down, hierarchical model of allocating resources without markets — socialism's best-known and most contested institutional form.",
+        "means of production": "The factories, land, machinery, and infrastructure production requires — who controls them is, for the tradition, the fundamental social question.",
+        "social democracy": "The strategy of taming capitalism from inside — welfare states and regulation while keeping private ownership — admired for its gains, criticized from the left for leaving the wage relation intact.",
+        "socialism": "The proposal that the means of production pass under social, democratic control — production run by those who do the work rather than by owners of capital. Modern heirs keep it alive in empirical terms too: Piketty's 'participatory socialism' — co-managed firms, steeply progressive wealth taxation, temporary property — updates the proposal with twenty-first-century data."
+      },
+      "info": {
+        "links": [
+          {
+            "href": "https://plato.stanford.edu/entries/socialism/",
+            "label": "SEP: Socialism"
+          }
+        ]
+      },
+      "seeds": [
+        "socialism",
+        "means of production"
+      ],
+      "floatingTerms": [
+        "central planning",
+        "social democracy"
+      ],
+      "terms": [
+        "socialism",
+        "means of production",
+        "central planning",
+        "social democracy"
+      ]
+    }
+  ],
+  "bridges": [
+    {
+      "id": "bridge-the-commodity",
+      "term": "the commodity",
+      "clusters": [
+        "value-exploitation",
+        "mystification"
+      ],
+      "fact": "The commodity is the cell-form of the whole critique. At the core, labor power itself becomes a commodity — the worker's own capacity sold by the hour. And once everything is produced as commodities, the social relations behind them necessarily appear as relations between things: fetishism is not an illusion layered on production but its necessary appearance.",
+      "info": "The cell-form: the same commodity form that delivers the surplus also produces the mist.",
+      "relationKind": "foundation",
+      "idealTerms": {
+        "value-exploitation": "labor power",
+        "mystification": "commodity fetishism"
+      }
+    },
+    {
+      "id": "bridge-capital",
+      "term": "capital",
+      "clusters": [
+        "value-exploitation",
+        "accumulation"
+      ],
+      "fact": "Capital is surplus value in motion: it originates in the surplus extracted at the core and exists only by expanding. Accumulation is therefore capital's own compulsion — exploitation repeated on an ever larger scale, and dressed up as economic growth.",
+      "info": "The substance of the system: value that must expand or cease to be capital.",
+      "relationKind": "dynamic",
+      "idealTerms": {
+        "value-exploitation": "surplus value",
+        "accumulation": "accumulation"
+      },
+      "direction": {
+        "kind": "through",
+        "from": "value-exploitation",
+        "to": "accumulation"
+      }
+    },
+    {
+      "id": "bridge-crisis",
+      "term": "crisis",
+      "clusters": [
+        "accumulation",
+        "crisis"
+      ],
+      "fact": "Crises are accumulation's interruptions: capital piled past profitable outlets devalues in overproduction, the falling rate of profit erodes the incentive to invest, and each breakdown throws workers back into the reserve army that the system's discipline requires.",
+      "info": "Where expansion reverses — and the discipline tightens.",
+      "relationKind": "dynamic",
+      "idealTerms": {
+        "accumulation": "reserve army of labor"
+      },
+      "direction": {
+        "kind": "through",
+        "from": "accumulation",
+        "to": "crisis"
+      }
+    },
+    {
+      "id": "bridge-class-struggle",
+      "term": "class struggle",
+      "clusters": [
+        "value-exploitation",
+        "socialist-answer"
+      ],
+      "fact": "The exploitation relation is also a live conflict, and class struggle is the tradition's motor of history: the surplus extracted at the core is fought over, and socialism — production taken into the hands of those who do it — is the fight's proposed resolution, not a design imposed from outside.",
+      "info": "The conflict the extraction provokes, and the resolution the tradition draws from it.",
+      "relationKind": "dynamic",
+      "idealTerms": {
+        "value-exploitation": "exploitation",
+        "socialist-answer": "socialism"
+      },
+      "direction": {
+        "kind": "through",
+        "from": "value-exploitation",
+        "to": "socialist-answer"
+      }
+    }
+  ],
+  "lenses": [
+    {
+      "id": "what-the-wage-hides",
+      "prompt": "The wage contract looks like fair payment for a full day's work. On Marx's reading, which of these does that appearance conceal?",
+      "explanation": "The wage appears to pay for the whole day; the account says it covers only necessary labor, the part reproducing the wage. What it conceals is the surplus produced beyond that point — surplus value — and the relation of exploitation that appropriates it. Labor power is the excluded case: the thing being sold and priced, visible on the surface of the bargain rather than hidden behind it.",
+      "targets": [
+        "necessary labor",
+        "surplus value",
+        "exploitation"
+      ],
+      "reasons": {
+        "exploitation": "The relation itself: one class appropriating another's unpaid labor — normal, not fraudulent, and hidden in plain sight.",
+        "necessary labor": "What the wage actually covers — only the part of the day that reproduces the worker's own cost.",
+        "surplus value": "The value produced beyond the wage, which the transaction makes look like the employer's own return."
+      }
+    },
+    {
+      "id": "how-it-disappears",
+      "prompt": "Exploitation sits at the system's core, yet most people do not see it. Which of these does the tradition give as reasons it is not obvious?",
+      "explanation": "Two of the tradition's answers explain the invisibility. Commodity fetishism turns relations between people into relations between things, so the wage relation shows up as prices and market movements; ruling ideas make the arrangement feel like common sense rather than one class's advantage. Alienation is the excluded case for a principled reason: it is the estrangement workers do feel — the symptom, not the mechanism of hiding.",
+      "targets": [
+        "commodity fetishism",
+        "ruling ideas"
+      ],
+      "reasons": {
+        "commodity fetishism": "Relations between people appear as relations between things — the exploitation hides inside the price tag.",
+        "ruling ideas": "The ruling class's outlook is experienced as common sense, so the arrangement feels natural."
+      }
+    },
+    {
+      "id": "built-into-accumulation",
+      "prompt": "In the Marxian account, which of these are built into accumulation — structures the system produces, not accidents that befall it?",
+      "explanation": "All three, on this account, are built in. The reserve army of labor is unemployment as structure — the discipline that keeps wages in place; imperialism is accumulation exported once home markets pinch; and crises are accumulation's own interruptions, not accidents from outside. Accumulation itself is the process these belong to rather than one of its features.",
+      "targets": [
+        "reserve army of labor",
+        "imperialism",
+        "crisis"
+      ],
+      "reasons": {
+        "crisis": "The breakdown the board calls accumulation's own interruption — overproduction and devaluation from the inside.",
+        "imperialism": "Surplus-seeking exported abroad once home markets pinch — Lenin's extension of the compulsion.",
+        "reserve army of labor": "Unemployment as structure, holding wages down and absorbing each boom."
+      }
+    },
+    {
+      "id": "why-it-breaks",
+      "prompt": "Marx predicts that mechanization, adopted by each capitalist to boost profits, squeezes profits instead. Which of these names that tendency?",
+      "explanation": "The falling rate of profit is the prediction that mechanization — each capitalist's rational response to competition — raises constant capital's share and drags the profit rate down, squeezing accumulation from inside. Overproduction is the other breakdown mechanism, market-side rather than machine-side: too much product for too little purchasing power, ending in glut and devaluation.",
+      "targets": [
+        "falling rate of profit"
+      ],
+      "reasons": {
+        "falling rate of profit": "Rising constant-capital share drags the rate of profit down — accumulation undermined by its own tool."
+      }
+    },
+    {
+      "id": "one-continuous-story",
+      "prompt": "The tradition tells one continuous story from the factory floor to a different society. Which of these are points on that arc?",
+      "explanation": "The tradition's arc runs through three points: exploitation — the relation the wage hides; class struggle — that relation lived as conflict, the motor of history; and socialism — production taken into the hands of those who do it, the fight's proposed resolution. Surplus value is excluded as the quantity extracted, not a point on the political arc; central planning is one institutional form the resolution might take, not the arc itself.",
+      "targets": [
+        "exploitation",
+        "class struggle",
+        "socialism"
+      ],
+      "reasons": {
+        "class struggle": "The relation lived as conflict — the motor that carries the story.",
+        "exploitation": "Where the story starts: the relation hidden in the wage.",
+        "socialism": "Where it aims: production under social, democratic control."
+      }
+    }
+  ],
+  "relatedPuzzles": {
+    "entries": [
+      {
+        "id": "measuring-the-economy",
+        "reason": "The orthodox build of the numbers this board reads against the grain — GDP, unemployment, the price indexes."
+      },
+      {
+        "id": "money-and-central-banking",
+        "reason": "The orthodoxy on money and the Fed that this board's account of capital and accumulation answers."
+      },
+      {
+        "id": "business-cycles-and-stabilization",
+        "reason": "Where the orthodox AD/AS story lives; this board explains the same breakdowns as the system's own contradictions."
+      },
+      {
+        "id": "drivers-of-economic-growth",
+        "reason": "Growth as accumulation's compulsion, read against the growth board's productivity and convergence story."
+      },
+      {
+        "id": "models-of-the-divided-mind",
+        "reason": "Its Capitalist Ideology & Commodity Fantasy cluster names the promise; this board names the mechanism — fetishism — and the extraction underneath."
+      },
+      {
+        "id": "the-manufactured-desire",
+        "reason": "The later critical-theory development — Frankfurt School, Situationism — of the mystification this board grounds in value and exploitation."
+      },
+      {
+        "id": "requiem-for-the-american-dream",
+        "reason": "The companion counterpoint from a different tradition: Chomsky's institutional story of concentration beside the Marxian account of exploitation."
+      },
+      {
+        "id": "the-critics-of-capitalism",
+        "reason": "Where the tradition went next: Sweezy, Baran, and the Monthly Review school as this critique's monopoly-capitalism heirs."
+      }
+    ]
+  },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "content": {
+      "text": "The boards on this shelf measure an economy: its output, its money, its cycles, its growth. This board is the counterpoint that reads the same numbers against the grain. The Marxian tradition does not dispute that the orthodox boards count correctly — it disputes what the counting leaves out. Where a textbook sees wages, it sees exploitation; where a textbook sees unemployment, it sees a reserve army; where a textbook sees growth, it sees accumulation; where a textbook sees crises, it sees contradictions. This lesson gives that reading in its strongest form.\r\n\r\n## What the wage hides\r\n\r\nAt the system's core, Marx places an exchange that looks perfectly fair. The worker sells **labor power** — the ability to work — as a commodity, at its market price. What the employer buys, the argument goes, is not the worker's pay but a capacity to produce, and that capacity produces more value than it costs. **Necessary labor** is the part of the day that reproduces the wage; the rest produces **surplus value**, appropriated by the employer. That appropriation is **exploitation** — not fraud, in this account, but the normal operation of a wage relation in which one class owns the means of production and the other owns only its capacity to work.\r\n\r\n## How the system disappears\r\n\r\nIf exploitation sits at the core, why is it not obvious? The tradition's answer is that commodity production systematically mispresents itself. **Commodity fetishism** is the inversion in which relations between people — who works for whom, who takes the surplus — appear as relations between things: prices, costs, market movements. **Alienation** names the worker's estrangement from the product, the work, other people, and human possibility. And **ruling ideas** — the ideas of the ruling class are, in every epoch, the ruling ideas — ensure the arrangement is experienced as common sense rather than as one class's advantage.\r\n\r\n## Growth as compulsion\r\n\r\nWhat the orthodox boards call growth, this account calls **accumulation**: surplus value reinvested on an ever larger scale, because capital that does not expand ceases to be capital. Accumulation holds a **reserve army of labor** — unemployment as a structural requirement that disciplines wages — and, in Lenin's extension, exports its surplus-seeking as **imperialism**.\r\n\r\n## Breakdown\r\n\r\nAccumulation also undermines itself. Mechanization raises the share of constant capital, and Marx predicts the **falling rate of profit** will squeeze the system from inside; meanwhile capital produces more than markets can absorb, and **overproduction** turns into devaluation and slump. Crises, in this reading, are not accidents befalling the system but expressions of it.\r\n\r\n## The resolution\r\n\r\nThe tradition does not end at critique. **Socialism** is its proposed resolution: the **means of production** transferred to social, democratic control — run by those who do the work rather than by owners of capital. Its institutional spectrum runs from **central planning** through market socialism and worker self-management. **Social democracy** takes a different road, taming capitalism from inside with welfare states and regulation — admired for its gains, criticized from the left for leaving the wage relation intact.\r\n\r\nThe through-lines: **the commodity** is the cell-form of the whole critique — the same form that delivers the surplus produces the mist. **Capital** is surplus value in motion, the compulsion that turns extraction into expansion. And **class struggle** is the tradition's motor of history — the claim that the extraction is also a conflict, and that socialism is what the conflict is *for*."
+    }
+  },
+  "provenance": {
+    "collaboration": "ai",
+    "contributors": [
+      {
+        "name": "ZCode (GLM 5.3 Flash)",
+        "reasoning": "high"
+      }
+    ]
+  }
+}

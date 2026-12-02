@@ -1,0 +1,597 @@
+{
+  "id": "innate-threat-recognition",
+  "title": "The First Hours — How Innate Immunity Recognizes an Invader",
+  "category": "biology",
+  "subcategories": {
+    "biology": "immunology"
+  },
+  "info": {
+    "text": "Before adaptive immunity learns a pathogen's name, innate immunity reads conserved microbial signatures and answers with fast, generic force: a self-amplifying protein cascade, engulfing cells, inflammatory recruitment, and an antiviral lockdown — plus the handshakes that weld those mechanisms into one response.",
+    "links": [
+      {
+        "href": "wiki:Innate immune system"
+      }
+    ],
+    "citations": [
+      {
+        "title": "Innate Immune Response — Biology 2e, §42.1",
+        "author": "Mary Ann Clark, Matthew Douglas, and Jung Choi",
+        "publisher": "OpenStax",
+        "year": "2018",
+        "url": "https://openstax.org/books/biology-2e/pages/42-1-innate-immune-response"
+      }
+    ]
+  },
+  "clusters": [
+    {
+      "id": "cluster-pattern-surveillance",
+      "name": "Pattern-triggered surveillance",
+      "color": "teal",
+      "fact": "Immune cells read conserved microbial signatures — molecules essential to microbial life and absent from host cells — through hardwired receptors that require no prior exposure.",
+      "termInfo": {
+        "Toll-like receptor": {
+          "text": "A membrane-spanning pattern recognition receptor. Human TLR4 reads lipopolysaccharide, TLR5 reads flagellin, and TLR3/7/8/9 read viral and bacterial nucleic acids.",
+          "links": [
+            {
+              "href": "wiki:Toll-like receptor"
+            }
+          ]
+        },
+        "lipopolysaccharide": {
+          "text": "LPS, once called endotoxin: the signature molecule of Gram-negative bacterial outer membranes. Its lipid A portion is what TLR4 recognizes.",
+          "links": [
+            {
+              "href": "wiki:Lipopolysaccharide"
+            }
+          ]
+        },
+        "pathogen-associated molecular pattern": {
+          "text": "PAMP: a conserved structure essential to microbial life and absent from host cells — exactly what makes it a safe signal of infection.",
+          "links": [
+            {
+              "href": "wiki:Pathogen-associated molecular pattern"
+            }
+          ]
+        },
+        "pattern recognition receptor": {
+          "text": "PRR: a hardwired host receptor, on the surface or in the cytosol, that detects PAMPs without any prior exposure.",
+          "links": [
+            {
+              "href": "wiki:Pattern recognition receptor"
+            }
+          ]
+        },
+        "flagellin": {
+          "text": "The protein subunit of the bacterial flagellum. Toll-like receptor 5 reads it as a mobile-invader signal.",
+          "links": [
+            {
+              "href": "wiki:Flagellin"
+            }
+          ]
+        },
+        "inflammasome": {
+          "text": "A cytosolic multiprotein complex (the NLRP3 type is best studied) that assembles on detection of damage or microbial products and ignites inflammatory cytokines such as IL-1β.",
+          "links": [
+            {
+              "href": "wiki:Inflammasome"
+            }
+          ]
+        }
+      },
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Pattern recognition receptor"
+          }
+        ]
+      },
+      "seeds": [
+        "Toll-like receptor",
+        "lipopolysaccharide"
+      ],
+      "floatingTerms": [
+        "pathogen-associated molecular pattern",
+        "pattern recognition receptor",
+        "flagellin",
+        "inflammasome"
+      ],
+      "terms": [
+        "Toll-like receptor",
+        "lipopolysaccharide",
+        "pathogen-associated molecular pattern",
+        "pattern recognition receptor",
+        "flagellin",
+        "inflammasome"
+      ]
+    },
+    {
+      "id": "cluster-complement",
+      "name": "Complement cascade",
+      "color": "blue",
+      "fact": "A cascade of plasma proteins amplifies any detection event: it coats microbial surfaces, summons phagocytes, and drills lethal pores in some bacteria.",
+      "termInfo": {
+        "C3b": {
+          "text": "The central opsonin. C3 convertase deposits C3b on microbial surfaces, tagging them for phagocyte complement receptors — and each deposit builds more convertase, amplifying the cascade.",
+          "links": [
+            {
+              "href": "wiki:C3b"
+            }
+          ]
+        },
+        "membrane attack complex": {
+          "text": "The C5b–C9 pore-forming assembly that inserts into Gram-negative outer membranes and lyses the cell from the outside in.",
+          "links": [
+            {
+              "href": "wiki:Complement membrane attack complex"
+            }
+          ]
+        },
+        "alternative pathway": {
+          "text": "The antibody-free route into the cascade: spontaneous C3 hydrolysis (tickover) is stabilized only on surfaces that lack human complement regulators — that is, on microbes.",
+          "links": [
+            {
+              "href": "wiki:Alternative complement pathway"
+            }
+          ]
+        },
+        "C5a": {
+          "text": "An anaphylatoxin fragment released when the cascade cleaves C5; a potent recruiter and activator of phagocytes.",
+          "links": [
+            {
+              "href": "wiki:Complement component 5a"
+            }
+          ]
+        },
+        "C3 convertase": "The enzyme complex that cleaves C3 into C3b (the surface deposit) and C3a (an inflammatory fragment); each cleavage creates more convertase — the cascade's amplification loop."
+      },
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Complement system"
+          }
+        ]
+      },
+      "seeds": [
+        "C3b",
+        "membrane attack complex"
+      ],
+      "floatingTerms": [
+        "alternative pathway",
+        "C3 convertase",
+        "C5a"
+      ],
+      "terms": [
+        "C3b",
+        "membrane attack complex",
+        "alternative pathway",
+        "C3 convertase",
+        "C5a"
+      ]
+    },
+    {
+      "id": "cluster-phagocytes",
+      "name": "Phagocyte containment",
+      "color": "amber",
+      "fact": "Professional eating cells engulf microbes and destroy them inside a dedicated acid-and-enzyme compartment, with an oxidative blast and a visible aftermath.",
+      "termInfo": {
+        "neutrophil": {
+          "text": "The most abundant white blood cell and the archetype first responder — short-lived, pouring into infected tissue within hours, and a major ingredient of pus when it dies fighting.",
+          "links": [
+            {
+              "href": "wiki:Neutrophil"
+            }
+          ]
+        },
+        "macrophage": {
+          "text": "The long-lived resident eater of tissues. It engulfs opsonized microbes, secretes alarm cytokines, and later shows fragments to adaptive immunity.",
+          "links": [
+            {
+              "href": "wiki:Macrophage"
+            }
+          ]
+        },
+        "phagolysosome": {
+          "text": "The killing compartment formed when the engulfment vesicle fuses with lysosomes: acidic, enzyme-filled, and lethal to most microbes.",
+          "links": [
+            {
+              "href": "wiki:Phagolysosome"
+            }
+          ]
+        },
+        "respiratory burst": {
+          "text": "A rapid discharge of reactive oxygen species into the phagolysosome, powered by NADPH oxidase, to poison the trapped microbe chemically.",
+          "links": [
+            {
+              "href": "wiki:Respiratory burst"
+            }
+          ]
+        },
+        "pus": {
+          "text": "The visible pooling of dead neutrophils, fluid, and debris — evidence of a battle already fought.",
+          "links": [
+            {
+              "href": "wiki:Pus"
+            }
+          ]
+        }
+      },
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Phagocyte"
+          }
+        ]
+      },
+      "seeds": [
+        "neutrophil",
+        "macrophage"
+      ],
+      "floatingTerms": [
+        "phagolysosome",
+        "respiratory burst",
+        "pus"
+      ],
+      "terms": [
+        "neutrophil",
+        "macrophage",
+        "phagolysosome",
+        "respiratory burst",
+        "pus"
+      ]
+    },
+    {
+      "id": "cluster-inflammation",
+      "name": "Inflammatory broadcast",
+      "color": "magenta",
+      "fact": "Damaged tissue and alarm cells release mediator chemicals that widen local vessels, make them leaky, warm the site, and write the directions that guide blood cells into the fight.",
+      "termInfo": {
+        "histamine": {
+          "text": "A vasoactive amine released mainly by mast cells at the injury site; it dilates vessels and opens gaps in their walls.",
+          "links": [
+            {
+              "href": "wiki:Histamine"
+            }
+          ]
+        },
+        "cytokine": {
+          "text": "The immune system's general signaling protein. Alarm cytokines such as TNF-α and IL-1 — often driven by Toll-like receptors or the inflammasome — change vessel behavior and activate immune cells.",
+          "links": [
+            {
+              "href": "wiki:Cytokine"
+            }
+          ]
+        },
+        "prostaglandin": {
+          "text": "A lipid mediator released by damaged tissue; contributes to vasodilation, pain sensitization, and fever.",
+          "links": [
+            {
+              "href": "wiki:Prostaglandin"
+            }
+          ]
+        },
+        "chemokine": {
+          "text": "The subset of cytokines that lays a directional concentration gradient — the trail migrating phagocytes follow to the infection.",
+          "links": [
+            {
+              "href": "wiki:Chemokine"
+            }
+          ]
+        },
+        "vasodilation": {
+          "text": "Widening of local vessels. Raised blood flow makes the site red and warm; combined with leakiness it produces swelling.",
+          "links": [
+            {
+              "href": "wiki:Vasodilation"
+            }
+          ]
+        }
+      },
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Inflammation"
+          }
+        ]
+      },
+      "seeds": [
+        "histamine",
+        "cytokine"
+      ],
+      "floatingTerms": [
+        "prostaglandin",
+        "chemokine",
+        "vasodilation"
+      ],
+      "terms": [
+        "histamine",
+        "cytokine",
+        "prostaglandin",
+        "chemokine",
+        "vasodilation"
+      ]
+    },
+    {
+      "id": "cluster-antiviral",
+      "name": "Antiviral front",
+      "color": "olive",
+      "fact": "Viruses hide inside cells, so this defense warns every neighboring cell to raise its shields — and kills cells that look like they have already been taken over.",
+      "termInfo": {
+        "type I interferon": {
+          "text": "The IFN-α/β family, secreted when sensors detect viral nucleic acid; it warns neighboring cells and activates natural killer cells.",
+          "links": [
+            {
+              "href": "wiki:Interferon"
+            }
+          ]
+        },
+        "antiviral state": {
+          "text": "The interferon-driven expression of antiviral genes that turns an uninfected cell into a hostile host for any virus that arrives.",
+          "links": [
+            {
+              "href": "wiki:Interferon"
+            }
+          ]
+        },
+        "natural killer cell": {
+          "text": "An innate lymphocyte that kills virus-infected and tumor cells, releasing perforin and granzymes once triggered.",
+          "links": [
+            {
+              "href": "wiki:Natural killer cell"
+            }
+          ]
+        },
+        "missing-self recognition": {
+          "text": "The NK cell's decision rule: a cell that has lost its MHC class I self-markers — as virally infected cells often do — is treated as compromised and killed.",
+          "links": [
+            {
+              "href": "wiki:Natural killer cell"
+            }
+          ]
+        }
+      },
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Interferon"
+          }
+        ]
+      },
+      "seeds": [
+        "type I interferon",
+        "natural killer cell"
+      ],
+      "floatingTerms": [
+        "antiviral state",
+        "missing-self recognition"
+      ],
+      "terms": [
+        "type I interferon",
+        "natural killer cell",
+        "antiviral state",
+        "missing-self recognition"
+      ]
+    }
+  ],
+  "bridges": [
+    {
+      "id": "bridge-tickover",
+      "term": "tickover",
+      "clusters": [
+        "cluster-pattern-surveillance",
+        "cluster-complement"
+      ],
+      "fact": "The alternative pathway never waits for instructions: C3 hydrolyzes spontaneously in plasma, and the C3b fragments it deposits survive only on microbial surfaces that lack human complement regulators — a standing chemical scan that is itself pattern recognition.",
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Complement system"
+          }
+        ]
+      },
+      "relationKind": "foundation",
+      "idealTerms": {
+        "cluster-complement": "C3b"
+      }
+    },
+    {
+      "id": "bridge-opsonization",
+      "term": "opsonization",
+      "clusters": [
+        "cluster-complement",
+        "cluster-phagocytes"
+      ],
+      "fact": "C3b deposited on a microbe is an eat-me sign: phagocytes carry complement receptors that grip the tagged surface and accelerate engulfment.",
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Opsonin"
+          }
+        ]
+      },
+      "relationKind": "dynamic",
+      "idealTerms": {
+        "cluster-complement": "C3b"
+      },
+      "direction": {
+        "kind": "through",
+        "from": "cluster-complement",
+        "to": "cluster-phagocytes"
+      }
+    },
+    {
+      "id": "bridge-recruitment",
+      "term": "recruitment",
+      "clusters": [
+        "cluster-inflammation",
+        "cluster-phagocytes"
+      ],
+      "fact": "Chemokines and C5a lay a chemical trail while widened, leaky vessels open the route; neutrophils squeeze through the vessel wall and crawl toward the highest concentration.",
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Leukocyte extravasation"
+          }
+        ]
+      },
+      "relationKind": "dynamic",
+      "idealTerms": {
+        "cluster-inflammation": "chemokine",
+        "cluster-phagocytes": "neutrophil"
+      },
+      "direction": {
+        "kind": "through",
+        "from": "cluster-inflammation",
+        "to": "cluster-phagocytes"
+      }
+    },
+    {
+      "id": "bridge-viral-sensing",
+      "term": "viral nucleic-acid sensing",
+      "clusters": [
+        "cluster-pattern-surveillance",
+        "cluster-antiviral"
+      ],
+      "fact": "The same surveillance logic reads viral life-cycle signatures — double-stranded RNA and unmethylated CpG DNA among them — and that detection is what switches on type I interferon.",
+      "info": {
+        "links": [
+          {
+            "href": "wiki:RIG-I"
+          }
+        ]
+      },
+      "relationKind": "dynamic",
+      "idealTerms": {
+        "cluster-pattern-surveillance": "pathogen-associated molecular pattern",
+        "cluster-antiviral": "type I interferon"
+      },
+      "direction": {
+        "kind": "through",
+        "from": "cluster-pattern-surveillance",
+        "to": "cluster-antiviral"
+      }
+    }
+  ],
+  "lenses": [
+    {
+      "id": "lens-microbial-signatures",
+      "prompt": "Pattern recognition receptors read microbial molecules, not host molecules or host machinery. Which terms here name such microbial molecules?",
+      "explanation": "Both are conserved, essential microbial structures a microbe cannot discard without losing fitness. Lipopolysaccharide is the Gram-negative outer-membrane signature; flagellin builds the bacterial propeller. PAMP and pattern recognition receptor name the concept and the receptor class rather than a molecule; the Toll-like receptor does the reading; the inflammasome is host-side cytosolic machinery.",
+      "label": "The tell",
+      "targets": [
+        "lipopolysaccharide",
+        "flagellin"
+      ],
+      "reasons": {
+        "flagellin": "The conserved protein of the bacterial flagellum, read by TLR5.",
+        "lipopolysaccharide": "The Gram-negative outer-membrane signature, read by TLR4."
+      }
+    },
+    {
+      "id": "lens-cascade-products",
+      "prompt": "Downstream of C3 convertase, complement's products do three different jobs: marking, summoning, and drilling. Which terms are those products?",
+      "explanation": "C3b marks the surface for phagocytes, C5a recruits them, and the membrane attack complex drills lethal pores. The alternative pathway and C3 convertase are the upstream machinery that generates these products, not products themselves.",
+      "label": "What the cascade yields",
+      "targets": [
+        "C3b",
+        "C5a",
+        "membrane attack complex"
+      ],
+      "reasons": {
+        "C3b": "The opsonin that coats microbial surfaces.",
+        "C5a": "The anaphylatoxin fragment that summons phagocytes.",
+        "membrane attack complex": "The pore former that lyses susceptible bacteria."
+      }
+    },
+    {
+      "id": "lens-opsonization-handshake",
+      "prompt": "Complement coats the microbe, and a phagocyte grips the coat and engulfs faster. Which term names that handshake?",
+      "explanation": "Opsonization is the handshake: complement deposits C3b as an eat-me sign, and phagocyte complement receptors grip it. Tickover only deposits the tag without any cell involved; recruitment moves cells toward the site rather than changing the decision to engulf.",
+      "label": "The handshake",
+      "targets": [
+        "opsonization"
+      ],
+      "reasons": {
+        "opsonization": "C3b tagging plus complement-receptor gripping is exactly this process."
+      }
+    },
+    {
+      "id": "lens-intracellular-killing",
+      "prompt": "Once a microbe is swallowed, which two terms describe how the phagocyte actually destroys it?",
+      "explanation": "The phagosome fuses with lysosomes into a phagolysosome — the acid-and-enzyme chamber — while the respiratory burst floods it with reactive oxygen species. Pus is the tissue-level aftermath, and the neutrophil and macrophage are the killers rather than the killing.",
+      "label": "How the eater kills",
+      "targets": [
+        "phagolysosome",
+        "respiratory burst"
+      ],
+      "reasons": {
+        "phagolysosome": "The fused compartment where acid and enzymes digest the microbe.",
+        "respiratory burst": "The reactive-oxygen barrage fired into that compartment."
+      }
+    },
+    {
+      "id": "lens-migration-guidance",
+      "prompt": "Which two signals specifically guide migrating phagocytes toward an infection site?",
+      "explanation": "Chemokines lay the tissue gradient and C5a is the complement fragment with the same chemoattractant job. Cytokine is the general broadcast alarm rather than directional guidance; histamine and prostaglandin act on vessels; vasodilation is an effect on vessels, not a signal to migrating cells.",
+      "label": "Follow the trail",
+      "targets": [
+        "chemokine",
+        "C5a"
+      ],
+      "reasons": {
+        "C5a": "Complement's chemoattractant fragment, released at the site.",
+        "chemokine": "Forms the concentration gradient phagocytes crawl along."
+      }
+    },
+    {
+      "id": "lens-interferon-defenses",
+      "prompt": "Type I interferon arms two distinct defenses against viral takeover. Which terms are they?",
+      "explanation": "Interferon arms the antiviral state in neighboring cells and activates natural killer cells. Missing-self recognition is the NK cell's detection logic for deciding a cell is compromised — how it aims, not what interferon arms.",
+      "label": "Armed by interferon",
+      "targets": [
+        "antiviral state",
+        "natural killer cell"
+      ],
+      "reasons": {
+        "antiviral state": "Interferon-stimulated genes make uninfected neighbors hostile to replication.",
+        "natural killer cell": "Interferon primes NK cells to kill infected cells."
+      }
+    }
+  ],
+  "lensMode": "sequential",
+  "preSolve": false,
+  "relatedPuzzles": {
+    "entries": [
+      {
+        "id": "antibody-diversity-and-selection",
+        "reason": "The learned half of immunity: where antibodies' tailor-made specificity comes from once this board's pattern-reading front line hands off."
+      },
+      {
+        "id": "t-cell-scrutiny-and-restraint",
+        "reason": "How the danger-detecting displays of the adaptive system are read cell by cell — and how that inspection system is trained not to attack the self."
+      }
+    ]
+  },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "The First Hours",
+    "summary": "How innate immunity detects infection and contains it — through pattern reading, a protein cascade, engulfing cells, inflammatory recruitment, and an antiviral lockdown — before adaptive immunity exists.",
+    "estimatedMinutes": 4,
+    "content": {
+      "text": "The race. An infection begins with a race. Between the moment a microbe breaches a barrier and the moment adaptive immunity — the branch that learns and remembers specific enemies — is ready, something must hold the line. Innate immunity is that line: fast, generic, and armed from birth.\r\n\r\nReading signatures. Innate defenses do not name individual microbes. They read pathogen-associated molecular patterns (PAMPs): molecular structures so essential to microbial life that the microbe cannot change them — lipopolysaccharide built into the outer membrane of Gram-negative bacteria, or flagellin, the protein of its propeller. Pattern recognition receptors such as the Toll-like receptors are hardwired to these signatures and need no prior exposure. Inside the cell, some detections assemble an inflammasome, a molecular machine that ignites the inflammatory alarm from the cytosol.\r\n\r\nThe cascade in the blood. Complement is a standing pool of plasma proteins that amplifies any detection into three consequences. Its alternative pathway never idles: C3 hydrolyzes spontaneously, and the resulting C3b survives only where it lands on a microbial surface that lacks human complement regulators. C3b coats the microbe — opsonization, an eat-me sign that phagocyte receptors can read. C5a summons phagocytes from a distance. And in susceptible bacteria the membrane attack complex assembles into a pore and lyses the cell.\r\n\r\nCells that eat. Neutrophils are short-lived first responders that pour out of the blood within hours; macrophages are long-lived residents already stationed in the tissue. Both swallow a microbe into an internal vesicle that matures into a phagolysosome — part acid vat, part enzyme digestion chamber — and many add a respiratory burst, flooding the compartment with reactive oxygen. When the fight is heavy, dead neutrophils and debris pool as pus.\r\n\r\nMaking the site loud. Inflammation broadcasts the infection to the rest of the body. Histamine and prostaglandins dilate local vessels (vasodilation) and open gaps in their walls, producing warmth, redness, and swelling. Cytokines such as TNF and IL-1 are the immune system's general alarm signals; chemokines are the subset that lays a directional trail. Opened vessels plus that trail make recruitment: phagocytes squeeze out of the blood and crawl up the gradient to the source.\r\n\r\nThe antiviral front. Viruses hide inside cells, beyond the reach of eaters and pores. Cells that detect viral nucleic acid respond by secreting type I interferon, which tells neighboring cells to switch on antiviral genes — the antiviral state — so an uninfected cell becomes a hostile host before the virus arrives. Interferon also primes natural killer cells, lymphocytes that enforce missing-self recognition: viral takeover often strips MHC class I molecules from the cell surface, and an NK cell treats that disappearance as a kill order.\r\n\r\nEvery mechanism here is generic — tuned to categories of threat, never to one specific enemy. Specificity is the next system's job."
+    },
+    "links": [
+      {
+        "href": "wiki:Innate immune system"
+      }
+    ]
+  },
+  "provenance": {
+    "collaboration": "ai",
+    "contributors": [
+      {
+        "name": "ZCode (GLM 5.3 Flash)",
+        "reasoning": "high"
+      }
+    ]
+  }
+}

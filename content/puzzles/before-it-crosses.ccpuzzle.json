@@ -2,7 +2,6 @@
   "id": "before-it-crosses",
   "title": "Before it crosses",
   "category": "public-health",
-  "large": true,
   "info": {
     "text": "Pandemic prevention as one connected system: the conditions that bring species into contact, the steps by which a pathogen establishes itself in a new host, the means of noticing early, and the standing capacity that has to exist before any of the noticing can happen. The organising principle is One Health — the established position in the field that human, animal, and environmental health cannot usefully be assessed apart from one another.",
     "links": [
@@ -18,6 +17,24 @@
         "href": "wiki:Epidemiology",
         "label": "Epidemiology"
       }
+    ],
+    "citations": [
+      {
+        "title": "One Health",
+        "author": "World Health Organization",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/one-health"
+      },
+      {
+        "title": "One Health Joint Plan of Action (2022–2026)",
+        "author": "FAO, UNEP, WHO, and WOAH",
+        "year": "2022",
+        "url": "https://www.who.int/publications/b/66239"
+      },
+      {
+        "title": "What Is Case Surveillance?",
+        "author": "Centers for Disease Control and Prevention",
+        "url": "https://www.cdc.gov/nndss/what-is-case-surveillance/"
+      }
     ]
   },
   "clusters": [
@@ -25,7 +42,7 @@
       "id": "conditions-that-create-contact",
       "name": "Conditions that create contact",
       "color": "teal",
-      "fact": "Spillover opportunity is manufactured by ordinary economic activity: clearing habitat, concentrating livestock, moving live animals, and shifting the ranges species occupy. More contact means more attempts, and more attempts means more chances for one to succeed.",
+      "fact": "Land use, farming, animal trade, and shifts in species ranges can change contact among people and animals. The effects on exposure depend on the conditions in each setting.",
       "termInfo": {
         "land-use change": "Conversion of habitat for agriculture, settlement, or extraction, creating contact zones between people and wildlife that did not previously exist.",
         "agricultural intensification": "Concentrating animals at high density, which raises both transmission within a herd or flock and exposure among the people working with them.",
@@ -58,7 +75,7 @@
       "id": "how-a-pathogen-establishes-itself",
       "name": "How a pathogen establishes itself",
       "color": "blue",
-      "fact": "Crossing into a person is common and usually a dead end. What turns a crossing into an outbreak is the acquisition of efficient transmission between people — a threshold, not a gradient.",
+      "fact": "An infection following spillover can stay isolated, produce limited onward spread, or lead to sustained transmission in the new population. Evidence from more than one case can help distinguish these patterns.",
       "termInfo": {
         "animal reservoir": "A species population in which a pathogen persists over time without causing the die-off that would end it.",
         "intermediate host": "A species in which a pathogen replicates on the way between reservoir and new host, sometimes acquiring the changes that make the next step possible.",
@@ -91,7 +108,7 @@
       "id": "noticing-early",
       "name": "Noticing early",
       "color": "amber",
-      "fact": "Detection is the one intervention that compresses every other response. The difference between recognizing a novel pathogen early and recognizing it late is not a difference of degree in the response; it is a difference in what response remains possible.",
+      "fact": "Early recognition can give public-health teams more time to investigate and respond. Surveillance supports that recognition alongside prevention and preparedness.",
       "termInfo": {
         "field epidemiology": "Investigation conducted where an outbreak is occurring, tracing cases and contacts on the ground rather than from aggregate data.",
         "genomic sequencing": "Reading a pathogen's genetic material to identify it, track its changes, and establish how samples relate to one another.",
@@ -124,7 +141,7 @@
       "id": "capacity-that-must-exist-beforehand",
       "name": "Capacity that must exist beforehand",
       "color": "magenta",
-      "fact": "Every detection method depends on infrastructure that takes years to build: trained people, working laboratories, sustained funding, and agreements that let findings cross borders. None of it can be assembled after the outbreak starts.",
+      "fact": "Trained staff, functioning laboratory networks, reliable funding, and coordination agreements support ongoing surveillance. Existing capacity gives communities a base to build on during an emergency.",
       "termInfo": {
         "sustained funding": "Multi-year support that allows surveillance programmes to retain staff and maintain capability between emergencies.",
         "trained workforce": "Epidemiologists, veterinarians, and laboratory scientists whose training takes years and whose departure is not quickly reversed.",
@@ -162,7 +179,7 @@
         "conditions-that-create-contact",
         "how-a-pathogen-establishes-itself"
       ],
-      "fact": "Spillover is where the ecological conditions meet the biology: contact created by land use and trade supplies the opportunity, and the pathogen's capacity to bind and replicate in a new host determines whether the opportunity is taken.",
+      "fact": "Spillover is the transmission of an infectious agent from one species to another. Contact provides an opportunity for exposure. Evidence of infection in the new host establishes a crossing.",
       "info": {
         "text": "The transmission of a pathogen from an animal reservoir into a new host species, including humans.",
         "links": [
@@ -185,10 +202,8 @@
         "how-a-pathogen-establishes-itself",
         "noticing-early"
       ],
-      "fact": "The detection window is the interval between a pathogen establishing sustained transmission and anyone recognizing that it has. Surveillance does not change the biology; it changes how much of the biology happens unobserved, and that interval determines which responses are still available.",
-      "info": {
-        "text": "The time between a pathogen becoming transmissible in a population and its recognition by a surveillance system."
-      },
+      "fact": "The detection window is the interval between an event of interest and its recognition. Depending on the evidence available, surveillance can detect an isolated case or recognize a pattern of ongoing spread.",
+      "info": "The time between a pathogen becoming transmissible in a population and its recognition by a surveillance system.",
       "conceptId": "detection-window",
       "relationKind": "dynamic",
       "idealTerms": {
@@ -203,7 +218,7 @@
         "conditions-that-create-contact",
         "capacity-that-must-exist-beforehand"
       ],
-      "fact": "Primary prevention connects the drivers to the budget. Acting on land use, trade, and reservoir monitoring costs a small fraction of responding to the outbreaks they produce — but its returns are events that never happen, which makes it the easiest capacity to cut and the hardest to defend.",
+      "fact": "Primary prevention aims to reduce the chance of illness before it occurs. One Health brings together people who can address exposure risks and people who maintain surveillance and response capacity.",
       "info": {
         "text": "Intervening on the conditions that generate disease emergence, rather than on the outbreak once it has begun.",
         "links": [
@@ -261,41 +276,39 @@
     }
   ],
   "relatedPuzzles": {
-    "info": {
-      "text": "Connect spillover risk to the biology of infection and to the institutional conditions under which warnings are or are not acted on."
-    },
     "entries": [
       {
         "id": "signals-and-regulation-in-the-body",
-        "reason": "Look inside the host at the immune signalling a novel pathogen encounters once it has crossed.",
-        "via": [
-          "receptor",
-          "signal amplification"
-        ]
+        "reason": "Look inside the host at the immune signalling a novel pathogen encounters once it has crossed."
       },
       {
         "id": "climate-and-livelihoods",
-        "reason": "See the same land-use and climate drivers from the perspective of the people living in the affected regions.",
-        "via": [
-          "land use",
-          "seasonality"
-        ]
+        "reason": "See the same land-use and climate drivers from the perspective of the people living in the affected regions."
       },
       {
         "id": "when-correction-fails",
-        "reason": "Ask why a near miss so often produces a flurry of concern and then no durable change.",
-        "via": [
-          "near miss",
-          "recurrence without learning"
-        ]
+        "reason": "Ask why a near miss so often produces a flurry of concern and then no durable change."
       }
     ]
+  },
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "Spillover, early warning, and preparedness",
+    "summary": "Distinguish a crossing between species from ongoing spread, and see why prevention and detection start before an emergency.",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "A report of an infection in a person can raise several different questions. How did the exposure happen? Is the case part of a pattern? What could reduce the chance of more cases? Public health can begin answering those questions before there is a large outbreak.\r\n\r\n**Spillover** occurs when an infectious agent passes from one species to another. An **animal reservoir** is an animal population in which the agent is maintained over time. In some situations, an **intermediate host** is another species that links the reservoir to the people who become exposed. Changes in land use, farming, animal trade, or where species live can change the kinds of contact among animals and people. How those changes affect risk depends on the setting. An isolated infection can occur without leading to **sustained transmission** in the new population.\r\n\r\n**Surveillance** helps distinguish isolated reports from a growing pattern. Field epidemiologists study who was affected, when, and where. Laboratory evidence, including **genomic sequencing**, can help relate findings across samples. **Wastewater monitoring** can offer a community-level signal for some infections. Different sources answer different questions. The **detection window** depends on which signs are visible and how quickly they can be recognized and reported. Reporting across regions and borders can connect observations that would otherwise remain separate.\r\n\r\n**Primary prevention** aims to reduce risk before illness occurs. The **One Health** approach connects human health, animal health, and the conditions they share. It calls for cooperation among people responsible for those different areas. Trained staff, functioning lab networks, reliable funding, and agreements about reporting give that cooperation a practical basis. Those capacities make it easier to recognize and investigate unusual findings early."
+    }
   },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "Claude (Sonnet 5)"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

@@ -3,11 +3,10 @@
 
 import { definePuzzle } from "../../modules/puzzleManifest.js";
 
-export default definePuzzle(import.meta.url, {
+const puzzle = definePuzzle(import.meta.url, {
   "id": "classical-narrative-architecture",
   "title": "Classical narrative architecture",
   "category": "literary-theory-poetics",
-  "large": true,
   "info": {
     "text": "Aristotelian dramatic mechanics, Homeric epic conventions, and monomythic hero arcs offer three durable ways of describing how classical narratives are built.",
     "links": [
@@ -21,6 +20,36 @@ export default definePuzzle(import.meta.url, {
       {
         "href": "http://www.perseus.tufts.edu/hopper/",
         "label": "Perseus Digital Library"
+      }
+    ],
+    "citations": [
+      {
+        "title": "Poetics",
+        "author": "Aristotle",
+        "publisher": "Internet Classics Archive",
+        "pages": "Chapters VI, VIII, XI, and XIII",
+        "url": "https://classics.mit.edu/Aristotle/poetics.1.1.html"
+      },
+      {
+        "title": "The Odyssey",
+        "author": "Homer",
+        "publisher": "Project Gutenberg, translated by Samuel Butler",
+        "pages": "Books I–IV and XI",
+        "url": "https://www.gutenberg.org/ebooks/1727"
+      },
+      {
+        "title": "Studies in the Epic Technique of Oral Verse-Making: I. Homer and Homeric Style",
+        "author": "Parry, Milman",
+        "publisher": "Harvard Studies in Classical Philology",
+        "year": "1930",
+        "url": "https://chs.harvard.edu/curated-article/milman-parry-studies-in-the-epic-technique-of-oral-verse-making-i-homer-and-homeric-style/"
+      },
+      {
+        "title": "The Hero with a Thousand Faces",
+        "author": "Campbell, Joseph",
+        "publisher": "New World Library",
+        "year": "2008",
+        "url": "https://www.jcf.org/learn/joseph-campbell-heros-journey"
       }
     ]
   },
@@ -389,6 +418,16 @@ export default definePuzzle(import.meta.url, {
       }
     }
   ],
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "How tragedy, epic, and the hero’s journey organize action",
+    "summary": "Distinguish Aristotle’s account of tragic plot, Homeric storytelling conventions, and Campbell’s comparative model.",
+    "estimatedMinutes": 3,
+    "content": {
+      "mediaType": "text/markdown",
+      "text": "A tragedy can tighten around one decisive change. An epic can open deep into a story and reveal earlier events later. A hero’s journey can organize a story around departure, ordeal, and return. Each approach gives a different account of how actions acquire meaning.\n\nIn the *Poetics*, Aristotle gives special weight to the **unity of action**. The events should form a whole in which one development makes another intelligible. Later critics codified the familiar **classical unities** of action, time, and place. A **peripeteia** is a reversal, and an **anagnorisis** is a recognition, a change from ignorance to knowledge. The two can coincide. In *Oedipus*, information meant to reassure the king helps reveal who he is. When the audience knows what a character has yet to discover, the gap can create **dramatic irony**. **Hamartia** is an error or misstep that can matter to a tragic outcome. Aristotle connects tragedy with pity, fear, and **catharsis**, whose precise meaning remains debated.\n\nHomeric epic has a different scale. The *Odyssey* invokes the **Muse** and starts **in medias res**, after much of Odysseus’s wandering has already happened. Its opening books follow his son Telemachus, a sequence known as the **Telemachy**. In the Greek, **dactylic hexameter** gives the verse a six-foot pattern. **Formulaic epithets** are recurring descriptions that can fit regular positions in that verse. An epic can also use catalogs to evoke the wider world of the story.\n\nJoseph Campbell’s **monomyth** is a later model for comparing stories. Its broad movements are departure, initiation, and return. A call may set the journey in motion. Crossing a threshold can bring a mentor or an ordeal. The **ultimate boon** is a gain the hero can carry back. **Katabasis**, a descent to the underworld, is one way a story can stage an encounter with death. The same episode can serve a particular epic plot and also invite comparison with a pattern found elsewhere."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
@@ -397,7 +436,355 @@ export default definePuzzle(import.meta.url, {
       },
       {
         "name": "Cursor"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }
 });
+puzzle.layout = {
+  "schemaVersion": 1,
+  "modes": {
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "classical-narrative-architecture",
+      "puzzleRevision": "fnv1a32:0b67a7ea",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:anagnorisis": {
+          "x": 313.32,
+          "y": 157.89,
+          "pinned": false
+        },
+        "term:catharsis": {
+          "x": 256.57,
+          "y": 62.49,
+          "pinned": false
+        },
+        "term:hamartia": {
+          "x": 365.04,
+          "y": 252.51,
+          "pinned": false
+        },
+        "term:peripeteia": {
+          "x": 427.01,
+          "y": 168.14,
+          "pinned": false
+        },
+        "term:classical unities": {
+          "x": 384.83,
+          "y": 41.96,
+          "pinned": false
+        },
+        "term:hubris": {
+          "x": 492.93,
+          "y": 95.08,
+          "pinned": false
+        },
+        "term:in medias res": {
+          "x": 217.35,
+          "y": 471.08,
+          "pinned": false
+        },
+        "term:invocation of the Muse": {
+          "x": 236.51,
+          "y": 314.01,
+          "pinned": false
+        },
+        "term:dactylic hexameter": {
+          "x": 338.92,
+          "y": 551.28,
+          "pinned": false
+        },
+        "term:formulaic epithets": {
+          "x": 81.67,
+          "y": 524.01,
+          "pinned": false
+        },
+        "term:Telemachy": {
+          "x": 115.73,
+          "y": 395.4,
+          "pinned": false
+        },
+        "term:epic catalog": {
+          "x": 203.99,
+          "y": 597,
+          "pinned": false
+        },
+        "term:call to adventure": {
+          "x": 614.96,
+          "y": 396.14,
+          "pinned": false
+        },
+        "term:crossing the threshold": {
+          "x": 767.25,
+          "y": 318.7,
+          "pinned": false
+        },
+        "term:meeting with the mentor": {
+          "x": 748.62,
+          "y": 507.54,
+          "pinned": false
+        },
+        "term:belly of the whale": {
+          "x": 467.67,
+          "y": 453.94,
+          "pinned": false
+        },
+        "term:apotheosis": {
+          "x": 628.95,
+          "y": 263.82,
+          "pinned": false
+        },
+        "term:ultimate boon": {
+          "x": 589.82,
+          "y": 536.39,
+          "pinned": false
+        },
+        "term:katabasis": {
+          "x": 339.5,
+          "y": 418.23,
+          "pinned": false
+        },
+        "term:dramatic irony": {
+          "x": 186.59,
+          "y": 160.53,
+          "pinned": false
+        },
+        "term:fatalistic prophecy": {
+          "x": 492.32,
+          "y": 291.23,
+          "pinned": false
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 3429.74,
+        "score": 3429.744420115724
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T01:06:38.818Z"
+    },
+    "sets": {
+      "schemaVersion": 1,
+      "puzzleId": "classical-narrative-architecture",
+      "puzzleRevision": "fnv1a32:0b67a7ea",
+      "board": {
+        "width": 1050,
+        "height": 780
+      },
+      "stripHeight": 16,
+      "circles": {
+        "cluster:0": {
+          "x": 525,
+          "y": 234.38,
+          "pinned": false
+        },
+        "cluster:1": {
+          "x": 278.48,
+          "y": 479.81,
+          "pinned": false
+        },
+        "cluster:2": {
+          "x": 771.52,
+          "y": 479.81,
+          "pinned": false
+        }
+      },
+      "bridges": {
+        "term:katabasis": {
+          "x": 525,
+          "y": 479.81,
+          "pinned": false
+        },
+        "term:dramatic irony": {
+          "x": 305.57,
+          "y": 260.93,
+          "pinned": false
+        },
+        "term:fatalistic prophecy": {
+          "x": 522.61,
+          "y": 409.14,
+          "pinned": false
+        }
+      },
+      "clusterTerms": {
+        "cluster:0": [
+          "anagnorisis",
+          "catharsis",
+          "hamartia",
+          "peripeteia",
+          "classical unities",
+          "hubris"
+        ],
+        "cluster:1": [
+          "in medias res",
+          "invocation of the Muse",
+          "dactylic hexameter",
+          "formulaic epithets",
+          "Telemachy",
+          "epic catalog"
+        ],
+        "cluster:2": [
+          "call to adventure",
+          "crossing the threshold",
+          "meeting with the mentor",
+          "belly of the whale",
+          "apotheosis",
+          "ultimate boon"
+        ]
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "circleOverlaps": 0,
+        "headingOverlaps": 0,
+        "bridgeCircleOverlaps": 0,
+        "bridgeHeadingOverlaps": 0,
+        "bridgeBridgeOverlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "lineHeadingIntersections": 0,
+        "lineCircleIntersections": 0,
+        "totalLength": 412.73223510624587
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T01:06:40.872Z"
+    },
+    "star": {
+      "schemaVersion": 1,
+      "puzzleId": "classical-narrative-architecture",
+      "puzzleRevision": "fnv1a32:0b67a7ea",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:anagnorisis": {
+          "x": 200.72,
+          "y": 267.6
+        },
+        "term:catharsis": {
+          "x": 311.68,
+          "y": 598
+        },
+        "term:hamartia": {
+          "x": 425.78,
+          "y": 453.25
+        },
+        "term:peripeteia": {
+          "x": 160.26,
+          "y": 577.88
+        },
+        "term:classical unities": {
+          "x": 73.55,
+          "y": 458.75
+        },
+        "term:hubris": {
+          "x": 127.42,
+          "y": 343.16
+        },
+        "term:in medias res": {
+          "x": 709.06,
+          "y": 142.49
+        },
+        "term:invocation of the Muse": {
+          "x": 328.78,
+          "y": 178.97
+        },
+        "term:dactylic hexameter": {
+          "x": 247.21,
+          "y": 22
+        },
+        "term:formulaic epithets": {
+          "x": 412.6,
+          "y": 22
+        },
+        "term:Telemachy": {
+          "x": 549.38,
+          "y": 22
+        },
+        "term:epic catalog": {
+          "x": 667.37,
+          "y": 22
+        },
+        "term:call to adventure": {
+          "x": 550.39,
+          "y": 455.79
+        },
+        "term:crossing the threshold": {
+          "x": 842.1,
+          "y": 317.28
+        },
+        "term:meeting with the mentor": {
+          "x": 867.55,
+          "y": 542.58
+        },
+        "term:belly of the whale": {
+          "x": 667.02,
+          "y": 285.53
+        },
+        "term:apotheosis": {
+          "x": 727.81,
+          "y": 598
+        },
+        "term:ultimate boon": {
+          "x": 603.9,
+          "y": 592.19
+        },
+        "term:katabasis": {
+          "x": 535.89,
+          "y": 323.61
+        },
+        "term:dramatic irony": {
+          "x": 411.44,
+          "y": 321.96
+        },
+        "term:fatalistic prophecy": {
+          "x": 451.19,
+          "y": 587.07
+        },
+        "cluster:0": {
+          "x": 261.52,
+          "y": 434.48
+        },
+        "cluster:1": {
+          "x": 525.29,
+          "y": 167.97
+        },
+        "cluster:2": {
+          "x": 715.13,
+          "y": 446.93
+        }
+      },
+      "metrics": {
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "overlaps": 0
+      },
+      "source": "auto",
+      "savedAt": "2026-10-08T01:06:43.157Z"
+    }
+  },
+  "board": {
+    "sizeFactor": 1,
+    "source": "auto",
+    "savedAt": "2026-10-08T01:06:36.370Z"
+  }
+};
+puzzle.starLayout = puzzle.layout?.modes?.star || null;
+export default puzzle;

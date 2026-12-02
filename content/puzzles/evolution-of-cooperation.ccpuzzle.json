@@ -18,6 +18,32 @@
       {
         "href": "wiki:The Evolution of Cooperation"
       }
+    ],
+    "citations": [
+      {
+        "title": "The Evolution of Cooperation",
+        "author": "Robert Axelrod",
+        "publisher": "Basic Books",
+        "year": "2006",
+        "pages": "Chs. 1–4 and 6",
+        "url": "https://lwk.ffmm.com/wp-content/uploads/2022/09/Robert-Axelrod-The-evolution-of-cooperation-revised-edition-Basic-Books-2006.pdf"
+      },
+      {
+        "title": "The Evolution of Cooperation",
+        "author": "Robert Axelrod and William D. Hamilton",
+        "publisher": "Science",
+        "year": "1981",
+        "pages": "1390–1396",
+        "url": "https://doi.org/10.1126/science.7466396"
+      },
+      {
+        "title": "Trust: A Very Short Introduction",
+        "author": "Katherine Hawley",
+        "publisher": "Oxford University Press",
+        "year": "2012",
+        "pages": "Ch. 3, “Evolving trust and cooperation”",
+        "url": "https://doi.org/10.1093/actrade/9780199697342.001.0001"
+      }
     ]
   },
   "clusters": [
@@ -388,11 +414,24 @@
       }
     }
   ],
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "What makes cooperation worth trying?",
+    "summary": "How the prospect of another encounter changes the one-shot dilemma, and why the same rule can sustain cooperation or prolong a mistake.",
+    "estimatedMinutes": 3,
+    "content": {
+      "text": "Two crews can help each other finish a job, but helping costs time. Suppose the crews meet only once. Both would do better if both helped than if both withheld help. Yet each gets a bigger payoff by withholding regardless of what the other does. Under those conditions, the situation has the structure of a **prisoner’s dilemma**. Withholding help is the **dominant strategy** in the one-shot game. If the other crew helps, withholding earns the **temptation payoff**, the best outcome for one crew. If the other crew withholds, helping leaves you with the **sucker’s payoff**, the worst. When both crews follow that individually sensible reasoning, they lose the benefit of mutual help.\n\n## What the next encounter changes\n\nSuppose the same crews meet again and can respond to what they saw today. Robert Axelrod called the weight of those future encounters the **shadow of the future**. As Katherine Hawley points out, repeated encounters only give reciprocity something to work with if each side can recognise the other and adjust its behaviour in light of their history. A long relationship creates an opportunity for mutual help. The opportunity depends on how much they value the next encounter and what they can learn from this one.\n\nIn Axelrod’s computer tournaments, Anatol Rapoport’s **tit for tat** opened by cooperating and then copied the other player’s previous move. Its **niceness** meant letting cooperation start. Its **provocability** meant answering defection quickly enough to limit exploitation. Its **forgiveness** meant resuming cooperation as soon as the other player did, and its **clarity** made those consequences readable. An opponent could tie it or beat it in a single match. It topped both tournaments on total points because it could earn many rounds of mutual cooperation while limiting its losses against persistent defectors.\n\n## How a working pattern breaks or spreads\n\nImagine two tit-for-tat players who have been cooperating. One accidentally defects. The next round, that player cooperates while the other copies the defection. Then they swap again. This **echo effect** can keep both sides retaliating for a lapse that happened only once. A commonly known final round creates a different problem. In the standard model, there is no round after it in which to answer a defection. If both players reason back from that endpoint, the same logic carries to earlier rounds.\n\nA player who cares chiefly about staying ahead of the other side can give up a joint gain simply to protect a lead. Who meets whom also matters. A few reciprocators who often meet one another can collect enough of the benefits of mutual cooperation to gain a foothold among defectors. Under the model’s conditions, an established pattern can resist invasion by defectors. Axelrod read the tacit **live and let live** restraint in some First World War trenches as a historical case of repeated encounters creating room for local reciprocity. The arrangement depended on the people facing each other being able to recognise and answer restraint. Those are conditions that can be lost."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "Claude"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

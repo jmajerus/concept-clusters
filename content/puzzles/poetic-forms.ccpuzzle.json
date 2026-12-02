@@ -2,6 +2,25 @@
   "id": "poetic-forms",
   "title": "Poetic forms",
   "category": "language-arts",
+  "info": {
+    "citations": [
+      {
+        "title": "Sonnet",
+        "author": "Poetry Foundation",
+        "url": "https://www.poetryfoundation.org/education/glossary/sonnet"
+      },
+      {
+        "title": "Free Verse",
+        "author": "Poetry Foundation",
+        "url": "https://www.poetryfoundation.org/education/glossary/free-verse"
+      },
+      {
+        "title": "Haiku Society of America Definitions",
+        "author": "Haiku Society of America",
+        "url": "https://hsa-haiku.org/hsa-definitions.html"
+      }
+    ]
+  },
   "clusters": [
     {
       "id": "sonnet",
@@ -209,11 +228,24 @@
       }
     }
   ],
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "Three ways to shape a poem",
+    "summary": "Compare how sonnets, haiku, and free verse organize a reader’s attention.",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "A poem can use recurring patterns, a compact juxtaposition, or a line break to shape how a reader moves through it. Sonnets, haiku, and free verse give different kinds of weight to those choices.\n\nA **sonnet** traditionally has fourteen lines. English sonnets often use **iambic pentameter**, a pattern of five feet with a tendency toward an unstressed syllable followed by a stressed one in each foot. The **rhyme scheme** marks how end sounds recur. A **volta** is a turn in thought or feeling. It might arrive when a poem moves from a question to an answer, or when a concluding couplet changes the force of the preceding lines. Sonnets can place that turn in different positions.\n\nA Japanese **haiku** often follows a 5–7–5 pattern of sound units. These units are called **morae**, and Japanese counts them differently from English syllables. English-language haiku frequently use a short three-line shape with a flexible syllable count. A **kigo** is a word or image associated with a season. A haiku can focus attention on one scene or set two details beside one another so their relationship emerges through the poem.\n\n**Free verse** uses flexible line lengths and rhythms. A **line break** can delay a word, emphasize an image, or let a sentence pull the reader forward before a pause. The **cadence** comes from the movement of speech, syntax, and sound. **Imagery** can be vivid in any of these forms. A sonnet can develop an image through a turn, a haiku can bring details into brief relation, and free verse can let an image change as the lines unfold."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "Claude (Sonnet 5)"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

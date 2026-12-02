@@ -3,7 +3,7 @@
 
 import { definePuzzle } from "../../modules/puzzleManifest.js";
 
-export default definePuzzle(import.meta.url, {
+const puzzle = definePuzzle(import.meta.url, {
   "id": "research-languages-and-future-directions",
   "title": "Research languages and future directions",
   "category": "computer-science",
@@ -42,7 +42,7 @@ export default definePuzzle(import.meta.url, {
   },
   "clusters": [
     {
-      "id": "cluster-making-effects-explicit",
+      "id": "making-effects-explicit",
       "name": "Making effects explicit",
       "color": "teal",
       "fact": "Effect systems extend a function's signature with what it may do, while algebraic effects and handlers separate requesting an operation from deciding how that operation behaves.",
@@ -103,7 +103,7 @@ export default definePuzzle(import.meta.url, {
       }
     },
     {
-      "id": "cluster-types-as-specifications",
+      "id": "types-as-specifications",
       "name": "Types as specifications",
       "color": "blue",
       "fact": "Dependent and refinement types can state relationships between values and results; totality checking and proof obligations turn some of those statements into claims the implementation must justify.",
@@ -164,7 +164,7 @@ export default definePuzzle(import.meta.url, {
       }
     },
     {
-      "id": "cluster-accounting-for-resources",
+      "id": "accounting-for-resources",
       "name": "Accounting for resources",
       "color": "amber",
       "fact": "Linear and graded types make usage part of static reasoning: a value may need to be consumed exactly once, carry a quantitative grade, or serve as an explicit capability granting authority.",
@@ -227,7 +227,7 @@ export default definePuzzle(import.meta.url, {
   ],
   "bridges": [
     {
-      "id": "bridge-koka",
+      "id": "koka",
       "term": "Koka",
       "clusters": [
         0,
@@ -249,7 +249,7 @@ export default definePuzzle(import.meta.url, {
       ]
     },
     {
-      "id": "bridge-f",
+      "id": "f",
       "term": "F*",
       "clusters": [
         0,
@@ -271,7 +271,7 @@ export default definePuzzle(import.meta.url, {
       ]
     },
     {
-      "id": "bridge-granule",
+      "id": "granule",
       "term": "Granule",
       "clusters": [
         1,
@@ -375,12 +375,306 @@ export default definePuzzle(import.meta.url, {
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "What can a function signature promise?",
+    "estimatedMinutes": 2,
+    "content": {
+      "mediaType": "text/markdown",
+      "text": "Two functions may return the same type of number even though one computes locally and the other asks for input. An effect type can record that difference. With algebraic effects, a computation requests an operation and a handler supplies its interpretation. Effect polymorphism lets a reusable function accommodate the effects of code passed to it. Koka illustrates this line of language research.\n\nOther type systems describe properties of values. A dependent type can express a vector's length in its type. A refinement can restrict an integer to positive values. Using such a value may generate a proof obligation. Totality checking asks whether a definition produces a result for every allowed input, including whether recursion terminates. F* explores the connection between such specifications and proofs.\n\nResources raise a different question. A capability represents authority to perform an operation. A linear type can require a value to be used exactly once, while graded types can describe more general usage multiplicities. Granule explores such resource-sensitive types. These approaches make different promises even when applied to the same function."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Codex"
+        "name": "Codex (GPT-6.2 Astra)",
+        "reasoning": "medium"
       }
     ]
   }
 });
+puzzle.layout = {
+  "schemaVersion": 1,
+  "modes": {
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "research-languages-and-future-directions",
+      "puzzleRevision": "fnv1a32:c1f7b2de",
+      "board": {
+        "width": 640,
+        "height": 460
+      },
+      "nodes": {
+        "term:effect type": {
+          "x": 277.63,
+          "y": 148.14,
+          "pinned": false
+        },
+        "term:algebraic effect": {
+          "x": 232.67,
+          "y": 23,
+          "pinned": false
+        },
+        "term:effect handler": {
+          "x": 388.82,
+          "y": 208.95,
+          "pinned": false
+        },
+        "term:effect polymorphism": {
+          "x": 387.21,
+          "y": 57.02,
+          "pinned": false
+        },
+        "term:dependent type": {
+          "x": 242.28,
+          "y": 415,
+          "pinned": false
+        },
+        "term:refinement type": {
+          "x": 262.79,
+          "y": 277.17,
+          "pinned": false
+        },
+        "term:totality checking": {
+          "x": 114.24,
+          "y": 285.6,
+          "pinned": false
+        },
+        "term:proof obligation": {
+          "x": 101.5,
+          "y": 437,
+          "pinned": false
+        },
+        "term:linear type": {
+          "x": 486.83,
+          "y": 289.31,
+          "pinned": false
+        },
+        "term:graded type": {
+          "x": 378.94,
+          "y": 335.33,
+          "pinned": false
+        },
+        "term:capability": {
+          "x": 586.5,
+          "y": 344.64,
+          "pinned": false
+        },
+        "term:usage multiplicity": {
+          "x": 480.84,
+          "y": 430.38,
+          "pinned": false
+        },
+        "term:Koka": {
+          "x": 492.49,
+          "y": 194.23,
+          "pinned": false
+        },
+        "term:F*": {
+          "x": 202.37,
+          "y": 195.56,
+          "pinned": false
+        },
+        "term:Granule": {
+          "x": 354.27,
+          "y": 437,
+          "pinned": false
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 2227.87,
+        "score": 2227.867569025328
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T00:33:17.781Z"
+    },
+    "sets": {
+      "schemaVersion": 1,
+      "puzzleId": "research-languages-and-future-directions",
+      "puzzleRevision": "fnv1a32:c1f7b2de",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "stripHeight": 16,
+      "circles": {
+        "cluster:0": {
+          "x": 480,
+          "y": 192.6,
+          "pinned": false
+        },
+        "cluster:1": {
+          "x": 705.79,
+          "y": 380.7,
+          "pinned": false
+        },
+        "cluster:2": {
+          "x": 254.21,
+          "y": 380.7,
+          "pinned": false
+        }
+      },
+      "bridges": {
+        "term:Koka": {
+          "x": 293.57,
+          "y": 213.11,
+          "pinned": false
+        },
+        "term:F*": {
+          "x": 648.05,
+          "y": 231.5,
+          "pinned": false
+        },
+        "term:Granule": {
+          "x": 480,
+          "y": 380.7,
+          "pinned": false
+        }
+      },
+      "clusterTerms": {
+        "cluster:0": [
+          "effect type",
+          "algebraic effect",
+          "effect handler",
+          "effect polymorphism"
+        ],
+        "cluster:1": [
+          "dependent type",
+          "refinement type",
+          "totality checking",
+          "proof obligation"
+        ],
+        "cluster:2": [
+          "linear type",
+          "graded type",
+          "capability",
+          "usage multiplicity"
+        ]
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "circleOverlaps": 0,
+        "headingOverlaps": 0,
+        "bridgeCircleOverlaps": 0,
+        "bridgeHeadingOverlaps": 0,
+        "bridgeBridgeOverlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "lineHeadingIntersections": 0,
+        "lineCircleIntersections": 0,
+        "totalLength": 354.0985953321523
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T00:33:20.394Z"
+    },
+    "star": {
+      "schemaVersion": 1,
+      "puzzleId": "research-languages-and-future-directions",
+      "puzzleRevision": "fnv1a32:c1f7b2de",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:effect type": {
+          "x": 306.68,
+          "y": 256.74
+        },
+        "term:algebraic effect": {
+          "x": 195.54,
+          "y": 563.6
+        },
+        "term:effect handler": {
+          "x": 453.03,
+          "y": 442.84
+        },
+        "term:effect polymorphism": {
+          "x": 103.37,
+          "y": 429.97
+        },
+        "term:dependent type": {
+          "x": 582.48,
+          "y": 165.91
+        },
+        "term:refinement type": {
+          "x": 438.77,
+          "y": 235.14
+        },
+        "term:totality checking": {
+          "x": 275.86,
+          "y": 22
+        },
+        "term:proof obligation": {
+          "x": 618.61,
+          "y": 22
+        },
+        "term:linear type": {
+          "x": 570.97,
+          "y": 387.26
+        },
+        "term:graded type": {
+          "x": 707.53,
+          "y": 127.86
+        },
+        "term:capability": {
+          "x": 815.66,
+          "y": 179.84
+        },
+        "term:usage multiplicity": {
+          "x": 883.3,
+          "y": 309.75
+        },
+        "term:Koka": {
+          "x": 485.61,
+          "y": 336.76
+        },
+        "term:F*": {
+          "x": 380.43,
+          "y": 323.09
+        },
+        "term:Granule": {
+          "x": 551.46,
+          "y": 279.95
+        },
+        "cluster:0": {
+          "x": 287.02,
+          "y": 414.6
+        },
+        "cluster:1": {
+          "x": 448.84,
+          "y": 63.77
+        },
+        "cluster:2": {
+          "x": 700.77,
+          "y": 290
+        }
+      },
+      "metrics": {
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "overlaps": 0
+      },
+      "source": "auto",
+      "savedAt": "2026-10-08T00:33:23.114Z"
+    }
+  },
+  "board": {
+    "sizeFactor": 1,
+    "source": "auto",
+    "savedAt": "2026-10-08T00:33:15.388Z"
+  }
+};
+puzzle.starLayout = puzzle.layout?.modes?.star || null;
+export default puzzle;

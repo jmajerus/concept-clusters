@@ -16,6 +16,16 @@
       {
         "href": "wiki:Discipline and Punish"
       }
+    ],
+    "citations": [
+      {
+        "title": "Discipline and Punish: The Birth of the Prison",
+        "author": "Foucault, Michel",
+        "publisher": "Pantheon Books, translated by Alan Sheridan",
+        "year": "1977",
+        "pages": "The Body of the Condemned, The Means of Correct Training, and Panopticism",
+        "url": "https://books.google.com/books?id=o9cPAQAAMAAJ"
+      }
     ]
   },
   "clusters": [
@@ -177,11 +187,24 @@
       }
     }
   ],
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "From public punishment to everyday discipline",
+    "summary": "Follow Foucault’s comparison of the scaffold, the prison timetable, and the Panopticon.",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "Michel Foucault opens *Discipline and Punish* with two documents. One describes the public execution of Robert-François Damiens in 1757. The other lays out the hours of a young prisoner’s day. Foucault asks what each document reveals about how punishment works and who is made visible.\n\nThe **scaffold** made the sovereign’s authority visible to a crowd. The **spectacle of punishment** treated the condemned body as the place where the sovereign visibly answered a challenge to rule. Its audience was part of the event. The timetable gives another form of power a different rhythm. It divides time into ordinary acts and makes those acts available for supervision and correction.\n\nFoucault calls this form **discipline**. **Hierarchical observation** organizes who can see whom. **Normalizing judgment** compares conduct with an expected standard. An **examination** combines observation and judgment, often turning the result into a written record. Over time, the record lets someone be classified, compared, and trained. Foucault calls bodies shaped to be useful and governable **docile bodies**.\n\nJeremy Bentham’s **Panopticon** gives Foucault a diagram of this relationship. People subject to inspection can be seen and are uncertain about when inspection occurs. That uncertainty can encourage **self-surveillance**, as they begin to monitor their own conduct. In this arrangement the person under inspection is visible, while oversight can remain hard to verify. Foucault’s **economy of power** concerns this change in where control is exercised, how often it operates, and how much supervision it takes. The scaffold and the timetable make different kinds of power visible."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "Claude"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

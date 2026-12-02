@@ -3,16 +3,35 @@
 
 import { definePuzzle } from "../../modules/puzzleManifest.js";
 
-export default definePuzzle(import.meta.url, {
+const puzzle = definePuzzle(import.meta.url, {
   "id": "what-public-health-does",
   "title": "What Public Health Does",
   "category": "public-health",
-  "large": true,
   "info": {
     "text": "Public health protects communities by observing patterns, preventing harm, improving shared conditions, and coordinating responses when threats emerge.",
     "links": [
       {
         "href": "wiki:Public health"
+      }
+    ],
+    "citations": [
+      {
+        "title": "The 10 Essential Public Health Services: An Overview",
+        "author": "Centers for Disease Control and Prevention",
+        "url": "https://www.cdc.gov/public-health-gateway/essential-phs.pdf"
+      },
+      {
+        "title": "The Core Functions and Essential Services of Public Health",
+        "author": "OpenStax",
+        "publisher": "Population Health for Nurses",
+        "year": "2024",
+        "url": "https://openstax.org/books/population-health/pages/2-4-the-core-functions-and-essential-services-of-public-health"
+      },
+      {
+        "title": "Introduction to Public Health",
+        "author": "Centers for Disease Control and Prevention",
+        "publisher": "Public Health 101 Series",
+        "url": "https://www.cdc.gov/training-publichealth101/media/pdfs/introduction-to-public-health.pdf"
       }
     ]
   },
@@ -87,7 +106,7 @@ export default definePuzzle(import.meta.url, {
       "id": "prevent-illness-and-injury",
       "name": "Prevent illness and injury",
       "color": "blue",
-      "fact": "Prevention reduces the chance that harm will occur, detects problems early, and lowers their consequences before treatment becomes the only remaining option.",
+      "fact": "Prevention includes reducing the chance of illness or injury, detecting problems early, and limiting their consequences after a condition has occurred.",
       "terms": [
         "vaccination",
         "screening",
@@ -424,13 +443,435 @@ export default definePuzzle(import.meta.url, {
       }
     }
   ],
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "How public health turns a pattern into action",
+    "summary": "Follow a community problem through assessment, prevention, protection, and response.",
+    "estimatedMinutes": 2,
+    "content": {
+      "mediaType": "text/markdown",
+      "text": "If several people fall ill after a community event, health workers may need to ask whether the cases share a cause and whether others are at risk. Public health connects observations about individuals to patterns in a population, then acts on what those patterns show.\n\n**Assessment** uses sources such as **case reports**, laboratory results, health surveys, and mortality records. A **disease rate** puts the number of events in relation to the population and time in which they occurred. **Surveillance** is the continuing collection, interpretation, and sharing of information for action. It can bring a possible problem to notice and help show whether actions are working.\n\n**Prevention** can take several forms. **Vaccination** and safer workplaces can reduce the chances of illness or injury. **Screening** can help detect a condition early. Other measures can limit harm after a condition occurs. These services are one part of **risk reduction**. Protecting shared environments is another. Safe drinking water, sanitation, food safety, air-quality protections, and regulation of hazards can reduce exposures across a community.\n\n**Preparedness** puts resources, communication channels, and responsibilities in place before an emergency. A response can bring investigators, laboratories, community organizations, and health services together. Depending on the situation, it can include **contact tracing**, updates about what is known, and coordination of resources. **Evidence-based action** means choosing measures using the available evidence and evaluating what happens next. Useful questions include whether the measure reduced harm, whom it reached, and which groups still face barriers."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "generative assistance",
         "kind": "generative"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }
 });
+puzzle.layout = {
+  "schemaVersion": 1,
+  "modes": {
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "what-public-health-does",
+      "puzzleRevision": "fnv1a32:58922f91",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:case reports": {
+          "x": 789.54,
+          "y": 23,
+          "pinned": false
+        },
+        "term:disease rates": {
+          "x": 758.42,
+          "y": 145.75,
+          "pinned": false
+        },
+        "term:health surveys": {
+          "x": 886.41,
+          "y": 109.48,
+          "pinned": false
+        },
+        "term:laboratory results": {
+          "x": 641.55,
+          "y": 232.64,
+          "pinned": false
+        },
+        "term:mortality records": {
+          "x": 853.97,
+          "y": 251.47,
+          "pinned": false
+        },
+        "term:vaccination": {
+          "x": 571.92,
+          "y": 466.11,
+          "pinned": false
+        },
+        "term:screening": {
+          "x": 596.96,
+          "y": 357.99,
+          "pinned": false
+        },
+        "term:safer workplaces": {
+          "x": 548.44,
+          "y": 597,
+          "pinned": false
+        },
+        "term:nutrition programs": {
+          "x": 691.62,
+          "y": 537.46,
+          "pinned": false
+        },
+        "term:injury prevention": {
+          "x": 438.29,
+          "y": 492.41,
+          "pinned": false
+        },
+        "term:clean water": {
+          "x": 204.7,
+          "y": 337.81,
+          "pinned": false
+        },
+        "term:food safety": {
+          "x": 87.4,
+          "y": 337.53,
+          "pinned": false
+        },
+        "term:air quality": {
+          "x": 145.81,
+          "y": 439.25,
+          "pinned": false
+        },
+        "term:sanitation": {
+          "x": 149.33,
+          "y": 237.99,
+          "pinned": false
+        },
+        "term:hazard regulation": {
+          "x": 281.56,
+          "y": 450.23,
+          "pinned": false
+        },
+        "term:emergency planning": {
+          "x": 484.28,
+          "y": 196.34,
+          "pinned": false
+        },
+        "term:outbreak investigation": {
+          "x": 515.8,
+          "y": 25.23,
+          "pinned": false
+        },
+        "term:contact tracing": {
+          "x": 473.77,
+          "y": 347.91,
+          "pinned": false
+        },
+        "term:public communication": {
+          "x": 334.77,
+          "y": 272.28,
+          "pinned": false
+        },
+        "term:resource coordination": {
+          "x": 346.35,
+          "y": 95.52,
+          "pinned": false
+        },
+        "term:surveillance": {
+          "x": 667.53,
+          "y": 57.4,
+          "pinned": false
+        },
+        "term:risk reduction": {
+          "x": 328.49,
+          "y": 588.11,
+          "pinned": false
+        },
+        "term:evidence-based action": {
+          "x": 738.65,
+          "y": 373.21,
+          "pinned": false
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 3638.5,
+        "score": 3638.4998546728034
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T00:41:28.498Z"
+    },
+    "sets": {
+      "schemaVersion": 1,
+      "puzzleId": "what-public-health-does",
+      "puzzleRevision": "fnv1a32:58922f91",
+      "board": {
+        "width": 1060,
+        "height": 680
+      },
+      "stripHeight": 16,
+      "circles": {
+        "cluster:0": {
+          "x": 497.94,
+          "y": 166.61,
+          "pinned": true
+        },
+        "cluster:1": {
+          "x": 545.03,
+          "y": 528.39,
+          "pinned": true
+        },
+        "cluster:2": {
+          "x": 874.58,
+          "y": 343.99,
+          "pinned": true
+        },
+        "cluster:3": {
+          "x": 183.42,
+          "y": 383.07,
+          "pinned": true
+        }
+      },
+      "bridges": {
+        "term:surveillance": {
+          "x": 409.82,
+          "y": 374.04,
+          "pinned": true
+        },
+        "term:risk reduction": {
+          "x": 759.8,
+          "y": 503.72,
+          "pinned": true
+        },
+        "term:evidence-based action": {
+          "x": 594.12,
+          "y": 337.98,
+          "pinned": true
+        }
+      },
+      "clusterTerms": {
+        "cluster:0": [
+          "case reports",
+          "disease rates",
+          "health surveys",
+          "laboratory results",
+          "mortality records"
+        ],
+        "cluster:1": [
+          "vaccination",
+          "screening",
+          "safer workplaces",
+          "nutrition programs",
+          "injury prevention"
+        ],
+        "cluster:2": [
+          "clean water",
+          "food safety",
+          "air quality",
+          "sanitation",
+          "hazard regulation"
+        ],
+        "cluster:3": [
+          "emergency planning",
+          "outbreak investigation",
+          "contact tracing",
+          "public communication",
+          "resource coordination"
+        ]
+      },
+      "memberOrders": {
+        "cluster:0": [
+          "case reports",
+          "health surveys",
+          "mortality records",
+          "laboratory results",
+          "disease rates"
+        ],
+        "cluster:1": [
+          "screening",
+          "safer workplaces",
+          "nutrition programs",
+          "injury prevention",
+          "vaccination"
+        ],
+        "cluster:2": [
+          "sanitation",
+          "air quality",
+          "hazard regulation",
+          "food safety",
+          "clean water"
+        ],
+        "cluster:3": [
+          "contact tracing",
+          "public communication",
+          "outbreak investigation",
+          "resource coordination",
+          "emergency planning"
+        ]
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "circleOverlaps": 0,
+        "headingOverlaps": 0,
+        "bridgeCircleOverlaps": 0,
+        "bridgeHeadingOverlaps": 0,
+        "bridgeBridgeOverlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "lineHeadingIntersections": 0,
+        "lineCircleIntersections": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 867.3407917505377
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "fixed": true,
+      "source": "author",
+      "savedAt": "2026-12-02T06:20:57.455Z"
+    },
+    "star": {
+      "schemaVersion": 1,
+      "puzzleId": "what-public-health-does",
+      "puzzleRevision": "fnv1a32:58922f91",
+      "board": {
+        "width": 1060,
+        "height": 680
+      },
+      "nodes": {
+        "term:case reports": {
+          "x": 469.84,
+          "y": 42.98
+        },
+        "term:disease rates": {
+          "x": 407.17,
+          "y": 214.2
+        },
+        "term:health surveys": {
+          "x": 340.12,
+          "y": 82.74
+        },
+        "term:laboratory results": {
+          "x": 736.26,
+          "y": 105.82
+        },
+        "term:mortality records": {
+          "x": 626.56,
+          "y": 52
+        },
+        "term:vaccination": {
+          "x": 930.14,
+          "y": 286.59
+        },
+        "term:screening": {
+          "x": 746.25,
+          "y": 290.48
+        },
+        "term:safer workplaces": {
+          "x": 951.62,
+          "y": 436.93
+        },
+        "term:nutrition programs": {
+          "x": 869.08,
+          "y": 207.82
+        },
+        "term:injury prevention": {
+          "x": 696.01,
+          "y": 437.31
+        },
+        "term:clean water": {
+          "x": 729.63,
+          "y": 583.2
+        },
+        "term:food safety": {
+          "x": 452.31,
+          "y": 511.21
+        },
+        "term:air quality": {
+          "x": 331.62,
+          "y": 578.66
+        },
+        "term:sanitation": {
+          "x": 758.46,
+          "y": 642.03
+        },
+        "term:hazard regulation": {
+          "x": 584.99,
+          "y": 550.32
+        },
+        "term:emergency planning": {
+          "x": 294.69,
+          "y": 471.24
+        },
+        "term:outbreak investigation": {
+          "x": 432.9,
+          "y": 394.24
+        },
+        "term:contact tracing": {
+          "x": 203.02,
+          "y": 154.82
+        },
+        "term:public communication": {
+          "x": 133,
+          "y": 434.04
+        },
+        "term:resource coordination": {
+          "x": 117.11,
+          "y": 248.77
+        },
+        "term:surveillance": {
+          "x": 561.68,
+          "y": 303.6
+        },
+        "term:risk reduction": {
+          "x": 805.11,
+          "y": 505.24
+        },
+        "term:evidence-based action": {
+          "x": 676.79,
+          "y": 218.77
+        },
+        "cluster:0": {
+          "x": 491.59,
+          "y": 142.14
+        },
+        "cluster:1": {
+          "x": 847.93,
+          "y": 369.86
+        },
+        "cluster:2": {
+          "x": 450,
+          "y": 640.02
+        },
+        "cluster:3": {
+          "x": 271.79,
+          "y": 331.67
+        }
+      },
+      "metrics": {
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "edgeTitleIntersections": 0,
+        "overlaps": 0
+      },
+      "source": "author",
+      "savedAt": "2026-12-02T06:20:28.743Z"
+    }
+  },
+  "board": {
+    "sizeFactor": 1.1,
+    "source": "author",
+    "savedAt": "2026-12-02T06:21:02.390Z",
+    "lensFlowTrace": true
+  }
+};
+puzzle.starLayout = puzzle.layout?.modes?.star || null;
+export default puzzle;

@@ -432,12 +432,28 @@ const puzzle = definePuzzle(import.meta.url, {
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "Who controls the next update?",
+    "estimatedMinutes": 2,
+    "content": {
+      "mediaType": "text/markdown",
+      "text": "Imagine opening a familiar application on Monday and finding its export command has moved. For a browser-delivered service, one server deployment can change the version everyone receives. This makes repairs quick to distribute and reduces the number of versions a support team must maintain. It can also take away a user's ability to keep yesterday's workflow.\n\nA shared codebase and a browser launch can extend an application's reach. Centralized operation can make telemetry and subscription enforcement easier for the provider. The people benefiting from those choices may differ from the people absorbing the costs. A user with an unreliable connection may value offline operation much more highly than rapid rollout.\n\nThese tradeoffs depend on implementation. A web application can preserve local work, and an installed application can require an online service. Examine concrete tasks such as reopening an old project, completing a background export or connecting a specialized device. The answers reveal who controls the files, versions and hardware the work depends on."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "generative assistance",
         "kind": "generative"
+      },
+      {
+        "name": "Claude"
+      },
+      {
+        "name": "Codex (GPT-6.2 Astra)",
+        "reasoning": "medium"
       }
     ]
   }

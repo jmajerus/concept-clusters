@@ -377,7 +377,7 @@ puzzle.layout = {
         "overlaps": 0
       },
       "source": "author",
-      "savedAt": "2026-10-14T17:24:54.580Z"
+      "savedAt": "2026-12-02T06:55:16.288Z"
     },
     "sets": {
       "schemaVersion": 1,
@@ -390,8 +390,8 @@ puzzle.layout = {
       "stripHeight": 16,
       "circles": {
         "cluster:0": {
-          "x": 489.02,
-          "y": 112.86,
+          "x": 520.08,
+          "y": 108.85,
           "pinned": true
         },
         "cluster:1": {
@@ -400,8 +400,8 @@ puzzle.layout = {
           "pinned": true
         },
         "cluster:2": {
-          "x": 778.67,
-          "y": 391.16,
+          "x": 785.68,
+          "y": 389.15,
           "pinned": true
         },
         "cluster:3": {
@@ -486,13 +486,128 @@ puzzle.layout = {
         "lineHeadingIntersections": 0,
         "lineCircleIntersections": 0,
         "edgeNodeIntersections": 0,
-        "totalLength": 311.0646648990736
+        "totalLength": 343.9672421398069
       },
       "solutionLayout": "pretty",
       "capturedSolved": true,
       "fixed": true,
       "source": "author",
-      "savedAt": "2026-10-18T10:44:59.632Z"
+      "savedAt": "2026-12-02T06:55:30.873Z"
+    },
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "ecology-community-interactions",
+      "puzzleRevision": "fnv1a32:448ae5ac",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:predation": {
+          "x": 473.42,
+          "y": 121.39,
+          "pinned": false
+        },
+        "term:herbivory": {
+          "x": 408.79,
+          "y": 36.03,
+          "pinned": true
+        },
+        "term:predator-prey cycle": {
+          "x": 574.4,
+          "y": 30,
+          "pinned": false
+        },
+        "term:mechanical defense": {
+          "x": 782.78,
+          "y": 505.26,
+          "pinned": false
+        },
+        "term:chemical defense": {
+          "x": 839.8,
+          "y": 361.03,
+          "pinned": false
+        },
+        "term:camouflage": {
+          "x": 755.07,
+          "y": 262.55,
+          "pinned": false
+        },
+        "term:aposematic coloration": {
+          "x": 763.49,
+          "y": 112.19,
+          "pinned": false
+        },
+        "term:Batesian mimicry": {
+          "x": 887.6,
+          "y": 220.15,
+          "pinned": false
+        },
+        "term:Müllerian mimicry": {
+          "x": 656.74,
+          "y": 351.88,
+          "pinned": true
+        },
+        "term:ecological niche": {
+          "x": 531.94,
+          "y": 494.19,
+          "pinned": true
+        },
+        "term:competitive exclusion principle": {
+          "x": 380.92,
+          "y": 564.93,
+          "pinned": true
+        },
+        "term:resource partitioning": {
+          "x": 368.26,
+          "y": 410.3,
+          "pinned": true
+        },
+        "term:symbiosis": {
+          "x": 237.24,
+          "y": 161.38,
+          "pinned": false
+        },
+        "term:commensalism": {
+          "x": 146.19,
+          "y": 332.57,
+          "pinned": false
+        },
+        "term:mutualism": {
+          "x": 238.96,
+          "y": 266.07,
+          "pinned": false
+        },
+        "term:parasitism": {
+          "x": 143.82,
+          "y": 215.28,
+          "pinned": false
+        },
+        "term:predators learn the lesson": {
+          "x": 598.59,
+          "y": 218.2,
+          "pinned": false
+        },
+        "term:harm without killing": {
+          "x": 367.22,
+          "y": 211.6,
+          "pinned": false
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 2828.61,
+        "score": 2828.6086661083386
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "fixed": true,
+      "source": "author",
+      "savedAt": "2026-12-02T06:55:21.654Z"
     }
   }
 };

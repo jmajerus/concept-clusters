@@ -22,11 +22,12 @@ const puzzle = definePuzzle(import.meta.url, {
     "text": "Susan Heitler's framework for conflict resolution therapy, which treats the strategies people use to end conflicts as the same small set whether the conflict is between two people or inside one. The five strategies -- fight, submit, flee, freeze, problem-solve -- are Pruitt and Rubin's; the claim that they run inward as well as outward is Heitler's own. The book dates from 1990 and its clinical categories reflect that; what has held up, and what this puzzle is built from, is the structural account.",
     "citations": [
       {
-        "title": "From Conflict to Resolution: Rethinking Intimate Relationships and Family Therapy",
-        "author": "Susan Heitler",
+        "title": "From Conflict to Resolution: Strategies for Diagnosis and Treatment of Distressed Individuals, Couples, and Families",
+        "author": "Susan M. Heitler",
         "publisher": "W. W. Norton",
         "year": "1990",
-        "pages": "Table 4.1 (Strategies Available to Parties in Conflict), Table 4.2 (Responses to Inner Conflicts), Table 4.4 (Interactional Conflict Patterns), Table 2.2 (Red Flags Indicating Disruptive Communication Habits)"
+        "pages": "Table 4.1 (Strategies Available to Parties in Conflict), Table 4.2 (Responses to Inner Conflicts), Table 4.4 (Interactional Conflict Patterns), Table 2.2 (Red Flags Indicating Disruptive Communication Habits)",
+        "url": "https://ci.nii.ac.jp/ncid/BA10383384"
       },
       {
         "title": "Social Conflict: Escalation, Stalemate, and Settlement",
@@ -34,6 +35,12 @@ const puzzle = definePuzzle(import.meta.url, {
         "publisher": "Random House",
         "year": "1986",
         "pages": "pp. 2-3, cited in Heitler Table 4.1"
+      },
+      {
+        "title": "Susan Heitler on Couples Therapy",
+        "author": "Randall C. Wyatt",
+        "publisher": "Psychotherapy.net",
+        "url": "https://www.psychotherapy.net/perspectives/articles/susan-heitler-on-couples-therapy/"
       }
     ]
   },
@@ -327,11 +334,25 @@ const puzzle = definePuzzle(import.meta.url, {
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "Where did the disagreement go?",
+    "summary": "Five ways of responding to conflict, and how to tell whether an agreement has taken both parties’ concerns into account.",
+    "estimatedMinutes": 3,
+    "content": {
+      "mediaType": "text/markdown",
+      "text": "One person in a shared flat wants to host friends on Friday. The other wants quiet before an early shift. By bedtime the conversation has stopped. What would you need to know to tell whether the disagreement was resolved? Susan Heitler’s account of conflict starts with the strategies people use when their preferences collide. The quickest ones can bring peace to the room while leaving the original problem waiting for them.\n\n## Four ways the exchange stops\n\n**Fighting**, or contending, presses one side’s preferred outcome. The host might blame the other person for spoiling everyone’s plans, and a disagreement about Friday becomes an argument about character. In **yielding**, one person gives ground. Giving up a small preference can be an easy, deliberate choice. In a repeated fight-submit pattern, though, one person learns to leave an important concern out of the conversation because raising it reliably brings criticism. Agreement at the end of the exchange tells you little about what was available for either person to agree to.\n\nIn **fleeing**, someone leaves the room or changes the subject. In **waiting**, the topic stays in view but nobody makes the next move. Pressing harder can produce a fight-freeze pattern in which one person hears every reminder as more pressure and the other reads every delay as a reason to press. Each person’s response makes the behaviour they object to more likely.\n\nHeitler also hears these moves in conflicts within one person. Someone who wants company and needs rest might attack their own wish for quiet through **self-criticism**, give up on making any time for company, ignore how tired they are through **denial**, or **procrastinate** until the invitation decides the evening for them. The same question applies inside or between people. Which concern disappears before it has a chance to shape the decision?\n\n## What problem-solving has to keep in view\n\n**Problem-solving** brings both concerns into the search for an outcome. The two flatmates might discover that the host cares most about seeing a friend who is leaving town, and the early riser needs the flat quiet by ten. That information makes room for an earlier gathering or a different venue. The workable options appear only once each person can say what matters and the other can take it in.\n\nHeitler calls this **receptive listening**. You can hear it when the reply shows how the speaker’s concern changed the proposal. A quick “yes, but” can use up a turn without doing any of that work. **Symmetry** gives both people room to speak and be heard. A **summarizing statement** then makes the agreement checkable. “We’ll meet elsewhere after dinner, so you can sleep and I can still see my friend” tells both flatmates what the arrangement is meant to protect."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "Claude"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

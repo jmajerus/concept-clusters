@@ -460,12 +460,28 @@ const puzzle = definePuzzle(import.meta.url, {
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "Building the same form twice",
+    "estimatedMinutes": 2,
+    "content": {
+      "mediaType": "text/markdown",
+      "text": "Imagine building an order form in a desktop rapid application development environment. A visual form designer lets you place a control from a component palette, edit its properties in an inspector and bind it to data before running the application. An experienced developer can spend time deciding which orders are valid. A domain model represents those rules, and encapsulation keeps them close to the code that maintains them.\n\nMove the form to an early web stack. A button press may now require request handling, reconstruction of session state and workarounds for browser differences. The order rules still matter, but delivering the same visible behavior can demand skills the desktop tools previously bundled into a component.\n\nFrameworks can restore some of that leverage by supplying standard controls and conventions. They also make framework fluency, stack integration and deployment automation valuable skills. The bargain is visible in the form itself. A feature that looks identical to its user can shift a developer's day from modeling an order to keeping the interface, server and deployment in agreement."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "generative assistance",
         "kind": "generative"
+      },
+      {
+        "name": "Claude"
+      },
+      {
+        "name": "Codex (GPT-6.2 Astra)",
+        "reasoning": "medium"
       }
     ]
   }

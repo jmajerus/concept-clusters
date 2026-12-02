@@ -1,0 +1,477 @@
+{
+  "id": "moving-the-power",
+  "title": "Moving the Power — How Machines Carry Torque",
+  "category": "engineering",
+  "subcategories": {
+    "engineering": "mechanical-engineering"
+  },
+  "info": {
+    "text": "How a machine moves rotary power from a motor to the work: the quantities the flow is measured in, and the element families that transform it (gears), conduct it (shafts and couplings), wrap it across distance (belts and chains), support it (bearings), and engage it on demand (clutches and brakes).",
+    "citations": [
+      {
+        "title": "Machine element",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Machine_element"
+      },
+      {
+        "title": "Torque",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Torque"
+      },
+      {
+        "title": "Gear",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Gear"
+      },
+      {
+        "title": "Coupling",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Coupling"
+      },
+      {
+        "title": "Belt (mechanical)",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Belt_(mechanical)"
+      },
+      {
+        "title": "Bearing (mechanical)",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Bearing_(mechanical)"
+      },
+      {
+        "title": "Clutch",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Clutch"
+      },
+      {
+        "title": "Flywheel",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Flywheel"
+      }
+    ]
+  },
+  "clusters": [
+    {
+      "id": "currency",
+      "name": "The Currency of Turning",
+      "color": "teal",
+      "fact": "Power flowing through a spinning shaft is measured as torque times angular speed, and every stage of a machine transforms, carries, or interrupts exactly that product. The one quantity that resists changes in rotation is moment of inertia.",
+      "termInfo": {
+        "angular speed": "How fast something turns, in radians per second or rpm. In the torque–speed trade it is the half that gearing gives up or gains.",
+        "moment of inertia": "A body's resistance to change in its rotation — the rotary analog of mass. Mass banked in a flywheel stores E = ½Iω², which is why a flywheel smooths a surging input and can deliver bursts of power far above what its source could supply alone.",
+        "power": "The rate of doing work — for rotation, P = τ·ω. Power is what stays (nearly) constant through a gearbox: the trade only reshuffles it between torque and speed.",
+        "torque": "The twisting counterpart of force: a push applied about an axis, τ = r × F. A newton-metre is dimensionally a joule but never called one — torque is a tendency to turn, not energy delivered."
+      },
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Torque",
+            "label": "Torque — the twisting currency and its relation to power"
+          }
+        ]
+      },
+      "seeds": [
+        "torque",
+        "power"
+      ],
+      "floatingTerms": [
+        "angular speed",
+        "moment of inertia"
+      ],
+      "terms": [
+        "torque",
+        "power",
+        "angular speed",
+        "moment of inertia"
+      ]
+    },
+    {
+      "id": "gears",
+      "name": "Trading Speed for Torque",
+      "color": "blue",
+      "fact": "Meshed gears exchange rotational speed for torque in inverse proportion to their tooth counts, passing power through nearly unchanged. Tooth geometry picks the job: parallel shafts, quiet high speed, a right-angle turn, or an extreme reduction.",
+      "termInfo": {
+        "bevel gear": "Cone-shaped teeth that turn the drive through an angle, usually 90°. Equal-size right-angle pairs are called miter gears.",
+        "helical gear": "Angled teeth that engage gradually, point by point, running smoothly and quietly at speed. The price is axial thrust along the shaft, unless mirror-paired herringbone teeth cancel it.",
+        "spur gear": "Straight teeth cut parallel to the axis. Simple, strong, no axial thrust — but the teeth meet full-width at once, so spur pairs grow noisy at high speed.",
+        "worm gear": "A screw-like worm driving a wheel: ratios from about 10:1 to 500:1 in one compact stage, and some sets are self-locking — the wheel cannot back-drive the worm. Sliding contact makes them run hot and less efficient."
+      },
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Gear",
+            "label": "Gear — types, geometry, and the torque–speed trade"
+          }
+        ]
+      },
+      "seeds": [
+        "spur gear",
+        "bevel gear"
+      ],
+      "floatingTerms": [
+        "helical gear",
+        "worm gear"
+      ],
+      "terms": [
+        "spur gear",
+        "bevel gear",
+        "helical gear",
+        "worm gear"
+      ]
+    },
+    {
+      "id": "shafts",
+      "name": "Conducting Rotation Across the Gap",
+      "color": "amber",
+      "fact": "Rigid members carry torque from one component to the next. Couplings join shaft ends and forgive slight misalignment; universal joints bridge steeper angles, at the cost of a slightly uneven rotation rate unless constant-velocity designs are used.",
+      "termInfo": {
+        "coupling": "Joins two shafts end to end. Flexible couplings forgive about a degree and a half of misalignment and damp shock; rigid ones demand precise alignment. A coupling generally cannot disconnect while running — that is a clutch's job.",
+        "drive shaft": "The long rotating member that carries torque between separated components — motor to axle, engine to differential.",
+        "universal joint": "A crossed-yoke joint that carries rotation through steep angles, as in a car's driveshaft. Simple Cardan joints speed up and slow down slightly each revolution; constant-velocity designs keep the rate uniform."
+      },
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Coupling",
+            "label": "Coupling — joining shafts, tolerating misalignment"
+          }
+        ]
+      },
+      "seeds": [
+        "drive shaft",
+        "coupling"
+      ],
+      "floatingTerms": [
+        "universal joint"
+      ],
+      "terms": [
+        "drive shaft",
+        "coupling",
+        "universal joint"
+      ]
+    },
+    {
+      "id": "flex",
+      "name": "Wrapping the Drive Across Distance",
+      "color": "magenta",
+      "fact": "Wrapping drives carry rotation between shafts too far apart to bridge with gearing. A belt grips its pulley by tension and friction and can slip; a chain positively engages sprocket teeth, carrying more torque but demanding lubrication.",
+      "termInfo": {
+        "belt": "A flexible loop transmitting power by tension and friction over pulleys — cheap, quiet, no lubrication, but it can slip, so the ratio is not exactly guaranteed. (Toothed timing belts are the no-slip exception.)",
+        "chain": "A linked positive drive: pins and rollers engage toothed wheels directly, so there is no slip and more torque capacity than a belt — at the price of noise and a lubrication bath.",
+        "pulley": "The wheel a belt rides on. Different diameters set the speed ratio just as gear teeth do; a crowned face keeps a flat belt centered, and V-grooves wedge the belt for extra grip.",
+        "sprocket": "The toothed wheel a chain engages. Its tooth count sets the ratio positively — no wrap angle or friction required."
+      },
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Belt (mechanical)",
+            "label": "Belt drives — friction, wrap, and slip vs positive engagement"
+          }
+        ]
+      },
+      "seeds": [
+        "belt",
+        "chain"
+      ],
+      "floatingTerms": [
+        "pulley",
+        "sprocket"
+      ],
+      "terms": [
+        "belt",
+        "chain",
+        "pulley",
+        "sprocket"
+      ]
+    },
+    {
+      "id": "bearings",
+      "name": "Supporting the Spin",
+      "color": "olive",
+      "fact": "Every turning part rests on a bearing: it constrains motion to rotation, holds the shaft aligned, fights friction, and hands the shaft's radial and axial loads into the frame. Plain surfaces rub; rolling elements roll; thrust designs take the axial direction.",
+      "termInfo": {
+        "plain bearing": "A shaft simply turning in a hole (a bushing or journal bearing): cheapest, compact, quiet, happiest with lubrication. Friction is higher than rolling designs, and starting friction — stiction — highest of all.",
+        "rolling-element bearing": "Balls or rollers rolling between races: friction near 0.005, an order of magnitude below plain sliding contact, with high speed capacity — needing lubrication and protection from dirt and shock.",
+        "thrust bearing": "The specialist for loads along the shaft's axis — the direction helical gears and propellers push. Ordinary designs take mostly radial load; thrust surfaces take the axial component."
+      },
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Bearing (mechanical)",
+            "label": "Bearing — plain vs rolling-element vs thrust"
+          }
+        ]
+      },
+      "seeds": [
+        "plain bearing",
+        "rolling-element bearing"
+      ],
+      "floatingTerms": [
+        "thrust bearing"
+      ],
+      "terms": [
+        "plain bearing",
+        "rolling-element bearing",
+        "thrust bearing"
+      ]
+    },
+    {
+      "id": "engage",
+      "name": "Engaging and Disconnecting",
+      "color": "brown",
+      "fact": "Between source and load, a clutch joins or releases the torque flow on demand, slipping deliberately to start smoothly, while a brake dissipates the same flow as heat. Neither asks the motor to stop.",
+      "termInfo": {
+        "brake": "Applies friction (or another resisting medium) to stop or slow rotation, converting the torque flow into heat. Where a clutch decides whether torque flows, a brake decides when it ends.",
+        "clutch": "Connects and disconnects a spinning input from the load on demand. Friction plates engage gradually, slipping by design while the speeds match — wear is the accepted cost of a smooth start."
+      },
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Clutch",
+            "label": "Clutch — connecting and disconnecting a rotating input"
+          }
+        ]
+      },
+      "seeds": [
+        "clutch"
+      ],
+      "floatingTerms": [
+        "brake"
+      ],
+      "terms": [
+        "clutch",
+        "brake"
+      ]
+    }
+  ],
+  "bridges": [
+    {
+      "id": "gear-ratio",
+      "term": "gear ratio",
+      "clusters": [
+        "currency",
+        "gears"
+      ],
+      "fact": "In a mesh, torque multiplies and angular speed divides by the same tooth ratio (T₂/T₁ = N₂/N₁), so the product P = τ·ω passes through nearly unchanged. Gearing never changes the power, only how it is split between twist and turn.",
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Gear train",
+            "label": "Gear train — ratios through compound meshes"
+          }
+        ]
+      },
+      "relationKind": "continuity"
+    },
+    {
+      "id": "traction-limit",
+      "term": "traction limit",
+      "clusters": [
+        "currency",
+        "flex"
+      ],
+      "fact": "A belt transmits only the torque that its tension difference and friction allow: P = (T₁ − T₂)·v, with the tight-to-slack ratio bounded by e^(μα) over the wrap angle. Under-wrap a small pulley below 180° and the capacity derates — the wrap, not the belt's strength, sets the ceiling.",
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Belt (mechanical)",
+            "label": "Belt drives — the capstan equation and derating"
+          }
+        ]
+      },
+      "relationKind": "foundation"
+    },
+    {
+      "id": "engagement",
+      "term": "engagement",
+      "clusters": [
+        "currency",
+        "engage"
+      ],
+      "fact": "Clutch and brake are both valves on the torque flow: the clutch meters it between shafts, engaging through deliberate friction slip; the brake absorbs it and leaves as heat. The source keeps spinning through both.",
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Clutch",
+            "label": "Clutch — gradual engagement by friction"
+          }
+        ]
+      },
+      "relationKind": "dynamic"
+    },
+    {
+      "id": "spanning-distance",
+      "term": "spanning the distance",
+      "clusters": [
+        "shafts",
+        "flex"
+      ],
+      "fact": "When two shafts sit too far apart to mesh or couple directly, a machine picks between the two spanning families: rigid shafting with couplings and universal joints, or a flexible wrap — belt on pulleys or chain on sprockets — chosen by distance, alignment, and how much slip is tolerable.",
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Power transmission",
+            "label": "Power transmission — the engineering discipline"
+          }
+        ]
+      },
+      "relationKind": "contrast"
+    },
+    {
+      "id": "supported-torque-path",
+      "term": "supported torque path",
+      "clusters": [
+        "shafts",
+        "bearings"
+      ],
+      "fact": "The torque path and the load path meet in the shaft itself: wherever torque flows along a rotating member, that member must run in bearings that hold it aligned and carry its radial and axial reactions into the frame.",
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Plain bearing",
+            "label": "Plain bearing — the shaft-in-bore interface"
+          }
+        ]
+      },
+      "relationKind": "foundation"
+    },
+    {
+      "id": "axial-thrust",
+      "term": "axial thrust",
+      "clusters": [
+        "gears",
+        "bearings"
+      ],
+      "fact": "Angled gear teeth engage gradually and run quietly, but the same angle pushes the gears apart along the shaft. Helical meshes generate axial thrust that thrust bearings must carry — or herringbone teeth cancel — a design bill every quiet gearbox must pay.",
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Thrust bearing",
+            "label": "Thrust bearing — carrying axial load"
+          }
+        ]
+      },
+      "relationKind": "dynamic",
+      "direction": {
+        "kind": "through",
+        "from": "gears",
+        "to": "bearings"
+      }
+    }
+  ],
+  "lenses": [
+    {
+      "id": "gear-axes",
+      "prompt": "Two members of the gear family mesh happily at axes that are NOT parallel. Which two?",
+      "explanation": "Bevel teeth are cut on cones and turn a drive through an angle, classically 90 degrees; a worm screws into its wheel across a typically 90-degree, non-parallel, non-intersecting pair of axes. Spur and helical teeth run parallel to their own shafts, so they mate only parallel shafts. Couplings and universal joints handle angle too, but they have no teeth — they are not gears.",
+      "targets": [
+        "bevel gear",
+        "worm gear"
+      ],
+      "reasons": {
+        "bevel gear": "Cone-frustum teeth mesh at crossed axes — the standard right-angle turn.",
+        "worm gear": "The worm and its wheel sit on non-parallel, non-intersecting shafts, usually at 90 degrees."
+      }
+    },
+    {
+      "id": "halving-trade",
+      "prompt": "An ideal mesh halves its output speed and doubles torque. Select the three quantities in that story — one doubles, one halves, and one refuses to change.",
+      "explanation": "Torque doubles, angular speed halves, and power — their product P = torque x angular speed — passes through untouched. Moment of inertia has no role in a steady-speed trade: it governs how rotation speeds up or slows down, not how a mesh splits power.",
+      "targets": [
+        "torque",
+        "angular speed",
+        "power"
+      ],
+      "reasons": {
+        "angular speed": "The half that divides: speed down by the same tooth-count ratio.",
+        "power": "The invariant: P = torque x angular speed is (nearly) unchanged by gearing.",
+        "torque": "The half that multiplies: tooth-count ratio up means torque up."
+      }
+    },
+    {
+      "id": "join-misaligned",
+      "prompt": "Two shafts do not line up perfectly. Which members are made to join them anyway — one forgiving a degree or so, one bridging a steep angle?",
+      "explanation": "A flexible coupling absorbs small angular and parallel misalignment while damping shock; a universal joint carries rotation through much steeper angles. Belts span distance but want roughly parallel shafts; bearings hold alignment rather than create it; gears demand fixed geometry.",
+      "targets": [
+        "coupling",
+        "universal joint"
+      ],
+      "reasons": {
+        "coupling": "Flexible designs tolerate about 1.5 degrees of angular misalignment plus some offset.",
+        "universal joint": "The crossed-yoke joint for steep angles; constant-velocity variants keep the rate uniform."
+      }
+    },
+    {
+      "id": "positive-engagement",
+      "prompt": "In the wrapping drives, which two members engage positively — tooth into pocket, no slip — rather than by friction alone?",
+      "explanation": "The chain links onto the sprocket's teeth, so ratio and torque pass with no slip and no dependence on grip. Belt and pulley transmit by tension and friction; toothed timing belts exist, but that exception lives on the belt term itself.",
+      "targets": [
+        "chain",
+        "sprocket"
+      ],
+      "reasons": {
+        "chain": "Positive linked engagement — no slip, higher torque capacity, needs lubrication.",
+        "sprocket": "The toothed wheel whose count fixes the ratio without wrap angle or friction."
+      }
+    },
+    {
+      "id": "friction-medium",
+      "prompt": "For three members on this path, friction is not the enemy but the working medium — they transmit, meter, or stop torque through rubbing contact. Which three?",
+      "explanation": "The belt grips its pulley by friction; the clutch meters engagement through deliberate slip; the brake converts the torque flow into heat. Plain bearings also rub, but they support rotation rather than transmit it; worm gears slide yet engage by positive teeth; chain and sprocket never rely on grip.",
+      "targets": [
+        "belt",
+        "clutch",
+        "brake"
+      ],
+      "reasons": {
+        "belt": "Transmits torque by friction over the wrap — and can slip when grip runs out.",
+        "brake": "Stops or slows rotation by dissipating the flow as friction heat.",
+        "clutch": "Engages gradually by controlled friction slip between plates."
+      }
+    }
+  ],
+  "relatedPuzzles": {
+    "entries": [
+      {
+        "id": "materials-and-failure",
+        "reason": "The elements that move power are the ones that wear: gear teeth, bearing races, and clutch plates fail in the ways this sibling explains.",
+        "via": [
+          "axial thrust",
+          "plain bearing"
+        ]
+      },
+      {
+        "id": "carrying-the-load",
+        "reason": "Where this board hands a shaft's loads into bearings, that board follows them into the frame and the ground.",
+        "via": [
+          "supported torque path"
+        ]
+      },
+      {
+        "id": "shaping-the-response",
+        "reason": "Moving the power is the actuator side of the same story: feedback control decides what the machinery should do next.",
+        "via": [
+          "engagement"
+        ]
+      }
+    ]
+  },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "The Power Path",
+    "summary": "How machines move rotation from a motor to the work — measure it, transform it, carry it, support it, and engage it.",
+    "estimatedMinutes": 8,
+    "content": {
+      "text": "Every machine that does work — a drill press, a car, a conveyor, a bicycle — is at heart a power path: a way of taking rotation from a source and delivering it, reshaped, to a load. Walk that path in order.\r\n\r\nIt begins with what is actually flowing. **Torque** is the twisting counterpart of force — a push applied about an axis, measured in newton-metres. **Angular speed** is how fast something turns. Their product is **power**, the rate of doing work, and power is the one thing a well-made transmission barely changes: P = τ·ω, so whatever torque gains, speed loses. Watching that trade is the thread through everything that follows. (A fourth quantity matters when things speed up or slow down: **moment of inertia**, the rotary analog of mass. Mass banked in a flywheel stores E = ½Iω² — which is how a flywheel smooths a surging input and hands back bursts of power the source could never supply alone.)\r\n\r\nThe path's first stop is transformation. Gears trade speed for torque in exact proportion to their tooth counts: a small pinion driving a large wheel multiplies torque and divides speed, and the power walks through untouched. Tooth geometry then picks the job. A **spur gear**'s straight teeth are simple and strong but meet all at once and grow noisy at speed. A **helical gear**'s angled teeth engage gradually and run quietly — shoving along the shaft as they do, which is a bill someone else pays. A **bevel gear** is a cone that turns the drive through a right angle. And a **worm gear** — a screw driving a wheel — delivers enormous reductions in one compact stage, so decisively that some cannot be back-driven at all.\r\n\r\nWhere shafts sit too far apart to mesh, the path goes flexible. A **belt** on its **pulley** carries rotation by tension and friction: cheap, quiet, lubrication-free, and willing to slip under overload. A **chain** on its **sprocket** engages tooth into pocket: no slip, more torque, more noise, and an oil bath. Between adjacent components, rigid members take over: the **drive shaft** conducts torque down its length, a **coupling** joins shaft ends and forgives a degree or so of misalignment while damping shock, and a **universal joint** bridges much steeper angles.\r\n\r\nNone of it turns freely without support. Every spinning member runs in bearings — the parts that hold a shaft aligned, fight friction, and carry its loads into the frame. A **plain bearing** is simply a shaft in a hole: cheap, compact, quiet. A **rolling-element bearing** puts balls or rollers between the races, cutting friction roughly tenfold. And because some loads push along the shaft rather than across it — helical gears and propellers do exactly that — the **thrust bearing** exists to take the axial direction.\r\n\r\nFinally, someone decides when the power flows. A **clutch** connects a spinning input to a resting load, engaging through deliberate friction slip while the speeds match. A **brake** absorbs the same flow and leaves as heat. Both act on the torque flow itself while the motor keeps turning.\r\n\r\nRead any machine this way — measure the flow, transform it, conduct or wrap it, support it, engage it — and a jumble of parts becomes a path."
+    }
+  },
+  "provenance": {
+    "collaboration": "ai",
+    "contributors": [
+      {
+        "name": "ZCode (GLM 5.3 Flash)",
+        "reasoning": "high"
+      }
+    ]
+  }
+}

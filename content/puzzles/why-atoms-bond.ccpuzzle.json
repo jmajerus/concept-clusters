@@ -8,7 +8,6 @@
     "molecules",
     "polarity"
   ],
-  "large": true,
   "info": {
     "text": "Bonding begins with valence electrons, but the resulting structures operate at several scales: bonds join atoms, geometry shapes molecules, and attractions between particles influence bulk properties.",
     "citations": [
@@ -25,15 +24,43 @@
         "publisher": "OpenStax",
         "year": "2019",
         "url": "https://openstax.org/books/chemistry-2e/pages/2-4-chemical-formulas"
+      },
+      {
+        "title": "Ionic Bonding",
+        "author": "Paul Flowers et al.",
+        "publisher": "OpenStax",
+        "year": "2019",
+        "url": "https://openstax.org/books/chemistry-2e/pages/7-1-ionic-bonding"
+      },
+      {
+        "title": "Covalent Bonding",
+        "author": "Paul Flowers et al.",
+        "publisher": "OpenStax",
+        "year": "2019",
+        "url": "https://openstax.org/books/chemistry-2e/pages/7-2-covalent-bonding"
+      },
+      {
+        "title": "Intermolecular Forces",
+        "author": "Paul Flowers et al.",
+        "publisher": "OpenStax",
+        "year": "2019",
+        "url": "https://openstax.org/books/chemistry-2e/pages/10-1-intermolecular-forces"
       }
     ]
   },
   "clusters": [
     {
-      "id": "cluster-ionic-compounds",
+      "id": "ionic-compounds",
       "name": "Ionic compounds",
       "color": "teal",
       "fact": "Oppositely charged ions attract throughout an extended crystal lattice; a formula unit gives the simplest whole-number ratio of ions rather than naming an isolated molecule.",
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Ionic bonding"
+          }
+        ]
+      },
       "seeds": [
         "cation",
         "anion"
@@ -47,20 +74,20 @@
         "anion",
         "crystal lattice",
         "formula unit"
-      ],
-      "info": {
-        "links": [
-          {
-            "href": "wiki:Ionic bonding"
-          }
-        ]
-      }
+      ]
     },
     {
-      "id": "cluster-covalent-molecules",
+      "id": "covalent-molecules",
       "name": "Covalent molecules",
       "color": "blue",
       "fact": "Covalent bonds concentrate shared electron pairs between atoms. Single and multiple bonds connect atoms within molecules, relationships a structural formula can display.",
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Covalent bond"
+          }
+        ]
+      },
       "seeds": [
         "shared electron pair",
         "molecule"
@@ -76,20 +103,20 @@
         "single bond",
         "multiple bond",
         "structural formula"
-      ],
-      "info": {
-        "links": [
-          {
-            "href": "wiki:Covalent bond"
-          }
-        ]
-      }
+      ]
     },
     {
-      "id": "cluster-shape-and-bond-polarity",
+      "id": "shape-and-bond-polarity",
       "name": "Shape and bond polarity",
       "color": "amber",
       "fact": "Electronegativity affects how unevenly a bond shares electrons, while lone pairs and bonding regions determine molecular geometry and characteristic bond angles.",
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Molecular geometry"
+          }
+        ]
+      },
       "seeds": [
         "electronegativity",
         "molecular geometry"
@@ -103,20 +130,20 @@
         "molecular geometry",
         "lone pair",
         "bond angle"
-      ],
-      "info": {
-        "links": [
-          {
-            "href": "wiki:Molecular geometry"
-          }
-        ]
-      }
+      ]
     },
     {
-      "id": "cluster-between-molecules",
+      "id": "between-molecules",
       "name": "Between molecules",
       "color": "magenta",
       "fact": "Hydrogen bonding, dipole-dipole attraction, and London dispersion act between particles and strongly influence solubility, condensation, and boiling point.",
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Intermolecular force"
+          }
+        ]
+      },
       "seeds": [
         "hydrogen bond",
         "boiling point"
@@ -132,23 +159,16 @@
         "London dispersion",
         "boiling point",
         "solubility"
-      ],
-      "info": {
-        "links": [
-          {
-            "href": "wiki:Intermolecular force"
-          }
-        ]
-      }
+      ]
     }
   ],
   "bridges": [
     {
-      "id": "bridge-valence-electron",
+      "id": "valence-electron",
       "term": "valence electron",
       "clusters": [
-        "cluster-ionic-compounds",
-        "cluster-covalent-molecules"
+        "ionic-compounds",
+        "covalent-molecules"
       ],
       "fact": "Ionic and covalent bonding are both consequences of interactions involving atoms' outermost, or valence, electrons.",
       "info": {
@@ -160,16 +180,16 @@
       },
       "relationKind": "foundation",
       "idealTerms": {
-        "cluster-ionic-compounds": "cation",
-        "cluster-covalent-molecules": "shared electron pair"
+        "ionic-compounds": "cation",
+        "covalent-molecules": "shared electron pair"
       }
     },
     {
-      "id": "bridge-polar-covalent-bond",
+      "id": "polar-covalent-bond",
       "term": "polar covalent bond",
       "clusters": [
-        "cluster-covalent-molecules",
-        "cluster-shape-and-bond-polarity"
+        "covalent-molecules",
+        "shape-and-bond-polarity"
       ],
       "fact": "A polar covalent bond remains a shared-electron bond, but electronegativity makes that sharing unequal and creates a bond dipole.",
       "info": {
@@ -181,16 +201,16 @@
       },
       "relationKind": "cross-cutting",
       "idealTerms": {
-        "cluster-covalent-molecules": "shared electron pair",
-        "cluster-shape-and-bond-polarity": "electronegativity"
+        "covalent-molecules": "shared electron pair",
+        "shape-and-bond-polarity": "electronegativity"
       }
     },
     {
-      "id": "bridge-molecular-polarity",
+      "id": "molecular-polarity",
       "term": "molecular polarity",
       "clusters": [
-        "cluster-shape-and-bond-polarity",
-        "cluster-between-molecules"
+        "shape-and-bond-polarity",
+        "between-molecules"
       ],
       "fact": "Molecular polarity depends on both bond dipoles and their three-dimensional arrangement, then influences the attractions between molecules.",
       "info": {
@@ -202,8 +222,8 @@
       },
       "relationKind": "foundation",
       "idealTerms": {
-        "cluster-shape-and-bond-polarity": "molecular geometry",
-        "cluster-between-molecules": "hydrogen bond"
+        "shape-and-bond-polarity": "molecular geometry",
+        "between-molecules": "hydrogen bond"
       }
     }
   ],
@@ -235,14 +255,14 @@
     {
       "id": "from-structure-to-properties",
       "prompt": "Which concepts connect microscopic arrangement or attraction to observable material properties?",
-      "explanation": "Lattice structure and molecular shape affect how particles pack and interact. Molecular polarity, hydrogen bonding, and dispersion forces influence how much energy is needed to separate particles, including at a boiling point.",
+      "explanation": "Molecular shape affects how particles orient toward one another. Hydrogen bonding, dipole-dipole attraction, and dispersion forces are the three intermolecular attractions that, together, influence how much energy is needed to separate particles -- observable as boiling point and solubility.",
       "targets": [
-        "crystal lattice",
         "molecular geometry",
         "hydrogen bond",
+        "dipole-dipole attraction",
         "London dispersion",
         "boiling point",
-        "molecular polarity"
+        "solubility"
       ]
     }
   ],
@@ -258,14 +278,28 @@
       {
         "id": "reading-chemical-reactions",
         "reason": "See how bonded substances are represented as reactants and products."
+      },
+      {
+        "id": "energy-rate-and-equilibrium",
+        "reason": "Connect bond rearrangement with energy change and reaction behavior."
       }
     ]
+  },
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "From electron arrangements to the properties of matter",
+    "summary": "Distinguish ionic lattices, covalent molecules, and the attractions between separate particles.",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "A crystal of sodium chloride and a drop of water both hold together because of electric interactions. Their structure depends on where the electrons are and what particles are attracting one another.\n\nIn an **ionic compound**, positively charged **cations** and negatively charged **anions** attract across an extended **crystal lattice**. NaCl is a **formula unit**. It gives the ratio of sodium ions to chloride ions, one to one. The repeating lattice contains many ions. The formula expresses their proportion rather than the size of a discrete particle.\n\nA **covalent bond** involves a shared pair of valence electrons. In a molecule, one shared pair makes a **single bond**, and additional pairs make **multiple bonds**. A **structural formula** shows which atoms are connected. Some covalent substances form extended networks, so the presence of covalent bonds alone does not imply separate molecules.\n\nIn a **polar covalent bond**, the atom with higher **electronegativity** draws more of the shared electron density toward itself. This produces partial charges. A molecule’s shape then determines whether the individual polarities combine or cancel. In water, bonding regions and **lone pairs** around oxygen give a bent arrangement. The two O–H bond dipoles combine into a molecular dipole. In linear carbon dioxide, the two C=O bond dipoles cancel.\n\nMolecules also attract one another. **London dispersion**, **dipole–dipole attraction**, and **hydrogen bonding** help explain boiling points and which substances dissolve in a given solvent. When water boils, molecules separate from their neighbors and enter the gas. The covalent O–H bonds within the molecules remain intact."
+    }
   },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Codex"
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

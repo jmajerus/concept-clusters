@@ -3,14 +3,13 @@
 
 import { definePuzzle } from "../../modules/puzzleManifest.js";
 
-export default definePuzzle(import.meta.url, {
+const puzzle = definePuzzle(import.meta.url, {
   "id": "neural-networks-layer-by-layer",
   "title": "Neural networks, layer by layer",
   "category": "computer-science",
   "subcategories": {
     "computer-science": "artificial-intelligence"
   },
-  "large": true,
   "tags": [
     "artificial intelligence",
     "machine learning",
@@ -26,7 +25,7 @@ export default definePuzzle(import.meta.url, {
   },
   "clusters": [
     {
-      "id": "cluster-layered-architecture",
+      "id": "layered-architecture",
       "name": "Layered architecture",
       "color": "teal",
       "fact": "A feedforward network receives values at an input layer, transforms them through one or more hidden layers, and produces a result at an output layer; connection weights determine how strongly units influence one another.",
@@ -76,7 +75,7 @@ export default definePuzzle(import.meta.url, {
       }
     },
     {
-      "id": "cluster-forward-computation",
+      "id": "forward-computation",
       "name": "Forward computation",
       "color": "blue",
       "fact": "During a forward pass, a unit forms a weighted sum, adds a bias, and applies an activation function; repeating that computation across layers turns an input into a prediction.",
@@ -117,7 +116,7 @@ export default definePuzzle(import.meta.url, {
       }
     },
     {
-      "id": "cluster-measuring-prediction-error",
+      "id": "measuring-prediction-error",
       "name": "Measuring prediction error",
       "color": "amber",
       "fact": "A training objective compares the network's prediction with a target and reduces that comparison to a loss whose value says what learning should improve.",
@@ -158,7 +157,7 @@ export default definePuzzle(import.meta.url, {
       }
     },
     {
-      "id": "cluster-updating-the-parameters",
+      "id": "updating-the-parameters",
       "name": "Updating the parameters",
       "color": "magenta",
       "fact": "Backpropagation computes gradients of the loss, and an optimizer combines those gradients with an update rule and learning rate to change the parameters.",
@@ -210,7 +209,7 @@ export default definePuzzle(import.meta.url, {
   ],
   "bridges": [
     {
-      "id": "bridge-neuron",
+      "id": "neuron",
       "term": "neuron",
       "clusters": [
         0,
@@ -237,7 +236,7 @@ export default definePuzzle(import.meta.url, {
       }
     },
     {
-      "id": "bridge-parameter",
+      "id": "parameter",
       "term": "parameter",
       "clusters": [
         0,
@@ -264,7 +263,7 @@ export default definePuzzle(import.meta.url, {
       }
     },
     {
-      "id": "bridge-training-step",
+      "id": "training-step",
       "term": "training step",
       "clusters": [
         1,
@@ -288,7 +287,7 @@ export default definePuzzle(import.meta.url, {
       ]
     },
     {
-      "id": "bridge-forward-pass",
+      "id": "forward-pass",
       "term": "forward pass",
       "clusters": [
         1,
@@ -318,23 +317,23 @@ export default definePuzzle(import.meta.url, {
   "lenses": [
     {
       "id": "forward-information-flow",
-      "prompt": "Which concepts trace information from the network's entrance to its prediction?",
-      "explanation": "A forward pass begins at the input layer, moves through hidden layers whose units combine weighted inputs and apply activation functions, and reaches the output layer.",
+      "prompt": "Which concepts trace information from the network's entrance to its output?",
+      "explanation": "Signals enter at the input layer and pass through hidden layers, where each unit forms a weighted sum, adds a bias, and applies an activation function before the result reaches the output layer.",
       "targets": [
         "input layer",
         "hidden layer",
         "output layer",
         "weighted sum",
-        "activation function",
-        "forward pass"
+        "bias",
+        "activation function"
       ],
       "reasons": {
         "input layer": "It receives the represented example.",
         "hidden layer": "It transforms intermediate representations.",
         "output layer": "It produces the network's prediction scores or values.",
         "weighted sum": "It combines incoming signals according to learned connection strengths.",
-        "activation function": "It transforms the combined signal before passing it onward.",
-        "forward pass": "It names the whole input-to-output computation."
+        "bias": "It shifts a unit's combined input before the activation function is applied, the same forward-pass step as the weighted sum.",
+        "activation function": "It transforms the combined signal before passing it onward."
       }
     },
     {
@@ -410,12 +409,351 @@ export default definePuzzle(import.meta.url, {
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "Follow one prediction through a network",
+    "estimatedMinutes": 2,
+    "content": {
+      "mediaType": "text/markdown",
+      "text": "Imagine estimating a bicycle trip's duration from distance and hilliness. The input layer receives the two measurements. A hidden neuron multiplies each input by a connection weight, adds the products and a bias, then applies an activation function. A nonlinear activation lets successive layers represent relationships that a single linear formula cannot capture.\n\nA forward pass carries these intermediate values through the hidden layers to the output layer. Suppose the prediction is 18 minutes and the recorded target is 22. With squared-error loss, this example contributes 16 squared minutes of loss. That number measures the error but does not tell each connection how to change.\n\nBackpropagation works backward through the calculation to obtain gradients of the loss with respect to the weights and biases. An optimizer uses those gradients to update the parameters. The learning rate influences the size of an update. On the next forward pass the same inputs can yield a different estimate because the parameters have changed."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Codex"
+        "name": "Codex (GPT-6.2 Astra)",
+        "reasoning": "medium"
       }
     ]
   }
 });
+puzzle.layout = {
+  "schemaVersion": 1,
+  "modes": {
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "neural-networks-layer-by-layer",
+      "puzzleRevision": "fnv1a32:79be0cbf",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:input layer": {
+          "x": 767.8,
+          "y": 295.54,
+          "pinned": false
+        },
+        "term:hidden layer": {
+          "x": 880.13,
+          "y": 339,
+          "pinned": false
+        },
+        "term:output layer": {
+          "x": 782.71,
+          "y": 415.07,
+          "pinned": false
+        },
+        "term:connection weight": {
+          "x": 651.89,
+          "y": 367.06,
+          "pinned": false
+        },
+        "term:weighted sum": {
+          "x": 322.14,
+          "y": 558.43,
+          "pinned": false
+        },
+        "term:bias": {
+          "x": 278.74,
+          "y": 470.11,
+          "pinned": false
+        },
+        "term:activation function": {
+          "x": 392.66,
+          "y": 430.99,
+          "pinned": false
+        },
+        "term:prediction": {
+          "x": 209.43,
+          "y": 254.81,
+          "pinned": false
+        },
+        "term:target": {
+          "x": 228.12,
+          "y": 158.21,
+          "pinned": false
+        },
+        "term:loss": {
+          "x": 289.3,
+          "y": 208.96,
+          "pinned": false
+        },
+        "term:backpropagation": {
+          "x": 476.11,
+          "y": 197.34,
+          "pinned": false
+        },
+        "term:gradient": {
+          "x": 574.72,
+          "y": 266.51,
+          "pinned": false
+        },
+        "term:optimizer": {
+          "x": 595.99,
+          "y": 167.22,
+          "pinned": false
+        },
+        "term:learning rate": {
+          "x": 528.2,
+          "y": 71.5,
+          "pinned": false
+        },
+        "term:neuron": {
+          "x": 523.36,
+          "y": 417.53,
+          "pinned": false
+        },
+        "term:parameter": {
+          "x": 672.41,
+          "y": 238.79,
+          "pinned": false
+        },
+        "term:training step": {
+          "x": 370.87,
+          "y": 283.8,
+          "pinned": false
+        },
+        "term:forward pass": {
+          "x": 267.29,
+          "y": 356.85,
+          "pinned": false
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 2808.07,
+        "score": 2808.0655135207644
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T00:35:26.522Z"
+    },
+    "sets": {
+      "schemaVersion": 1,
+      "puzzleId": "neural-networks-layer-by-layer",
+      "puzzleRevision": "fnv1a32:79be0cbf",
+      "board": {
+        "width": 1050,
+        "height": 780
+      },
+      "stripHeight": 16,
+      "circles": {
+        "cluster:0": {
+          "x": 798.76,
+          "y": 398,
+          "pinned": false
+        },
+        "cluster:1": {
+          "x": 525,
+          "y": 582.03,
+          "pinned": false
+        },
+        "cluster:2": {
+          "x": 251.24,
+          "y": 398,
+          "pinned": false
+        },
+        "cluster:3": {
+          "x": 525,
+          "y": 213.97,
+          "pinned": false
+        }
+      },
+      "bridges": {
+        "term:neuron": {
+          "x": 672.6,
+          "y": 515.88,
+          "pinned": false
+        },
+        "term:parameter": {
+          "x": 606.73,
+          "y": 361.14,
+          "pinned": false
+        },
+        "term:training step": {
+          "x": 433.75,
+          "y": 398,
+          "pinned": false
+        },
+        "term:forward pass": {
+          "x": 351.35,
+          "y": 526.78,
+          "pinned": false
+        }
+      },
+      "clusterTerms": {
+        "cluster:0": [
+          "input layer",
+          "hidden layer",
+          "output layer",
+          "connection weight"
+        ],
+        "cluster:1": [
+          "weighted sum",
+          "bias",
+          "activation function"
+        ],
+        "cluster:2": [
+          "prediction",
+          "target",
+          "loss"
+        ],
+        "cluster:3": [
+          "backpropagation",
+          "gradient",
+          "optimizer",
+          "learning rate"
+        ]
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "circleOverlaps": 0,
+        "headingOverlaps": 0,
+        "bridgeCircleOverlaps": 0,
+        "bridgeHeadingOverlaps": 0,
+        "bridgeBridgeOverlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "lineHeadingIntersections": 0,
+        "lineCircleIntersections": 0,
+        "totalLength": 584.6644311769323
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T00:35:29.227Z"
+    },
+    "star": {
+      "schemaVersion": 1,
+      "puzzleId": "neural-networks-layer-by-layer",
+      "puzzleRevision": "fnv1a32:79be0cbf",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:input layer": {
+          "x": 588.19,
+          "y": 598
+        },
+        "term:hidden layer": {
+          "x": 421.28,
+          "y": 598
+        },
+        "term:output layer": {
+          "x": 293.74,
+          "y": 594.64
+        },
+        "term:connection weight": {
+          "x": 575.94,
+          "y": 320.54
+        },
+        "term:weighted sum": {
+          "x": 166.25,
+          "y": 592.51
+        },
+        "term:bias": {
+          "x": 79,
+          "y": 443.55
+        },
+        "term:activation function": {
+          "x": 360.51,
+          "y": 379.75
+        },
+        "term:prediction": {
+          "x": 392.41,
+          "y": 141.14
+        },
+        "term:target": {
+          "x": 354.26,
+          "y": 22
+        },
+        "term:loss": {
+          "x": 498.28,
+          "y": 165.2
+        },
+        "term:backpropagation": {
+          "x": 608.61,
+          "y": 171.15
+        },
+        "term:gradient": {
+          "x": 676.64,
+          "y": 403.7
+        },
+        "term:optimizer": {
+          "x": 893.94,
+          "y": 229.06
+        },
+        "term:learning rate": {
+          "x": 852.6,
+          "y": 399.79
+        },
+        "term:neuron": {
+          "x": 361.47,
+          "y": 510.22
+        },
+        "term:parameter": {
+          "x": 653.44,
+          "y": 506.2
+        },
+        "term:training step": {
+          "x": 445.57,
+          "y": 254.25
+        },
+        "term:forward pass": {
+          "x": 316,
+          "y": 236.71
+        },
+        "cluster:0": {
+          "x": 507.44,
+          "y": 474.45
+        },
+        "cluster:1": {
+          "x": 203.16,
+          "y": 447.63
+        },
+        "cluster:2": {
+          "x": 507.09,
+          "y": 22
+        },
+        "cluster:3": {
+          "x": 747.35,
+          "y": 272.2
+        }
+      },
+      "metrics": {
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "overlaps": 0
+      },
+      "source": "auto",
+      "savedAt": "2026-10-08T00:35:31.416Z"
+    }
+  },
+  "board": {
+    "sizeFactor": 1,
+    "source": "auto",
+    "savedAt": "2026-10-08T00:35:24.405Z"
+  }
+};
+puzzle.starLayout = puzzle.layout?.modes?.star || null;
+export default puzzle;

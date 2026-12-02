@@ -1,0 +1,315 @@
+{
+  "id": "flood-drought-and-population",
+  "title": "Flood, Drought, and the Choices People Have",
+  "category": "human-geography",
+  "subcategories": {
+    "human-geography": "population-geography"
+  },
+  "info": {
+    "text": "How climate-amplified water hazards affect livelihoods, services, mobility, and the resources people need to recover.",
+    "citations": [
+      {
+        "title": "Exposure",
+        "author": "UNDRR",
+        "url": "https://www.undrr.org/terminology/exposure"
+      },
+      {
+        "title": "Vulnerability",
+        "author": "UNDRR",
+        "url": "https://www.undrr.org/terminology/vulnerability"
+      },
+      {
+        "title": "Pakistan: Flood Damages and Economic Losses Over USD 30 billion and Reconstruction Needs Over USD 16 billion — New Assessment",
+        "author": "World Bank",
+        "year": "2022",
+        "url": "https://www.worldbank.org/en/news/press-release/2022/10/28/pakistan-flood-damages-and-economic-losses-over-usd-30-billion-and-reconstruction-needs-over-usd-16-billion-new-assessme"
+      },
+      {
+        "title": "Human-induced climate change increased drought severity in Horn of Africa",
+        "author": "World Weather Attribution",
+        "year": "2023",
+        "url": "https://www.worldweatherattribution.org/human-induced-climate-change-increased-drought-severity-in-southern-horn-of-africa/"
+      },
+      {
+        "title": "Compounding natural hazards and high vulnerability led to severe impacts from Horn of Africa flooding exacerbated by climate change and Indian Ocean Dipole",
+        "author": "World Weather Attribution",
+        "year": "2023",
+        "url": "https://www.worldweatherattribution.org/climate-change-indian-ocean-dipole-compounding-natural-hazards-and-high-vulnerability-increased-severity-of-flooding-in-the-horn-of-africa/"
+      },
+      {
+        "title": "Module 7: Climate change and migration — Resources",
+        "author": "International Organization for Migration",
+        "url": "https://wmr-educatorstoolkit.iom.int/module-7-climate-change-and-migration-resources"
+      },
+      {
+        "title": "Social development and disaster risk reduction",
+        "author": "UNDRR",
+        "url": "https://www.undrr.org/inclusion/social-development"
+      }
+    ]
+  },
+  "clusters": [
+    {
+      "id": "risk",
+      "name": "Unequal Disaster Risk",
+      "color": "teal",
+      "fact": "People in the path of the same hazard can face different consequences. Housing, income, services, and access to assistance shape both susceptibility to harm and the ability to respond.",
+      "termInfo": {
+        "Exposure": "People and assets located where hazards can affect them.",
+        "Vulnerability": "Conditions that increase susceptibility to harm.",
+        "Coping capacity": "Available skills, resources, and institutions that help people manage adverse conditions."
+      },
+      "info": {
+        "links": [
+          {
+            "href": "https://www.undrr.org/terminology/exposure",
+            "label": "Exposure"
+          },
+          {
+            "href": "https://www.undrr.org/terminology/vulnerability",
+            "label": "Vulnerability"
+          }
+        ]
+      },
+      "seeds": [
+        "Exposure",
+        "Vulnerability"
+      ],
+      "floatingTerms": [
+        "Coping capacity"
+      ],
+      "terms": [
+        "Exposure",
+        "Vulnerability",
+        "Coping capacity"
+      ]
+    },
+    {
+      "id": "losses",
+      "name": "Livelihoods and Essential Services",
+      "color": "blue",
+      "fact": "Flood and drought losses spread through household income, food supplies, water systems, and public services. The consequences can persist long after the initial hazard.",
+      "termInfo": {
+        "Crop failure": "A harvest lost or severely reduced, affecting food and farm income.",
+        "Livestock losses": "Deaths or losses of animals that provide food, income, transport, or savings.",
+        "Food insecurity": "Unreliable access to sufficient, safe, nutritious food.",
+        "Safe-water access": "The ability to obtain water suitable for essential household uses without harmful contamination.",
+        "Service disruption": "Interruption of systems such as roads, schools, clinics, electricity, and communications."
+      },
+      "info": {
+        "links": [
+          {
+            "href": "https://www.worldbank.org/en/news/press-release/2022/10/28/pakistan-flood-damages-and-economic-losses-over-usd-30-billion-and-reconstruction-needs-over-usd-16-billion-new-assessme",
+            "label": "Pakistan: Flood Damages and Economic Losses Over USD 30 billion and Reconstruction Needs Over USD 16 billion — New Assessment"
+          },
+          {
+            "href": "https://www.worldweatherattribution.org/climate-change-indian-ocean-dipole-compounding-natural-hazards-and-high-vulnerability-increased-severity-of-flooding-in-the-horn-of-africa/",
+            "label": "Compounding natural hazards and high vulnerability led to severe impacts from Horn of Africa flooding exacerbated by climate change and Indian Ocean Dipole"
+          }
+        ]
+      },
+      "seeds": [
+        "Crop failure",
+        "Livestock losses"
+      ],
+      "floatingTerms": [
+        "Food insecurity",
+        "Safe-water access",
+        "Service disruption"
+      ],
+      "terms": [
+        "Crop failure",
+        "Livestock losses",
+        "Food insecurity",
+        "Safe-water access",
+        "Service disruption"
+      ]
+    },
+    {
+      "id": "mobility",
+      "name": "Movement and Constraints",
+      "color": "amber",
+      "fact": "A water crisis can force flight, encourage a search for work, or erode the resources needed to leave. Household choices depend on opportunities and constraints as well as the hazard.",
+      "termInfo": {
+        "Disaster displacement": "Forced movement away from home because of a disaster or its immediate threat.",
+        "Labor migration": "Movement to obtain work, which can be temporary, seasonal, or longer term.",
+        "Involuntary immobility": "Wanting or needing to move while lacking the resources or practical means to do so."
+      },
+      "info": {
+        "links": [
+          {
+            "href": "https://wmr-educatorstoolkit.iom.int/module-7-climate-change-and-migration-resources",
+            "label": "Module 7: Climate change and migration — Resources"
+          }
+        ]
+      },
+      "seeds": [
+        "Disaster displacement",
+        "Labor migration"
+      ],
+      "floatingTerms": [
+        "Involuntary immobility"
+      ],
+      "terms": [
+        "Disaster displacement",
+        "Labor migration",
+        "Involuntary immobility"
+      ]
+    },
+    {
+      "id": "responses",
+      "name": "Support for Recovery and Adaptation",
+      "color": "magenta",
+      "fact": "Timely information, financial support, dependable services, and alternative sources of income can protect lives and preserve choices. Their value depends on who can access them and how well they fit local needs.",
+      "termInfo": {
+        "Early warning": "Monitoring, communication, and preparedness that enable people to act before hazardous impacts.",
+        "Cash assistance": "Money provided to help households meet needs and manage shocks.",
+        "Resilient infrastructure": "Systems designed and managed to withstand hazards and restore essential services.",
+        "Livelihood diversification": "Developing multiple sources of income to reduce dependence on a single activity."
+      },
+      "info": {
+        "links": [
+          {
+            "href": "https://www.undrr.org/inclusion/social-development",
+            "label": "Social development and disaster risk reduction"
+          }
+        ]
+      },
+      "seeds": [
+        "Early warning",
+        "Cash assistance"
+      ],
+      "floatingTerms": [
+        "Resilient infrastructure",
+        "Livelihood diversification"
+      ],
+      "terms": [
+        "Early warning",
+        "Cash assistance",
+        "Resilient infrastructure",
+        "Livelihood diversification"
+      ]
+    }
+  ],
+  "bridges": [
+    {
+      "id": "distress-asset-sales",
+      "term": "Distress asset sales",
+      "clusters": [
+        "losses",
+        "mobility"
+      ],
+      "fact": "Selling productive assets to meet urgent needs can weaken future income and leave households unable to afford a move, contributing to involuntary immobility.",
+      "relationKind": "dynamic",
+      "idealTerms": {
+        "mobility": "Involuntary immobility"
+      },
+      "direction": {
+        "kind": "through",
+        "from": "losses",
+        "to": "mobility"
+      }
+    },
+    {
+      "id": "anticipatory-action",
+      "term": "Anticipatory action",
+      "clusters": [
+        "risk",
+        "responses"
+      ],
+      "fact": "Forecast-triggered support delivered before impacts can strengthen coping capacity. Early warnings become more useful when households receive resources in time to protect lives and livelihoods.",
+      "relationKind": "dynamic",
+      "idealTerms": {
+        "risk": "Coping capacity",
+        "responses": "Early warning"
+      },
+      "direction": {
+        "kind": "through",
+        "from": "responses",
+        "to": "risk"
+      }
+    },
+    {
+      "id": "planned-relocation",
+      "term": "Planned relocation",
+      "clusters": [
+        "mobility",
+        "responses"
+      ],
+      "fact": "An organized move to a safer location can be an adaptation response. Its success depends on participation, housing, services, and viable livelihoods at the destination.",
+      "info": "A supported relocation process can involve individuals, households, or communities.",
+      "relationKind": "cross-cutting"
+    }
+  ],
+  "lenses": [
+    {
+      "id": "risk-distinction",
+      "prompt": "A settlement lies on a floodplain, and its houses are poorly built. Select the risk concept describing its location and the concept describing its susceptibility to damage.",
+      "explanation": "Location in the flood’s path establishes exposure. Fragile housing increases vulnerability. Coping capacity concerns the resources available to respond.",
+      "targets": [
+        "Exposure",
+        "Vulnerability"
+      ],
+      "reasons": {
+        "Exposure": "The settlement is present in a hazard-prone location.",
+        "Vulnerability": "Weak construction increases the likelihood of damage."
+      }
+    },
+    {
+      "id": "resources-to-move",
+      "prompt": "A family sells its last productive animals to buy food and then cannot afford transport out of a hazardous area. Select the coping behavior and the resulting mobility constraint.",
+      "explanation": "Selling assets can meet immediate needs while reducing future income. If the family wants to leave but cannot finance or arrange a move, it faces involuntary immobility.",
+      "targets": [
+        "Distress asset sales",
+        "Involuntary immobility"
+      ],
+      "reasons": {
+        "Distress asset sales": "Productive assets are sold to meet urgent needs.",
+        "Involuntary immobility": "The family wants to move but lacks the means."
+      }
+    },
+    {
+      "id": "forecast-support",
+      "prompt": "A flood forecast activates payments before the water arrives. Select the household support provided and the broader approach that links its timing to the forecast.",
+      "explanation": "The payments are cash assistance. Delivering them before expected impacts using forecast triggers makes this an example of anticipatory action.",
+      "targets": [
+        "Cash assistance",
+        "Anticipatory action"
+      ],
+      "reasons": {
+        "Cash assistance": "Households receive money they can use to meet needs.",
+        "Anticipatory action": "The forecast triggers support before the predicted impacts."
+      }
+    }
+  ],
+  "relatedPuzzles": {
+    "entries": [
+      {
+        "id": "climate-change-and-the-atmosphere",
+        "reason": "Trace the atmospheric changes that increase the moisture available for heavy rain and the demand for evaporation."
+      },
+      {
+        "id": "climate-and-livelihoods",
+        "reason": "Compare how climate and water availability shape livelihoods across regions before considering what happens when those conditions change."
+      }
+    ]
+  },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "Water hazards, livelihoods, and the ability to choose",
+    "summary": "Follow flood and drought impacts through household resources, public services, movement, and adaptation, with examples from Pakistan and the Horn of Africa.",
+    "estimatedMinutes": 5,
+    "content": {
+      "text": "A flood can destroy a home overnight. Drought can gradually exhaust a household’s crops, livestock, savings, and access to water. Both can change where people live and how they make a living. Human geography follows these effects through places, institutions, and unequal access to resources.\r\n\r\n## From a water hazard to human harm\r\n\r\nClimate change can intensify heavy rainfall and increase drying through greater evaporative demand. Local flooding also depends on drainage, land use, river management, and the amount of water already in the soil. Drought impacts depend on rainfall, temperature, water withdrawals, and the ability to store and distribute water. Event-attribution studies assess how human-caused warming changes a particular hazard’s likelihood or severity.\r\n\r\n**Exposure** means people, homes, farmland, or infrastructure are present where a hazard can reach them. **Vulnerability** describes conditions that make harm more likely, such as fragile housing, insecure income, or poor access to safe water. **Coping capacity** is the ability to use available resources and services to manage adverse conditions. A household with accessible transport, savings, and nearby relatives may have more options during a flood than another household on the same street.\r\n\r\nThese conditions are shaped by decisions about housing, public investment, land access, and social protection. They can change over time. The geography of a disaster includes both the reach of the water hazard and the distribution of resources for surviving it.\r\n\r\n## Losses continue after the water recedes\r\n\r\n**Crop failure** can remove both food and income. **Livestock losses** can take away milk, transport, savings, and a means of earning a living. When farms and markets are disrupted, **food insecurity** can spread to households that buy their food as well as those that grow it.\r\n\r\nFlooding can interrupt **safe-water access** by damaging pipes, wells, or sanitation systems. During drought, sources may dry up or become harder to reach. **Service disruption** extends the damage through roads, schools, clinics, electricity, and communications.\r\n\r\nAfter Pakistan’s 2022 floods, the joint damage and needs assessment described losses of housing, agriculture, and livestock alongside disease risks, rising food prices, and lost income. These connections help explain why recovery involves restoring livelihoods and services as well as repairing buildings.\r\n\r\n::: {.sidebar .example}\r\nIn the Horn of Africa, prolonged drought was followed by severe flooding in late 2023. World Weather Attribution found that warming worsened drought through increased evaporative demand. Its later analysis found that human-caused warming and the Indian Ocean Dipole contributed to the heavy rainfall. Floods then struck communities already weakened by livestock deaths, crop losses, and hunger. The sequence reduced their resources for responding to the next shock.\r\n:::\r\n\r\n## Moving, staying, and losing the ability to choose\r\n\r\n**Disaster displacement** is movement forced by a disaster or an immediate threat. It may be temporary or prolonged. **Labor migration** can help a household replace income lost from farming, sometimes through seasonal work. Movement depends on employment, transport, social networks, family responsibilities, and resources.\r\n\r\nSevere hardship can also produce **involuntary immobility**. People may want to leave but lack money, assistance, or a feasible destination. Staying can also be a deliberate choice grounded in community ties, land, culture, or a workable adaptation plan. Understanding a population’s situation requires asking about its options and preferences.\r\n\r\n**Distress asset sales** connect livelihood loss with reduced choices. Selling a productive animal or farming tool may pay for food today while reducing tomorrow’s income. Repeated losses can leave a household less able to recover or finance a move.\r\n\r\n## Protecting lives and preserving options\r\n\r\n**Early warning** combines hazard monitoring with timely, understandable information and preparations for action. **Cash assistance** can help households buy essentials, pay for transport, or retain productive assets. **Resilient infrastructure** aims to keep essential systems functioning through hazards and recover service quickly. **Livelihood diversification** spreads income across activities, reducing dependence on a single climate-sensitive source when realistic alternatives are available.\r\n\r\n**Anticipatory action** connects a warning to support delivered before the predicted impacts occur. Prearranged finance and clear triggers can turn a forecast into transport, supplies, or cash while there is still time to act. People need accessible warnings and practical means to use them.\r\n\r\n**Planned relocation** connects mobility with adaptation. It involves an organized move to a safer place and the rebuilding of lives there. Meaningful participation, viable livelihoods, housing, services, and cultural ties matter to its outcome. A destination can bring new risks or costs, so distance traveled alone tells us little about whether people are safer.\r\n\r\n::: {.note .insight}\r\nAsk three questions when comparing communities affected by a flood or drought. What has been lost? What resources and services remain? What choices do people have about rebuilding, changing livelihoods, or moving? These questions reveal how the same hazard can lead to very different futures.\r\n:::"
+    }
+  },
+  "provenance": {
+    "collaboration": "ai",
+    "contributors": [
+      {
+        "name": "Codex (GPT-6 Astra)",
+        "reasoning": "medium"
+      }
+    ]
+  }
+}

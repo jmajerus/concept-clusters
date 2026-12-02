@@ -3,7 +3,7 @@
 
 import { definePuzzle } from "../../modules/puzzleManifest.js";
 
-export default definePuzzle(import.meta.url, {
+const puzzle = definePuzzle(import.meta.url, {
   "id": "sound-design-in-film",
   "title": "Sound design in film",
   "category": "film",
@@ -317,12 +317,321 @@ export default definePuzzle(import.meta.url, {
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "Listening to a film",
+    "summary": "The source of a sound and the way it is edited can change our sense of a scene.",
+    "estimatedMinutes": 3,
+    "content": {
+      "mediaType": "text/markdown",
+      "text": "A film's soundtrack tells us about its world and guides our attention. Diegetic sound belongs to that world: characters can potentially hear dialogue, ambient traffic, or source music playing on a radio. Foley recreates everyday sounds such as footsteps or rustling clothing in post-production; it can still represent a sound within the scene even though it was recorded later.\n\nNon-diegetic sound is presented to the audience from outside the story world. A score may support mood or anticipation; a leitmotif is a recurring musical phrase associated with a person, place, or idea. Voice-over narration can also address us from outside the immediate scene. The boundary can be deliberately ambiguous: a sound representing one character's memory or imagination is often called metadiegetic, because it belongs to that character's experience without being audible to others in the scene.\n\nSound editing and mixing shape how those layers meet. Sync sound is recorded on set in step with the picture; ADR replaces dialogue through later recording. A J cut lets sound from the next scene begin before its image appears, carrying the listener across an edit. A needle drop uses an existing recording, which may come from within the story or accompany it from outside. Mixing balances dialogue, effects, music, and silence; each can change what the same image seems to mean."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "Claude"
+      },
+      {
+        "name": "Codex (GPT-6.1 Terra)",
+        "reasoning": "medium"
       }
     ]
   }
 });
+puzzle.layout = {
+  "schemaVersion": 1,
+  "modes": {
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "sound-design-in-film",
+      "puzzleRevision": "fnv1a32:f1bd3e34",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:dialogue": {
+          "x": 379.87,
+          "y": 414.6,
+          "pinned": false
+        },
+        "term:foley": {
+          "x": 438.75,
+          "y": 516.62,
+          "pinned": false
+        },
+        "term:ambient sound": {
+          "x": 493.31,
+          "y": 427.26,
+          "pinned": false
+        },
+        "term:source music": {
+          "x": 337.2,
+          "y": 517,
+          "pinned": false
+        },
+        "term:score": {
+          "x": 464.93,
+          "y": 179.71,
+          "pinned": false
+        },
+        "term:voice-over narration": {
+          "x": 583.49,
+          "y": 224.62,
+          "pinned": false
+        },
+        "term:leitmotif": {
+          "x": 515.7,
+          "y": 103,
+          "pinned": false
+        },
+        "term:J cut": {
+          "x": 247.48,
+          "y": 260.69,
+          "pinned": false
+        },
+        "term:ADR": {
+          "x": 318.72,
+          "y": 277.48,
+          "pinned": false
+        },
+        "term:sound mixing": {
+          "x": 312.23,
+          "y": 182.46,
+          "pinned": false
+        },
+        "term:silence": {
+          "x": 204.46,
+          "y": 186.45,
+          "pinned": false
+        },
+        "term:metadiegetic sound": {
+          "x": 431.46,
+          "y": 295.4,
+          "pinned": false
+        },
+        "term:sync sound": {
+          "x": 289.61,
+          "y": 361.53,
+          "pinned": false
+        },
+        "term:needle drop": {
+          "x": 402.98,
+          "y": 103.26,
+          "pinned": false
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 1877.87,
+        "score": 1877.868158105357
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "fixed": true,
+      "source": "author",
+      "savedAt": "2026-12-01T07:43:00.040Z"
+    },
+    "sets": {
+      "schemaVersion": 1,
+      "puzzleId": "sound-design-in-film",
+      "puzzleRevision": "fnv1a32:f1bd3e34",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "stripHeight": 16,
+      "circles": {
+        "cluster:0": {
+          "x": 690.49,
+          "y": 379.5,
+          "pinned": false
+        },
+        "cluster:1": {
+          "x": 269.51,
+          "y": 379.5,
+          "pinned": false
+        },
+        "cluster:2": {
+          "x": 480,
+          "y": 194.99,
+          "pinned": false
+        }
+      },
+      "bridges": {
+        "term:metadiegetic sound": {
+          "x": 480,
+          "y": 379.5,
+          "pinned": false
+        },
+        "term:sync sound": {
+          "x": 658.79,
+          "y": 213.71,
+          "pinned": false
+        },
+        "term:needle drop": {
+          "x": 301.21,
+          "y": 213.71,
+          "pinned": false
+        }
+      },
+      "clusterTerms": {
+        "cluster:0": [
+          "dialogue",
+          "foley",
+          "ambient sound",
+          "source music"
+        ],
+        "cluster:1": [
+          "score",
+          "voice-over narration",
+          "leitmotif"
+        ],
+        "cluster:2": [
+          "J cut",
+          "ADR",
+          "sound mixing",
+          "silence"
+        ]
+      },
+      "memberOrders": {
+        "cluster:0": [
+          "dialogue",
+          "ambient sound",
+          "source music",
+          "foley"
+        ],
+        "cluster:1": [
+          "score",
+          "voice-over narration",
+          "leitmotif"
+        ],
+        "cluster:2": [
+          "ADR",
+          "sound mixing",
+          "silence",
+          "J cut"
+        ]
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "circleOverlaps": 0,
+        "headingOverlaps": 0,
+        "bridgeCircleOverlaps": 0,
+        "bridgeHeadingOverlaps": 0,
+        "bridgeBridgeOverlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "lineHeadingIntersections": 0,
+        "lineCircleIntersections": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 730.9020206505039
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "fixed": true,
+      "source": "author",
+      "savedAt": "2026-12-01T07:42:56.333Z"
+    },
+    "star": {
+      "schemaVersion": 1,
+      "puzzleId": "sound-design-in-film",
+      "puzzleRevision": "fnv1a32:f1bd3e34",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:dialogue": {
+          "x": 534.43,
+          "y": 229.85
+        },
+        "term:foley": {
+          "x": 603.42,
+          "y": 22
+        },
+        "term:ambient sound": {
+          "x": 710.24,
+          "y": 41.47
+        },
+        "term:source music": {
+          "x": 762.51,
+          "y": 161.32
+        },
+        "term:score": {
+          "x": 536.04,
+          "y": 471.09
+        },
+        "term:voice-over narration": {
+          "x": 827.59,
+          "y": 425.72
+        },
+        "term:leitmotif": {
+          "x": 746.69,
+          "y": 544.13
+        },
+        "term:J cut": {
+          "x": 213.88,
+          "y": 529.59
+        },
+        "term:ADR": {
+          "x": 412.05,
+          "y": 366.34
+        },
+        "term:sound mixing": {
+          "x": 430.73,
+          "y": 470.11
+        },
+        "term:silence": {
+          "x": 134.3,
+          "y": 437.1
+        },
+        "term:metadiegetic sound": {
+          "x": 660.31,
+          "y": 275.64
+        },
+        "term:sync sound": {
+          "x": 436.37,
+          "y": 276.62
+        },
+        "term:needle drop": {
+          "x": 507.96,
+          "y": 372.51
+        },
+        "cluster:0": {
+          "x": 606.84,
+          "y": 132.56
+        },
+        "cluster:1": {
+          "x": 656.55,
+          "y": 440.96
+        },
+        "cluster:2": {
+          "x": 279.86,
+          "y": 402.33
+        }
+      },
+      "metrics": {
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "edgeTitleIntersections": 0,
+        "overlaps": 0
+      },
+      "source": "author",
+      "savedAt": "2026-12-01T07:42:51.522Z"
+    }
+  },
+  "board": {
+    "sizeFactor": 1,
+    "source": "auto",
+    "savedAt": "2026-10-08T01:12:40.429Z"
+  }
+};
+puzzle.starLayout = puzzle.layout?.modes?.star || null;
+export default puzzle;

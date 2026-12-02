@@ -3,14 +3,13 @@
 
 import { definePuzzle } from "../../modules/puzzleManifest.js";
 
-export default definePuzzle(import.meta.url, {
+const puzzle = definePuzzle(import.meta.url, {
   "id": "microcontroller-families",
   "title": "Microcontroller Families",
   "category": "engineering",
   "subcategories": {
     "engineering": "electronics"
   },
-  "large": true,
   "tags": [
     "electronics",
     "embedded systems",
@@ -393,12 +392,357 @@ export default definePuzzle(import.meta.url, {
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "Reading a microcontroller family name",
+    "estimatedMinutes": 2,
+    "content": {
+      "mediaType": "text/markdown",
+      "text": "Imagine replacing the controller on a small instrument. A family name narrows the search, but instruction set, peripherals, memory and package determine what the replacement actually entails. An 8-bit core can manipulate a wider measurement by processing it in parts. Core width alone says little about analog accuracy or battery life.\n\nATtiny and ATmega are AVR lines, as are AVR Dx and AVR EA. They share an 8-bit architectural heritage. The PIC name spans more architectures. PIC16 and PIC18 are 8-bit families despite their numerals, PIC24 is 16-bit, and PIC32 denotes 32-bit lines. Reading a product number as a word size can therefore lead to the wrong conclusion.\n\nThe MSP430G, MSP430F, MSP430FR and MSP430i lines belong to the MSP430 family with a 16-bit core architecture. FR devices illustrate how memory technology can distinguish relatives. The STM32F, G, H and L lines use Arm Cortex-M cores, but their peripheral and power characteristics vary. For the instrument, start with requirements such as retaining settings and sampling a sensor. Then check the particular part's memory, converter, pins and software compatibility."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Codex (GPT-5.6 Sol)"
+        "name": "Codex (GPT-6.2 Astra)",
+        "reasoning": "medium"
       }
     ]
   }
 });
+puzzle.layout = {
+  "schemaVersion": 1,
+  "modes": {
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "microcontroller-families",
+      "puzzleRevision": "fnv1a32:a4bd37bd",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:ATtiny": {
+          "x": 487.61,
+          "y": 194.26,
+          "pinned": false
+        },
+        "term:ATmega": {
+          "x": 411.8,
+          "y": 154.09,
+          "pinned": false
+        },
+        "term:AVR Dx": {
+          "x": 480.25,
+          "y": 102.37,
+          "pinned": false
+        },
+        "term:AVR EA": {
+          "x": 556.06,
+          "y": 142.53,
+          "pinned": false
+        },
+        "term:PIC16": {
+          "x": 478.59,
+          "y": 433.76,
+          "pinned": false
+        },
+        "term:PIC18": {
+          "x": 477.52,
+          "y": 513.25,
+          "pinned": false
+        },
+        "term:PIC24": {
+          "x": 546.9,
+          "y": 474.43,
+          "pinned": false
+        },
+        "term:PIC32": {
+          "x": 409.22,
+          "y": 472.57,
+          "pinned": false
+        },
+        "term:MSP430G": {
+          "x": 695.88,
+          "y": 327.11,
+          "pinned": false
+        },
+        "term:MSP430F": {
+          "x": 723.15,
+          "y": 239.14,
+          "pinned": false
+        },
+        "term:MSP430FR": {
+          "x": 789.16,
+          "y": 307.8,
+          "pinned": false
+        },
+        "term:MSP430i": {
+          "x": 755.83,
+          "y": 397.03,
+          "pinned": false
+        },
+        "term:STM32F": {
+          "x": 236.04,
+          "y": 343.23,
+          "pinned": false
+        },
+        "term:STM32G": {
+          "x": 164.78,
+          "y": 391.02,
+          "pinned": false
+        },
+        "term:STM32H": {
+          "x": 157.72,
+          "y": 305.51,
+          "pinned": false
+        },
+        "term:STM32L": {
+          "x": 228.98,
+          "y": 257.73,
+          "pinned": false
+        },
+        "term:8-bit core": {
+          "x": 481.28,
+          "y": 312.47,
+          "pinned": false
+        },
+        "term:16-bit core": {
+          "x": 640.66,
+          "y": 416.06,
+          "pinned": false
+        },
+        "term:Arm Cortex-M": {
+          "x": 309.51,
+          "y": 419.69,
+          "pinned": false
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 2060.33,
+        "score": 2060.3290223802437
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T00:40:49.535Z"
+    },
+    "sets": {
+      "schemaVersion": 1,
+      "puzzleId": "microcontroller-families",
+      "puzzleRevision": "fnv1a32:a4bd37bd",
+      "board": {
+        "width": 1050,
+        "height": 780
+      },
+      "stripHeight": 16,
+      "circles": {
+        "cluster:0": {
+          "x": 525,
+          "y": 585.69,
+          "pinned": false
+        },
+        "cluster:1": {
+          "x": 525,
+          "y": 210.31,
+          "pinned": false
+        },
+        "cluster:2": {
+          "x": 223.29,
+          "y": 398,
+          "pinned": false
+        },
+        "cluster:3": {
+          "x": 826.71,
+          "y": 398,
+          "pinned": false
+        }
+      },
+      "bridges": {
+        "term:8-bit core": {
+          "x": 525,
+          "y": 398,
+          "pinned": false
+        },
+        "term:16-bit core": {
+          "x": 374.14,
+          "y": 304.15,
+          "pinned": false
+        },
+        "term:Arm Cortex-M": {
+          "x": 675.86,
+          "y": 304.15,
+          "pinned": false
+        }
+      },
+      "clusterTerms": {
+        "cluster:0": [
+          "ATtiny",
+          "ATmega",
+          "AVR Dx",
+          "AVR EA"
+        ],
+        "cluster:1": [
+          "PIC16",
+          "PIC18",
+          "PIC24",
+          "PIC32"
+        ],
+        "cluster:2": [
+          "MSP430G",
+          "MSP430F",
+          "MSP430FR",
+          "MSP430i"
+        ],
+        "cluster:3": [
+          "STM32F",
+          "STM32G",
+          "STM32H",
+          "STM32L"
+        ]
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "circleOverlaps": 0,
+        "headingOverlaps": 0,
+        "bridgeCircleOverlaps": 0,
+        "bridgeHeadingOverlaps": 0,
+        "bridgeBridgeOverlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "lineHeadingIntersections": 0,
+        "lineCircleIntersections": 0,
+        "totalLength": 463.06560102885175
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T00:40:51.592Z"
+    },
+    "star": {
+      "schemaVersion": 1,
+      "puzzleId": "microcontroller-families",
+      "puzzleRevision": "fnv1a32:a4bd37bd",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:ATtiny": {
+          "x": 766.37,
+          "y": 193.72
+        },
+        "term:ATmega": {
+          "x": 820.84,
+          "y": 265.11
+        },
+        "term:AVR Dx": {
+          "x": 820.83,
+          "y": 354.91
+        },
+        "term:AVR EA": {
+          "x": 766.3,
+          "y": 426.25
+        },
+        "term:PIC16": {
+          "x": 421.11,
+          "y": 22
+        },
+        "term:PIC18": {
+          "x": 545.09,
+          "y": 22
+        },
+        "term:PIC24": {
+          "x": 380.82,
+          "y": 133.25
+        },
+        "term:PIC32": {
+          "x": 482.37,
+          "y": 212.9
+        },
+        "term:MSP430G": {
+          "x": 198.85,
+          "y": 431.59
+        },
+        "term:MSP430F": {
+          "x": 134.02,
+          "y": 360.66
+        },
+        "term:MSP430FR": {
+          "x": 133.89,
+          "y": 261.41
+        },
+        "term:MSP430i": {
+          "x": 199.68,
+          "y": 187.1
+        },
+        "term:STM32F": {
+          "x": 614.79,
+          "y": 597.3
+        },
+        "term:STM32G": {
+          "x": 525,
+          "y": 598
+        },
+        "term:STM32H": {
+          "x": 435.18,
+          "y": 598
+        },
+        "term:STM32L": {
+          "x": 345.39,
+          "y": 597.49
+        },
+        "term:8-bit core": {
+          "x": 583.23,
+          "y": 207.06
+        },
+        "term:16-bit core": {
+          "x": 382.53,
+          "y": 235.63
+        },
+        "term:Arm Cortex-M": {
+          "x": 479.97,
+          "y": 318.41
+        },
+        "cluster:0": {
+          "x": 685.04,
+          "y": 310.07
+        },
+        "cluster:1": {
+          "x": 483.14,
+          "y": 107.36
+        },
+        "cluster:2": {
+          "x": 272.44,
+          "y": 311.85
+        },
+        "cluster:3": {
+          "x": 480.04,
+          "y": 492.34
+        }
+      },
+      "metrics": {
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "overlaps": 0
+      },
+      "source": "auto",
+      "savedAt": "2026-10-08T00:40:53.699Z"
+    }
+  },
+  "board": {
+    "sizeFactor": 1,
+    "source": "auto",
+    "savedAt": "2026-10-08T00:40:47.218Z"
+  }
+};
+puzzle.starLayout = puzzle.layout?.modes?.star || null;
+export default puzzle;

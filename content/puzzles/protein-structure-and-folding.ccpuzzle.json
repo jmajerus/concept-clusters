@@ -1,0 +1,234 @@
+{
+  "id": "protein-structure-and-folding",
+  "title": "Protein Structure and Folding",
+  "category": "biochemistry",
+  "level": "introductory",
+  "info": {
+    "text": "Explore how amino acid sequences, folding patterns and subunit interactions shape proteins and their functions.",
+    "citations": [
+      {
+        "title": "Organic Chemistry: Protein Structure",
+        "publisher": "OpenStax",
+        "url": "https://openstax.org/books/organic-chemistry/pages/26-9-protein-structure"
+      },
+      {
+        "title": "Biology 2e: Proteins",
+        "publisher": "OpenStax",
+        "url": "https://openstax.org/books/biology-2e/pages/3-4-proteins"
+      }
+    ]
+  },
+  "clusters": [
+    {
+      "id": "sequence",
+      "name": "Building the chain",
+      "color": "teal",
+      "fact": "Amino acids join through peptide bonds; their order in a polypeptide is its primary structure.",
+      "termInfo": {
+        "amino acid": "A building block of proteins, with an amino group, a carboxyl group and a variable side chain.",
+        "peptide bond": "A covalent linkage joining the carboxyl group of one amino acid to the amino group of another.",
+        "polypeptide": "A chain of amino acid residues joined by peptide bonds.",
+        "primary structure": "The order of amino acid residues in a polypeptide."
+      },
+      "info": {
+        "text": "The chemical building blocks and their sequence.",
+        "links": [
+          {
+            "href": "https://openstax.org/books/organic-chemistry/pages/26-9-protein-structure"
+          }
+        ]
+      },
+      "seeds": [
+        "amino acid",
+        "peptide bond"
+      ],
+      "floatingTerms": [
+        "polypeptide",
+        "primary structure"
+      ],
+      "terms": [
+        "amino acid",
+        "peptide bond",
+        "polypeptide",
+        "primary structure"
+      ]
+    },
+    {
+      "id": "local",
+      "name": "Local folding patterns",
+      "color": "blue",
+      "fact": "Alpha helices and beta sheets are local backbone arrangements stabilized by hydrogen bonds.",
+      "termInfo": {
+        "alpha helix": "A coiled local arrangement of the polypeptide backbone, stabilized by backbone hydrogen bonds.",
+        "beta sheet": "An arrangement of extended backbone segments associated by hydrogen bonds.",
+        "secondary structure": "Local, often repeating backbone arrangements such as alpha helices and beta sheets."
+      },
+      "info": {
+        "text": "Recurring patterns within a polypeptide chain.",
+        "links": [
+          {
+            "href": "https://openstax.org/books/organic-chemistry/pages/26-9-protein-structure"
+          }
+        ]
+      },
+      "seeds": [
+        "alpha helix",
+        "beta sheet"
+      ],
+      "floatingTerms": [
+        "secondary structure"
+      ],
+      "terms": [
+        "alpha helix",
+        "beta sheet",
+        "secondary structure"
+      ]
+    },
+    {
+      "id": "folding",
+      "name": "Shaping and assembly",
+      "color": "amber",
+      "fact": "Tertiary structure describes a chain’s overall shape; quaternary structure describes how multiple subunits associate. Denaturation disrupts native structure.",
+      "termInfo": {
+        "tertiary structure": "The overall three-dimensional arrangement of a single polypeptide chain.",
+        "quaternary structure": "The arrangement of multiple polypeptide subunits in a protein.",
+        "protein subunit": "An individual polypeptide chain that associates with others in a multichain protein.",
+        "denaturation": "Disruption of a protein's native structure, often accompanied by loss of function; the peptide backbone generally remains intact."
+      },
+      "info": {
+        "text": "Whole-chain shape, multi-chain assembly and loss of structure.",
+        "links": [
+          {
+            "href": "https://openstax.org/books/organic-chemistry/pages/26-9-protein-structure"
+          }
+        ]
+      },
+      "seeds": [
+        "tertiary structure",
+        "quaternary structure"
+      ],
+      "floatingTerms": [
+        "protein subunit",
+        "denaturation"
+      ],
+      "terms": [
+        "tertiary structure",
+        "quaternary structure",
+        "protein subunit",
+        "denaturation"
+      ]
+    }
+  ],
+  "bridges": [
+    {
+      "id": "side-chain",
+      "term": "side chain",
+      "clusters": [
+        "sequence",
+        "folding"
+      ],
+      "fact": "Amino acids have different side chains, whose interactions help shape a protein’s tertiary structure.",
+      "info": {
+        "text": "Side chains are the variable groups attached to amino acid backbones.",
+        "links": [
+          {
+            "href": "https://openstax.org/books/organic-chemistry/pages/26-9-protein-structure"
+          }
+        ]
+      },
+      "relationKind": "foundation",
+      "idealTerms": {
+        "sequence": "amino acid",
+        "folding": "tertiary structure"
+      }
+    },
+    {
+      "id": "hydrogen-bonds",
+      "term": "hydrogen bonds",
+      "clusters": [
+        "local",
+        "folding"
+      ],
+      "fact": "Hydrogen bonds stabilize backbone patterns such as alpha helices and can also form between side chains in a folded protein.",
+      "info": {
+        "text": "The same type of interaction can stabilize structure at different scales.",
+        "links": [
+          {
+            "href": "https://openstax.org/books/organic-chemistry/pages/26-9-protein-structure"
+          }
+        ]
+      },
+      "relationKind": "cross-cutting",
+      "idealTerms": {
+        "local": "secondary structure",
+        "folding": "tertiary structure"
+      }
+    }
+  ],
+  "lenses": [
+    {
+      "id": "scales",
+      "prompt": "Which terms name the overall structure of one polypeptide chain or the arrangement of multiple chains?",
+      "explanation": "Tertiary structure describes one chain's overall shape; quaternary structure describes the association of several chains. Secondary structure describes local backbone patterns.",
+      "targets": [
+        "tertiary structure",
+        "quaternary structure"
+      ],
+      "reasons": {
+        "tertiary structure": "The overall three-dimensional arrangement of one chain.",
+        "quaternary structure": "The arrangement of multiple polypeptide subunits."
+      }
+    },
+    {
+      "id": "backbone",
+      "prompt": "Which terms name recurring local arrangements of the protein backbone?",
+      "explanation": "An alpha helix and a beta sheet are local secondary-structure patterns. A peptide bond joins residues but is not itself a folding pattern.",
+      "targets": [
+        "alpha helix",
+        "beta sheet"
+      ],
+      "reasons": {
+        "alpha helix": "A coiled backbone pattern.",
+        "beta sheet": "An arrangement of extended backbone segments."
+      }
+    },
+    {
+      "id": "interaction",
+      "prompt": "Which terms name chemical groups or interactions that can help stabilize a protein's folded shape?",
+      "explanation": "Side chains can interact within a folded protein, and hydrogen bonds can stabilize both local and overall structure. A protein subunit is an entire chain, not a chemical group or interaction.",
+      "targets": [
+        "side chain",
+        "hydrogen bonds"
+      ],
+      "reasons": {
+        "side chain": "Interactions among amino acid side chains can influence folding.",
+        "hydrogen bonds": "They can stabilize local backbone patterns and interactions within a fold."
+      }
+    }
+  ],
+  "relatedPuzzles": {
+    "entries": [
+      {
+        "id": "enzymes-catalysis-and-control",
+        "reason": "Continue from protein shape to how enzymes catalyze reactions and respond to regulation."
+      }
+    ]
+  },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "From sequence to shape",
+    "estimatedMinutes": 3,
+    "content": {
+      "text": "Proteins perform many jobs in cells, from catalyzing reactions to carrying molecules. Most are made of one or more polypeptides: chains of amino acid residues joined by covalent peptide bonds. The sequence of residues is the primary structure. Each amino acid has a side chain whose chemical properties help determine how the chain behaves.\r\n\r\nParts of the backbone can adopt recurring local arrangements called secondary structure. An alpha helix coils, while a beta sheet brings extended segments together. Hydrogen bonds between backbone groups help stabilize both patterns.\r\n\r\nTertiary structure is the overall three-dimensional arrangement of a single polypeptide. Side-chain interactions, including hydrogen bonds and attractions between charged groups, help stabilize it; interactions involving nonpolar groups and, in some proteins, covalent disulfide bonds also contribute. Proteins with more than one polypeptide have quaternary structure: the arrangement of their subunits relative to one another. Not every protein has multiple subunits.\r\n\r\nA protein's shape often matters for its function. Heat or changes in pH can cause denaturation, disrupting native structure and often activity without generally breaking peptide bonds. This helps explain why conditions can affect an enzyme: its active site's shape and chemical environment depend on the protein's structure."
+    }
+  },
+  "provenance": {
+    "collaboration": "ai",
+    "contributors": [
+      {
+        "name": "Codex (GPT-6.1 Terra)",
+        "reasoning": "high"
+      }
+    ]
+  }
+}

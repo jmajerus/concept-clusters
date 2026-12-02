@@ -2,6 +2,30 @@
   "id": "epistemology-schools",
   "title": "Theories of knowledge",
   "category": "philosophy",
+  "info": {
+    "citations": [
+      {
+        "title": "Meditations on First Philosophy",
+        "author": "Descartes, René",
+        "year": "1641",
+        "pages": "Second Meditation",
+        "url": "https://www.earlymoderntexts.com/assets/pdfs/descartes1641.pdf"
+      },
+      {
+        "title": "An Essay Concerning Human Understanding",
+        "author": "Locke, John",
+        "year": "1690",
+        "pages": "Book II, chapter 1"
+      },
+      {
+        "title": "Existentialism Is a Humanism",
+        "author": "Sartre, Jean-Paul",
+        "publisher": "Yale University Press",
+        "year": "2007",
+        "url": "https://yalebooks.yale.edu/book/9780300115468/existentialism-humanism/"
+      }
+    ]
+  },
   "clusters": [
     {
       "id": "rationalism",
@@ -57,20 +81,13 @@
       "id": "empiricism",
       "name": "Empiricism",
       "color": "blue",
-      "fact": "Empiricism holds that all knowledge comes from sensory experience; the mind begins as a blank slate with nothing innate.",
+      "fact": "Locke argued that ideas come from experience, through sensation of the external world and reflection on our own mental operations.",
       "termInfo": {
         "tabula rasa": {
-          "text": "Latin for \"blank slate\" — Locke's idea that the mind starts empty, with all knowledge built up from experience.",
+          "text": "Latin for ‘blank slate’. Locke’s image of the mind as initially without ideas concerns where ideas come from.",
           "links": [
             {
               "href": "wiki:Tabula rasa"
-            }
-          ]
-        },
-        "sense-data": {
-          "links": [
-            {
-              "href": "wiki:Sense data"
             }
           ]
         },
@@ -81,10 +98,11 @@
               "href": "wiki:John Locke"
             }
           ]
-        }
+        },
+        "sensation and reflection": "Locke’s two sources of ideas: experience of the world through the senses and awareness of what the mind does, such as doubting or remembering."
       },
       "info": {
-        "text": "A philosophical position holding that all knowledge is ultimately grounded in what we perceive through our senses, rather than anything present in the mind from birth.",
+        "text": "An approach that gives experience a central role in the origin or justification of what we know. For Locke, experience includes sensation and reflection.",
         "links": [
           {
             "href": "wiki:Empiricism"
@@ -93,14 +111,14 @@
       },
       "seeds": [
         "tabula rasa",
-        "sense-data"
+        "sensation and reflection"
       ],
       "floatingTerms": [
         "Locke"
       ],
       "terms": [
         "tabula rasa",
-        "sense-data",
+        "sensation and reflection",
         "Locke"
       ]
     },
@@ -164,7 +182,7 @@
         "rationalism",
         "empiricism"
       ],
-      "fact": "A priori knowledge bridges the two: rationalists insist some truths can be known independent of experience, while empiricists insist every idea ultimately traces back to something first sensed.",
+      "fact": "The rationalist–empiricist debate asks how much knowledge reason alone can justify. Locke’s account of how ideas arise through sensation and reflection addresses a related question about their origin.",
       "info": {
         "links": [
           {
@@ -175,7 +193,7 @@
       "relationKind": "contrast",
       "idealTerms": {
         "rationalism": "innate ideas",
-        "empiricism": "sense-data"
+        "empiricism": "sensation and reflection"
       }
     },
     {
@@ -200,11 +218,24 @@
       }
     }
   ],
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "Where knowledge begins and how a life takes shape",
+    "summary": "Separate the debate about sources of knowledge from Sartre’s question about what makes a person who they are.",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "What can you know through reasoning alone? What must you learn by experience? Those questions organize a debate between **rationalism** and **empiricism**. **Existentialism** enters the comparison through a different question about the kind of being that is doing the knowing and choosing.\r\n\r\nFor René Descartes, even radical doubt leaves something to start from. If he is doubting, he is thinking. That gives him grounds for knowing he exists while thinking. This is the point of the **cogito**, often rendered as *I think, therefore I am*. Rationalists give reason a central role in establishing some knowledge and may argue for **innate ideas**, ideas whose origin cannot be explained by the senses alone.\r\n\r\nJohn Locke’s **empiricism** traces the materials of thought to experience. His image of the mind as blank paper, often called a **tabula rasa**, concerns the origin of ideas. Locke includes both sensation, our experience of things outside us, and reflection, our experience of the mind’s own operations. **A priori** knowledge raises a related question about justification. If a claim can be justified without checking particular observations, its justification is a priori. That question can be kept distinct from where we first acquired the concepts it uses.\r\n\r\nJean-Paul Sartre asks whether human beings have a fixed purpose or essence that determines how they must live. His claim that **existence precedes essence** gives our choices a role in making us who we are. **Radical freedom** means that even within circumstances we did not choose, how we take up those circumstances matters. **Authenticity** involves owning that responsibility. Descartes sought certainty about what he was as a thinking being. Sartre shifts the question toward who one becomes through action."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "Claude (Sonnet 5)"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

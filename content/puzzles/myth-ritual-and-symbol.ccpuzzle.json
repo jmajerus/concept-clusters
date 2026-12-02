@@ -8,6 +8,22 @@
       {
         "href": "wiki:Myth and ritual"
       }
+    ],
+    "citations": [
+      {
+        "title": "Myth and Religious Doctrine",
+        "author": "OpenStax",
+        "publisher": "OpenStax",
+        "year": "2022",
+        "url": "https://openstax.org/books/introduction-anthropology/pages/13-3-myth-and-religious-doctrine"
+      },
+      {
+        "title": "Rituals of Transition and Conformity",
+        "author": "OpenStax",
+        "publisher": "OpenStax",
+        "year": "2022",
+        "url": "https://openstax.org/books/introduction-anthropology/pages/13-4-rituals-of-transition-and-conformity"
+      }
     ]
   },
   "clusters": [
@@ -286,12 +302,25 @@
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "Stories told, actions repeated, meanings carried",
+    "summary": "See how a narrative, a ritual action, and a symbol can carry related meanings in different ways.",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "A community may tell a story about how an ancestor first reached a place, return there each year, and leave an offering. The story, the repeated journey, and the object left behind carry meaning through different means.\n\nA **myth** is a culturally significant narrative that can make origins, relationships, or a community’s place in the world intelligible. In this sense, calling something a myth identifies the work the story does for a tradition. A creation account describes beginnings. A flood story might explore destruction and renewal. A **culture hero** brings a practice or resource to a community, while a **trickster** crosses boundaries and tests expectations. Similar plots may have very different meanings to their tellers.\n\nA **ritual** gives shared meaning to patterned action. An initiation rite marks a change in social status, and a **pilgrimage** makes a journey to a significant place into a practice of devotion, obligation, or remembrance. Through **ritual reenactment**, participants can give an inherited episode a present form. Some rites carry meaning through their own history and practice, without reenacting a story.\n\nA **symbol** lets a gesture, object, image, or place convey meanings beyond its practical use. An offering may express gratitude, obligation, or a relationship that participants understand as sacred. Its meaning depends on who offers it, where, and under what tradition. As people hand down a practice, they may retain a recognizable story or gesture while adjusting its form to changed circumstances."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "generative assistance",
         "kind": "generative"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

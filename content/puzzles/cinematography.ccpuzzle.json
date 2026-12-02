@@ -219,12 +219,25 @@
       }
     }
   ],
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "How images are shaped",
+    "summary": "Composition, camera movement, and lighting work together to direct attention and create meaning.",
+    "estimatedMinutes": 3,
+    "content": {
+      "text": "Cinematography shapes what viewers see and how they see it. Framing selects what enters the image and what remains outside it. The rule of thirds is one way to organize the frame, while negative space around a subject can suggest isolation or give the eye room to rest. Deep focus keeps objects at different distances sharp, allowing foreground and background to share attention.\n\nA camera can change its view without changing position: a pan rotates horizontally on an axis. A tracking shot moves the camera through space, while a crane shot raises or lowers it. Handheld movement can make the camera's presence feel bodily and immediate. A Steadicam supports a moving camera while reducing the operator's footsteps and sway, making a mobile shot easier to compose.\n\nLighting organizes space and mood too. Three-point lighting combines a key light, fill light, and back light to illuminate and separate a subject. Low-key lighting uses relatively little fill, leaving deep shadows; chiaroscuro emphasizes strong contrasts of light and dark. Motivated lighting appears to come from a source in the scene, such as a lamp or window, even when additional lights help produce the effect. These choices combine: a moving camera can reveal a figure in a pool of light or leave them surrounded by darkness."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "generative assistance",
         "kind": "generative"
+      },
+      {
+        "name": "Codex (GPT-6.1 Terra)",
+        "reasoning": "medium"
       }
     ]
   }

@@ -26,7 +26,9 @@
       {
         "title": "Farewell Address to the Nation",
         "author": "Eisenhower, Dwight D.",
-        "year": "1961"
+        "year": "1961",
+        "pages": "January 17, 1961",
+        "url": "https://www.archives.gov/milestone-documents/president-dwight-d-eisenhowers-farewell-address"
       }
     ]
   },
@@ -242,11 +244,24 @@
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "When readiness acquires interests of its own",
+    "summary": "Eisenhower’s paired warnings about permanent defense institutions and the power that can accrue around publicly funded research.",
+    "estimatedMinutes": 3,
+    "content": {
+      "text": "The striking thing about Dwight D. Eisenhower’s 1961 farewell address is that the institution he warns about is one he thinks the country needs. The Cold War, as he understood it, required a defense establishment that could stay ready in peacetime. That commitment created a permanent set of relationships among the armed services, the companies supplying them, and the government paying for it. His question was whether democratic institutions could keep deciding what those relationships were for.\n\n## From emergency production to permanent readiness\n\nEisenhower contrasts **wartime improvisation**, when civilian manufacturers could be called on to make arms in an emergency, with a **permanent armaments industry**. A standing demand for equipment, research, and readiness gives firms, workers, and communities a stake in continuing defense expenditure. Along with an immense military establishment, this industry forms what he calls the **military-industrial complex**. Its influence can be felt far beyond the agencies that let the contracts.\n\n**Unwarranted influence** is the shift from supplying an authorized public purpose to acquiring too much influence over what that purpose becomes. A continuing program can support jobs, keep technical expertise available, and still deserve public scrutiny when the need for it changes. Eisenhower says influence can accumulate with or without anyone seeking it. Ordinary decisions about employment, research, and budgets can build a concentration of power no single decision created.\n\n## The second warning\n\nThe same technological changes that enlarged defense production also made research more expensive and organized. Laboratories and teams could investigate things beyond a solitary inventor’s means. **Federal research funding** became a force in deciding which questions scientists could afford to pursue. Eisenhower sees danger in both directions. A contract can steer inquiry toward whatever a government office is willing to fund. A **scientific-technological elite** can in turn gain so much authority over policy that judgments about public purposes appear to be technical decisions.\n\n## What an informed public has to decide\n\nEisenhower calls for **balance** between public and private activity, between what is necessary and what is desirable, and between current needs and future obligations. He gives an **alert and knowledgeable citizenry** the work of keeping defense institutions answerable to peaceful goals. Citizens have to be able to ask which capacity is needed, who benefits from keeping it, and what else the commitment makes harder to afford. His warning about **mortgaging the future** brings the next generation into that calculation. It will inherit the costs and the institutions even though it had no vote when they were created."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "Claude"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

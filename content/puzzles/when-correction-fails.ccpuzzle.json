@@ -2,12 +2,27 @@
   "id": "when-correction-fails",
   "title": "When correction fails",
   "category": "history-society",
-  "large": true,
   "info": {
     "text": "How evidence of harm can be acknowledged yet not received, how challenge becomes blocked, and how institutions simulate correction without learning.",
     "links": [
       {
         "href": "wiki:Organizational learning"
+      }
+    ],
+    "citations": [
+      {
+        "title": "The Struggle Against Dehumanization in the Age of AI",
+        "author": "Majerus, John",
+        "year": "2025",
+        "pages": "239–241"
+      },
+      {
+        "title": "Organizational Silence: A Barrier to Change and Development in a Pluralistic World",
+        "author": "Morrison, Elizabeth Wolfe, and Frances J. Milliken",
+        "publisher": "Academy of Management Review",
+        "year": "2000",
+        "pages": "706–725",
+        "url": "https://journals.aom.org/doi/10.5465/AMR.2000.3707697"
       }
     ]
   },
@@ -422,12 +437,25 @@
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "What happens after someone points out a mistake?",
+    "summary": "Follow a warning from its first acknowledgment to the point where institutional learning succeeds or stalls.",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "Suppose a public office learns that several residents were wrongly told they had missed a filing deadline. One report may be a mistake. Repeated complaints, contradictory records, or a **near miss** in which a resident almost loses access to a service are reasons to ask whether the process itself is producing the problem.\n\nAn office can acknowledge a report and still explain it away. It might classify each case as an anomaly, blame another team, question the messenger’s credibility, or demand a new kind of proof after the original standard was met. The **recognition–reception gap** is the distance between recording the warning and letting it affect how the office understands and acts on the problem.\n\nWhen people expect speaking up to be futile or costly, information stops moving. That is **organizational silence**. Retaliation can produce it, as can a review controlled by the people whose work is under challenge, informal loyalty tests, or an appeal that exists on paper but is too hard to use. Low complaint numbers can then reflect inaccessible channels rather than improved service.\n\nA report or training session may show that something happened after the complaint. The stronger test is whether the office changes what generated the errors. It could revise how it calculates deadlines, reopen affected decisions, and check whether the same failures recur. **Non-corrigibility** develops when the people with power to make those changes are systematically shielded from challenges or able to absorb each warning without revisiting the policy."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "generative assistance",
         "kind": "generative"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

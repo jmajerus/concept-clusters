@@ -3,7 +3,7 @@
 
 import { definePuzzle } from "../../modules/puzzleManifest.js";
 
-export default definePuzzle(import.meta.url, {
+const puzzle = definePuzzle(import.meta.url, {
   "id": "when-the-structure-stops-holding",
   "title": "When the Structure Stops Holding",
   "category": "business-organizations",
@@ -29,7 +29,31 @@ export default definePuzzle(import.meta.url, {
         "title": "The Workplace Within: Psychodynamics of Organizational Life",
         "author": "Larry Hirschhorn",
         "publisher": "MIT Press",
-        "year": "1988"
+        "year": "1988",
+        "pages": "Especially pp. 3, 10, and 57",
+        "url": "https://mitpress.mit.edu/9780262081696/the-workplace-within/"
+      },
+      {
+        "title": "The Primary Risk",
+        "author": "Larry Hirschhorn",
+        "publisher": "Human Relations, 52(1)",
+        "year": "1999",
+        "pages": "5–23",
+        "url": "https://journals.sagepub.com/doi/10.1177/001872679905200102"
+      },
+      {
+        "title": "The New Boundaries of the “Boundaryless” Company",
+        "author": "Larry Hirschhorn and Thomas Gilmore",
+        "publisher": "Harvard Business Review",
+        "year": "1992",
+        "url": "https://hbr.org/1992/05/the-new-boundaries-of-the-boundaryless-company"
+      },
+      {
+        "title": "Reworking Authority: Leading and Following in the Post-Modern Organization",
+        "author": "Larry Hirschhorn",
+        "publisher": "MIT Press",
+        "year": "1998",
+        "url": "https://mitpress.mit.edu/9780262581738/reworking-authority/"
       }
     ]
   },
@@ -198,12 +222,310 @@ export default definePuzzle(import.meta.url, {
       }
     }
   ],
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "Who carries the risk now?",
+    "summary": "Larry Hirschhorn on the anxiety that belongs to the work, the ways organizations defend against it, and what changes when authority is shared across teams.",
+    "estimatedMinutes": 3,
+    "content": {
+      "mediaType": "text/markdown",
+      "text": "A manufacturer that has always earned its living selling machines is considering a shift into servicing them. Under the old arrangement, sales could close an order and hand it over. The new work needs sales, engineering, and service staff to stay responsible for what happens at a customer’s site. A decision about what business to be in is also a decision about who will have to depend on whom.\n\n## The risk belongs to the work\n\nLarry Hirschhorn calls the risk of committing to a task at a strategic turning point the **primary risk**. The manufacturer might make the wrong choice. Making either choice can also mean giving up work and identities people value. Hirschhorn’s study of workplace anxiety starts with what is at stake in the work itself. His earlier book describes sales and manufacturing managers who answer a real uncertainty about demand by blaming the department they need to work with.\n\nA **task boundary** makes clear which work a team owns. An **authority boundary** makes clear what it can decide and what it must negotiate with others. The service team might own the response to an equipment failure and have authority to dispatch a technician. Changing the terms of a customer’s contract could require sales and service to decide together. The boundary gives the people involved somewhere to take a real uncertainty and someone with whom to think about it.\n\n## When the work gets harder to discuss\n\nA **social defense** can ease anxiety while leaving its source untouched. A **covert coalition** might form when managers quietly protect one another from having to acknowledge a backlog. In **organizational ritual**, a weekly review keeps its familiar shape even after the numbers that would show the problem stop being discussed. Through **denial**, each team can treat the backlog as somebody else’s concern. Bion’s **basic assumption behavior** may show up if everyone waits for a senior manager to resolve a problem that needs their combined judgment.\n\nA **reparative culture** gives people a way to acknowledge what has happened between them and recover the ability to work together. Sales can be angry at service for missing a deadline and still admit how much it depends on service’s knowledge. Acknowledging both gives the two groups a chance to repair a relationship they still need.\n\n## Authority after the old protections weaken\n\nIn a **matrix**, staff may answer to both a project lead and a functional manager. As fixed reporting lines lose some of their force, so do the forms of protection those lines could provide. The authority to act may have to be secured across roles. **Personal authority** shows up when people exercise judgment openly, recognize their dependence on others’ expertise, and can be challenged without dropping the work. A structurally flatter organization may ask more of its members precisely where the old hierarchy let them refer a difficult decision elsewhere."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "Claude"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }
 });
+puzzle.layout = {
+  "schemaVersion": 1,
+  "modes": {
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "when-the-structure-stops-holding",
+      "puzzleRevision": "fnv1a32:6a5ac746",
+      "board": {
+        "width": 640,
+        "height": 460
+      },
+      "nodes": {
+        "term:primary risk": {
+          "x": 456.48,
+          "y": 262.51,
+          "pinned": false
+        },
+        "term:task boundary": {
+          "x": 564.23,
+          "y": 196.29,
+          "pinned": false
+        },
+        "term:authority boundary": {
+          "x": 449.55,
+          "y": 437,
+          "pinned": false
+        },
+        "term:reparative culture": {
+          "x": 561.3,
+          "y": 341.39,
+          "pinned": false
+        },
+        "term:basic assumption behavior": {
+          "x": 479.4,
+          "y": 23,
+          "pinned": false
+        },
+        "term:covert coalition": {
+          "x": 371.41,
+          "y": 159,
+          "pinned": false
+        },
+        "term:organizational ritual": {
+          "x": 281.68,
+          "y": 23,
+          "pinned": false
+        },
+        "term:denial": {
+          "x": 153.84,
+          "y": 57.98,
+          "pinned": false
+        },
+        "term:postindustrial organization": {
+          "x": 107.05,
+          "y": 403.78,
+          "pinned": false
+        },
+        "term:matrix management": {
+          "x": 249.6,
+          "y": 286.98,
+          "pinned": false
+        },
+        "term:eroded structural defense": {
+          "x": 100.75,
+          "y": 192.26,
+          "pinned": false
+        },
+        "term:personal authority": {
+          "x": 288.86,
+          "y": 437,
+          "pinned": false
+        },
+        "term:anxiety": {
+          "x": 595.95,
+          "y": 94.26,
+          "pinned": false
+        },
+        "term:structure": {
+          "x": 246.18,
+          "y": 156.8,
+          "pinned": false
+        },
+        "term:authority": {
+          "x": 370.21,
+          "y": 335.38,
+          "pinned": false
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 2662.06,
+        "score": 2662.0623469617844
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T01:14:36.994Z"
+    },
+    "sets": {
+      "schemaVersion": 1,
+      "puzzleId": "when-the-structure-stops-holding",
+      "puzzleRevision": "fnv1a32:6a5ac746",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "stripHeight": 16,
+      "circles": {
+        "cluster:0": {
+          "x": 752.1,
+          "y": 250.02,
+          "pinned": false
+        },
+        "cluster:1": {
+          "x": 480,
+          "y": 453.95,
+          "pinned": false
+        },
+        "cluster:2": {
+          "x": 207.9,
+          "y": 250.02,
+          "pinned": false
+        }
+      },
+      "bridges": {
+        "term:anxiety": {
+          "x": 671.2,
+          "y": 407.14,
+          "pinned": false
+        },
+        "term:structure": {
+          "x": 417.49,
+          "y": 278.45,
+          "pinned": false
+        },
+        "term:authority": {
+          "x": 532,
+          "y": 250.02,
+          "pinned": false
+        }
+      },
+      "clusterTerms": {
+        "cluster:0": [
+          "primary risk",
+          "task boundary",
+          "authority boundary",
+          "reparative culture"
+        ],
+        "cluster:1": [
+          "basic assumption behavior",
+          "covert coalition",
+          "organizational ritual",
+          "denial"
+        ],
+        "cluster:2": [
+          "postindustrial organization",
+          "matrix management",
+          "eroded structural defense",
+          "personal authority"
+        ]
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "circleOverlaps": 0,
+        "headingOverlaps": 0,
+        "bridgeCircleOverlaps": 0,
+        "bridgeHeadingOverlaps": 0,
+        "bridgeBridgeOverlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "lineHeadingIntersections": 0,
+        "lineCircleIntersections": 0,
+        "totalLength": 454.7033142656312
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T01:14:39.903Z"
+    },
+    "star": {
+      "schemaVersion": 1,
+      "puzzleId": "when-the-structure-stops-holding",
+      "puzzleRevision": "fnv1a32:6a5ac746",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:primary risk": {
+          "x": 292.28,
+          "y": 22
+        },
+        "term:task boundary": {
+          "x": 312.68,
+          "y": 148.42
+        },
+        "term:authority boundary": {
+          "x": 589.65,
+          "y": 188.31
+        },
+        "term:reparative culture": {
+          "x": 641.45,
+          "y": 22
+        },
+        "term:basic assumption behavior": {
+          "x": 349.62,
+          "y": 315.91
+        },
+        "term:covert coalition": {
+          "x": 347.56,
+          "y": 497.1
+        },
+        "term:organizational ritual": {
+          "x": 209.68,
+          "y": 594.06
+        },
+        "term:denial": {
+          "x": 94.83,
+          "y": 442.82
+        },
+        "term:postindustrial organization": {
+          "x": 854.95,
+          "y": 436.25
+        },
+        "term:matrix management": {
+          "x": 712.35,
+          "y": 562.34
+        },
+        "term:eroded structural defense": {
+          "x": 517.11,
+          "y": 560.86
+        },
+        "term:personal authority": {
+          "x": 749.35,
+          "y": 231.24
+        },
+        "term:anxiety": {
+          "x": 458.2,
+          "y": 208.5
+        },
+        "term:structure": {
+          "x": 480.59,
+          "y": 405.95
+        },
+        "term:authority": {
+          "x": 507.56,
+          "y": 297.81
+        },
+        "cluster:0": {
+          "x": 457.09,
+          "y": 55.81
+        },
+        "cluster:1": {
+          "x": 212.13,
+          "y": 428.68
+        },
+        "cluster:2": {
+          "x": 641.97,
+          "y": 388.67
+        }
+      },
+      "metrics": {
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "overlaps": 0
+      },
+      "source": "auto",
+      "savedAt": "2026-10-08T01:14:42.394Z"
+    }
+  },
+  "board": {
+    "sizeFactor": 1,
+    "source": "auto",
+    "savedAt": "2026-10-08T01:14:34.339Z"
+  }
+};
+puzzle.starLayout = puzzle.layout?.modes?.star || null;
+export default puzzle;

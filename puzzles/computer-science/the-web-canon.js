@@ -3,11 +3,10 @@
 
 import { definePuzzle } from "../../modules/puzzleManifest.js";
 
-export default definePuzzle(import.meta.url, {
+const puzzle = definePuzzle(import.meta.url, {
   "id": "the-web-canon",
   "title": "The Web Canon",
   "category": "computer-science",
-  "large": true,
   "info": {
     "text": "The web platform's standard account of its rise: immediate distribution, a browser security boundary, and native-like capabilities progressively reintroduced through standardized APIs.",
     "links": [
@@ -436,13 +435,381 @@ export default definePuzzle(import.meta.url, {
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "Why a browser asks permission",
+    "estimatedMinutes": 2,
+    "content": {
+      "mediaType": "text/markdown",
+      "text": "A shareable URL can launch a drawing editor across operating systems. The publisher can update it centrally, and the user can try it without a conventional installation. Opening a link also means running code selected by someone else. The browser mediates what that code may do through origin boundaries, permission prompts, storage limits and control over its lifetime.\n\nConsider saving a drawing. An installed editor may already have access to project files through the operating system. A browser editor can request access to a user-selected file through a supported File System Access API. The selected file, permission and browser implementation all matter. Saving data under the site's origin instead gives it a different lifetime and quota.\n\nSimilar distinctions apply to computation and devices. WebGPU exposes graphics computation, WebCodecs provides media primitives, and WebHID can mediate access to eligible peripherals. Service workers can respond to particular events, but the browser controls when they run. For each capability, ask who grants access, what resource the grant covers and how long the application can rely on it."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "generative assistance",
         "kind": "generative"
+      },
+      {
+        "name": "Codex (GPT-6.2 Astra)",
+        "reasoning": "medium"
       }
     ]
   }
 });
+puzzle.layout = {
+  "schemaVersion": 1,
+  "modes": {
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "the-web-canon",
+      "puzzleRevision": "fnv1a32:fcbff0ad",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:shareable URL": {
+          "x": 236.27,
+          "y": 219.08,
+          "pinned": false
+        },
+        "term:zero-install launch": {
+          "x": 111.57,
+          "y": 300.26,
+          "pinned": false
+        },
+        "term:server-side updates": {
+          "x": 283.39,
+          "y": 76.38,
+          "pinned": false
+        },
+        "term:browser-based portability": {
+          "x": 100.75,
+          "y": 114,
+          "pinned": false
+        },
+        "term:operating-system file access": {
+          "x": 278.16,
+          "y": 403.61,
+          "pinned": false
+        },
+        "term:OS-scheduled background work": {
+          "x": 419.82,
+          "y": 577.66,
+          "pinned": false
+        },
+        "term:vendor GPU interfaces": {
+          "x": 218.42,
+          "y": 597,
+          "pinned": false
+        },
+        "term:native codec ecosystem": {
+          "x": 619.11,
+          "y": 527.61,
+          "pinned": false
+        },
+        "term:dedicated control hardware": {
+          "x": 494.03,
+          "y": 372.59,
+          "pinned": false
+        },
+        "term:same-origin sandbox": {
+          "x": 557.97,
+          "y": 193.94,
+          "pinned": false
+        },
+        "term:permission prompts": {
+          "x": 721.38,
+          "y": 213.21,
+          "pinned": false
+        },
+        "term:origin storage quotas": {
+          "x": 665.82,
+          "y": 51.67,
+          "pinned": false
+        },
+        "term:browser-controlled lifetime": {
+          "x": 468.71,
+          "y": 23,
+          "pinned": false
+        },
+        "term:File System Access API": {
+          "x": 850.18,
+          "y": 330.19,
+          "pinned": false
+        },
+        "term:service workers": {
+          "x": 775.63,
+          "y": 476.88,
+          "pinned": false
+        },
+        "term:WebGPU": {
+          "x": 859.58,
+          "y": 554.23,
+          "pinned": false
+        },
+        "term:WebCodecs": {
+          "x": 898.87,
+          "y": 467.46,
+          "pinned": false
+        },
+        "term:WebHID": {
+          "x": 742.15,
+          "y": 586.01,
+          "pinned": false
+        },
+        "term:installation boundary": {
+          "x": 88.15,
+          "y": 472.63,
+          "pinned": false
+        },
+        "term:untrusted code model": {
+          "x": 388.03,
+          "y": 211.42,
+          "pinned": false
+        },
+        "term:browser mediation": {
+          "x": 677.32,
+          "y": 365.2,
+          "pinned": false
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 4238.96,
+        "score": 4238.96073228124
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T00:32:04.831Z"
+    },
+    "sets": {
+      "schemaVersion": 1,
+      "puzzleId": "the-web-canon",
+      "puzzleRevision": "fnv1a32:fcbff0ad",
+      "board": {
+        "width": 1050,
+        "height": 780
+      },
+      "stripHeight": 16,
+      "circles": {
+        "cluster:0": {
+          "x": 525,
+          "y": 577.11,
+          "pinned": false
+        },
+        "cluster:1": {
+          "x": 209.47,
+          "y": 398,
+          "pinned": false
+        },
+        "cluster:2": {
+          "x": 525,
+          "y": 218.89,
+          "pinned": false
+        },
+        "cluster:3": {
+          "x": 840.53,
+          "y": 398,
+          "pinned": false
+        }
+      },
+      "bridges": {
+        "term:installation boundary": {
+          "x": 271.07,
+          "y": 583.72,
+          "pinned": false
+        },
+        "term:untrusted code model": {
+          "x": 525,
+          "y": 398,
+          "pinned": false
+        },
+        "term:browser mediation": {
+          "x": 756.31,
+          "y": 234.91,
+          "pinned": false
+        }
+      },
+      "clusterTerms": {
+        "cluster:0": [
+          "shareable URL",
+          "zero-install launch",
+          "server-side updates",
+          "browser-based portability"
+        ],
+        "cluster:1": [
+          "operating-system file access",
+          "OS-scheduled background work",
+          "vendor GPU interfaces",
+          "native codec ecosystem",
+          "dedicated control hardware"
+        ],
+        "cluster:2": [
+          "same-origin sandbox",
+          "permission prompts",
+          "origin storage quotas",
+          "browser-controlled lifetime"
+        ],
+        "cluster:3": [
+          "File System Access API",
+          "service workers",
+          "WebGPU",
+          "WebCodecs",
+          "WebHID"
+        ]
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "circleOverlaps": 0,
+        "headingOverlaps": 0,
+        "bridgeCircleOverlaps": 0,
+        "bridgeHeadingOverlaps": 0,
+        "bridgeBridgeOverlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "lineHeadingIntersections": 0,
+        "lineCircleIntersections": 0,
+        "totalLength": 359.0897357820642
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T00:32:07.935Z"
+    },
+    "star": {
+      "schemaVersion": 1,
+      "puzzleId": "the-web-canon",
+      "puzzleRevision": "fnv1a32:fcbff0ad",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:shareable URL": {
+          "x": 408.59,
+          "y": 124.3
+        },
+        "term:zero-install launch": {
+          "x": 623.71,
+          "y": 60.15
+        },
+        "term:server-side updates": {
+          "x": 666.86,
+          "y": 22
+        },
+        "term:browser-based portability": {
+          "x": 282.83,
+          "y": 22
+        },
+        "term:operating-system file access": {
+          "x": 621.18,
+          "y": 400.06
+        },
+        "term:OS-scheduled background work": {
+          "x": 851.8,
+          "y": 22
+        },
+        "term:vendor GPU interfaces": {
+          "x": 873.85,
+          "y": 378.52
+        },
+        "term:native codec ecosystem": {
+          "x": 870.7,
+          "y": 198.93
+        },
+        "term:dedicated control hardware": {
+          "x": 798,
+          "y": 553.5
+        },
+        "term:same-origin sandbox": {
+          "x": 493.38,
+          "y": 361.68
+        },
+        "term:permission prompts": {
+          "x": 405.88,
+          "y": 598
+        },
+        "term:origin storage quotas": {
+          "x": 227.84,
+          "y": 598
+        },
+        "term:browser-controlled lifetime": {
+          "x": 591.06,
+          "y": 598
+        },
+        "term:File System Access API": {
+          "x": 89.3,
+          "y": 29.87
+        },
+        "term:service workers": {
+          "x": 175.4,
+          "y": 472.39
+        },
+        "term:WebGPU": {
+          "x": 201.42,
+          "y": 110.98
+        },
+        "term:WebCodecs": {
+          "x": 48.35,
+          "y": 452.53
+        },
+        "term:WebHID": {
+          "x": 38.9,
+          "y": 131.91
+        },
+        "term:installation boundary": {
+          "x": 519.82,
+          "y": 199.17
+        },
+        "term:untrusted code model": {
+          "x": 448.43,
+          "y": 278.65
+        },
+        "term:browser mediation": {
+          "x": 292.98,
+          "y": 361.68
+        },
+        "cluster:0": {
+          "x": 483.82,
+          "y": 22
+        },
+        "cluster:1": {
+          "x": 751.32,
+          "y": 245.04
+        },
+        "cluster:2": {
+          "x": 426.05,
+          "y": 480.08
+        },
+        "cluster:3": {
+          "x": 130.25,
+          "y": 270.14
+        }
+      },
+      "metrics": {
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "overlaps": 0
+      },
+      "source": "auto",
+      "savedAt": "2026-10-08T00:32:10.333Z"
+    }
+  },
+  "board": {
+    "sizeFactor": 1,
+    "source": "auto",
+    "savedAt": "2026-10-08T00:32:02.623Z"
+  }
+};
+puzzle.starLayout = puzzle.layout?.modes?.star || null;
+export default puzzle;

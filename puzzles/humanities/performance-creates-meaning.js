@@ -3,16 +3,23 @@
 
 import { definePuzzle } from "../../modules/puzzleManifest.js";
 
-export default definePuzzle(import.meta.url, {
+const puzzle = definePuzzle(import.meta.url, {
   "id": "performance-creates-meaning",
   "title": "Performance creates meaning",
   "category": "humanities",
-  "large": true,
   "info": {
     "text": "A theatrical performance creates meaning through interaction among the written work, embodied choices, design, and an audience responding in shared time and space.",
     "links": [
       {
         "href": "wiki:Theatre"
+      }
+    ],
+    "citations": [
+      {
+        "title": "Approaching Drama",
+        "author": "Maricopa Community Colleges",
+        "publisher": "An Introduction to Literature",
+        "url": "https://open.maricopa.edu/introlit/chapter/approaching-drama/"
       }
     ]
   },
@@ -452,13 +459,362 @@ export default definePuzzle(import.meta.url, {
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "How a stage scene acquires meaning",
+    "summary": "Follow one line from script to actor, staging, and audience.",
+    "estimatedMinutes": 2,
+    "content": {
+      "mediaType": "text/markdown",
+      "text": "An actor says, “I kept your seat.” Delivered warmly, the line may welcome someone back. After a long pause, with the speaker standing between the visitor and the seat, it may sound like an accusation. The words stay the same while choices about voice, movement, and space change the relationship onstage.\n\nA **dramatic text** offers dialogue, actions, and stage directions. The plot controls when information arrives. If the audience already knows that the visitor plans to leave again, while the character speaking does not, the line can carry **dramatic irony**. Spectators hear a significance the speaker misses.\n\nActors make an interpretation audible and visible. They can give the words a **subtext**, an unspoken intention or feeling, through vocal delivery and gesture. **Blocking** is the arrangement of actors’ positions and movements. **Pacing** affects how long an audience has to register a glance, a pause, or a shift in power. Lighting can isolate the chair, costume can suggest a status difference, and sound can make a silence feel conspicuous. The **mise-en-scène** is the overall arrangement of the staged scene, including bodies, movement, and the space they occupy.\n\nSpectators bring expectations and share attention in real time. A **theatrical convention** gives them a way to understand a device, such as a character speaking directly to the audience while another acts as though they cannot hear. Laughter, silence, and applause are responses to what people perceive together. A later audience may respond differently to the same production."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "generative assistance",
         "kind": "generative"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }
 });
+puzzle.layout = {
+  "schemaVersion": 1,
+  "modes": {
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "performance-creates-meaning",
+      "puzzleRevision": "fnv1a32:0d759699",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:dialogue": {
+          "x": 559.73,
+          "y": 324.83,
+          "pinned": false
+        },
+        "term:stage directions": {
+          "x": 495.86,
+          "y": 430.65,
+          "pinned": false
+        },
+        "term:plot": {
+          "x": 581.38,
+          "y": 501.41,
+          "pinned": false
+        },
+        "term:dramatic irony": {
+          "x": 637.24,
+          "y": 412.86,
+          "pinned": false
+        },
+        "term:gesture": {
+          "x": 507.46,
+          "y": 23,
+          "pinned": false
+        },
+        "term:vocal delivery": {
+          "x": 490.29,
+          "y": 135.75,
+          "pinned": false
+        },
+        "term:blocking": {
+          "x": 588.92,
+          "y": 72.27,
+          "pinned": false
+        },
+        "term:pacing": {
+          "x": 422.16,
+          "y": 48.13,
+          "pinned": false
+        },
+        "term:lighting": {
+          "x": 771.3,
+          "y": 209.54,
+          "pinned": false
+        },
+        "term:costume": {
+          "x": 860.43,
+          "y": 175.97,
+          "pinned": false
+        },
+        "term:set design": {
+          "x": 851.29,
+          "y": 277.1,
+          "pinned": false
+        },
+        "term:sound design": {
+          "x": 740.71,
+          "y": 316.23,
+          "pinned": false
+        },
+        "term:audience expectation": {
+          "x": 161.96,
+          "y": 304.61,
+          "pinned": false
+        },
+        "term:shared attention": {
+          "x": 160.18,
+          "y": 143.22,
+          "pinned": false
+        },
+        "term:interpretation": {
+          "x": 285.57,
+          "y": 210.92,
+          "pinned": false
+        },
+        "term:applause": {
+          "x": 296.18,
+          "y": 327.74,
+          "pinned": false
+        },
+        "term:subtext": {
+          "x": 555.17,
+          "y": 229.68,
+          "pinned": false
+        },
+        "term:mise-en-scène": {
+          "x": 678.8,
+          "y": 142.65,
+          "pinned": false
+        },
+        "term:theatrical convention": {
+          "x": 427.45,
+          "y": 281,
+          "pinned": false
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 2609.48,
+        "score": 2609.4757145870585
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T00:31:32.226Z"
+    },
+    "sets": {
+      "schemaVersion": 1,
+      "puzzleId": "performance-creates-meaning",
+      "puzzleRevision": "fnv1a32:0d759699",
+      "board": {
+        "width": 1050,
+        "height": 780
+      },
+      "stripHeight": 16,
+      "circles": {
+        "cluster:0": {
+          "x": 743.37,
+          "y": 545.24,
+          "pinned": false
+        },
+        "cluster:1": {
+          "x": 306.63,
+          "y": 545.24,
+          "pinned": false
+        },
+        "cluster:2": {
+          "x": 306.63,
+          "y": 250.76,
+          "pinned": false
+        },
+        "cluster:3": {
+          "x": 743.37,
+          "y": 250.76,
+          "pinned": false
+        }
+      },
+      "bridges": {
+        "term:subtext": {
+          "x": 525,
+          "y": 545.24,
+          "pinned": false
+        },
+        "term:mise-en-scène": {
+          "x": 306.63,
+          "y": 398,
+          "pinned": false
+        },
+        "term:theatrical convention": {
+          "x": 743.37,
+          "y": 398,
+          "pinned": false
+        }
+      },
+      "clusterTerms": {
+        "cluster:0": [
+          "dialogue",
+          "stage directions",
+          "plot",
+          "dramatic irony"
+        ],
+        "cluster:1": [
+          "gesture",
+          "vocal delivery",
+          "blocking",
+          "pacing"
+        ],
+        "cluster:2": [
+          "lighting",
+          "costume",
+          "set design",
+          "sound design"
+        ],
+        "cluster:3": [
+          "audience expectation",
+          "shared attention",
+          "interpretation",
+          "applause"
+        ]
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "circleOverlaps": 0,
+        "headingOverlaps": 0,
+        "bridgeCircleOverlaps": 0,
+        "bridgeHeadingOverlaps": 0,
+        "bridgeBridgeOverlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "lineHeadingIntersections": 0,
+        "lineCircleIntersections": 0,
+        "totalLength": 319.91003170579165
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T00:31:34.256Z"
+    },
+    "star": {
+      "schemaVersion": 1,
+      "puzzleId": "performance-creates-meaning",
+      "puzzleRevision": "fnv1a32:0d759699",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:dialogue": {
+          "x": 406.81,
+          "y": 216.58
+        },
+        "term:stage directions": {
+          "x": 334.6,
+          "y": 22
+        },
+        "term:plot": {
+          "x": 498.16,
+          "y": 22
+        },
+        "term:dramatic irony": {
+          "x": 606.79,
+          "y": 23.32
+        },
+        "term:gesture": {
+          "x": 592.55,
+          "y": 598
+        },
+        "term:vocal delivery": {
+          "x": 544.02,
+          "y": 383.37
+        },
+        "term:blocking": {
+          "x": 338.27,
+          "y": 497.87
+        },
+        "term:pacing": {
+          "x": 362.14,
+          "y": 598
+        },
+        "term:lighting": {
+          "x": 204.29,
+          "y": 434.69
+        },
+        "term:costume": {
+          "x": 128.64,
+          "y": 370.47
+        },
+        "term:set design": {
+          "x": 121.38,
+          "y": 265.18
+        },
+        "term:sound design": {
+          "x": 205.23,
+          "y": 177.52
+        },
+        "term:audience expectation": {
+          "x": 747.98,
+          "y": 155.16
+        },
+        "term:shared attention": {
+          "x": 873.49,
+          "y": 262.86
+        },
+        "term:interpretation": {
+          "x": 849.73,
+          "y": 407.43
+        },
+        "term:applause": {
+          "x": 747.51,
+          "y": 472.79
+        },
+        "term:subtext": {
+          "x": 460.48,
+          "y": 299.84
+        },
+        "term:mise-en-scène": {
+          "x": 394.18,
+          "y": 393.8
+        },
+        "term:theatrical convention": {
+          "x": 572.08,
+          "y": 198.35
+        },
+        "cluster:0": {
+          "x": 444.91,
+          "y": 108.16
+        },
+        "cluster:1": {
+          "x": 475.48,
+          "y": 526.92
+        },
+        "cluster:2": {
+          "x": 271.42,
+          "y": 308.21
+        },
+        "cluster:3": {
+          "x": 701.73,
+          "y": 333.66
+        }
+      },
+      "metrics": {
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "overlaps": 0
+      },
+      "source": "auto",
+      "savedAt": "2026-10-08T00:31:36.942Z"
+    }
+  },
+  "board": {
+    "sizeFactor": 1,
+    "source": "auto",
+    "savedAt": "2026-10-08T00:31:29.992Z"
+  }
+};
+puzzle.starLayout = puzzle.layout?.modes?.star || null;
+export default puzzle;

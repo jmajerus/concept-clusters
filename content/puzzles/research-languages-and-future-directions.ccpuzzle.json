@@ -12,6 +12,11 @@
   ],
   "info": {
     "text": "Research languages make possible futures concrete: effects can become part of a function's type, types can state program properties, and resource use can be checked rather than merely documented.",
+    "links": [
+      {
+        "href": "wiki:Programming language theory"
+      }
+    ],
     "citations": [
       {
         "title": "The Koka Programming Language",
@@ -28,33 +33,14 @@
         "author": "The Granule project",
         "url": "https://granule-project.github.io/"
       }
-    ],
-    "links": [
-      {
-        "href": "wiki:Programming language theory"
-      }
     ]
   },
   "clusters": [
     {
-      "id": "cluster-making-effects-explicit",
+      "id": "making-effects-explicit",
       "name": "Making effects explicit",
       "color": "teal",
       "fact": "Effect systems extend a function's signature with what it may do, while algebraic effects and handlers separate requesting an operation from deciding how that operation behaves.",
-      "seeds": [
-        "effect type",
-        "effect handler"
-      ],
-      "floatingTerms": [
-        "algebraic effect",
-        "effect polymorphism"
-      ],
-      "terms": [
-        "effect type",
-        "algebraic effect",
-        "effect handler",
-        "effect polymorphism"
-      ],
       "termInfo": {
         "effect type": {
           "text": "A type-level description of computational behavior such as state, exceptions, nondeterminism, or input and output.",
@@ -99,27 +85,27 @@
             "href": "https://ocaml.org/manual/5.5/effects.html"
           }
         ]
-      }
+      },
+      "seeds": [
+        "effect type",
+        "effect handler"
+      ],
+      "floatingTerms": [
+        "algebraic effect",
+        "effect polymorphism"
+      ],
+      "terms": [
+        "effect type",
+        "algebraic effect",
+        "effect handler",
+        "effect polymorphism"
+      ]
     },
     {
-      "id": "cluster-types-as-specifications",
+      "id": "types-as-specifications",
       "name": "Types as specifications",
       "color": "blue",
       "fact": "Dependent and refinement types can state relationships between values and results; totality checking and proof obligations turn some of those statements into claims the implementation must justify.",
-      "seeds": [
-        "dependent type",
-        "refinement type"
-      ],
-      "floatingTerms": [
-        "totality checking",
-        "proof obligation"
-      ],
-      "terms": [
-        "dependent type",
-        "refinement type",
-        "totality checking",
-        "proof obligation"
-      ],
       "termInfo": {
         "dependent type": {
           "text": "A type that can depend on a value, such as a vector type indexed by its length.",
@@ -164,27 +150,27 @@
             "href": "https://fstar-lang.org/tutorial/book/intro.html"
           }
         ]
-      }
+      },
+      "seeds": [
+        "dependent type",
+        "refinement type"
+      ],
+      "floatingTerms": [
+        "totality checking",
+        "proof obligation"
+      ],
+      "terms": [
+        "dependent type",
+        "refinement type",
+        "totality checking",
+        "proof obligation"
+      ]
     },
     {
-      "id": "cluster-accounting-for-resources",
+      "id": "accounting-for-resources",
       "name": "Accounting for resources",
       "color": "amber",
       "fact": "Linear and graded types make usage part of static reasoning: a value may need to be consumed exactly once, carry a quantitative grade, or serve as an explicit capability granting authority.",
-      "seeds": [
-        "linear type",
-        "capability"
-      ],
-      "floatingTerms": [
-        "graded type",
-        "usage multiplicity"
-      ],
-      "terms": [
-        "linear type",
-        "graded type",
-        "capability",
-        "usage multiplicity"
-      ],
       "termInfo": {
         "linear type": {
           "text": "A type whose values must follow a restricted usage discipline, classically exactly once.",
@@ -229,16 +215,30 @@
             "href": "https://austral-lang.org/"
           }
         ]
-      }
+      },
+      "seeds": [
+        "linear type",
+        "capability"
+      ],
+      "floatingTerms": [
+        "graded type",
+        "usage multiplicity"
+      ],
+      "terms": [
+        "linear type",
+        "graded type",
+        "capability",
+        "usage multiplicity"
+      ]
     }
   ],
   "bridges": [
     {
-      "id": "bridge-koka",
+      "id": "koka",
       "term": "Koka",
       "clusters": [
-        "cluster-making-effects-explicit",
-        "cluster-accounting-for-resources"
+        "making-effects-explicit",
+        "accounting-for-resources"
       ],
       "fact": "Koka is a research language centered on effect types and handlers, while its Perceus reference-counting and reuse analyses also explore how functional programs can manage memory efficiently.",
       "info": {
@@ -251,16 +251,16 @@
       },
       "relationKind": "cross-cutting",
       "idealTerms": {
-        "cluster-making-effects-explicit": "effect handler",
-        "cluster-accounting-for-resources": "linear type"
+        "making-effects-explicit": "effect handler",
+        "accounting-for-resources": "linear type"
       }
     },
     {
-      "id": "bridge-f",
+      "id": "f",
       "term": "F*",
       "clusters": [
-        "cluster-making-effects-explicit",
-        "cluster-types-as-specifications"
+        "making-effects-explicit",
+        "types-as-specifications"
       ],
       "fact": "F* joins proof-oriented dependent and refinement types with a typed treatment of effects, so specifications can describe both returned values and the computations that produce them.",
       "info": {
@@ -273,16 +273,16 @@
       },
       "relationKind": "cross-cutting",
       "idealTerms": {
-        "cluster-making-effects-explicit": "effect type",
-        "cluster-types-as-specifications": "refinement type"
+        "making-effects-explicit": "effect type",
+        "types-as-specifications": "refinement type"
       }
     },
     {
-      "id": "bridge-granule",
+      "id": "granule",
       "term": "Granule",
       "clusters": [
-        "cluster-types-as-specifications",
-        "cluster-accounting-for-resources"
+        "types-as-specifications",
+        "accounting-for-resources"
       ],
       "fact": "Granule combines indexed typing with linear and graded modalities so types can describe not only what a program computes, but intensional properties such as how data and resources are used.",
       "info": {
@@ -295,8 +295,8 @@
       },
       "relationKind": "cross-cutting",
       "idealTerms": {
-        "cluster-types-as-specifications": "dependent type",
-        "cluster-accounting-for-resources": "graded type"
+        "types-as-specifications": "dependent type",
+        "accounting-for-resources": "graded type"
       }
     }
   ],
@@ -382,11 +382,20 @@
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "What can a function signature promise?",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "Two functions may return the same type of number even though one computes locally and the other asks for input. An effect type can record that difference. With algebraic effects, a computation requests an operation and a handler supplies its interpretation. Effect polymorphism lets a reusable function accommodate the effects of code passed to it. Koka illustrates this line of language research.\n\nOther type systems describe properties of values. A dependent type can express a vector's length in its type. A refinement can restrict an integer to positive values. Using such a value may generate a proof obligation. Totality checking asks whether a definition produces a result for every allowed input, including whether recursion terminates. F* explores the connection between such specifications and proofs.\n\nResources raise a different question. A capability represents authority to perform an operation. A linear type can require a value to be used exactly once, while graded types can describe more general usage multiplicities. Granule explores such resource-sensitive types. These approaches make different promises even when applied to the same function."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Codex"
+        "name": "Codex (GPT-6.2 Astra)",
+        "reasoning": "medium"
       }
     ]
   }

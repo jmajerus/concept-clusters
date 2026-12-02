@@ -29,7 +29,16 @@
         "title": "War Is a Force That Gives Us Meaning",
         "author": "Hedges, Chris",
         "publisher": "PublicAffairs",
-        "year": "2002"
+        "year": "2002",
+        "pages": "Introduction and chs. 1–4, 6–7",
+        "url": "https://www.hachettebookgroup.com/titles/chris-hedges/war-is-a-force-that-gives-us-meaning/9781610393591/?lens=publicaffairs"
+      },
+      {
+        "title": "Interview: Chris Hedges",
+        "author": "Chris Hedges",
+        "publisher": "PBS Religion & Ethics NewsWeekly",
+        "year": "2003",
+        "url": "https://www.pbs.org/wnet/religionandethics/2003/01/31/january-31-2003-interview-chris-hedges/13987/"
       }
     ]
   },
@@ -284,11 +293,24 @@
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "What war promises people",
+    "summary": "Chris Hedges on why war can feel intensely meaningful and how that experience can narrow a society’s capacity to see harm.",
+    "estimatedMinutes": 3,
+    "content": {
+      "text": "Chris Hedges’s argument is hard to hear because he takes war’s attractions seriously. A person may find companionship, urgency, and a reason to get up in the morning in circumstances that are also terrifying and destructive. Hedges writes as a correspondent who knew the pull himself. The force of his argument comes from holding those experiences together long enough to ask what the meaning costs.\n\n## A story that tells people who they are\n\nThe **myth of war** offers a plot in which courage, sacrifice, and victory reveal who the good people are. Reporters, filmmakers, novelists, and officials can all help tell it. Hedges distinguishes a mythic apprehension of war from the **sensory** experience of the people living through it. The first can give a unit’s advance the shape of a heroic story. The second includes the fear of people caught in its path and the uncertainty of those carrying it out. When the myth loses its hold, experiences once dismissed as incidental can change what the public makes of the war.\n\nWar’s pull also works on people who see the fear firsthand. Hedges calls it a **drug** because its intensity can become something a person longs to repeat. Danger can make ordinary time feel empty afterward. A noble cause supplies an answer to what all that intensity is for. The strength of the feeling can make the answer seem more secure than it is.\n\n## What the noble cause can make permissible\n\nFor Hedges, **moral collapse** begins when the cause is allowed to confer innocence on whatever is done in its name. The ordinary question of whether an act can be justified gives way to a question about which side did it. **Nationalism** can make the two questions seem interchangeable by binding people around a common enemy. It offers solidarity while narrowing the circle of people whose suffering is allowed to count. Hedges calls war **organized murder** to restore attention to the killing that the story of the cause can obscure.\n\n## What art can return to view\n\nA novel or a play can give a supposed enemy a family, a memory, or a desire that exceeds the part assigned to them. That makes culture politically consequential in Hedges’s account. The national story becomes harder to sustain when people on the other side can enter it as voices of their own. **Compassion** is the willingness to let their suffering matter even while a conflict is real. The question Hedges leaves is whether we can keep a sense of obligation to one another once the enemy ceases to supply it."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "Claude"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

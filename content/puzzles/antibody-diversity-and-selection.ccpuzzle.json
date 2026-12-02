@@ -1,0 +1,647 @@
+{
+  "id": "antibody-diversity-and-selection",
+  "title": "The Adaptable Arsenal — How B Cells Build and Sharpen Antibodies",
+  "category": "biology",
+  "subcategories": {
+    "biology": "immunology"
+  },
+  "info": {
+    "text": "Adaptive immunity solves a problem innate defense cannot: fighting an enemy it has never met. Its answer is a library built in advance — billions of randomly assembled receptors from which antigen selects the fitting clone, then germinal centers sharpen the winner's antibody by mutation and competition and switch its stem to redeploy the same specificity to the right corner of the body.",
+    "links": [
+      {
+        "href": "wiki:Adaptive immune system"
+      }
+    ],
+    "citations": [
+      {
+        "title": "Adaptive Immune Response — Biology 2e, §42.2",
+        "author": "Mary Ann Clark, Matthew Douglas, and Jung Choi",
+        "publisher": "OpenStax",
+        "year": "2018",
+        "url": "https://openstax.org/books/biology-2e/pages/42-2-adaptive-immune-response"
+      },
+      {
+        "title": "Antibodies — Biology 2e, §42.3",
+        "author": "Mary Ann Clark, Matthew Douglas, and Jung Choi",
+        "publisher": "OpenStax",
+        "year": "2018",
+        "url": "https://openstax.org/books/biology-2e/pages/42-3-antibodies"
+      }
+    ]
+  },
+  "clusters": [
+    {
+      "id": "cluster-repertoire",
+      "name": "Building the repertoire",
+      "color": "teal",
+      "fact": "Antibody genes are not stored finished: each developing B cell assembles its receptor from scattered gene segments, and the assembly itself — sloppy joints and random pairing — manufactures most of the diversity.",
+      "termInfo": {
+        "V(D)J recombination": {
+          "text": "The somatic recombination that assembles one heavy-chain (from V, D, and J segments) and one light-chain (V and J) gene in each developing B cell, cut and joined by the RAG enzymes.",
+          "links": [
+            {
+              "href": "wiki:V(D)J recombination"
+            }
+          ]
+        },
+        "gene segment": {
+          "text": "The raw stock: multiple V, D, and J coding pieces stored in the immunoglobulin loci, from which one of each kind is drawn per chain.",
+          "links": [
+            {
+              "href": "wiki:V(D)J recombination"
+            }
+          ]
+        },
+        "junctional diversity": {
+          "text": "Random addition and loss of nucleotides at the segment joints — the sloppiest, and largest, single source of antibody diversity.",
+          "links": [
+            {
+              "href": "wiki:Junctional diversity"
+            }
+          ]
+        },
+        "combinatorial diversity": {
+          "text": "The two multipliers: many possible segment combinations per chain, and free pairing of any heavy with any light chain.",
+          "links": [
+            {
+              "href": "wiki:V(D)J recombination"
+            }
+          ]
+        },
+        "allelic exclusion": {
+          "text": "The rule that a B cell expresses only one rearranged heavy- and one light-chain allele — the guarantee behind one cell, one receptor.",
+          "links": [
+            {
+              "href": "wiki:Allelic exclusion"
+            }
+          ]
+        }
+      },
+      "info": {
+        "links": [
+          {
+            "href": "wiki:V(D)J recombination"
+          }
+        ]
+      },
+      "seeds": [
+        "V(D)J recombination",
+        "gene segment"
+      ],
+      "floatingTerms": [
+        "junctional diversity",
+        "combinatorial diversity",
+        "allelic exclusion"
+      ],
+      "terms": [
+        "V(D)J recombination",
+        "gene segment",
+        "junctional diversity",
+        "combinatorial diversity",
+        "allelic exclusion"
+      ]
+    },
+    {
+      "id": "cluster-clonal-selection",
+      "name": "Clonal selection",
+      "color": "blue",
+      "fact": "Because every B cell commits to exactly one receptor, antigen does not teach cells what to make — it finds the rare fitting clone and amplifies it into antibody factories and long-term memory.",
+      "termInfo": {
+        "B cell receptor": {
+          "text": "A membrane-bound antibody plus its signaling partners — the cell's standing offer in the selection contest.",
+          "links": [
+            {
+              "href": "wiki:B-cell receptor"
+            }
+          ]
+        },
+        "clonal expansion": {
+          "text": "The winner's multiplication: one selected lymphocyte becomes thousands of identical descendants within days.",
+          "links": [
+            {
+              "href": "wiki:Clonal selection"
+            }
+          ]
+        },
+        "clonal selection": {
+          "text": "The central principle: antigen selects among pre-existing receptors rather than instructing their shape — only clones that fit expand.",
+          "links": [
+            {
+              "href": "wiki:Clonal selection"
+            }
+          ]
+        },
+        "memory B cell": {
+          "text": "The long-lived archive of the encounter; on re-exposure it reactivates fast, already carrying the sharpened receptors the first round produced.",
+          "links": [
+            {
+              "href": "wiki:Memory B cell"
+            }
+          ]
+        },
+        "plasma cell": {
+          "text": "The terminal factory: a B cell turned full-time antibody secretion pump, pouring soluble antibody into blood and tissue.",
+          "links": [
+            {
+              "href": "wiki:Plasma cell"
+            }
+          ]
+        }
+      },
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Clonal selection"
+          }
+        ]
+      },
+      "seeds": [
+        "clonal selection",
+        "B cell receptor"
+      ],
+      "floatingTerms": [
+        "clonal expansion",
+        "plasma cell",
+        "memory B cell"
+      ],
+      "terms": [
+        "clonal selection",
+        "B cell receptor",
+        "clonal expansion",
+        "plasma cell",
+        "memory B cell"
+      ]
+    },
+    {
+      "id": "cluster-architecture",
+      "name": "The two-ended molecule",
+      "color": "amber",
+      "fact": "An antibody is a two-ended molecule: the arms grip one precise shape, while the stem recruits the body's cleanup crews — specificity and effector function live at opposite ends.",
+      "termInfo": {
+        "Fc region": {
+          "text": "The constant stem that binds Fc receptors and complement — the recruiting end that decides what happens after binding.",
+          "links": [
+            {
+              "href": "wiki:Fragment crystallizable region"
+            }
+          ]
+        },
+        "antigen-binding site": {
+          "text": "The pocket at each arm's tip (the paratope), assembled from the variable regions of one heavy and one light chain; each site grips one epitope.",
+          "links": [
+            {
+              "href": "wiki:Paratope"
+            }
+          ]
+        },
+        "epitope": {
+          "text": "The small local shape on the antigen that a binding site actually recognizes — the unit of fit that selection measures.",
+          "links": [
+            {
+              "href": "wiki:Epitope"
+            }
+          ]
+        },
+        "heavy chain": {
+          "text": "The larger pair of chains: its variable region helps form each binding site, and its constant region builds the Fc stem — the only part class switching changes.",
+          "links": [
+            {
+              "href": "wiki:Immunoglobulin heavy chain"
+            }
+          ]
+        },
+        "light chain": {
+          "text": "The smaller pair (κ or λ): its variable domain is the other half of each antigen-binding site.",
+          "links": [
+            {
+              "href": "wiki:Immunoglobulin light chain"
+            }
+          ]
+        }
+      },
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Antibody"
+          }
+        ]
+      },
+      "seeds": [
+        "heavy chain",
+        "epitope"
+      ],
+      "floatingTerms": [
+        "antigen-binding site",
+        "light chain",
+        "Fc region"
+      ],
+      "terms": [
+        "heavy chain",
+        "epitope",
+        "antigen-binding site",
+        "light chain",
+        "Fc region"
+      ]
+    },
+    {
+      "id": "cluster-sharpening",
+      "name": "The sharpening loop",
+      "color": "magenta",
+      "fact": "In specialized hubs of the lymph node, selected B cells mutate their binding sites at speed, and only the variants that grip the target more tightly earn the help needed to survive.",
+      "termInfo": {
+        "T follicular helper cell": {
+          "text": "The CD4 helper subtype stationed in germinal centers; it hands survival and class-choice signals to the B cells that present and bind antigen best.",
+          "links": [
+            {
+              "href": "wiki:Follicular B helper T cells"
+            }
+          ]
+        },
+        "affinity maturation": {
+          "text": "The outcome: across rounds of mutation and selection, the clone population's antibodies grip the antigen ever more tightly.",
+          "links": [
+            {
+              "href": "wiki:Affinity maturation"
+            }
+          ]
+        },
+        "germinal center": {
+          "text": "The lymph-node microstructure where activated B cells mutate, compete, and switch class under T follicular helper supervision.",
+          "links": [
+            {
+              "href": "wiki:Germinal center"
+            }
+          ]
+        },
+        "somatic hypermutation": {
+          "text": "The AID enzyme deliberately peppering the variable-region genes with point mutations at roughly a million times the background rate.",
+          "links": [
+            {
+              "href": "wiki:Somatic hypermutation"
+            }
+          ]
+        }
+      },
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Germinal center"
+          }
+        ]
+      },
+      "seeds": [
+        "germinal center",
+        "somatic hypermutation"
+      ],
+      "floatingTerms": [
+        "affinity maturation",
+        "T follicular helper cell"
+      ],
+      "terms": [
+        "germinal center",
+        "somatic hypermutation",
+        "affinity maturation",
+        "T follicular helper cell"
+      ]
+    },
+    {
+      "id": "cluster-isotypes",
+      "name": "One specificity, many jobs",
+      "color": "olive",
+      "fact": "A B cell can swap the constant stem of its antibody while keeping the same binding site, redeploying one specificity to blood, mucosa, or parasite defense.",
+      "termInfo": {
+        "IgA": {
+          "text": "The mucosal guardian — secreted as a dimer across gut, airway, and other linings, defending the body's largest pathogen entrances.",
+          "links": [
+            {
+              "href": "wiki:Immunoglobulin A"
+            }
+          ]
+        },
+        "IgE": {
+          "text": "The scarce anti-parasite isotype that arms mast cells and basophils; the same trigger-happy machinery is what allergies are made of.",
+          "links": [
+            {
+              "href": "wiki:Immunoglobulin E"
+            }
+          ]
+        },
+        "IgG": {
+          "text": "The durable blood-and-tissue antibody of the sharpened response — and the only isotype that crosses the placenta.",
+          "links": [
+            {
+              "href": "wiki:Immunoglobulin G"
+            }
+          ]
+        },
+        "IgM": {
+          "text": "The first isotype on any naive B cell and the first in blood during a new infection; its pentamer form is a potent complement-fixer.",
+          "links": [
+            {
+              "href": "wiki:Immunoglobulin M"
+            }
+          ]
+        },
+        "immunoglobulin class switching": {
+          "text": "AID-driven recombination that swaps the heavy-chain constant region (and therefore the isotype) while leaving the assembled variable region — the specificity — untouched.",
+          "links": [
+            {
+              "href": "wiki:Immunoglobulin class switching"
+            }
+          ]
+        }
+      },
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Immunoglobulin class switching"
+          }
+        ]
+      },
+      "seeds": [
+        "IgG",
+        "IgM"
+      ],
+      "floatingTerms": [
+        "IgA",
+        "IgE",
+        "immunoglobulin class switching"
+      ],
+      "terms": [
+        "IgG",
+        "IgM",
+        "IgA",
+        "IgE",
+        "immunoglobulin class switching"
+      ]
+    }
+  ],
+  "bridges": [
+    {
+      "id": "bridge-one-receptor",
+      "term": "one cell, one receptor",
+      "clusters": [
+        "cluster-repertoire",
+        "cluster-clonal-selection"
+      ],
+      "fact": "Allelic exclusion lets each B cell keep the product of exactly one heavy- and one light-chain assembly, so every clone is a single-specificity weapon — the individuality that clonal selection sorts.",
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Allelic exclusion"
+          }
+        ]
+      },
+      "relationKind": "foundation",
+      "idealTerms": {
+        "cluster-repertoire": "allelic exclusion",
+        "cluster-clonal-selection": "clonal selection"
+      }
+    },
+    {
+      "id": "bridge-epitope-fit",
+      "term": "epitope fit",
+      "clusters": [
+        "cluster-clonal-selection",
+        "cluster-architecture"
+      ],
+      "fact": "A B cell receptor is an antibody displayed on the cell surface, and it earns expansion only when its binding site grips an epitope tightly enough — fit is the currency of selection.",
+      "info": {
+        "links": [
+          {
+            "href": "wiki:B-cell receptor"
+          }
+        ]
+      },
+      "relationKind": "dynamic",
+      "idealTerms": {
+        "cluster-clonal-selection": "B cell receptor",
+        "cluster-architecture": "antigen-binding site"
+      },
+      "direction": {
+        "kind": "through",
+        "from": "cluster-architecture",
+        "to": "cluster-clonal-selection"
+      }
+    },
+    {
+      "id": "bridge-constant-region",
+      "term": "constant region",
+      "clusters": [
+        "cluster-architecture",
+        "cluster-isotypes"
+      ],
+      "fact": "The Fc stem is built from constant-region genes, and class switch recombination swaps which one it uses — a new stem grafted onto the same binding site.",
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Immunoglobulin heavy chain"
+          }
+        ]
+      },
+      "relationKind": "foundation",
+      "idealTerms": {
+        "cluster-architecture": "Fc region",
+        "cluster-isotypes": "immunoglobulin class switching"
+      }
+    },
+    {
+      "id": "bridge-competition",
+      "term": "competition",
+      "clusters": [
+        "cluster-clonal-selection",
+        "cluster-sharpening"
+      ],
+      "fact": "Sibling clones carrying hypermutated variants re-enter the same contest: scarce T follicular helper help goes to whoever grips the antigen best, and the losers die.",
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Germinal center"
+          }
+        ]
+      },
+      "relationKind": "dynamic",
+      "idealTerms": {
+        "cluster-clonal-selection": "clonal selection",
+        "cluster-sharpening": "somatic hypermutation"
+      },
+      "direction": {
+        "kind": "through",
+        "from": "cluster-sharpening",
+        "to": "cluster-clonal-selection"
+      }
+    },
+    {
+      "id": "bridge-second-decision",
+      "term": "the second decision",
+      "clusters": [
+        "cluster-sharpening",
+        "cluster-isotypes"
+      ],
+      "fact": "In the germinal center a B cell makes two choices at once, both negotiated with T follicular helper cells: mutate the binding site for a tighter grip, and switch the constant region to redeploy it.",
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Follicular B helper T cells"
+          }
+        ]
+      },
+      "relationKind": "dynamic",
+      "idealTerms": {
+        "cluster-sharpening": "T follicular helper cell",
+        "cluster-isotypes": "immunoglobulin class switching"
+      },
+      "direction": {
+        "kind": "outward"
+      }
+    },
+    {
+      "id": "bridge-variable-region",
+      "term": "variable region",
+      "clusters": [
+        "cluster-repertoire",
+        "cluster-architecture"
+      ],
+      "fact": "V(D)J recombination assembles the variable regions of the heavy and light chains — and those assembled regions form the binding pocket that does all the gripping.",
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Antibody"
+          }
+        ]
+      },
+      "relationKind": "foundation",
+      "idealTerms": {
+        "cluster-repertoire": "V(D)J recombination",
+        "cluster-architecture": "antigen-binding site"
+      }
+    }
+  ],
+  "lenses": [
+    {
+      "id": "lens-diversity-sources",
+      "prompt": "This repertoire is built by randomness in three distinct places. Which terms name them?",
+      "explanation": "V(D)J recombination is the random assembly itself, junctional diversity is the sloppy refilling of the joints, and combinatorial diversity is the mixing of segments and chains. Gene segment is the raw stock rather than a source of variety, and allelic exclusion restricts a cell to one outcome rather than multiplying them.",
+      "label": "Where randomness enters",
+      "targets": [
+        "V(D)J recombination",
+        "junctional diversity",
+        "combinatorial diversity"
+      ],
+      "reasons": {
+        "V(D)J recombination": "Randomly draws one segment of each kind for every chain.",
+        "combinatorial diversity": "Multiplies segment combinations and heavy-light pairings.",
+        "junctional diversity": "Random nucleotide additions and losses at the joints."
+      }
+    },
+    {
+      "id": "lens-descendant-fates",
+      "prompt": "After clonal expansion, the winning clone's descendants split into two long-term fates. Which terms are they?",
+      "explanation": "The expanded clone splits into plasma cells (short-lived antibody factories) and memory B cells (long-lived archives for re-exposure). Clonal expansion is the multiplying itself, and the B cell receptor is what the pre-commitment cell displays.",
+      "label": "Two fates",
+      "targets": [
+        "plasma cell",
+        "memory B cell"
+      ],
+      "reasons": {
+        "memory B cell": "The archive that makes re-exposure instant.",
+        "plasma cell": "The terminal, full-time antibody factory."
+      }
+    },
+    {
+      "id": "lens-gripping-end",
+      "prompt": "Which two terms name components found only at the antibody's gripping end?",
+      "explanation": "The binding site (paratope) is the grip, and the light chain is the component found only there. The heavy chain is deliberately excluded: its variable half helps grip, but its constant half builds the Fc stem, so it is not found only at the gripping end. The epitope is the thing gripped, not part of the antibody; the Fc region is the recruiting stem.",
+      "label": "The business end",
+      "targets": [
+        "antigen-binding site",
+        "light chain"
+      ],
+      "reasons": {
+        "antigen-binding site": "The pocket itself, at the tip of each arm.",
+        "light chain": "Supplies the other half of the pocket and appears nowhere else on the molecule."
+      }
+    },
+    {
+      "id": "lens-tfh-help",
+      "prompt": "Which two processes inside a germinal center depend on T follicular helper cell help?",
+      "explanation": "T follicular helper signals drive both: they select which mutants survive (affinity maturation) and direct which constant region the B cell switches to. Somatic hypermutation is generated by the B cell's own AID enzyme rather than granted by the helper, and the germinal center is the venue rather than a process.",
+      "label": "Under the helper's eye",
+      "targets": [
+        "affinity maturation",
+        "immunoglobulin class switching"
+      ],
+      "reasons": {
+        "affinity maturation": "Helper survival signals pick the tighter-gripping mutants.",
+        "immunoglobulin class switching": "Helper cytokines direct which constant region to switch to."
+      }
+    },
+    {
+      "id": "lens-isotype-geography",
+      "prompt": "Match each isotype to its territory: one crosses the placenta and dominates blood, one guards mucosal linings, one arms the anti-parasite response. Which three terms are they?",
+      "explanation": "IgG is the sharpened blood-and-tissue antibody that crosses the placenta, IgA is secreted as a dimer across mucosal linings, and IgE arms mast cells against parasites. IgM is deliberately excluded: it is the first, complement-fixing responder in blood, not one of these three homes.",
+      "label": "Where each works",
+      "targets": [
+        "IgG",
+        "IgA",
+        "IgE"
+      ],
+      "reasons": {
+        "IgA": "The dimeric guardian of gut and airway linings.",
+        "IgE": "Mast-cell arming against parasites — and the allergy machinery.",
+        "IgG": "The durable blood antibody with placental passage."
+      }
+    },
+    {
+      "id": "lens-selection-twice",
+      "prompt": "Selection runs twice in this story — once among the library's cells, once among a winner's mutated descendants. Which two terms name those two contests?",
+      "explanation": "The word selection appears once when antigen picks the pre-existing clone that fits (clonal selection) and once when helper cells pick the sibling mutants that grip best (affinity maturation) — the same contest run at two scales, days apart.",
+      "label": "Selection, twice",
+      "targets": [
+        "clonal selection",
+        "affinity maturation"
+      ],
+      "reasons": {
+        "affinity maturation": "Mutation sharpening judged by grip strength among siblings.",
+        "clonal selection": "Antigen picking the one fitting clone from the pre-built library."
+      }
+    }
+  ],
+  "lensMode": "sequential",
+  "preSolve": false,
+  "relatedPuzzles": {
+    "entries": [
+      {
+        "id": "innate-threat-recognition",
+        "reason": "The fast generic defense antibodies complement — complement's opsonization and recruitment from that board reappear here as antibody-directed jobs."
+      },
+      {
+        "id": "t-cell-scrutiny-and-restraint",
+        "reason": "The T cells that license this board's sharpening and switching: germinal-center help is a T-cell decision, made cell by cell."
+      }
+    ]
+  },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "The Adaptable Arsenal",
+    "summary": "How the adaptive immune system builds billions of antibody receptors in advance, selects the fitting clone, sharpens it by mutation and competition, and redeploys it across the body's territories.",
+    "estimatedMinutes": 5,
+    "content": {
+      "text": "How do you fight an enemy you have never met? The adaptive immune system's answer is a library. Before any infection, the body manufactures an enormous library of B cells, each carrying one antibody on its surface as a receptor — and no two copies in the library are alike.\r\n\r\n**Building the library.** A finished antibody protein would take dozens of genes, and no genome could store billions of variants. The trick is assembly: V(D)J recombination cuts and pastes scattered gene segments — V, D, and J pieces — into one heavy-chain gene, and separately assembles a light chain. The joints are cut and refilled sloppily (junctional diversity), and any heavy chain can pair with any light chain (combinatorial diversity), so a few hundred stored segments multiply into billions of combinations. A rule called allelic exclusion lets each B cell keep only one finished pair: one cell, one receptor.\r\n\r\n**The contest.** When a matching invader finally arrives, antigen does not instruct cells what to build — the library was built in advance. Instead, antigen finds the rare B cell whose receptor grips it and triggers that clone to multiply: clonal selection. Most descendants become plasma cells, full-time antibody factories; a few become memory B cells, the reason a second encounter is met instantly.\r\n\r\n**The molecule.** An antibody (immunoglobulin) is a two-ended molecule. Two heavy and two light chains assemble into a Y; the arms end in antigen-binding sites whose variable regions were built by that recombination lottery, and each site grips one epitope — one small shape on the invader's surface. The stem, the Fc region, does the recruiting: it is the handle that cleanup crews take hold of.\r\n\r\n**Sharpening.** A first-draft antibody binds loosely. In the lymph node's germinal centers, selected B cells put their binding-site genes through somatic hypermutation — targeted, rapid mutagenesis — and re-display the variants. T follicular helper cells then hand survival signals only to the B cells that still grip the antigen best, so the population's average grip tightens: affinity maturation. It is evolution in miniature, run over days.\r\n\r\n**Redeploying.** Late in the same germinal-center negotiation, a B cell can swap its Fc stem for a different constant region — immunoglobulin class switching — without touching the binding site. IgM is the first, complement-fixing form; IgG is the durable blood antibody that also crosses the placenta; IgA guards the mucosa of gut and airways; IgE arms the anti-parasite — and allergic — response. Same specificity, new distribution.\r\n\r\nThe theme here is iteration: build randomly in advance, select what fits, mutate what was selected, select again, and only then choose where the weapon will be delivered."
+    },
+    "links": [
+      {
+        "href": "wiki:Adaptive immune system"
+      }
+    ]
+  },
+  "provenance": {
+    "collaboration": "ai",
+    "contributors": [
+      {
+        "name": "ZCode (GLM 5.3 Flash)",
+        "reasoning": "high"
+      }
+    ]
+  }
+}

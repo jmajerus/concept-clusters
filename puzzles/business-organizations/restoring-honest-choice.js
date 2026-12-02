@@ -490,12 +490,19 @@ const puzzle = definePuzzle(import.meta.url, {
       }
     }
   ],
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "content": {
+      "mediaType": "text/markdown",
+      "text": "Restoring honest choice requires more than telling users to read more carefully. Professional commitments in computing define success through public benefit, avoidance of harm, honesty, privacy, and assessment of impacts.\r\n\r\nEducation helps people recognize manipulative design and reason about stakeholders and cases. But ethical judgment becomes dependable only when organizations supply safeguards: changed incentives, ethics review, autonomy testing, complaint escalation, and protected dissent.\r\n\r\nPublic accountability supplies an enforceable floor. Clear disclosures, fair cancellation rules, legislation, enforcement, and independent oversight establish minimum duties that internal policies and product processes must implement.\r\n\r\n::: {.note .insight}\r\nIndividual ethics, organizational safeguards, education, and public accountability reinforce one another; none is sufficient alone.\r\n:::"
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "generative assistance",
-        "kind": "generative"
+        "name": "GitHub Copilot (MAI Code 2 Flash)",
+        "reasoning": "medium"
       }
     ]
   }

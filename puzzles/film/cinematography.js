@@ -3,7 +3,7 @@
 
 import { definePuzzle } from "../../modules/puzzleManifest.js";
 
-export default definePuzzle(import.meta.url, {
+const puzzle = definePuzzle(import.meta.url, {
   "id": "cinematography",
   "title": "Cinematography: the visual language of film",
   "category": "film",
@@ -212,13 +212,305 @@ export default definePuzzle(import.meta.url, {
       ]
     }
   ],
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "How images are shaped",
+    "summary": "Composition, camera movement, and lighting work together to direct attention and create meaning.",
+    "estimatedMinutes": 3,
+    "content": {
+      "mediaType": "text/markdown",
+      "text": "Cinematography shapes what viewers see and how they see it. Framing selects what enters the image and what remains outside it. The rule of thirds is one way to organize the frame, while negative space around a subject can suggest isolation or give the eye room to rest. Deep focus keeps objects at different distances sharp, allowing foreground and background to share attention.\n\nA camera can change its view without changing position: a pan rotates horizontally on an axis. A tracking shot moves the camera through space, while a crane shot raises or lowers it. Handheld movement can make the camera's presence feel bodily and immediate. A Steadicam supports a moving camera while reducing the operator's footsteps and sway, making a mobile shot easier to compose.\n\nLighting organizes space and mood too. Three-point lighting combines a key light, fill light, and back light to illuminate and separate a subject. Low-key lighting uses relatively little fill, leaving deep shadows; chiaroscuro emphasizes strong contrasts of light and dark. Motivated lighting appears to come from a source in the scene, such as a lamp or window, even when additional lights help produce the effect. These choices combine: a moving camera can reveal a figure in a pool of light or leave them surrounded by darkness."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "generative assistance",
         "kind": "generative"
+      },
+      {
+        "name": "Codex (GPT-6.1 Terra)",
+        "reasoning": "medium"
       }
     ]
   }
 });
+puzzle.layout = {
+  "schemaVersion": 1,
+  "modes": {
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "cinematography",
+      "puzzleRevision": "fnv1a32:a85e33e4",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:framing": {
+          "x": 498.37,
+          "y": 204.29,
+          "pinned": false
+        },
+        "term:deep focus": {
+          "x": 440.63,
+          "y": 120.77,
+          "pinned": false
+        },
+        "term:rule of thirds": {
+          "x": 606.72,
+          "y": 240.3,
+          "pinned": false
+        },
+        "term:negative space": {
+          "x": 564.06,
+          "y": 110.96,
+          "pinned": false
+        },
+        "term:tracking shot": {
+          "x": 501.6,
+          "y": 419.81,
+          "pinned": false
+        },
+        "term:pan": {
+          "x": 513.8,
+          "y": 517,
+          "pinned": false
+        },
+        "term:crane shot": {
+          "x": 610.04,
+          "y": 367.37,
+          "pinned": false
+        },
+        "term:handheld camera": {
+          "x": 615.84,
+          "y": 493.99,
+          "pinned": false
+        },
+        "term:chiaroscuro": {
+          "x": 378.53,
+          "y": 408.34,
+          "pinned": false
+        },
+        "term:three-point lighting": {
+          "x": 369.99,
+          "y": 262.95,
+          "pinned": false
+        },
+        "term:motivated lighting": {
+          "x": 243.66,
+          "y": 373.23,
+          "pinned": false
+        },
+        "term:low-key lighting": {
+          "x": 301.8,
+          "y": 517,
+          "pinned": false
+        },
+        "term:Steadicam": {
+          "x": 503.6,
+          "y": 302.53,
+          "pinned": false
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 1663.29,
+        "score": 1663.2923463238478
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "fixed": true,
+      "source": "author",
+      "savedAt": "2026-12-01T07:40:02.790Z"
+    },
+    "sets": {
+      "schemaVersion": 1,
+      "puzzleId": "cinematography",
+      "puzzleRevision": "fnv1a32:a85e33e4",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "stripHeight": 16,
+      "circles": {
+        "cluster:0": {
+          "x": 665.72,
+          "y": 170.48,
+          "pinned": false
+        },
+        "cluster:1": {
+          "x": 665.16,
+          "y": 465.72,
+          "pinned": false
+        },
+        "cluster:2": {
+          "x": 275.39,
+          "y": 319,
+          "pinned": true
+        }
+      },
+      "bridges": {
+        "term:Steadicam": {
+          "x": 810.84,
+          "y": 318.37,
+          "pinned": false
+        }
+      },
+      "clusterTerms": {
+        "cluster:0": [
+          "framing",
+          "deep focus",
+          "rule of thirds",
+          "negative space"
+        ],
+        "cluster:1": [
+          "tracking shot",
+          "pan",
+          "crane shot",
+          "handheld camera"
+        ],
+        "cluster:2": [
+          "chiaroscuro",
+          "three-point lighting",
+          "motivated lighting",
+          "low-key lighting"
+        ]
+      },
+      "memberOrders": {
+        "cluster:0": [
+          "deep focus",
+          "negative space",
+          "rule of thirds",
+          "framing"
+        ],
+        "cluster:1": [
+          "crane shot",
+          "tracking shot",
+          "handheld camera",
+          "pan"
+        ],
+        "cluster:2": [
+          "low-key lighting",
+          "three-point lighting",
+          "motivated lighting",
+          "chiaroscuro"
+        ]
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "circleOverlaps": 0,
+        "headingOverlaps": 0,
+        "bridgeCircleOverlaps": 0,
+        "bridgeHeadingOverlaps": 0,
+        "bridgeBridgeOverlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "lineHeadingIntersections": 0,
+        "lineCircleIntersections": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 300.8867312437623
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "fixed": true,
+      "source": "author",
+      "savedAt": "2026-12-01T07:39:55.812Z"
+    },
+    "star": {
+      "schemaVersion": 1,
+      "puzzleId": "cinematography",
+      "puzzleRevision": "fnv1a32:a85e33e4",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:framing": {
+          "x": 552.79,
+          "y": 389.28
+        },
+        "term:deep focus": {
+          "x": 792.96,
+          "y": 357.23
+        },
+        "term:rule of thirds": {
+          "x": 796.38,
+          "y": 484.78
+        },
+        "term:negative space": {
+          "x": 677.3,
+          "y": 558.79
+        },
+        "term:tracking shot": {
+          "x": 427.66,
+          "y": 380.51
+        },
+        "term:pan": {
+          "x": 266.31,
+          "y": 548.59
+        },
+        "term:crane shot": {
+          "x": 182.85,
+          "y": 493.92
+        },
+        "term:handheld camera": {
+          "x": 156.4,
+          "y": 365.86
+        },
+        "term:chiaroscuro": {
+          "x": 228.84,
+          "y": 222.09
+        },
+        "term:three-point lighting": {
+          "x": 139.72,
+          "y": 101.85
+        },
+        "term:motivated lighting": {
+          "x": 291.58,
+          "y": 22
+        },
+        "term:low-key lighting": {
+          "x": 450.64,
+          "y": 25.2
+        },
+        "term:Steadicam": {
+          "x": 500.6,
+          "y": 477.43
+        },
+        "cluster:0": {
+          "x": 658.96,
+          "y": 412.57
+        },
+        "cluster:1": {
+          "x": 292.88,
+          "y": 419.11
+        },
+        "cluster:2": {
+          "x": 350.52,
+          "y": 166.21
+        }
+      },
+      "metrics": {
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "edgeTitleIntersections": 0,
+        "overlaps": 0
+      },
+      "source": "author",
+      "savedAt": "2026-12-01T07:39:48.041Z"
+    }
+  },
+  "board": {
+    "sizeFactor": 1,
+    "source": "auto",
+    "savedAt": "2026-10-08T02:06:24.219Z"
+  }
+};
+puzzle.starLayout = puzzle.layout?.modes?.star || null;
+export default puzzle;

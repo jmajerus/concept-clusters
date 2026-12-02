@@ -5,7 +5,6 @@
   "subcategories": {
     "engineering": "electronics"
   },
-  "large": true,
   "tags": [
     "electronics",
     "analog",
@@ -13,6 +12,11 @@
   ],
   "info": {
     "text": "An operational amplifier is a high-gain differential amplifier whose useful circuits come from how that gain is used: tamed by negative feedback into a precise linear stage, or left open-loop so the output slams to a rail as a decision.",
+    "links": [
+      {
+        "href": "wiki:Operational amplifier"
+      }
+    ],
     "citations": [
       {
         "title": "Operational Amplifiers and Linear Integrated Circuits: Theory and Application",
@@ -62,11 +66,6 @@
         "publisher": "Engineering LibreTexts",
         "url": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Operational_Amplifiers_and_Linear_Integrated_Circuits_-_Theory_and_Application_(Fiore)/03%3A_Negative_Feedback/3.02%3A_What_Negative_Feedback_Is_and_Why_We_Use_It"
       }
-    ],
-    "links": [
-      {
-        "href": "wiki:Operational amplifier"
-      }
     ]
   },
   "clusters": [
@@ -75,18 +74,6 @@
       "name": "Ideal model",
       "color": "teal",
       "fact": "For analysis, an ideal op-amp senses only the voltage between its differential-input pins, multiplies that difference by a huge open-loop gain, and draws negligible input current because its input impedance is treated as infinite.",
-      "seeds": [
-        "differential input",
-        "open-loop gain"
-      ],
-      "floatingTerms": [
-        "infinite input impedance"
-      ],
-      "terms": [
-        "differential input",
-        "open-loop gain",
-        "infinite input impedance"
-      ],
       "termInfo": {
         "differential input": {
           "text": "The op-amp responds to the voltage difference between its non-inverting (+) and inverting (−) terminals, not to either terminal's voltage alone.",
@@ -112,27 +99,25 @@
             "href": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Operational_Amplifiers_and_Linear_Integrated_Circuits_-_Theory_and_Application_(Fiore)/04%3A_Basic_Op_Amp_Circuits/4.02%3A_Inverting_and_Noninverting_Amplifiers"
           }
         ]
-      }
+      },
+      "seeds": [
+        "differential input",
+        "open-loop gain"
+      ],
+      "floatingTerms": [
+        "infinite input impedance"
+      ],
+      "terms": [
+        "differential input",
+        "open-loop gain",
+        "infinite input impedance"
+      ]
     },
     {
       "id": "linear-feedback-circuits",
       "name": "Linear feedback circuits",
       "color": "blue",
       "fact": "With the output feeding back to the inverting input, resistor ratios—not the op-amp's raw gain—set a precise closed-loop gain: an inverting amplifier flips polarity, a non-inverting amplifier preserves it, and a virtual short between the inputs makes that arithmetic valid.",
-      "seeds": [
-        "inverting amplifier",
-        "non-inverting amplifier"
-      ],
-      "floatingTerms": [
-        "closed-loop gain",
-        "virtual short"
-      ],
-      "terms": [
-        "inverting amplifier",
-        "non-inverting amplifier",
-        "closed-loop gain",
-        "virtual short"
-      ],
       "termInfo": {
         "closed-loop gain": "The controlled voltage gain of the amplifier with the feedback network connected, ideally set by external resistors rather than by open-loop gain.",
         "inverting amplifier": {
@@ -166,27 +151,27 @@
             "href": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Operational_Amplifiers_and_Linear_Integrated_Circuits_-_Theory_and_Application_(Fiore)/04%3A_Basic_Op_Amp_Circuits/4.02%3A_Inverting_and_Noninverting_Amplifiers"
           }
         ]
-      }
+      },
+      "seeds": [
+        "inverting amplifier",
+        "non-inverting amplifier"
+      ],
+      "floatingTerms": [
+        "closed-loop gain",
+        "virtual short"
+      ],
+      "terms": [
+        "inverting amplifier",
+        "non-inverting amplifier",
+        "closed-loop gain",
+        "virtual short"
+      ]
     },
     {
       "id": "comparison-and-switching",
       "name": "Comparison and switching",
       "color": "amber",
       "fact": "Used without a linearizing feedback network, the same high-gain device becomes a comparator: a tiny input difference drives the output to a rail, and a Schmitt trigger adds hysteresis so noise cannot chatter the trip point.",
-      "seeds": [
-        "comparator",
-        "Schmitt trigger"
-      ],
-      "floatingTerms": [
-        "hysteresis",
-        "trip point"
-      ],
-      "terms": [
-        "comparator",
-        "Schmitt trigger",
-        "hysteresis",
-        "trip point"
-      ],
       "termInfo": {
         "Schmitt trigger": {
           "text": "A comparator with different rising and falling thresholds, produced by positive feedback, so the output snaps cleanly instead of oscillating around one level.",
@@ -213,27 +198,27 @@
             "href": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Operational_Amplifiers_and_Linear_Integrated_Circuits_-_Theory_and_Application_(Fiore)/07%3A_Nonlinear_Circuits/7.05%3A_Comparators"
           }
         ]
-      }
+      },
+      "seeds": [
+        "comparator",
+        "Schmitt trigger"
+      ],
+      "floatingTerms": [
+        "hysteresis",
+        "trip point"
+      ],
+      "terms": [
+        "comparator",
+        "Schmitt trigger",
+        "hysteresis",
+        "trip point"
+      ]
     },
     {
       "id": "real-device-limits",
       "name": "Real-device limits",
       "color": "magenta",
       "fact": "A real op-amp cannot keep the idealizations: slew rate caps how fast the output can move, gain-bandwidth product spends high-frequency open-loop gain, input offset voltage appears as a false DC difference, and the output voltage swing stops short of the supplies.",
-      "seeds": [
-        "slew rate",
-        "gain-bandwidth product"
-      ],
-      "floatingTerms": [
-        "input offset voltage",
-        "output voltage swing"
-      ],
-      "terms": [
-        "slew rate",
-        "gain-bandwidth product",
-        "input offset voltage",
-        "output voltage swing"
-      ],
       "termInfo": {
         "gain-bandwidth product": {
           "text": "The nearly constant product of open-loop gain and frequency for a compensated op-amp, equal to the unity-gain frequency; closed-loop bandwidth shrinks as closed-loop gain rises.",
@@ -267,7 +252,21 @@
             "href": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Operational_Amplifiers_and_Linear_Integrated_Circuits_-_Theory_and_Application_(Fiore)/05%3A_Practical_Limitations_of_Op_Amp_Circuits"
           }
         ]
-      }
+      },
+      "seeds": [
+        "slew rate",
+        "gain-bandwidth product"
+      ],
+      "floatingTerms": [
+        "input offset voltage",
+        "output voltage swing"
+      ],
+      "terms": [
+        "slew rate",
+        "gain-bandwidth product",
+        "input offset voltage",
+        "output voltage swing"
+      ]
     }
   ],
   "bridges": [
@@ -366,11 +365,23 @@
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "When an amplifier follows and when it switches",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "An operational amplifier responds to the voltage difference between its two inputs. The ideal model gives it extremely large open-loop gain and infinite input impedance, so no current enters the input pins. A small difference can therefore demand a very large output. A real device can only swing across a limited voltage range.\n\nNegative feedback feeds part of the output back in a direction that reduces the input difference. While the device operates linearly, the two input voltages become nearly equal. This virtual short is an equality of voltage, with no wire carrying current between the pins. Resistor ratios then set the closed-loop gain. An inverting stage reverses the input's sign, while a non-inverting stage preserves it.\n\nA comparator uses the sign of an input difference to choose an output state. A Schmitt trigger adds hysteresis so the rising and falling trip points differ, helping a noisy signal switch cleanly. For a linear amplifier, check different limits. Input offset voltage creates a small persistent error, gain-bandwidth product limits usable bandwidth at a chosen gain, and slew rate limits how fast the output can move. Once the output saturates, the virtual-short assumption no longer predicts its behavior."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "Cursor"
+      },
+      {
+        "name": "Codex (GPT-6.2 Astra)",
+        "reasoning": "medium"
       }
     ]
   }

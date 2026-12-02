@@ -10,7 +10,6 @@
     "machine learning",
     "neural networks"
   ],
-  "large": true,
   "info": {
     "text": "A neural network is both a layered computation and a trainable system: signals move forward to make a prediction, while error information moves backward to improve the parameters.",
     "links": [
@@ -21,24 +20,10 @@
   },
   "clusters": [
     {
-      "id": "cluster-layered-architecture",
+      "id": "layered-architecture",
       "name": "Layered architecture",
       "color": "teal",
       "fact": "A feedforward network receives values at an input layer, transforms them through one or more hidden layers, and produces a result at an output layer; connection weights determine how strongly units influence one another.",
-      "seeds": [
-        "input layer",
-        "output layer"
-      ],
-      "floatingTerms": [
-        "hidden layer",
-        "connection weight"
-      ],
-      "terms": [
-        "input layer",
-        "hidden layer",
-        "output layer",
-        "connection weight"
-      ],
       "termInfo": {
         "input layer": {
           "text": "The network boundary that receives the numerical representation of an example.",
@@ -72,25 +57,27 @@
             }
           ]
         }
-      }
+      },
+      "seeds": [
+        "input layer",
+        "output layer"
+      ],
+      "floatingTerms": [
+        "hidden layer",
+        "connection weight"
+      ],
+      "terms": [
+        "input layer",
+        "hidden layer",
+        "output layer",
+        "connection weight"
+      ]
     },
     {
-      "id": "cluster-forward-computation",
+      "id": "forward-computation",
       "name": "Forward computation",
       "color": "blue",
       "fact": "During a forward pass, a unit forms a weighted sum, adds a bias, and applies an activation function; repeating that computation across layers turns an input into a prediction.",
-      "seeds": [
-        "weighted sum",
-        "activation function"
-      ],
-      "floatingTerms": [
-        "bias"
-      ],
-      "terms": [
-        "weighted sum",
-        "bias",
-        "activation function"
-      ],
       "termInfo": {
         "weighted sum": {
           "text": "The sum of incoming values after each has been multiplied by its connection weight.",
@@ -116,25 +103,25 @@
             }
           ]
         }
-      }
+      },
+      "seeds": [
+        "weighted sum",
+        "activation function"
+      ],
+      "floatingTerms": [
+        "bias"
+      ],
+      "terms": [
+        "weighted sum",
+        "bias",
+        "activation function"
+      ]
     },
     {
-      "id": "cluster-measuring-prediction-error",
+      "id": "measuring-prediction-error",
       "name": "Measuring prediction error",
       "color": "amber",
       "fact": "A training objective compares the network's prediction with a target and reduces that comparison to a loss whose value says what learning should improve.",
-      "seeds": [
-        "target",
-        "loss"
-      ],
-      "floatingTerms": [
-        "prediction"
-      ],
-      "terms": [
-        "prediction",
-        "target",
-        "loss"
-      ],
       "termInfo": {
         "prediction": {
           "text": "The output value or scores produced by the network for an example.",
@@ -160,27 +147,25 @@
             }
           ]
         }
-      }
+      },
+      "seeds": [
+        "target",
+        "loss"
+      ],
+      "floatingTerms": [
+        "prediction"
+      ],
+      "terms": [
+        "prediction",
+        "target",
+        "loss"
+      ]
     },
     {
-      "id": "cluster-updating-the-parameters",
+      "id": "updating-the-parameters",
       "name": "Updating the parameters",
       "color": "magenta",
       "fact": "Backpropagation computes gradients of the loss, and an optimizer combines those gradients with an update rule and learning rate to change the parameters.",
-      "seeds": [
-        "backpropagation",
-        "optimizer"
-      ],
-      "floatingTerms": [
-        "gradient",
-        "learning rate"
-      ],
-      "terms": [
-        "backpropagation",
-        "gradient",
-        "optimizer",
-        "learning rate"
-      ],
       "termInfo": {
         "backpropagation": {
           "text": "An efficient use of the chain rule to calculate how network parameters contributed to loss.",
@@ -214,16 +199,30 @@
             }
           ]
         }
-      }
+      },
+      "seeds": [
+        "backpropagation",
+        "optimizer"
+      ],
+      "floatingTerms": [
+        "gradient",
+        "learning rate"
+      ],
+      "terms": [
+        "backpropagation",
+        "gradient",
+        "optimizer",
+        "learning rate"
+      ]
     }
   ],
   "bridges": [
     {
-      "id": "bridge-neuron",
+      "id": "neuron",
       "term": "neuron",
       "clusters": [
-        "cluster-layered-architecture",
-        "cluster-forward-computation"
+        "layered-architecture",
+        "forward-computation"
       ],
       "fact": "A simplified artificial neuron is where architecture becomes computation: it receives weighted connections, adds a bias, applies an activation function, and sends the result to the next layer.",
       "info": {
@@ -235,22 +234,22 @@
         ]
       },
       "relationKind": "foundation",
+      "idealTerms": {
+        "layered-architecture": "connection weight",
+        "forward-computation": "activation function"
+      },
       "direction": {
         "kind": "through",
-        "from": "cluster-layered-architecture",
-        "to": "cluster-forward-computation"
-      },
-      "idealTerms": {
-        "cluster-layered-architecture": "connection weight",
-        "cluster-forward-computation": "activation function"
+        "from": "layered-architecture",
+        "to": "forward-computation"
       }
     },
     {
-      "id": "bridge-parameter",
+      "id": "parameter",
       "term": "parameter",
       "clusters": [
-        "cluster-layered-architecture",
-        "cluster-updating-the-parameters"
+        "layered-architecture",
+        "updating-the-parameters"
       ],
       "fact": "Connection weights and biases are trainable parameters: the architecture provides places to store them, and learning changes them according to gradients from the loss.",
       "info": {
@@ -262,23 +261,23 @@
         ]
       },
       "relationKind": "dynamic",
+      "idealTerms": {
+        "layered-architecture": "connection weight",
+        "updating-the-parameters": "gradient"
+      },
       "direction": {
         "kind": "through",
-        "from": "cluster-updating-the-parameters",
-        "to": "cluster-layered-architecture"
-      },
-      "idealTerms": {
-        "cluster-layered-architecture": "connection weight",
-        "cluster-updating-the-parameters": "gradient"
+        "from": "updating-the-parameters",
+        "to": "layered-architecture"
       }
     },
     {
-      "id": "bridge-training-step",
+      "id": "training-step",
       "term": "training step",
       "clusters": [
-        "cluster-forward-computation",
-        "cluster-measuring-prediction-error",
-        "cluster-updating-the-parameters"
+        "forward-computation",
+        "measuring-prediction-error",
+        "updating-the-parameters"
       ],
       "fact": "One training step joins the two directions of work: a forward pass produces a prediction and loss, then backpropagation and the optimizer use that result to update parameters.",
       "info": {
@@ -291,17 +290,17 @@
       },
       "relationKind": "dynamic",
       "idealTerms": {
-        "cluster-forward-computation": "activation function",
-        "cluster-measuring-prediction-error": "loss",
-        "cluster-updating-the-parameters": "backpropagation"
+        "forward-computation": "activation function",
+        "measuring-prediction-error": "loss",
+        "updating-the-parameters": "backpropagation"
       }
     },
     {
-      "id": "bridge-forward-pass",
+      "id": "forward-pass",
       "term": "forward pass",
       "clusters": [
-        "cluster-forward-computation",
-        "cluster-measuring-prediction-error"
+        "forward-computation",
+        "measuring-prediction-error"
       ],
       "fact": "A forward pass turns the current input into a prediction; during training, that prediction then enters the loss calculation against a target.",
       "info": {
@@ -313,37 +312,37 @@
         ]
       },
       "relationKind": "dynamic",
+      "idealTerms": {
+        "forward-computation": "activation function",
+        "measuring-prediction-error": "prediction"
+      },
       "direction": {
         "kind": "through",
-        "from": "cluster-forward-computation",
-        "to": "cluster-measuring-prediction-error"
-      },
-      "idealTerms": {
-        "cluster-forward-computation": "activation function",
-        "cluster-measuring-prediction-error": "prediction"
+        "from": "forward-computation",
+        "to": "measuring-prediction-error"
       }
     }
   ],
   "lenses": [
     {
       "id": "forward-information-flow",
-      "prompt": "Which concepts trace information from the network's entrance to its prediction?",
-      "explanation": "A forward pass begins at the input layer, moves through hidden layers whose units combine weighted inputs and apply activation functions, and reaches the output layer.",
+      "prompt": "Which concepts trace information from the network's entrance to its output?",
+      "explanation": "Signals enter at the input layer and pass through hidden layers, where each unit forms a weighted sum, adds a bias, and applies an activation function before the result reaches the output layer.",
       "targets": [
         "input layer",
         "hidden layer",
         "output layer",
         "weighted sum",
-        "activation function",
-        "forward pass"
+        "bias",
+        "activation function"
       ],
       "reasons": {
         "input layer": "It receives the represented example.",
         "hidden layer": "It transforms intermediate representations.",
         "output layer": "It produces the network's prediction scores or values.",
         "weighted sum": "It combines incoming signals according to learned connection strengths.",
-        "activation function": "It transforms the combined signal before passing it onward.",
-        "forward pass": "It names the whole input-to-output computation."
+        "bias": "It shifts a unit's combined input before the activation function is applied, the same forward-pass step as the weighted sum.",
+        "activation function": "It transforms the combined signal before passing it onward."
       }
     },
     {
@@ -419,11 +418,20 @@
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "Follow one prediction through a network",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "Imagine estimating a bicycle trip's duration from distance and hilliness. The input layer receives the two measurements. A hidden neuron multiplies each input by a connection weight, adds the products and a bias, then applies an activation function. A nonlinear activation lets successive layers represent relationships that a single linear formula cannot capture.\n\nA forward pass carries these intermediate values through the hidden layers to the output layer. Suppose the prediction is 18 minutes and the recorded target is 22. With squared-error loss, this example contributes 16 squared minutes of loss. That number measures the error but does not tell each connection how to change.\n\nBackpropagation works backward through the calculation to obtain gradients of the loss with respect to the weights and biases. An optimizer uses those gradients to update the parameters. The learning rate influences the size of an update. On the next forward pass the same inputs can yield a different estimate because the parameters have changed."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Codex"
+        "name": "Codex (GPT-6.2 Astra)",
+        "reasoning": "medium"
       }
     ]
   }

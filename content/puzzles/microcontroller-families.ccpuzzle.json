@@ -5,7 +5,6 @@
   "subcategories": {
     "engineering": "electronics"
   },
-  "large": true,
   "tags": [
     "electronics",
     "embedded systems",
@@ -402,11 +401,20 @@
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "Reading a microcontroller family name",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "Imagine replacing the controller on a small instrument. A family name narrows the search, but instruction set, peripherals, memory and package determine what the replacement actually entails. An 8-bit core can manipulate a wider measurement by processing it in parts. Core width alone says little about analog accuracy or battery life.\n\nATtiny and ATmega are AVR lines, as are AVR Dx and AVR EA. They share an 8-bit architectural heritage. The PIC name spans more architectures. PIC16 and PIC18 are 8-bit families despite their numerals, PIC24 is 16-bit, and PIC32 denotes 32-bit lines. Reading a product number as a word size can therefore lead to the wrong conclusion.\n\nThe MSP430G, MSP430F, MSP430FR and MSP430i lines belong to the MSP430 family with a 16-bit core architecture. FR devices illustrate how memory technology can distinguish relatives. The STM32F, G, H and L lines use Arm Cortex-M cores, but their peripheral and power characteristics vary. For the instrument, start with requirements such as retaining settings and sampling a sensor. Then check the particular part's memory, converter, pins and software compatibility."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Codex (GPT-5.6 Sol)"
+        "name": "Codex (GPT-6.2 Astra)",
+        "reasoning": "medium"
       }
     ]
   }

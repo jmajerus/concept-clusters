@@ -3,14 +3,13 @@
 
 import { definePuzzle } from "../../modules/puzzleManifest.js";
 
-export default definePuzzle(import.meta.url, {
+const puzzle = definePuzzle(import.meta.url, {
   "id": "designing-for-programmer-ergonomics",
   "title": "Designing for programmer ergonomics",
   "category": "computer-science",
   "subcategories": {
     "computer-science": "programming-languages"
   },
-  "large": true,
   "tags": [
     "programming languages",
     "language research",
@@ -50,7 +49,7 @@ export default definePuzzle(import.meta.url, {
   },
   "clusters": [
     {
-      "id": "cluster-readable-by-default",
+      "id": "readable-by-default",
       "name": "Readable by default",
       "color": "teal",
       "fact": "A readable surface reduces interpretation overhead through a small syntax, local inference, immutable values, and predictable rules for what each name denotes.",
@@ -100,7 +99,7 @@ export default definePuzzle(import.meta.url, {
       }
     },
     {
-      "id": "cluster-guided-by-feedback",
+      "id": "guided-by-feedback",
       "name": "Guided by feedback",
       "color": "blue",
       "fact": "A compiler feels collaborative when it responds quickly, identifies the relevant source, explains errors in programmer-facing terms, and brings those results directly into the editor.",
@@ -150,7 +149,7 @@ export default definePuzzle(import.meta.url, {
       }
     },
     {
-      "id": "cluster-designed-for-change",
+      "id": "designed-for-change",
       "name": "Designed for change",
       "color": "amber",
       "fact": "Ergonomics extends beyond writing a line: formatters settle style, package tools coordinate reuse, structured refactoring records semantic replacements, and content addressing separates identity from names.",
@@ -200,7 +199,7 @@ export default definePuzzle(import.meta.url, {
       }
     },
     {
-      "id": "cluster-choosing-who-carries-the-burden",
+      "id": "choosing-who-carries-the-burden",
       "name": "Choosing who carries the burden",
       "color": "magenta",
       "fact": "Safety and performance costs can be assigned differently: a borrow checker makes ownership constraints static, automatic memory management hides most lifetime decisions, effect inference reconstructs behavior, and an unsafe escape hatch marks where proof returns to the programmer.",
@@ -252,7 +251,7 @@ export default definePuzzle(import.meta.url, {
   ],
   "bridges": [
     {
-      "id": "bridge-elm",
+      "id": "elm",
       "term": "Elm",
       "clusters": [
         0,
@@ -274,7 +273,7 @@ export default definePuzzle(import.meta.url, {
       ]
     },
     {
-      "id": "bridge-roc",
+      "id": "roc",
       "term": "Roc",
       "clusters": [
         0,
@@ -301,7 +300,7 @@ export default definePuzzle(import.meta.url, {
       ]
     },
     {
-      "id": "bridge-unison",
+      "id": "unison",
       "term": "Unison",
       "clusters": [
         1,
@@ -348,19 +347,19 @@ export default definePuzzle(import.meta.url, {
     {
       "id": "complexity-moved-not-erased",
       "prompt": "Which concepts illustrate different places a language can put complexity that programmers would otherwise manage themselves?",
-      "explanation": "Inference can remove annotations, formatting can become automatic, refactoring can become structural, a borrow checker can prove resource rules, memory management can move into generated/runtime machinery, and effect inference can recover behavior without spelling out every detail.",
+      "explanation": "Inference can remove annotations, a codebase model can track semantic change instead of relying on file-and-name identity, a borrow checker can prove resource rules, memory management can move into generated/runtime machinery, and effect inference can recover behavior without spelling out every detail.",
       "targets": [
         "local type inference",
-        "canonical formatter",
         "structured refactoring",
+        "content-addressed definitions",
         "borrow checking",
         "automatic memory management",
         "effect inference"
       ],
       "reasons": {
         "local type inference": "The compiler reconstructs nearby type information instead of requiring repetitive annotations.",
-        "canonical formatter": "A tool owns routine layout decisions instead of each author negotiating them.",
         "structured refactoring": "The codebase model tracks semantic change instead of relying only on textual edits.",
+        "content-addressed definitions": "Stable semantic identity moves the burden of tracking what a name refers to into the codebase system itself.",
         "borrow checking": "Static rules and analysis replace some manual memory reasoning, while still requiring the programmer to satisfy the model.",
         "automatic memory management": "Allocation lifetimes move into compiler-generated or runtime mechanisms.",
         "effect inference": "The checker derives some behavioral information rather than demanding every effect annotation."
@@ -422,12 +421,357 @@ export default definePuzzle(import.meta.url, {
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "The cost of one small edit",
+    "estimatedMinutes": 2,
+    "content": {
+      "mediaType": "text/markdown",
+      "text": "Imagine renaming a value in a large program. Predictable name resolution lets you tell which definition each use refers to. Local type inference saves you from restating types the compiler can infer nearby. Immutable values make it easier to reason about what can have changed since a line ran.\n\nNow imagine the rename breaks a caller. A source-aware diagnostic points to the relevant expression and explains the mismatch. An incremental build checks the affected code quickly enough that the programmer still remembers the edit. Editor integration brings that feedback to the place where a correction can be made.\n\nA structured rename follows references even where the same spelling has another meaning. A canonical formatter settles layout choices automatically. Unison takes a different approach to identity by identifying definitions by content, allowing a name to change independently. Each convenience distributes work differently. Borrow checking asks the author to satisfy rules about ownership, while automatic memory management shifts much of the work of reclaiming storage to the runtime. Ergonomics depends on which burden a programmer encounters, how often, and how clearly the tools explain it."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Codex"
+        "name": "Codex (GPT-6.2 Astra)",
+        "reasoning": "medium"
       }
     ]
   }
 });
+puzzle.layout = {
+  "schemaVersion": 1,
+  "modes": {
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "designing-for-programmer-ergonomics",
+      "puzzleRevision": "fnv1a32:b3f386e5",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:minimal syntax": {
+          "x": 745.38,
+          "y": 597,
+          "pinned": false
+        },
+        "term:local type inference": {
+          "x": 802.53,
+          "y": 452.92,
+          "pinned": false
+        },
+        "term:immutable values": {
+          "x": 887.6,
+          "y": 590.02,
+          "pinned": false
+        },
+        "term:predictable name resolution": {
+          "x": 608.99,
+          "y": 484.14,
+          "pinned": false
+        },
+        "term:source-aware diagnostics": {
+          "x": 792.45,
+          "y": 266.59,
+          "pinned": false
+        },
+        "term:error localization": {
+          "x": 836.21,
+          "y": 91.69,
+          "pinned": false
+        },
+        "term:fast incremental build": {
+          "x": 600.17,
+          "y": 281.98,
+          "pinned": false
+        },
+        "term:editor integration": {
+          "x": 678.66,
+          "y": 126.7,
+          "pinned": false
+        },
+        "term:canonical formatter": {
+          "x": 300.04,
+          "y": 284.39,
+          "pinned": false
+        },
+        "term:integrated package manager": {
+          "x": 110.55,
+          "y": 274.47,
+          "pinned": false
+        },
+        "term:structured refactoring": {
+          "x": 235.54,
+          "y": 119.37,
+          "pinned": false
+        },
+        "term:content-addressed definitions": {
+          "x": 442.57,
+          "y": 145.25,
+          "pinned": false
+        },
+        "term:borrow checking": {
+          "x": 216.63,
+          "y": 416.34,
+          "pinned": false
+        },
+        "term:automatic memory management": {
+          "x": 393.07,
+          "y": 453.37,
+          "pinned": false
+        },
+        "term:effect inference": {
+          "x": 243.45,
+          "y": 559.51,
+          "pinned": false
+        },
+        "term:unsafe escape hatch": {
+          "x": 93.11,
+          "y": 510.12,
+          "pinned": false
+        },
+        "term:Elm": {
+          "x": 712.47,
+          "y": 372.93,
+          "pinned": false
+        },
+        "term:Roc": {
+          "x": 513.97,
+          "y": 377.93,
+          "pinned": false
+        },
+        "term:Unison": {
+          "x": 575.25,
+          "y": 59,
+          "pinned": false
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 3742.37,
+        "score": 3742.370722272796
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T00:33:58.593Z"
+    },
+    "sets": {
+      "schemaVersion": 1,
+      "puzzleId": "designing-for-programmer-ergonomics",
+      "puzzleRevision": "fnv1a32:b3f386e5",
+      "board": {
+        "width": 1050,
+        "height": 780
+      },
+      "stripHeight": 16,
+      "circles": {
+        "cluster:0": {
+          "x": 525,
+          "y": 225.19,
+          "pinned": false
+        },
+        "cluster:1": {
+          "x": 525,
+          "y": 570.81,
+          "pinned": false
+        },
+        "cluster:2": {
+          "x": 823.74,
+          "y": 398,
+          "pinned": false
+        },
+        "cluster:3": {
+          "x": 226.26,
+          "y": 398,
+          "pinned": false
+        }
+      },
+      "bridges": {
+        "term:Elm": {
+          "x": 577,
+          "y": 398,
+          "pinned": false
+        },
+        "term:Roc": {
+          "x": 425.42,
+          "y": 398,
+          "pinned": false
+        },
+        "term:Unison": {
+          "x": 770.54,
+          "y": 580.57,
+          "pinned": false
+        }
+      },
+      "clusterTerms": {
+        "cluster:0": [
+          "minimal syntax",
+          "local type inference",
+          "immutable values",
+          "predictable name resolution"
+        ],
+        "cluster:1": [
+          "source-aware diagnostics",
+          "error localization",
+          "fast incremental build",
+          "editor integration"
+        ],
+        "cluster:2": [
+          "canonical formatter",
+          "integrated package manager",
+          "structured refactoring",
+          "content-addressed definitions"
+        ],
+        "cluster:3": [
+          "borrow checking",
+          "automatic memory management",
+          "effect inference",
+          "unsafe escape hatch"
+        ]
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "circleOverlaps": 0,
+        "headingOverlaps": 0,
+        "bridgeCircleOverlaps": 0,
+        "bridgeHeadingOverlaps": 0,
+        "bridgeBridgeOverlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "lineHeadingIntersections": 0,
+        "lineCircleIntersections": 0,
+        "totalLength": 342.8351599726092
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T00:34:01.549Z"
+    },
+    "star": {
+      "schemaVersion": 1,
+      "puzzleId": "designing-for-programmer-ergonomics",
+      "puzzleRevision": "fnv1a32:b3f386e5",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:minimal syntax": {
+          "x": 64.1,
+          "y": 171.21
+        },
+        "term:local type inference": {
+          "x": 83,
+          "y": 22
+        },
+        "term:immutable values": {
+          "x": 159.18,
+          "y": 225.85
+        },
+        "term:predictable name resolution": {
+          "x": 386.42,
+          "y": 135.46
+        },
+        "term:source-aware diagnostics": {
+          "x": 385.34,
+          "y": 22
+        },
+        "term:error localization": {
+          "x": 489.28,
+          "y": 282.23
+        },
+        "term:fast incremental build": {
+          "x": 459.28,
+          "y": 199.29
+        },
+        "term:editor integration": {
+          "x": 835.57,
+          "y": 119.01
+        },
+        "term:canonical formatter": {
+          "x": 673.47,
+          "y": 576.36
+        },
+        "term:integrated package manager": {
+          "x": 858.1,
+          "y": 552.63
+        },
+        "term:structured refactoring": {
+          "x": 749.38,
+          "y": 381.9
+        },
+        "term:content-addressed definitions": {
+          "x": 480.17,
+          "y": 374.78
+        },
+        "term:borrow checking": {
+          "x": 422.95,
+          "y": 421.66
+        },
+        "term:automatic memory management": {
+          "x": 105.05,
+          "y": 339.63
+        },
+        "term:effect inference": {
+          "x": 70.4,
+          "y": 598
+        },
+        "term:unsafe escape hatch": {
+          "x": 302.86,
+          "y": 320.18
+        },
+        "term:Elm": {
+          "x": 299.31,
+          "y": 93.38
+        },
+        "term:Roc": {
+          "x": 289.64,
+          "y": 238.18
+        },
+        "term:Unison": {
+          "x": 621.66,
+          "y": 314.14
+        },
+        "cluster:0": {
+          "x": 208.16,
+          "y": 175.85
+        },
+        "cluster:1": {
+          "x": 632.73,
+          "y": 194.33
+        },
+        "cluster:2": {
+          "x": 575.11,
+          "y": 430.32
+        },
+        "cluster:3": {
+          "x": 253.22,
+          "y": 520.92
+        }
+      },
+      "metrics": {
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "overlaps": 0
+      },
+      "source": "auto",
+      "savedAt": "2026-10-08T00:34:04.272Z"
+    }
+  },
+  "board": {
+    "sizeFactor": 1,
+    "source": "auto",
+    "savedAt": "2026-10-08T00:33:55.372Z"
+  }
+};
+puzzle.starLayout = puzzle.layout?.modes?.star || null;
+export default puzzle;

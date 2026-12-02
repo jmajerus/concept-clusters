@@ -17,6 +17,41 @@
       {
         "href": "wiki:Bayard Rustin"
       }
+    ],
+    "citations": [
+      {
+        "title": "Journey of Reconciliation: Full Deputation Report",
+        "author": "George M. Houser and Bayard Rustin",
+        "publisher": "Fellowship of Reconciliation and Congress of Racial Equality",
+        "year": "1947",
+        "url": "https://documents.law.yale.edu/journey-reconciliation"
+      },
+      {
+        "title": "Official Program for the March on Washington",
+        "publisher": "Bayard Rustin Papers, John F. Kennedy Presidential Library and Museum",
+        "year": "1963",
+        "pages": "August 28, 1963",
+        "url": "https://www.archives.gov/milestone-documents/official-program-for-the-march-on-washington"
+      },
+      {
+        "title": "Bayard Rustin Papers: Biographical Note",
+        "publisher": "Library of Congress, Manuscript Division",
+        "url": "https://findingaids.loc.gov/repositories/19/resources/2209"
+      },
+      {
+        "title": "To Adam Clayton Powell, Jr.",
+        "author": "Martin Luther King Jr.",
+        "publisher": "The Martin Luther King, Jr. Research and Education Institute",
+        "year": "1960",
+        "pages": "Editorial notes on Rustin’s resignation and recollection",
+        "url": "https://kinginstitute.stanford.edu/king-papers/documents/adam-clayton-powell-jr-1"
+      },
+      {
+        "title": "Bayard Rustin Residence: National Historic Landmark Nomination",
+        "publisher": "National Park Service",
+        "pages": "Section 8",
+        "url": "https://npgallery.nps.gov/GetAsset/e948a027-8600-4cd8-8669-476b88b50e8d"
+      }
     ]
   },
   "clusters": [
@@ -194,11 +229,24 @@
       }
     }
   ],
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "The work it takes to make a march possible",
+    "summary": "Bayard Rustin’s path from wartime refusal through the Journey of Reconciliation to the March on Washington, and the unequal costs of public visibility.",
+    "estimatedMinutes": 3,
+    "content": {
+      "text": "A march can look like a crowd that simply decided to show up. Someone had to turn that decision into a day people could actually share. Bayard Rustin’s career makes that work visible. It also shows what it could cost a movement to let the person doing the work be publicly known.\n\n## From refusal to a public test\n\nRustin’s Quaker convictions helped lead him to refuse induction during the Second World War. He served a federal prison sentence. His work with the **Fellowship of Reconciliation** and the Congress of Racial Equality carried nonviolence into a different setting. In 1947 he and George Houser organized the **Journey of Reconciliation**, a test of whether a Supreme Court ruling against enforced segregation in interstate bus travel would be observed in practice.\n\nThe travelers’ report records what happened when people claimed a right that had already been recognized on paper. Drivers, passengers, and police still had power over how the journey went. Rustin was among those arrested. The journey made the distance between a court’s decision and daily life something people could document. It became a precedent for the Freedom Rides of the 1960s.\n\n## Making room for a quarter of a million people\n\nIn 1963, **A. Philip Randolph** directed the **March on Washington for Jobs and Freedom**, and Rustin served as deputy director and chief organizer. Transportation, marshals, sound, and the order of the program all had to be coordinated. Those arrangements helped a coalition speak with enough coherence for its demands to be heard. The printed program gives Randolph the opening remarks and the pledge. Rustin’s months of work are visible in the day the program records, even where its list of events leaves that work out.\n\n## The price of being visible\n\nRustin’s earlier membership in the Young Communist League, his wartime refusal, and his 1953 conviction under a law used to police same-sex conduct all became material for attacks. The 1953 conviction also ended his work with the Fellowship. In 1960 he resigned from his work with Martin Luther King Jr. after Congressman Adam Clayton Powell Jr. pressed against his role. Rustin later recalled Powell threatening to spread a false story that he and King were lovers. Before the 1963 march, Senator Strom Thurmond used Rustin’s past and his sexuality to discredit the event. Randolph stood by him.\n\nThe same skills could be indispensable to a movement while the man who supplied them was treated as a liability. That tension is part of the history of the march. Rustin helped build an occasion for people to demand public standing while having to contend with efforts to deny him his own."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "Claude"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

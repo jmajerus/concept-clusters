@@ -5,7 +5,6 @@
   "subcategories": {
     "engineering": "electronics"
   },
-  "large": true,
   "tags": [
     "electronics",
     "embedded systems",
@@ -405,11 +404,20 @@
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "A temperature-controlled fan",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "A microcontroller in a fan controller has several jobs with different deadlines. It can poll a sensor, sample an analog voltage with an analog-to-digital converter and calibrate the reading into temperature units. Threshold detection decides when the reading crosses a limit. A timer interrupt can keep sampling regular even while the main program updates a display.\n\nPulse-width modulation (PWM) varies the fraction of each cycle for which an output is active. A controller can use it to request a fan speed, then use feedback from measured speed to correct the request. Motor commutation sequences motor phases, and a safety interlock can inhibit operation in a fault state. A finite-state machine makes transitions among idle, running and fault explicit.\n\nKey scanning and capacitive touch accept user input. Display multiplexing shares drive lines over time, while an audible alert calls attention to a fault. I2C transactions can read a local sensor, UART framing carries serial data, and CAN messages can connect devices on a shared bus. Telemetry reports conditions elsewhere. Nonvolatile logging preserves selected readings across power loss."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Codex (GPT-5.6 Sol)"
+        "name": "Codex (GPT-6.2 Astra)",
+        "reasoning": "medium"
       }
     ]
   }

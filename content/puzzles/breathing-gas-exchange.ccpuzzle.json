@@ -2,6 +2,31 @@
   "id": "breathing-gas-exchange",
   "title": "Breathing and gas exchange",
   "category": "physiology-medicine",
+  "info": {
+    "citations": [
+      {
+        "title": "The Process of Breathing",
+        "author": "OpenStax",
+        "publisher": "Anatomy and Physiology 2e",
+        "year": "2022",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing"
+      },
+      {
+        "title": "Gas Exchange",
+        "author": "OpenStax",
+        "publisher": "Anatomy and Physiology 2e",
+        "year": "2022",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-4-gas-exchange"
+      },
+      {
+        "title": "Transport of Gases",
+        "author": "OpenStax",
+        "publisher": "Anatomy and Physiology 2e",
+        "year": "2022",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-5-transport-of-gases"
+      }
+    ]
+  },
   "clusters": [
     {
       "id": "breathing-mechanics",
@@ -275,12 +300,25 @@
       }
     }
   ],
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "Moving air, exchanging gases, and carrying them in blood",
+    "summary": "Follow oxygen from the air into circulation and carbon dioxide in the opposite direction.",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "Breathing moves air between the atmosphere and the lungs. **Gas exchange** moves oxygen and carbon dioxide between air and blood. These processes work together, and each depends on a different kind of pressure difference.\n\nDuring quiet **inhalation**, the **diaphragm** contracts and moves downward. The external **intercostal muscles** help lift the ribs. As the chest expands, pressure inside the lungs briefly falls below atmospheric pressure and air flows inward. During quiet **exhalation**, the muscles relax and elastic recoil reduces the volume of the lungs, pushing air out. **Ventilation** is this repeated movement of air. It replaces some of the air in the lungs with each breath.\n\nAt the ends of small airways are **alveoli**, tiny air sacs surrounded by **pulmonary capillaries**. The thin surface between air and blood lets gases move by **diffusion**. Each gas moves from higher to lower **partial pressure**, a measure of its contribution to pressure. Oxygen moves from alveolar air into the blood, while carbon dioxide moves from blood into the alveoli. Ventilation helps maintain those gradients.\n\nMost oxygen in blood is carried by **hemoglobin**, a protein in **red blood cells**. **Oxygen saturation** describes the fraction of hemoglobin’s oxygen-binding sites that are occupied. Carbon dioxide takes a different route. Much of it is converted to **bicarbonate** and carried in the blood plasma. In the lungs, that reaction can reverse, releasing carbon dioxide for exhalation. Airflow, diffusion, and transport in blood each complete a different part of the journey."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "generative assistance",
         "kind": "generative"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

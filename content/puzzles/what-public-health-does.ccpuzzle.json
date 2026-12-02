@@ -2,12 +2,31 @@
   "id": "what-public-health-does",
   "title": "What Public Health Does",
   "category": "public-health",
-  "large": true,
   "info": {
     "text": "Public health protects communities by observing patterns, preventing harm, improving shared conditions, and coordinating responses when threats emerge.",
     "links": [
       {
         "href": "wiki:Public health"
+      }
+    ],
+    "citations": [
+      {
+        "title": "The 10 Essential Public Health Services: An Overview",
+        "author": "Centers for Disease Control and Prevention",
+        "url": "https://www.cdc.gov/public-health-gateway/essential-phs.pdf"
+      },
+      {
+        "title": "The Core Functions and Essential Services of Public Health",
+        "author": "OpenStax",
+        "publisher": "Population Health for Nurses",
+        "year": "2024",
+        "url": "https://openstax.org/books/population-health/pages/2-4-the-core-functions-and-essential-services-of-public-health"
+      },
+      {
+        "title": "Introduction to Public Health",
+        "author": "Centers for Disease Control and Prevention",
+        "publisher": "Public Health 101 Series",
+        "url": "https://www.cdc.gov/training-publichealth101/media/pdfs/introduction-to-public-health.pdf"
       }
     ]
   },
@@ -87,7 +106,7 @@
       "id": "prevent-illness-and-injury",
       "name": "Prevent illness and injury",
       "color": "blue",
-      "fact": "Prevention reduces the chance that harm will occur, detects problems early, and lowers their consequences before treatment becomes the only remaining option.",
+      "fact": "Prevention includes reducing the chance of illness or injury, detecting problems early, and limiting their consequences after a condition has occurred.",
       "termInfo": {
         "vaccination": {
           "text": "The administration of a vaccine to help the immune system prevent or reduce disease.",
@@ -439,12 +458,25 @@
       }
     }
   ],
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "How public health turns a pattern into action",
+    "summary": "Follow a community problem through assessment, prevention, protection, and response.",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "If several people fall ill after a community event, health workers may need to ask whether the cases share a cause and whether others are at risk. Public health connects observations about individuals to patterns in a population, then acts on what those patterns show.\n\n**Assessment** uses sources such as **case reports**, laboratory results, health surveys, and mortality records. A **disease rate** puts the number of events in relation to the population and time in which they occurred. **Surveillance** is the continuing collection, interpretation, and sharing of information for action. It can bring a possible problem to notice and help show whether actions are working.\n\n**Prevention** can take several forms. **Vaccination** and safer workplaces can reduce the chances of illness or injury. **Screening** can help detect a condition early. Other measures can limit harm after a condition occurs. These services are one part of **risk reduction**. Protecting shared environments is another. Safe drinking water, sanitation, food safety, air-quality protections, and regulation of hazards can reduce exposures across a community.\n\n**Preparedness** puts resources, communication channels, and responsibilities in place before an emergency. A response can bring investigators, laboratories, community organizations, and health services together. Depending on the situation, it can include **contact tracing**, updates about what is known, and coordination of resources. **Evidence-based action** means choosing measures using the available evidence and evaluating what happens next. Useful questions include whether the measure reduced harm, whom it reached, and which groups still face barriers."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "generative assistance",
         "kind": "generative"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

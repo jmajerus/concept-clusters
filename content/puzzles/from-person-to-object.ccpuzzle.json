@@ -2,12 +2,35 @@
   "id": "from-person-to-object",
   "title": "From person to object",
   "category": "humanities",
-  "large": true,
   "info": {
     "text": "How a person can be compressed into a function, category, or threat—and how voice, particularity, recognition, and moral imagination resist that reduction.",
     "links": [
       {
         "href": "wiki:Objectification"
+      }
+    ],
+    "citations": [
+      {
+        "title": "Objectification",
+        "author": "Nussbaum, Martha C.",
+        "publisher": "Philosophy & Public Affairs",
+        "year": "1995",
+        "pages": "249–291",
+        "url": "https://www.mit.edu/~shaslang/mprg/nussbaumO.pdf"
+      },
+      {
+        "title": "I and Thou",
+        "author": "Buber, Martin",
+        "publisher": "Free Press",
+        "year": "1971",
+        "pages": "Part One",
+        "url": "https://www.simonandschuster.com/books/I-And-Thou/Martin-Buber/9780684717258"
+      },
+      {
+        "title": "The Struggle Against Dehumanization in the Age of AI",
+        "author": "Majerus, John",
+        "year": "2025",
+        "pages": "264–265"
       }
     ]
   },
@@ -420,12 +443,25 @@
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "When a category takes the place of a person",
+    "summary": "Trace how a useful description can erase someone’s voice and narrow the concern they receive.",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "A clinic needs case numbers to match patients with records. The number serves the patient when it helps staff find the right information. It starts to stand in for the patient when a staff member treats everything that fails to fit the file as irrelevant. **Functional reduction** happens when a useful description, such as a role, case type, or risk category, becomes the whole account of the person.\n\n**Objectification** can take several forms. Someone may be treated chiefly as a tool for a purpose, as interchangeable with anyone in the same role, or as having experiences that carry no weight. **Subjectivity** names a person’s standpoint and lived experience. A decision can erase it even after the person has spoken, if their testimony counts for nothing and they have no meaningful say. Martin Buber’s **I–It relation** names a way of encountering another through use, classification, or experience. Trouble grows when that way of relating leaves no room for the other to answer back as a participant.\n\nThe loss of voice can change who receives ordinary moral concern. **Moral exclusion** places some people outside the protections or fairness usually extended to others. Collective blame makes that move easier by assigning people guilt through group membership. Cruel treatment can then come to seem routine.\n\n**Recognition** begins by letting someone’s account and particular circumstances matter to what happens. In the clinic, asking what the record leaves out can reveal why the prescribed arrangement is unworkable. **Moral imagination** means thinking through the consequences from the patient’s position, then checking that picture with them."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "generative assistance",
         "kind": "generative"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

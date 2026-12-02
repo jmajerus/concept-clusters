@@ -2,6 +2,23 @@
   "id": "sentence-structure",
   "title": "English sentence structure",
   "category": "language-arts",
+  "info": {
+    "citations": [
+      {
+        "title": "Linguistics: A Complete Introduction",
+        "author": "Hornsby, David",
+        "publisher": "John Murray Press",
+        "year": "2014",
+        "pages": "Chapter 7"
+      },
+      {
+        "title": "Proofreading for Errors",
+        "author": "Purdue Online Writing Lab",
+        "publisher": "Purdue University",
+        "url": "https://owl.purdue.edu/owl/general_writing/the_writing_process/proofreading/proofreading_for_errors.html"
+      }
+    ]
+  },
   "clusters": [
     {
       "id": "nouns",
@@ -214,12 +231,25 @@
       }
     }
   ],
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "What words are and what they do in a sentence",
+    "summary": "Use one sentence to distinguish word classes, sentence roles, phrases, and clauses.",
+    "estimatedMinutes": 3,
+    "content": {
+      "text": "Consider the sentence *The small dog has quietly followed the children along the path.* The word *dog* is a **noun**. The whole phrase *the small dog* is the **subject**. The phrase *the children* is the **direct object**, identifying whom the dog followed. A **pronoun** can take the place of a noun phrase. Here, *it* could stand for *the small dog*, and *them* could stand for *the children*.\n\nThe main **verb** is *followed*. The **auxiliary verb** *has* works with it to form *has followed*, the present perfect. **Tense** helps locate an event or state in time. The **predicate** is the part that says something about the subject. Here it includes the verb group, the object, and details such as where the following happened. An **infinitive** appears in *to follow*. The base form also follows some auxiliaries, as in *can follow*.\n\n**Modifiers** add detail. The **adjective** *small* describes the dog, while the **adverb** *quietly* describes how it followed. A **phrase** can contain a head word and other words that work with it. For instance, *along the path* is a **prepositional phrase**. It begins with *along* and tells where the action happened. A **clause** has a verb at its center. In *when the gate opens*, *the gate* is the subject and *opens* is the verb. The clause can give the timing of another event.\n\n**Agreement** connects a subject to the form of a finite verb. Change *the small dog* to *the small dogs*, and *has* becomes *have*. A word’s class, its role in the sentence, and the words grouped with it tell us different things about the sentence’s structure."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "generative assistance",
         "kind": "generative"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

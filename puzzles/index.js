@@ -335,6 +335,37 @@ import migrationGeography from "./human-geography/migration-geography.js";
 import populationGeography from "./human-geography/population-geography.js";
 import signalTransduction from "./physiology-medicine/signal-transduction.js";
 import socialMovementMobilization from "./sociology/social-movement-mobilization.js";
+import aminoAcidSideChains from "./biochemistry/amino-acid-side-chains.js";
+import antibodyDiversityAndSelection from "./biology/antibody-diversity-and-selection.js";
+import antibodyEffectorMechanisms from "./biology/antibody-effector-mechanisms.js";
+import businessCyclesAndStabilization from "./economics/business-cycles-and-stabilization.js";
+import climateChangeAndTheAtmosphere from "./atmospheric-science/climate-change-and-the-atmosphere.js";
+import driversOfEconomicGrowth from "./economics/drivers-of-economic-growth.js";
+import drugMetabolismAndInteractions from "./pharmacology/drug-metabolism-and-interactions.js";
+import drugReceptorInteractions from "./pharmacology/drug-receptor-interactions.js";
+import earthsAtmosphere from "./atmospheric-science/earths-atmosphere.js";
+import enzymesCatalysisAndControl from "./biochemistry/enzymes-catalysis-and-control.js";
+import floodDroughtAndPopulation from "./human-geography/flood-drought-and-population.js";
+import fromBindingToResponse from "./biology/from-binding-to-response.js";
+import helperTCellPrograms from "./biology/helper-t-cell-programs.js";
+import histidineAndEnzymeCatalysis from "./biochemistry/histidine-and-enzyme-catalysis.js";
+import howAgenciesMakeLaw from "./law-governance/how-agencies-make-law.js";
+import howMemoriesLastAndFail from "./neuroscience/how-memories-last-and-fail.js";
+import howMemoryWorks from "./neuroscience/how-memory-works.js";
+import hypersensitivityReactions from "./biology/hypersensitivity-reactions.js";
+import innateThreatRecognition from "./biology/innate-threat-recognition.js";
+import materialsAndFailure from "./engineering/materials-and-failure.js";
+import measuringTheEconomy from "./economics/measuring-the-economy.js";
+import moneyAndCentralBanking from "./economics/money-and-central-banking.js";
+import movingThePower from "./engineering/moving-the-power.js";
+import pharmacokineticsAdme from "./pharmacology/pharmacokinetics-adme.js";
+import proteinStructureAndFolding from "./biochemistry/protein-structure-and-folding.js";
+import requiemForTheAmericanDream from "./economics/requiem-for-the-american-dream.js";
+import shapingTheResponse from "./engineering/shaping-the-response.js";
+import signalsAndTheMembrane from "./biology/signals-and-the-membrane.js";
+import tCellScrutinyAndRestraint from "./biology/t-cell-scrutiny-and-restraint.js";
+import theCriticsOfCapitalism from "./economics/the-critics-of-capitalism.js";
+import theMarxianCritique from "./economics/the-marxian-critique.js";
 
 export const PUZZLES = [
   energyFlow,
@@ -665,6 +696,37 @@ export const PUZZLES = [
   populationGeography,
   signalTransduction,
   socialMovementMobilization,
+  aminoAcidSideChains,
+  antibodyDiversityAndSelection,
+  antibodyEffectorMechanisms,
+  businessCyclesAndStabilization,
+  climateChangeAndTheAtmosphere,
+  driversOfEconomicGrowth,
+  drugMetabolismAndInteractions,
+  drugReceptorInteractions,
+  earthsAtmosphere,
+  enzymesCatalysisAndControl,
+  floodDroughtAndPopulation,
+  fromBindingToResponse,
+  helperTCellPrograms,
+  histidineAndEnzymeCatalysis,
+  howAgenciesMakeLaw,
+  howMemoriesLastAndFail,
+  howMemoryWorks,
+  hypersensitivityReactions,
+  innateThreatRecognition,
+  materialsAndFailure,
+  measuringTheEconomy,
+  moneyAndCentralBanking,
+  movingThePower,
+  pharmacokineticsAdme,
+  proteinStructureAndFolding,
+  requiemForTheAmericanDream,
+  shapingTheResponse,
+  signalsAndTheMembrane,
+  tCellScrutinyAndRestraint,
+  theCriticsOfCapitalism,
+  theMarxianCritique,
 ];
 
 export default PUZZLES;

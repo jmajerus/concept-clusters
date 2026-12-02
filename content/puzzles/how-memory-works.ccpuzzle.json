@@ -1,0 +1,255 @@
+{
+  "id": "how-memory-works",
+  "title": "How memory works",
+  "category": "neuroscience",
+  "info": {
+    "text": "Memory is not one faculty: information flows through processing stages, divides into conscious and performance-shown long-term systems, and each system runs on its own brain structures.",
+    "links": [
+      {
+        "href": "https://en.wikipedia.org/wiki/Atkinson%E2%80%93Shiffrin_memory_model"
+      }
+    ],
+    "citations": [
+      {
+        "title": "Memory systems of the brain: A brief history and current perspective",
+        "author": "Larry R. Squire",
+        "year": "2004",
+        "pages": "171–177",
+        "url": "https://whoville.ucsd.edu/PDFs/384_Squire_%20NeurobiolLearnMem2004.pdf"
+      },
+      {
+        "title": "Working Memory",
+        "author": "Baddeley, Alan D., and Graham J. Hitch",
+        "publisher": "Psychology of Learning and Motivation",
+        "year": "1974",
+        "pages": "47–89",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0079742108604521"
+      },
+      {
+        "title": "Human Memory: A Proposed System and Its Control Processes",
+        "author": "Atkinson, Richard C., and Richard M. Shiffrin",
+        "publisher": "Psychology of Learning and Motivation",
+        "year": "1968",
+        "pages": "89–195",
+        "url": "https://doi.org/10.1016/S0079-7421(08)60422-3"
+      }
+    ]
+  },
+  "clusters": [
+    {
+      "id": "stages",
+      "name": "Stages of memory",
+      "color": "teal",
+      "fact": "A classic model distinguishes very brief sensory memory, limited short-term retention, and longer-lasting memory. Rehearsal and chunking can help people keep information available for a current task.",
+      "termInfo": {
+        "chunking": "Grouping items into meaningful units so more fits in limited short-term capacity.",
+        "rehearsal": "Repeating or elaborating material to hold it in the short-term store or move it onward.",
+        "sensory memory": "The briefest store: raw sights and sounds lingering a fraction of a second.",
+        "short-term memory": "Holds a few items for seconds; rehearsal keeps them alive and chunking stretches capacity."
+      },
+      "info": {
+        "text": "The Atkinson–Shiffrin modal model: memory as stores in sequence, with Baddeley and Hitch reframing the short-term store as active working memory.",
+        "links": [
+          {
+            "href": "https://en.wikipedia.org/wiki/Atkinson%E2%80%93Shiffrin_memory_model"
+          }
+        ]
+      },
+      "seeds": [
+        "short-term memory",
+        "sensory memory"
+      ],
+      "floatingTerms": [
+        "rehearsal",
+        "chunking"
+      ],
+      "terms": [
+        "short-term memory",
+        "sensory memory",
+        "rehearsal",
+        "chunking"
+      ]
+    },
+    {
+      "id": "systems",
+      "name": "Long-term memory systems",
+      "color": "blue",
+      "fact": "Long-term memory divides into explicit memory you can consciously recall — episodic events and semantic facts — and implicit memory shown through performance: skills, priming, and conditioning.",
+      "termInfo": {
+        "classical conditioning": "Learning to associate a neutral cue with an outcome, as in Pavlov's bell predicting food.",
+        "episodic memory": "Memory for personally experienced events, recalled with their time and place.",
+        "explicit memory": "Memories you can consciously recall and state — episodic plus semantic. Also called declarative memory.",
+        "implicit memory": "Memory shown through performance rather than recollection: skills, priming, conditioning. Also called nondeclarative memory.",
+        "priming": "Prior exposure changing later responses without conscious recall — a word seen earlier comes to mind faster.",
+        "procedural memory": "Memory for skills and habits, built gradually and hard to put into words — riding a bicycle.",
+        "semantic memory": "General knowledge — facts, meanings, concepts — detached from where they were learned."
+      },
+      "info": {
+        "text": "Squire's taxonomy: declarative (explicit) versus nondeclarative (implicit) long-term memory.",
+        "links": [
+          {
+            "href": "https://whoville.ucsd.edu/PDFs/384_Squire_%20NeurobiolLearnMem2004.pdf"
+          }
+        ]
+      },
+      "seeds": [
+        "episodic memory",
+        "semantic memory"
+      ],
+      "floatingTerms": [
+        "explicit memory",
+        "implicit memory",
+        "procedural memory",
+        "priming",
+        "classical conditioning"
+      ],
+      "terms": [
+        "episodic memory",
+        "semantic memory",
+        "explicit memory",
+        "implicit memory",
+        "procedural memory",
+        "priming",
+        "classical conditioning"
+      ]
+    },
+    {
+      "id": "structures",
+      "name": "Structures that implement memory",
+      "color": "amber",
+      "fact": "Different memory functions rely on interacting brain regions. Medial temporal lobe structures, including the hippocampus, contribute to forming new declarative memories. The striatum and cerebellum contribute to different kinds of skills and learning, the amygdala to emotional learning, and prefrontal and other cortical regions to working memory.",
+      "termInfo": {
+        "amygdala": "Tags memories with emotion; central to fear learning and emotional associations.",
+        "cerebellum": "Tunes simple conditioning and procedural skills; active in priming and association learning.",
+        "hippocampus": "Forms new declarative memories and holds them while systems consolidation moves them to cortex.",
+        "medial temporal lobe": "The hippocampus plus surrounding cortices; its loss destroys new declarative formation.",
+        "neocortex": "The eventual home of consolidated declarative memories and the seat of priming effects.",
+        "prefrontal cortex": "Maintains task-relevant information in working memory through sustained firing.",
+        "striatum": "The basal ganglia nucleus that builds habits and stimulus–response skills."
+      },
+      "info": {
+        "text": "Each system runs on its own hardware; lesions dissociate them — medial-temporal damage destroys declarative formation but spares skills.",
+        "links": [
+          {
+            "href": "https://psychology.pressbooks.tru.ca/chapter/10-4-biology-of-memory/"
+          }
+        ]
+      },
+      "seeds": [
+        "hippocampus",
+        "amygdala"
+      ],
+      "floatingTerms": [
+        "medial temporal lobe",
+        "cerebellum",
+        "striatum",
+        "prefrontal cortex",
+        "neocortex"
+      ],
+      "terms": [
+        "hippocampus",
+        "amygdala",
+        "medial temporal lobe",
+        "cerebellum",
+        "striatum",
+        "prefrontal cortex",
+        "neocortex"
+      ]
+    }
+  ],
+  "bridges": [
+    {
+      "id": "long-term-memory",
+      "term": "long-term memory",
+      "clusters": [
+        "stages",
+        "systems"
+      ],
+      "fact": "The classic store model distinguishes long-term retention from brief storage. The explicit–implicit distinction asks a different question about lasting memory: whether it can be recalled consciously or is expressed through performance.",
+      "info": "The pipeline's endpoint and the taxonomy's root: everything the systems cluster divides lives in this store.",
+      "relationKind": "cross-cutting"
+    },
+    {
+      "id": "working-memory",
+      "term": "working memory",
+      "clusters": [
+        "stages",
+        "structures"
+      ],
+      "fact": "Working memory keeps information available while it guides reasoning or action. Prefrontal and other brain regions contribute in ways that depend on the task.",
+      "info": {
+        "text": "Baddeley's active short-term system, maintained by sustained prefrontal firing (Goldman-Rakic).",
+        "links": [
+          {
+            "href": "https://www.frontiersin.org/journals/systems-neuroscience/articles/10.3389/fnsys.2015.00173/full"
+          }
+        ]
+      },
+      "relationKind": "foundation",
+      "idealTerms": {
+        "structures": "prefrontal cortex"
+      }
+    }
+  ],
+  "lenses": [
+    {
+      "id": "conscious-recollection",
+      "prompt": "Which long-term memories can you consciously recall and talk about?",
+      "explanation": "Explicit (declarative) memory is conscious recollection: episodic events and semantic facts. The implicit family — procedural skills, priming, conditioning — shows in performance, not recall; and the long-term memory bridge names the whole store, not a recallable kind.",
+      "targets": [
+        "explicit memory",
+        "episodic memory",
+        "semantic memory"
+      ]
+    },
+    {
+      "id": "skill-structures",
+      "prompt": "Which nodes make up the procedural-skill system — the kind itself and the structures that run it?",
+      "explanation": "Procedural memory is the skill system, and it runs on the striatum with cerebellar tuning. The hippocampus and medial temporal lobe form declarative memories, the amygdala handles emotional associations, and prefrontal cortex holds working memory; priming and conditioning are implicit but not skills. The long-term memory bridge names the store everything sits in, not part of the skill system.",
+      "targets": [
+        "procedural memory",
+        "striatum",
+        "cerebellum"
+      ]
+    },
+    {
+      "id": "two-ideas-at-once",
+      "prompt": "Which nodes belong to two ideas at once?",
+      "explanation": "Long-term memory is both the pipeline's destination and the taxonomy's subject; working memory is both a processing stage and prefrontal cortex's job. Every other term sits in exactly one cluster.",
+      "targets": [
+        "long-term memory",
+        "working memory"
+      ]
+    }
+  ],
+  "relatedPuzzles": {
+    "entries": [
+      {
+        "id": "how-memories-last-and-fail",
+        "reason": "Continue to consolidation and forgetting: how traces stabilize over hours and years, and how formation and access each fail."
+      }
+    ]
+  },
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "Remembering for a moment, a fact, or a skill",
+    "summary": "Distinguish temporary mental use from lasting knowledge and skills, and connect both to brain systems.",
+    "estimatedMinutes": 3,
+    "content": {
+      "text": "You glance at a phone number, hold it in mind while dialing, and later remember who gave it to you. You can also know how to ride a bicycle without having to recall the episode in which you learned. These examples draw on several kinds of memory.\n\nIn a classic model, **sensory memory** briefly retains information from a sight or sound. **Short-term memory** holds a limited amount of information for immediate use. **Rehearsal**, such as repeating digits, can keep information available. **Chunking** groups separate items into units, such as a familiar area code. **Working memory** is the limited capacity for keeping information available while using it, as when you track your place while dialing or work out a calculation. It depends on interacting brain systems, including prefrontal and other cortical regions.\n\n**Long-term memory** includes **explicit memory**, information available to conscious recall. **Episodic memory** concerns particular experiences, such as where you met a friend. **Semantic memory** concerns facts and concepts, such as what a phone number is. **Implicit memory** shows up through what a person does. It includes learned skills and habits (**procedural memory**), **priming**, in which prior exposure changes a later response, and some forms of **classical conditioning**, in which one cue comes to predict another event.\n\nThe **hippocampus** and nearby **medial temporal lobe** structures are important for forming new explicit memories, while distributed regions of the **neocortex** contribute to representing lasting knowledge. The **striatum** contributes to habit learning, the **cerebellum** to some motor learning and conditioning, and the **amygdala** to emotional learning. Several systems can contribute to what looks like one act of remembering."
+    }
+  },
+  "provenance": {
+    "collaboration": "ai",
+    "contributors": [
+      {
+        "name": "Muse Code (Spark 1.3)",
+        "reasoning": "max"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
+      }
+    ]
+  }
+}
