@@ -54,6 +54,15 @@ export function validatePublishedPuzzleLayout({
     categoryRegistry
   });
   if (!puzzle) return { valid: false, errors, warnings: [], fallbackModes: [] };
+  return validateLayoutModesForPuzzle(puzzle, layouts, { savingMode });
+}
+
+/**
+ * The per-mode half of validatePublishedPuzzleLayout, for callers that
+ * already hold the runtime puzzle (validate.mjs, which the freeze runs).
+ * `layouts` is a list of [mode, modeLayout] pairs.
+ */
+export function validateLayoutModesForPuzzle(puzzle, layouts, { savingMode = null } = {}) {
   const validators = {
     star: value => validateStarLayoutDocument(value, puzzle),
     graph: value => validateGraphLayoutDocument(value, puzzle),

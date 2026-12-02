@@ -6,10 +6,8 @@ import {
 } from "./modules/contentValidation.js";
 import { validateLearningIntroduction } from "./modules/learningIntroductionValidation.js";
 import { isDerivedCatalogueId, reservedCatalogueIdError } from "./modules/catalogueRegistry.js";
-import { validateCircleLayoutDocument } from "./modules/circleLayoutSchema.js";
-import { validateGraphLayoutDocument } from "./modules/graphLayoutSchema.js";
-import { layoutDocumentForMode, layoutForMode } from "./modules/layoutDocument.js";
-import { validateStarLayoutDocument } from "./modules/starLayoutSchema.js";
+import { LAYOUT_MODES, layoutDocumentForMode, layoutForMode } from "./modules/layoutDocument.js";
+import { validateLayoutModesForPuzzle } from "./modules/layoutPublication.js";
 import { validateSubcategoryAssignments } from "./modules/categoryValidation.js";
 import {
   CATEGORIES,
@@ -170,16 +168,19 @@ for (const puzzle of PUZZLES) {
     ? layoutDocumentForMode("star", puzzle.starLayout)
     : null);
   if (!layout) continue;
-  for (const [mode, validate] of [
-    ["star", validateStarLayoutDocument],
-    ["graph", validateGraphLayoutDocument],
-    ["sets", validateCircleLayoutDocument]
-  ]) {
-    const modeLayout = layoutForMode(layout, mode);
-    if (!modeLayout) continue;
-    validate(modeLayout, puzzle).errors
-      .forEach(error => fail(`${mode} layout:"${puzzle.id}"`, error));
-  }
+  // Same rule as publishing (layoutPublication.js): a hint only needs a
+  // usable shape, and a fixed layout a later edit has outdated is a warning,
+  // because players get it as a hint (Graph, Circle) or adapted (Star).
+  const modeLayouts = LAYOUT_MODES
+    .map(mode => [mode, layoutForMode(layout, mode)])
+    .filter(([, value]) => value);
+  const result = validateLayoutModesForPuzzle(puzzle, modeLayouts);
+  const label = message => {
+    const [mode, ...rest] = message.split(": ");
+    return [`${mode} layout:"${puzzle.id}"`, rest.join(": ")];
+  };
+  result.errors.forEach(error => fail(...label(error)));
+  result.warnings.forEach(warning => warn(...label(warning)));
 }
 
 console.log(ok ? `ALL CHECKS PASSED (${PUZZLES.length} puzzles)` : "CHECKS FAILED");
