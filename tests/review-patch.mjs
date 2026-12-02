@@ -170,4 +170,18 @@ export async function run() {
     proposal: withFact("An agent edit.")
   }], () => null);
   assert.deepEqual(missingSnapshot, []);
+  // A renamed term takes its termInfo with it (a patch only diffs kept terms).
+  const withInfo = {
+    ...baseline,
+    clusters: [{ ...baseline.clusters[0], seeds: ["a"], terms: ["a", "b"],
+      termInfo: { b: { links: [{ href: "wiki:B" }] } } }]
+  };
+  const renamed = {
+    ...baseline,
+    clusters: [{ ...baseline.clusters[0], seeds: ["a"], terms: ["a", "c"],
+      termInfo: { c: { text: "C." } } }]
+  };
+  const rename = applyReviewChanges(withInfo, fieldChanges(withInfo, renamed));
+  assert.equal(rename.stale.length, 0);
+  assert.deepEqual(rename.document.clusters[0].termInfo, { c: { text: "C." } });
 }

@@ -142,6 +142,15 @@ function writeChange(document, change) {
     else delete item.floatingTerms;
     if (Array.isArray(after.terms)) item.terms = after.terms;
     else delete item.terms;
+    // The diff records termInfo only for terms the proposal keeps, so a
+    // removed or renamed term's info goes with it here.
+    if (item.termInfo && typeof item.termInfo === "object") {
+      const kept = new Set(item.terms || [...(item.seeds || []), ...(item.floatingTerms || [])]);
+      for (const term of Object.keys(item.termInfo)) {
+        if (!kept.has(term)) delete item.termInfo[term];
+      }
+      if (!Object.keys(item.termInfo).length) delete item.termInfo;
+    }
     return true;
   }
   if (parsed.scope === "term-info") {
