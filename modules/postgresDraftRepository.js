@@ -6,6 +6,7 @@ import {
   DraftRepository,
   draftContentHash,
   MAX_WORKING_COPY_HISTORY,
+  boundedListLimit,
   normalizeDraftActor,
   PublishedIdConflictError,
   serializeDraftDocument
@@ -783,9 +784,13 @@ export class PostgresDraftRepository extends DraftRepository {
     });
   }
 
-  async list({ actor, status = null, limit = 100, includeDocument = false } = {}) {
+  // With no limit, every working copy: the admin list and the corpus
+  // overlays must see all of them, or older ones read as "published only".
+  // An explicit limit (a paging tool) stays bounded to 1..200.
+  async list({ actor, status = null, limit = null, includeDocument = false } = {}) {
     const owner = normalizeDraftActor(actor).subject;
-    const boundedLimit = Math.max(1, Math.min(Number(limit) || 100, 200));
+    // LIMIT NULL is no limit in Postgres.
+    const boundedLimit = boundedListLimit(limit);
     const { rows } = status
       ? await this.pool.query(`
           SELECT * FROM puzzle_drafts

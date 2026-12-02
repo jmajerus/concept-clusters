@@ -61,6 +61,13 @@ export function assertDraftId(draftId) {
   }
 }
 
+// A working-copy list's limit: null when none was given (list them all),
+// otherwise bounded to 1..200 for paging tools.
+export function boundedListLimit(limit) {
+  if (limit == null) return null;
+  return Math.max(1, Math.min(Number(limit) || 100, 200));
+}
+
 export function normalizeDraftActor(actor) {
   if (!actor || typeof actor.subject !== "string" || !actor.subject.trim()) {
     throw new Error("An authenticated draft actor is required");

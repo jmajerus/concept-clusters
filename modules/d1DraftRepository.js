@@ -7,6 +7,7 @@ import {
   DraftRepository,
   draftContentHash,
   MAX_WORKING_COPY_HISTORY,
+  boundedListLimit,
   normalizeDraftActor,
   serializeDraftDocument
 } from "./draftRepository.js";
@@ -1329,9 +1330,11 @@ export class D1DraftRepository extends DraftRepository {
     return popped(nextRevision);
   }
 
-  async list({ actor, status = null, limit = 100, includeDocument = false } = {}) {
+  // With no limit, every working copy; an explicit limit stays 1..200.
+  async list({ actor, status = null, limit = null, includeDocument = false } = {}) {
     const owner = normalizeDraftActor(actor).subject;
-    const boundedLimit = Math.max(1, Math.min(Number(limit) || 100, 200));
+    // LIMIT -1 is no limit in SQLite.
+    const boundedLimit = boundedListLimit(limit) ?? -1;
     const statement = status
       ? this.database.prepare(`
           SELECT * FROM puzzle_drafts

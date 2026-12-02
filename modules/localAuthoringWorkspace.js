@@ -2,7 +2,7 @@ import { createSubscriptionStore } from "./subjectsSubscriber.js";
 import { D1DraftRepository } from "./d1DraftRepository.js";
 import { D1ContentDocumentRepository } from "./contentDocumentRepository.js";
 import { D1FreezePublicationRepository } from "./d1FreezePublicationRepository.js";
-import { draftContentHash } from "./draftRepository.js";
+import { boundedListLimit, draftContentHash } from "./draftRepository.js";
 import { createHttpD1Database } from "./httpD1Database.js";
 import { createLargeColumnCachedD1Database, d1LargeColumnCacheEnabled } from "./d1LargeColumnCache.js";
 import { resolveLocalD1Config, resolveLocalDraftActor } from "./localD1Config.js";
@@ -122,11 +122,11 @@ export function createLocalDraftRepository(draftStore) {
       }
       return typeof this[method] === "function";
     },
-    async list({ status = null, limit = 100, includeDocument = false } = {}) {
+    async list({ status = null, limit = null, includeDocument = false } = {}) {
       const records = await draftStore.listDrafts({ includeDocument });
-      return records
-        .filter(record => !status || record.status === status)
-        .slice(0, Math.max(1, Math.min(Number(limit) || 100, 200)));
+      const filtered = records.filter(record => !status || record.status === status);
+      const boundedLimit = boundedListLimit(limit);
+      return boundedLimit == null ? filtered : filtered.slice(0, boundedLimit);
     },
     async delete({ draftId }) {
       return draftStore.deleteDraft(draftId);

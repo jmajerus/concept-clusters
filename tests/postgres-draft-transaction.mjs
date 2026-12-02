@@ -321,5 +321,25 @@ export async function run() {
   assert.equal(popped.revision, 4);
   assert.equal(popped.document.title, "Two");
 
+  // With no limit, list returns every working copy. A cap here once hid all
+  // but the 100 newest from the admin list, so older ones with unpublished
+  // lessons read as "published only". An explicit limit still pages.
+  await pool.query(`
+    INSERT INTO puzzle_drafts
+    SELECT (jsonb_populate_record(d, jsonb_build_object(
+      'id', 'bulk-' || g,
+      'puzzle_id', 'bulk-' || g,
+      'owner_subject', 'author-bulk',
+      'updated_at', '2026-01-01T00:00:' || lpad((g % 60)::text, 2, '0') || '.' || lpad(g::text, 3, '0') || 'Z'
+    ))).*
+    FROM puzzle_drafts d, generate_series(1, 230) g
+    WHERE d.id = 'pg-conflict'
+  `);
+  const bulkActor = { subject: "author-bulk" };
+  assert.equal((await repository.list({ actor: bulkActor })).length, 230);
+  assert.equal((await repository.list({ actor: bulkActor, includeDocument: true })).length, 230);
+  assert.equal((await repository.list({ actor: bulkActor, limit: 5 })).length, 5);
+  assert.equal((await repository.list({ actor: bulkActor, limit: 1000 })).length, 200);
+
   await db.close();
 }

@@ -955,11 +955,7 @@ export function createAuthoringMcpServer({
 
   async function ownerDrafts() {
     if (typeof draftRepository.list !== "function") return [];
-    const rows = await draftRepository.list({
-      actor,
-      includeDocument: true,
-      limit: 200
-    });
+    const rows = await draftRepository.list({ actor, includeDocument: true });
     return Array.isArray(rows) ? rows : [];
   }
 
