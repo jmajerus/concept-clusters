@@ -1406,6 +1406,34 @@ const CORPUS_FILTER_SCRIPT = `
   var recencySelect = root.querySelector("#puzzle-corpus-recency");
   var RECENCY = ["today", "week", "month", "older", "undated"];
   var bulkForm = root.querySelector("[data-bulk-publish]");
+  // Where the editor left the list, per browser tab: Show, Updated, the
+  // text filter, the arrangement, and the scroll position. Restored on the
+  // next load, so returning from a puzzle, a lesson, or a publish result
+  // lands where they were.
+  var STATE_KEY = "cc-admin-puzzle-list";
+  var restoring = true;
+  function readState() {
+    try {
+      var saved = JSON.parse(sessionStorage.getItem(STATE_KEY) || "null");
+      return saved && typeof saved === "object" ? saved : null;
+    } catch (error) {
+      return null;
+    }
+  }
+  function saveState() {
+    if (restoring) return;
+    try {
+      sessionStorage.setItem(STATE_KEY, JSON.stringify({
+        scope: selectedValue("puzzle-corpus-scope", "all"),
+        arrange: selectedValue("puzzle-corpus-arrange", "recent"),
+        recency: (recencySelect && recencySelect.value) || "any",
+        query: (search && search.value) || "",
+        scrollY: window.scrollY
+      }));
+    } catch (error) {
+      // Private mode or a full store: the list simply starts fresh.
+    }
+  }
   function selectedValue(name, fallback) {
     var checked = root.querySelector("input[name=" + name + "]:checked");
     return checked ? checked.value : fallback;
@@ -1479,6 +1507,7 @@ const CORPUS_FILTER_SCRIPT = `
       row.hidden = !(matchQuery && matchScope && matchRecency);
     });
     syncBulk();
+    saveState();
     root.querySelectorAll(".corpus-group").forEach(function (group) {
       var shown = group.querySelectorAll("tr[data-puzzle-id]:not([hidden])").length;
       group.hidden = shown === 0;
@@ -1562,7 +1591,17 @@ const CORPUS_FILTER_SCRIPT = `
       // Private mode or a full store: the page still opens, without Previous / Next.
     }
   });
+  var saved = readState();
+  if (saved) {
+    var scopeRadio = root.querySelector("input[name=puzzle-corpus-scope][value=" + JSON.stringify(String(saved.scope || "all")) + "]");
+    if (scopeRadio) scopeRadio.checked = true;
+    if (recencySelect && saved.recency) recencySelect.value = saved.recency;
+    if (recencySelect && recencySelect.selectedIndex === -1) recencySelect.value = "any";
+    if (search && typeof saved.query === "string") search.value = saved.query;
+    if (!location.hash && saved.arrange === "category") setArrange("category");
+  }
   if (location.hash === "#category") setArrange("category");
+  window.addEventListener("pagehide", function () { saveState(); });
   if (recencySelect) recencySelect.addEventListener("change", apply);
   if (search) search.addEventListener("input", apply);
   scopeRadios.forEach(function (radio) { radio.addEventListener("change", apply); });
@@ -1572,6 +1611,10 @@ const CORPUS_FILTER_SCRIPT = `
     apply();
   });
   apply();
+  restoring = false;
+  if (saved && saved.scrollY > 0) {
+    requestAnimationFrame(function () { window.scrollTo(0, saved.scrollY); });
+  }
 })();
 `;
 
