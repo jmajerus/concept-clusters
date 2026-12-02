@@ -308,29 +308,41 @@ function checkEnvSync() {
   assert.ok(!sent.includes("AUTHORING_DEPLOY_PASSWORD"));
   assert.ok(sent.includes("# comment") && sent.includes("export B="));
   const comparison = compareEnvDigests(envDigests(sent), envDigests("C=same\nA=0\nOLD=x\n"));
-  assert.deepEqual(comparison, { added: ["B"], removed: ["OLD"], changed: ["A"], unchanged: 1 });
+  assert.deepEqual(comparison, { added: ["B"], kept: ["OLD"], changed: ["A"], unchanged: 1 });
   const report = formatEnvComparison(comparison);
   assert.match(report, /New on the server: B/);
-  assert.match(report, /Removed from the server: OLD/);
+  assert.match(report, /Kept as they are \(server only\): OLD/);
   assert.match(report, /Changed value: A/);
   assert.ok(!report.includes("same") && !report.includes("two words"), "values never shown");
   assert.equal(envComparisonSame(compareEnvDigests(envDigests(sent), envDigests(sent))), true);
+  assert.equal(
+    envComparisonSame(compareEnvDigests(envDigests(sent), envDigests(`${sent}\nOLD=x\n`))),
+    true,
+    "a server-only setting is not a difference to sync"
+  );
 
   const dir = mkdtempSync(join(tmpdir(), "cc-env-sync-"));
   try {
     const empty = spawnSync("sh", ["-c", buildEnvDigestScript({ checkout: dir })], { encoding: "utf8" });
     assert.equal(empty.status, 0, empty.stderr);
     assert.deepEqual(JSON.parse(empty.stdout), {});
-    writeFileSync(join(dir, ".env"), "OLD=x\n", { mode: 0o640 });
+    writeFileSync(join(dir, ".env"), "OLD=x\nA=0\n# server note\n", { mode: 0o640 });
     const write = spawnSync("sh", ["-c", buildEnvWriteScript(sent, { checkout: dir, restartCommand: "true" })], {
       encoding: "utf8"
     });
     assert.equal(write.status, 0, write.stderr);
-    assert.equal(readFileSync(join(dir, ".env"), "utf8"), sent);
+    // A merge: every local setting, then the server-only ones; the server's
+    // own value for a name the local file sets (A=0) is replaced.
+    assert.equal(readFileSync(join(dir, ".env"), "utf8"), `${sent}OLD=x\n`);
     assert.equal(statSync(join(dir, ".env")).mode & 0o777, 0o640, "keeps the server file's mode");
     const read = spawnSync("sh", ["-c", buildEnvDigestScript({ checkout: dir })], { encoding: "utf8" });
     assert.equal(read.status, 0, read.stderr);
-    assert.deepEqual(JSON.parse(read.stdout), envDigests(sent), "server and local hash alike");
+    assert.deepEqual(JSON.parse(read.stdout), { ...envDigests(sent), OLD: envDigests("OLD=x").OLD }, "server and local hash alike, plus the kept setting");
+    const again = spawnSync("sh", ["-c", buildEnvWriteScript(sent, { checkout: dir, restartCommand: "true" })], {
+      encoding: "utf8"
+    });
+    assert.equal(again.status, 0, again.stderr);
+    assert.equal(readFileSync(join(dir, ".env"), "utf8"), `${sent}OLD=x\n`, "a second sync changes nothing");
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

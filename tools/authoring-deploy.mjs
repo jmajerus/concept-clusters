@@ -104,7 +104,7 @@ async function syncEnv() {
       return 1;
     }
     const prompt = createInterface({ input: process.stdin, output: process.stdout });
-    const answer = await prompt.question("Write this .env to the server and restart? [y/N] ");
+    const answer = await prompt.question("Merge these settings into the server's .env and restart? [y/N] ");
     prompt.close();
     if (!/^y(es)?$/i.test(answer.trim())) {
       console.log("Left the server's .env as it was.");
