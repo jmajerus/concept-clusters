@@ -108,6 +108,16 @@ class LearningIntroductionElement extends HTMLElement {
           font-family: var(--font-body);
         }
         dialog::backdrop { background: rgb(30 36 51 / 0.38); }
+        /* Admin lesson review: the same dialog, in the page flow. */
+        :host([inline]) { display: block; }
+        :host([inline]) dialog {
+          position: static;
+          max-height: none;
+          margin: 0 auto;
+          box-shadow: none;
+          outline: none;
+        }
+        :host([inline]) #close, :host([inline]) .dialog-actions { display: none; }
         .dialog-shell { padding: 18px 20px 20px; }
         .dialog-heading {
           display: flex;
@@ -347,7 +357,10 @@ class LearningIntroductionElement extends HTMLElement {
     this.#returnFocus = returnFocus;
     this.#render();
     const dialog = this.shadowRoot.getElementById("dialog");
-    if (!dialog.open) dialog.showModal();
+    if (!dialog.open) {
+      if (this.hasAttribute("inline")) dialog.show();
+      else dialog.showModal();
+    }
     if (this.#model.introduction) {
       if (!hasEmbeddedLearningContent(this.#model.introduction)) {
         this.#paintStandaloneArticle();

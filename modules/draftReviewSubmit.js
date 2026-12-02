@@ -20,6 +20,9 @@ import {
 
 export const PUBLISH_CONFIRM = "publish";
 export const PUBLISH_AND_CUE_CONFIRM = "publish-and-cue";
+// Posted to /admin/drafts from the puzzle list's Publish selected bar.
+export const BULK_PUBLISH_CONFIRM = "bulk-publish";
+export const BULK_PUBLISH_AND_CUE_CONFIRM = "bulk-publish-and-cue";
 export const REVERT_PUBLISHED_CONFIRM = "revert-published";
 export const REVERT_WORKING_COPY_CONFIRM = "revert-working-copy";
 export const UNPUBLISH_CONFIRM = "unpublish";

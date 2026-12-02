@@ -26,10 +26,13 @@ import { draftLayoutPassKey, layoutPassJobsFor } from "./localPlayCorpus.js";
 import { createServerTiming } from "./serverTiming.js";
 import { access, readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { CATEGORIES, slugify } from "../puzzles/categories.js";
+import { CATEGORIES, categoryTitleFor, slugify } from "../puzzles/categories.js";
+import { puzzleNodeCount } from "./puzzleBoardSize.js";
+import { renderLessonReviewPage } from "./lessonReviewPage.js";
 import { matchReviewIssue, nextReviewIssueId } from "./contentDocumentRepository.js";
 import { DraftEmptyHistoryError, DraftNotFoundError } from "./draftRepository.js";
 import {
+  renderBulkPublishResultPage,
   renderDraftListPage,
   renderDraftPage,
   renderPuzzleReviewIssuesPage,
@@ -107,6 +110,8 @@ import {
   renderDraftFieldConflictPage
 } from "./draftReviewEdit.js";
 import {
+  BULK_PUBLISH_AND_CUE_CONFIRM,
+  BULK_PUBLISH_CONFIRM,
   isSameOriginRequest,
   parseSubmitForm,
   readNodeUrlEncoded
@@ -690,6 +695,243 @@ export function createLocalDraftReviewHandler({
   }
   if (!repositoryRoot) throw new Error("repositoryRoot is required");
 
+  // Publish one working copy: validate, merge and check the layout, write
+  // the D1 snapshot, settle an open review session, and cue when asked.
+  // The puzzle page's Publish and the list's Publish selected both come
+  // through here, so a batch publishes exactly as one at a time does.
+  // Returns { ok: false, error } when validation or the layout refuses.
+  async function publishWorkingCopyRecord(draftId, record, {
+    cue = false,
+    markRevised = false,
+    categoryRegistry = null
+  } = {}) {
+    const puzzleId = puzzleIdOf(record);
+    const registry = categoryRegistry || await loadMergedCategoryRegistry({
+      contentDocuments,
+      contentService,
+      actor: publicationActor
+    });
+    const authoredDocument = documentForEditor(record.document, { categoryRegistry: registry });
+    if (typeof contentService?.validatePuzzleDraft === "function") {
+      const validation = await contentService.validatePuzzleDraft(authoredDocument, {
+        categoryRegistry: registry
+      });
+      if (validation && validation.valid === false) {
+        return {
+          ok: false,
+          error: (validation.errors || []).join("\n") || "Draft is not valid."
+        };
+      }
+    }
+    const publishedBefore = await publishedRowOrNull(contentDocuments, "puzzle", puzzleId);
+    // An older working copy never overwrites a layout saved on the
+    // published puzzle since; those modes are kept and reported.
+    const { layout: publishLayout, keptPublished } = mergePublishLayout(
+      record.layout,
+      publishedBefore?.layout
+    );
+    const layoutValidation = validatePublishedPuzzleLayout({
+      document: authoredDocument,
+      layout: publishLayout,
+      categoryRegistry: registry
+    });
+    if (!layoutValidation.valid) {
+      return {
+        ok: false,
+        error: "The saved layout must be reconfirmed after this puzzle edit.\n" +
+          layoutValidation.errors.join("\n")
+      };
+    }
+    const published = await contentDocuments.publish({
+      kind: "puzzle",
+      id: puzzleId,
+      document: documentForStorage(authoredDocument, { categoryRegistry: registry }),
+      actor: publicationActor,
+      layout: publishLayout,
+      markRevised
+    });
+    if (reviewSessionOpen(record)) {
+      await recordReviewDecision(contentDocuments, {
+        puzzleId,
+        eventType: "accepted",
+        draftRevision: record.revision,
+        publishedRevision: published.revision
+      });
+      if (typeof draftStore.releaseReviewSession === "function") {
+        await draftStore.releaseReviewSession(draftId);
+      }
+    }
+    if (cue) {
+      await contentDocuments.setFreezeCue({
+        kind: "puzzle",
+        id: puzzleId,
+        actor: publicationActor,
+        cued: true
+      });
+    }
+    return { ok: true, puzzleId, published, keptPublished, layoutValidation };
+  }
+
+  // Why a selected working copy is left out of a bulk publish, or null when
+  // it may go. The same rules the list uses to offer its checkbox, asked
+  // again here against the current rows: anything may have changed since
+  // the list loaded.
+  async function bulkPublishRefusal(record, publishedRow, categoryRegistry, withOpenProposals) {
+    if (!publishedRow || publishedRow.withdrawnAt || !publishedRow.document) {
+      return "Not published yet. A first publication is made from the puzzle's own page.";
+    }
+    const puzzleId = puzzleIdOf(record);
+    const openProposals = withOpenProposals.has(puzzleId)
+      ? await currentChoiceProposals(contentDocuments, record)
+      : [];
+    if (openProposals.length) {
+      return `${openProposals.length} review${openProposals.length === 1 ? "" : "s"} pending.`;
+    }
+    const baseline = documentForEditor(publishedRow.document, { categoryRegistry });
+    const working = documentForEditor(record.document, { categoryRegistry });
+    const domains = unpublishedChangeDomains(baseline, working, {
+      publishedLayout: publishedRow.layout || null,
+      draftLayout: record.layout || null,
+      draftDomainCitations: record.domainCitations ?? null
+    });
+    if (!domains.length) return "No unpublished changes.";
+    if (draftShadowsPublished({ published: baseline, publishedDiff: diffPublishedDraft(baseline, working) })) {
+      return "Shadow working copy: it would replace the live puzzle. Check it on its own page.";
+    }
+    return null;
+  }
+
+  // POST /admin/drafts confirm=bulk-publish[-and-cue]: publish each selected
+  // working copy that still qualifies, one after another. One that fails is
+  // reported and the rest still go.
+  async function handleBulkPublish(res, params, { cue }) {
+    if (!contentDocuments || !publicationActor) {
+      html(res, "<p>D1 published documents are not configured.</p>", 503);
+      return;
+    }
+    const draftIds = [...new Set(params.getAll("draft_id").map(id => id.trim()).filter(Boolean))];
+    const markRevised = params.get("show_as_revised") === "1";
+    const [categoryRegistry, proposalPuzzleIds] = await Promise.all([
+      loadMergedCategoryRegistry({ contentDocuments, contentService, actor: publicationActor }),
+      typeof contentDocuments.listPuzzleIdsWithOpenReviewProposals === "function"
+        ? contentDocuments.listPuzzleIdsWithOpenReviewProposals().catch(() => [])
+        : []
+    ]);
+    const withOpenProposals = new Set(proposalPuzzleIds);
+    const published = [];
+    const skipped = [];
+    for (const draftId of draftIds) {
+      let title = draftId;
+      try {
+        const record = await draftStore.getDraft(draftId);
+        title = record.document?.title || record.title || draftId;
+        const puzzleId = puzzleIdOf(record);
+        const publishedRow = await publishedRowOrNull(contentDocuments, "puzzle", puzzleId);
+        const refusal = await bulkPublishRefusal(record, publishedRow, categoryRegistry, withOpenProposals);
+        if (refusal) {
+          skipped.push({ draftId, title, reason: refusal });
+          continue;
+        }
+        const outcome = await publishWorkingCopyRecord(draftId, record, {
+          cue,
+          markRevised,
+          categoryRegistry
+        });
+        if (!outcome.ok) {
+          skipped.push({ draftId, title, reason: outcome.error });
+          continue;
+        }
+        published.push({
+          draftId,
+          puzzleId: outcome.puzzleId,
+          title,
+          revision: outcome.published.revision,
+          layoutKept: outcome.keptPublished,
+          layoutFallback: outcome.layoutValidation.fallbackModes || []
+        });
+      } catch (error) {
+        skipped.push({
+          draftId,
+          title,
+          reason: isMissingDraft(error) ? "Working copy no longer exists." : formatActionError(error)
+        });
+      }
+    }
+    html(res, renderBulkPublishResultPage({ cue, markRevised, published, skipped }));
+  }
+
+  // GET /admin/drafts/<id>/lesson. `id` is a working copy's draft id, or a
+  // published puzzle's id when it has none. Read-only: unlike the editor
+  // page, it never seeds a working copy.
+  async function handleLessonReview(res, id, searchParams) {
+    const categoryRegistry = await loadMergedCategoryRegistry({
+      contentDocuments,
+      contentService,
+      actor: publicationActor
+    });
+    let record = null;
+    try {
+      record = await draftStore.getDraft(id);
+    } catch (error) {
+      if (!isMissingDraft(error)) throw error;
+    }
+    const puzzleId = record ? puzzleIdOf(record) : id;
+    const publishedRow = await publishedRowOrNull(contentDocuments, "puzzle", puzzleId);
+    const livePublished = publishedRow && !publishedRow.withdrawnAt && publishedRow.document
+      ? publishedRow
+      : null;
+    if (!record && !livePublished) {
+      html(res, `<p>No working copy or published puzzle named ${escapeHtml(id)}.</p>`, 404);
+      return;
+    }
+    const version = record && !(searchParams.get("version") === "published" && livePublished)
+      ? "working"
+      : "published";
+    const playPuzzle = document => {
+      const editorDocument = documentForEditor(document, { categoryRegistry });
+      const { puzzle } = puzzleFromAuthoredDocument(editorDocument);
+      // An incomplete working copy has no playable board yet; its lesson
+      // still renders from the fields the lesson dialog reads.
+      return puzzle || {
+        id: editorDocument.id || puzzleId,
+        title: editorDocument.title || puzzleId,
+        info: editorDocument.info,
+        provenance: editorDocument.provenance,
+        learningIntroduction: editorDocument.learningIntroduction
+      };
+    };
+    const lessonParts = puzzle => JSON.stringify([
+      puzzle?.learningIntroduction ?? null,
+      puzzle?.info?.citations ?? null
+    ]);
+    const workingPuzzle = record ? playPuzzle(record.document) : null;
+    const publishedPuzzle = livePublished ? playPuzzle(livePublished.document) : null;
+    const puzzle = version === "working" ? workingPuzzle : publishedPuzzle;
+    const sourceDocument = version === "working" ? record.document : livePublished.document;
+    html(res, renderLessonReviewPage({
+      id,
+      title: puzzle?.title || sourceDocument?.title || id,
+      editHref: `/admin/drafts/${encodeURIComponent(id)}`,
+      version,
+      shown: {
+        puzzle,
+        about: {
+          category: categoryTitleFor(sourceDocument?.category || "", categoryRegistry),
+          catalogues: [],
+          termCount: puzzle?.clusters ? puzzleNodeCount(puzzle) : null,
+          // As in play: a draft open has no publication date.
+          firstPublishedAt: version === "published" ? livePublished.firstPublishedAt || null : null,
+          publishedAt: version === "published" ? livePublished.publishedAt || null : null,
+          contentRevisedAt: version === "published" ? livePublished.contentRevisedAt || null : null
+        }
+      },
+      hasWorkingCopy: Boolean(record),
+      hasPublished: Boolean(livePublished),
+      differsFromPublished: Boolean(workingPuzzle && publishedPuzzle)
+        && lessonParts(workingPuzzle) !== lessonParts(publishedPuzzle)
+    }));
+  }
+
   return async function handleLocalDraftReview(req, res) {
     const urlPath = (req.url || "").split("?")[0];
     const requestUrl = new URL(req.url || "/", "http://local.invalid");
@@ -1008,6 +1250,10 @@ export function createLocalDraftReviewHandler({
         const { json: body, params } = await readRequestPayload(req);
         jsonBody = body;
         const confirm = body?.confirm || params.get("confirm");
+        if (confirm === BULK_PUBLISH_CONFIRM || confirm === BULK_PUBLISH_AND_CUE_CONFIRM) {
+          await handleBulkPublish(res, params, { cue: confirm === BULK_PUBLISH_AND_CUE_CONFIRM });
+          return true;
+        }
         if (confirm === OPEN_EXISTING_DRAFT_CONFIRM) {
           const id = String(body?.id ?? params.get("id") ?? "").trim();
           try {
@@ -1529,79 +1775,20 @@ export function createLocalDraftReviewHandler({
             res.end();
             return true;
           }
-          const categoryRegistry = await loadMergedCategoryRegistry({
-            contentDocuments,
-            contentService,
-            actor: publicationActor
+          const outcome = await publishWorkingCopyRecord(draftId, record, {
+            cue: form.isPublishAndCue,
+            markRevised: form.markRevised === true
           });
-          const authoredDocument = documentForEditor(record.document, { categoryRegistry });
-          if (typeof contentService?.validatePuzzleDraft === "function") {
-            const validation = await contentService.validatePuzzleDraft(authoredDocument, {
-              categoryRegistry
-            });
-            if (validation && validation.valid === false) {
-              html(res, renderContentPublishResultPage({
-                kind: "puzzle",
-                id: puzzleId,
-                error: (validation.errors || []).join("\n") || "Draft is not valid.",
-                backHref: `/admin/drafts/${encodeURIComponent(draftId)}`
-              }), 400);
-              return true;
-            }
-          }
-          const publishedBefore = await publishedRowOrNull(
-            contentDocuments,
-            "puzzle",
-            puzzleId
-          );
-          // An older working copy never overwrites a layout saved on the
-          // published puzzle since; those modes are kept and reported.
-          const { layout: publishLayout, keptPublished } = mergePublishLayout(
-            record.layout,
-            publishedBefore?.layout
-          );
-          const layoutValidation = validatePublishedPuzzleLayout({
-            document: authoredDocument,
-            layout: publishLayout,
-            categoryRegistry
-          });
-          if (!layoutValidation.valid) {
+          if (!outcome.ok) {
             html(res, renderContentPublishResultPage({
               kind: "puzzle",
               id: puzzleId,
-              error: "The saved layout must be reconfirmed after this puzzle edit.\n" +
-                layoutValidation.errors.join("\n"),
+              error: outcome.error,
               backHref: `/admin/drafts/${encodeURIComponent(draftId)}`
             }), 400);
             return true;
           }
-          const published = await contentDocuments.publish({
-            kind: "puzzle",
-            id: puzzleId,
-            document: documentForStorage(authoredDocument, { categoryRegistry }),
-            actor: publicationActor,
-            layout: publishLayout,
-            markRevised: form.markRevised === true
-          });
-          if (reviewSessionOpen(record)) {
-            await recordReviewDecision(contentDocuments, {
-              puzzleId,
-              eventType: "accepted",
-              draftRevision: record.revision,
-              publishedRevision: published.revision
-            });
-            if (typeof draftStore.releaseReviewSession === "function") {
-              await draftStore.releaseReviewSession(draftId);
-            }
-          }
-          if (form.isPublishAndCue) {
-            await contentDocuments.setFreezeCue({
-              kind: "puzzle",
-              id: puzzleId,
-              actor: publicationActor,
-              cued: true
-            });
-          }
+          const { published, keptPublished, layoutValidation } = outcome;
           const location = form.isPublishAndCue
             ? draftListPublicationRedirectPath({
               puzzleId,
@@ -2023,6 +2210,11 @@ export function createLocalDraftReviewHandler({
       return true;
     }
     if (req.method !== "GET") return false;
+    const lessonMatch = urlPath.match(/^\/admin\/drafts\/([^/]+)\/lesson$/);
+    if (lessonMatch) {
+      await handleLessonReview(res, decodeURIComponent(lessonMatch[1]), requestUrl.searchParams);
+      return true;
+    }
     const playMatch = urlPath.match(/^\/admin\/drafts\/([^/]+)\/play\.json$/);
     if (playMatch) {
       const draftId = decodeURIComponent(playMatch[1]);
@@ -2200,6 +2392,7 @@ export function createLocalDraftReviewHandler({
           unpublishedChangeDomains: unpublishedDomains,
           shadowsPublished,
           pendingReviewCount,
+          hasLesson: Boolean(metadata.document?.learningIntroduction),
           freezeAdd: Boolean(puzzleId && freezeAdds.has(puzzleId)),
           ...freezeFlagsFromPublished(publishedRow, gitPuzzleIds)
         };
@@ -2244,6 +2437,10 @@ export function createLocalDraftReviewHandler({
             : {};
         return withGithubProduction({
           ...row,
+          // The working copy's lesson when there is one, else the published.
+          hasLesson: row.hasWorkingCopy
+            ? row.hasLesson === true
+            : Boolean(publishedRow?.document?.learningIntroduction),
           savedLayout,
           layoutAttention: layoutAttentionByMode,
           ...fromPublished,
