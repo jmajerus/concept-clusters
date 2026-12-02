@@ -1558,6 +1558,22 @@ const CORPUS_FILTER_SCRIPT = `
     else delete selected[box.value];
     syncBulk();
   });
+  // Selected puzzles whose Layouts chips carry a repair mark, one line each:
+  // "Title: Graph, Star". A row appears under both arrangements; one copy
+  // is enough.
+  function layoutRepairLines() {
+    var modeNames = { graph: "Graph", star: "Star", sets: "Circle" };
+    return Object.keys(selected).map(function (id) {
+      var box = root.querySelector('[data-bulk-select][value="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]');
+      var row = box && box.closest("tr[data-puzzle-id]");
+      if (!row) return null;
+      var modes = Array.prototype.map.call(row.querySelectorAll("[data-layout-repair]"), function (chip) {
+        var mode = chip.getAttribute("data-layout-mode");
+        return modeNames[mode] || mode;
+      });
+      return modes.length ? (row.getAttribute("data-title") || row.getAttribute("data-puzzle-id")) + ": " + modes.join(", ") : null;
+    }).filter(Boolean);
+  }
   if (bulkForm) {
     bulkForm.querySelector("[data-bulk-select-shown]").addEventListener("click", function () {
       shownRows().forEach(function (row) {
@@ -1573,7 +1589,18 @@ const CORPUS_FILTER_SCRIPT = `
     bulkForm.addEventListener("submit", function (event) {
       var count = Object.keys(selected).length;
       var cue = event.submitter && event.submitter.value === "bulk-publish-and-cue";
-      if (!count || !window.confirm("Publish " + count + " puzzle" + (count === 1 ? "" : "s") + (cue ? " and cue them for the next freeze" : "") + "?")) {
+      var question = "Publish " + count + " puzzle" + (count === 1 ? "" : "s") + (cue ? " and cue them for the next freeze" : "") + "?";
+      // Never let the note stop the question being asked.
+      var repairs = [];
+      try { if (count) repairs = layoutRepairLines(); } catch (error) { repairs = []; }
+      if (repairs.length) {
+        var shownRepairs = repairs.slice(0, 10);
+        if (repairs.length > shownRepairs.length) shownRepairs.push("…and " + (repairs.length - shownRepairs.length) + " more");
+        question += "\\n\\n" + repairs.length + " of them " + (repairs.length === 1 ? "has" : "have")
+          + " layouts needing repair (! on the Layouts chip; its tooltip says why). Publishing is safe, since players get a fallback, but these layouts still need a look:\\n"
+          + shownRepairs.map(function (line) { return "  • " + line; }).join("\\n");
+      }
+      if (!count || !window.confirm(question)) {
         event.preventDefault();
       }
     });
