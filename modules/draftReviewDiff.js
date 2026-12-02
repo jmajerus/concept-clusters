@@ -5,7 +5,7 @@
 // Link-field folds (`link` vs `links`) are compared as the same destination
 // list so a draft migration does not look like a wording change.
 
-import { partitionAuthoredDocument } from "./authoringDomains.js";
+import { citationsMatch, partitionAuthoredDocument } from "./authoringDomains.js";
 import { ADMINISTRATION_ROOT_FIELDS } from "./authoringFieldOwnership.js";
 import { PEDAGOGY_BRIDGE_FIELDS } from "./authoringFieldOwnership.js";
 import { liftLegacyBoard } from "./layoutDocument.js";
@@ -113,6 +113,36 @@ export function alignStorageForm(published, draft) {
 }
 
 /** Changed publication domains, using the same ownership as focused writes. */
+// Removes and returns content.info.citations, dropping an info left empty.
+function takeInfoCitations(content) {
+  const info = content?.info;
+  if (!info || typeof info !== "object" || Array.isArray(info)) return [];
+  const { citations = [], ...rest } = info;
+  if (Object.keys(rest).length) content.info = rest;
+  else delete content.info;
+  return Array.isArray(citations) ? citations : [];
+}
+
+// Which domains a citation list change belongs to. A new or edited
+// citation (matched by URL, else author, title and year, as citation merges
+// match) that the working copy's lesson list holds is a lesson change; any
+// other new or edited one, a removal, or a reordering is a content change.
+function changedCitationDomains(publishedCitations, draftCitations, domainCitations) {
+  const domains = new Set();
+  if (valuesEqual(publishedCitations, draftCitations)) return domains;
+  const lessonCitations = Array.isArray(domainCitations?.lesson) ? domainCitations.lesson : [];
+  const holdsExactly = (list, citation) => list.some(entry => valuesEqual(entry, citation));
+  const changed = draftCitations.filter(citation => !holdsExactly(publishedCitations, citation));
+  const removed = publishedCitations.filter(citation =>
+    !draftCitations.some(entry => citationsMatch(entry, citation))
+  );
+  for (const citation of changed) {
+    domains.add(holdsExactly(lessonCitations, citation) ? "lesson" : "content");
+  }
+  if (removed.length || !changed.length) domains.add("content");
+  return domains;
+}
+
 export function unpublishedChangeDomains(published, draft, {
   publishedLayout = null, draftLayout = null, draftDomainCitations = null
 } = {}) {
@@ -125,10 +155,19 @@ export function unpublishedChangeDomains(published, draft, {
   // play and publishing treat it; clearing a layout saves an empty document.
   const draftLift = liftLegacyBoard(draft, draftLayout ?? publishedLayout);
   const [publishedDocument, draftDocument] = alignStorageForm(publishedLift.document, draftLift.document);
+  // Both sides are partitioned from their documents alone. A working copy's
+  // domainCitations is a stored per-domain copy the published row never
+  // has, so splitting only one side by it made identical citations read as
+  // a content and a lesson change. Citations are compared on their own
+  // below, and domainCitations only says which domain an added one was
+  // written by.
   const before = partitionAuthoredDocument(hoistDocumentCitations(publishedDocument));
-  const after = partitionAuthoredDocument(hoistDocumentCitations(draftDocument), {
-    domainCitations: draftDomainCitations
-  });
+  const after = partitionAuthoredDocument(hoistDocumentCitations(draftDocument));
+  const citationDomains = changedCitationDomains(
+    takeInfoCitations(before.content),
+    takeInfoCitations(after.content),
+    draftDomainCitations
+  );
   // Annotation-free bridge identities are context for pedagogy, not edits to it.
   for (const parts of [before, after]) {
     const annotations = (parts.pedagogy.bridges || []).filter(bridge =>
@@ -144,7 +183,8 @@ export function unpublishedChangeDomains(published, draft, {
       // Compare each root value so authored language and protected attribution
       // are included, while nested system metadata still follows review policy.
       return [...new Set([...Object.keys(left), ...Object.keys(right)])]
-        .some(key => !valuesEqual(left[key], right[key]));
+        .some(key => !valuesEqual(left[key], right[key]))
+        || citationDomains.has(domain);
     });
   if (provenanceDiffersFromPublished(published, draft)) changed.push("provenance");
   if (!valuesEqual(publishedLift.layout ?? null, draftLift.layout ?? null)) changed.push("layout");

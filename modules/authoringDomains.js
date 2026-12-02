@@ -279,7 +279,7 @@ function citationLabel(entry) {
   return normalizedCitationText(entry?.url) || citationWorkKey(entry);
 }
 
-function citationsMatch(left, right) {
+export function citationsMatch(left, right) {
   const leftUrl = normalizedCitationText(left?.url);
   const rightUrl = normalizedCitationText(right?.url);
   // A URL identifies the entry whenever both sides have one. Different

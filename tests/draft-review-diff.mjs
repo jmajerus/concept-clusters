@@ -76,6 +76,30 @@ export async function run() {
     publishedLayout: liveLayout
   }), [], "a working copy with no layout of its own inherits the published one");
   assert.deepEqual(unpublishedChangeDomains(null, published), []);
+
+  // A working copy's domainCitations says which pass wrote each citation;
+  // the published row never carries it. Identical citations are no change,
+  // however the working copy splits them.
+  const boardCitation = { author: "A. Author", title: "Board book", year: "2001", url: "https://example.org/board" };
+  const lessonCitation = { author: "L. Author", title: "Lesson book", year: "2002", url: "https://example.org/lesson" };
+  const cited = { ...published, info: { ...published.info, citations: [boardCitation, lessonCitation] } };
+  const split = { content: [boardCitation], lesson: [lessonCitation] };
+  assert.deepEqual(unpublishedChangeDomains(cited, cited, { draftDomainCitations: split }), [],
+    "a citation split only the working copy records is not a content or lesson change");
+  assert.equal(diffPublishedDraft(cited, cited).total, 0);
+  const editedLesson = { ...lessonCitation, pages: "12-14" };
+  assert.deepEqual(unpublishedChangeDomains(cited, {
+    ...cited, info: { ...cited.info, citations: [boardCitation, editedLesson] }
+  }, { draftDomainCitations: { content: [boardCitation], lesson: [editedLesson] } }), ["lesson"],
+  "an edited lesson citation is a lesson change only");
+  const added = { author: "N. Author", title: "New book", year: "2003" };
+  assert.deepEqual(unpublishedChangeDomains(cited, {
+    ...cited, info: { ...cited.info, citations: [boardCitation, lessonCitation, added] }
+  }, { draftDomainCitations: { content: [boardCitation, added], lesson: [lessonCitation] } }), ["content"]);
+  assert.deepEqual(unpublishedChangeDomains(cited, {
+    ...cited, info: { ...cited.info, citations: [boardCitation] }
+  }, { draftDomainCitations: { content: [boardCitation], lesson: [] } }), ["content"],
+  "a removed citation is a content change");
   assert.equal(diffPublishedDraft(published, { ...published, language: "fr" }).total, 1,
     "language-only edits must also enable publication");
   // `board` is layout, not document content: the document diff and the
