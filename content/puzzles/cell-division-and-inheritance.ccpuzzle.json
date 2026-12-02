@@ -12,7 +12,6 @@
     "meiosis",
     "inheritance"
   ],
-  "large": true,
   "info": {
     "text": "DNA replication, chromosome separation, and cell division are related but distinct events. Mitosis usually preserves chromosome sets; meiosis halves them and reshuffles inherited variation before fertilization restores the diploid state.",
     "citations": [
@@ -29,15 +28,29 @@
         "publisher": "OpenStax",
         "year": "2018",
         "url": "https://openstax.org/books/biology-2e/pages/11-1-the-process-of-meiosis"
+      },
+      {
+        "title": "Characteristics and Traits",
+        "author": "Mary Ann Clark, Matthew Douglas, and Jung Choi",
+        "publisher": "OpenStax",
+        "year": "2018",
+        "url": "https://openstax.org/books/biology-2e/pages/12-2-characteristics-and-traits"
       }
     ]
   },
   "clusters": [
     {
-      "id": "cluster-preparing-to-divide",
+      "id": "preparing-to-divide",
       "name": "Preparing to divide",
       "color": "teal",
       "fact": "During interphase a cell grows through G1, copies its DNA in S phase, and passes regulated checkpoints before division.",
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Cell cycle"
+          }
+        ]
+      },
       "seeds": [
         "interphase",
         "S phase"
@@ -51,20 +64,20 @@
         "G1 phase",
         "S phase",
         "cell-cycle checkpoint"
-      ],
-      "info": {
-        "links": [
-          {
-            "href": "wiki:Cell cycle"
-          }
-        ]
-      }
+      ]
     },
     {
-      "id": "cluster-mitosis",
+      "id": "mitosis",
       "name": "Mitosis",
       "color": "blue",
       "fact": "Chromosomes condense in prophase, the spindle aligns and separates them through metaphase and anaphase, and cytokinesis partitions the cell.",
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Mitosis"
+          }
+        ]
+      },
       "seeds": [
         "metaphase",
         "anaphase"
@@ -80,20 +93,20 @@
         "metaphase",
         "anaphase",
         "cytokinesis"
-      ],
-      "info": {
-        "links": [
-          {
-            "href": "wiki:Mitosis"
-          }
-        ]
-      }
+      ]
     },
     {
-      "id": "cluster-meiosis",
+      "id": "meiosis",
       "name": "Meiosis",
       "color": "amber",
       "fact": "Meiosis pairs homologous chromosomes and permits crossing over; meiosis I separates homologs, while meiosis II separates sister chromatids.",
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Meiosis"
+          }
+        ]
+      },
       "seeds": [
         "crossing over",
         "meiosis I"
@@ -107,20 +120,20 @@
         "crossing over",
         "meiosis I",
         "meiosis II"
-      ],
-      "info": {
-        "links": [
-          {
-            "href": "wiki:Meiosis"
-          }
-        ]
-      }
+      ]
     },
     {
-      "id": "cluster-inheritance",
+      "id": "inheritance",
       "name": "Inheritance",
       "color": "magenta",
       "fact": "Alleles inherited through gametes combine into homozygous or heterozygous genotypes; development and environment help produce observable phenotypes.",
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Mendelian inheritance"
+          }
+        ]
+      },
       "seeds": [
         "allele",
         "genotype"
@@ -136,23 +149,16 @@
         "phenotype",
         "homozygous",
         "heterozygous"
-      ],
-      "info": {
-        "links": [
-          {
-            "href": "wiki:Mendelian inheritance"
-          }
-        ]
-      }
+      ]
     }
   ],
   "bridges": [
     {
-      "id": "bridge-chromosome",
+      "id": "chromosome",
       "term": "chromosome",
       "clusters": [
-        "cluster-preparing-to-divide",
-        "cluster-mitosis"
+        "preparing-to-divide",
+        "mitosis"
       ],
       "fact": "A chromosome is copied before division and then condensed, aligned, and separated by the mitotic machinery.",
       "info": {
@@ -164,16 +170,16 @@
       },
       "relationKind": "dynamic",
       "idealTerms": {
-        "cluster-preparing-to-divide": "S phase",
-        "cluster-mitosis": "mitotic spindle"
+        "preparing-to-divide": "S phase",
+        "mitosis": "mitotic spindle"
       }
     },
     {
-      "id": "bridge-gamete",
+      "id": "gamete",
       "term": "gamete",
       "clusters": [
-        "cluster-meiosis",
-        "cluster-inheritance"
+        "meiosis",
+        "inheritance"
       ],
       "fact": "Meiosis contributes to forming haploid gametes, which carry one allele at each locus into the next generation.",
       "info": {
@@ -185,16 +191,16 @@
       },
       "relationKind": "dynamic",
       "idealTerms": {
-        "cluster-meiosis": "meiosis I",
-        "cluster-inheritance": "allele"
+        "meiosis": "meiosis I",
+        "inheritance": "allele"
       }
     },
     {
-      "id": "bridge-genetic-variation",
+      "id": "genetic-variation",
       "term": "genetic variation",
       "clusters": [
-        "cluster-meiosis",
-        "cluster-inheritance"
+        "meiosis",
+        "inheritance"
       ],
       "fact": "Crossing over and the assortment of homologous chromosomes create new allele combinations that inheritance can transmit.",
       "info": {
@@ -206,16 +212,16 @@
       },
       "relationKind": "foundation",
       "idealTerms": {
-        "cluster-meiosis": "crossing over",
-        "cluster-inheritance": "genotype"
+        "meiosis": "crossing over",
+        "inheritance": "genotype"
       }
     },
     {
-      "id": "bridge-fertilization",
+      "id": "fertilization",
       "term": "fertilization",
       "clusters": [
-        "cluster-meiosis",
-        "cluster-inheritance"
+        "meiosis",
+        "inheritance"
       ],
       "fact": "Fertilization joins haploid gametes, restores the diploid chromosome number, and combines parental alleles in one genotype.",
       "info": {
@@ -227,16 +233,16 @@
       },
       "relationKind": "dynamic",
       "idealTerms": {
-        "cluster-meiosis": "meiosis I",
-        "cluster-inheritance": "genotype"
+        "meiosis": "meiosis I",
+        "inheritance": "genotype"
       }
     },
     {
-      "id": "bridge-haploid-cell",
+      "id": "haploid-cell",
       "term": "haploid cell",
       "clusters": [
-        "cluster-meiosis",
-        "cluster-inheritance"
+        "meiosis",
+        "inheritance"
       ],
       "fact": "A haploid cell contains one chromosome set; in many life cycles, haploid gametes carry inherited alleles between generations.",
       "info": {
@@ -248,8 +254,8 @@
       },
       "relationKind": "foundation",
       "idealTerms": {
-        "cluster-meiosis": "meiosis I",
-        "cluster-inheritance": "allele"
+        "meiosis": "meiosis I",
+        "inheritance": "allele"
       }
     }
   ],
@@ -309,11 +315,21 @@
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "How chromosomes are copied, divided, and inherited",
+    "summary": "Follow a chromosome through mitosis and meiosis, then connect allele combinations to traits.",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "A cell dividing to replace a worn-out cell has a different job from a cell making eggs or sperm. Both start by copying DNA. What happens to the copies determines how many chromosome sets the resulting cells carry.\n\nDuring **interphase**, a cell grows and carries out its usual tasks. **G1** is a period of growth and preparation. In **S phase**, it copies its DNA. Each copied **chromosome** now has two sister chromatids, which stay joined until separation. **Cell-cycle checkpoints** help keep a cell from proceeding when conditions are unsuitable or copying is incomplete.\n\nEarly in **mitosis**, during **prophase**, chromosomes condense and a **spindle** begins to form. The chromosomes line up in **metaphase**. In **anaphase**, the sister chromatids separate toward opposite sides. New nuclei form around the separated chromosomes. **Cytokinesis** divides the rest of the cell. The daughter cells ordinarily receive the same number of chromosome sets as the parent.\n\nIn **meiosis**, DNA is copied once and the cell divides twice. Maternal and paternal versions of a chromosome are **homologs**. They pair before the first division and can exchange matching stretches through **crossing over**. **Meiosis I** separates homologs, and **meiosis II** separates sister chromatids. The resulting cells are **haploid**, with one chromosome set. In animals, meiosis is part of forming **gametes**. Fertilization joins two haploid sets, restoring the diploid number.\n\nAn **allele** is one version of a gene. An offspring with two copies of the same allele at a particular locus is **homozygous** there. With two different alleles it is **heterozygous**. The allele combination is its **genotype** at that locus. The **phenotype** is the observable outcome, which can also depend on other genes, development, and the environment."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Codex"
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

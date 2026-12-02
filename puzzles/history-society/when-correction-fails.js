@@ -3,16 +3,31 @@
 
 import { definePuzzle } from "../../modules/puzzleManifest.js";
 
-export default definePuzzle(import.meta.url, {
+const puzzle = definePuzzle(import.meta.url, {
   "id": "when-correction-fails",
   "title": "When correction fails",
   "category": "history-society",
-  "large": true,
   "info": {
     "text": "How evidence of harm can be acknowledged yet not received, how challenge becomes blocked, and how institutions simulate correction without learning.",
     "links": [
       {
         "href": "wiki:Organizational learning"
+      }
+    ],
+    "citations": [
+      {
+        "title": "The Struggle Against Dehumanization in the Age of AI",
+        "author": "Majerus, John",
+        "year": "2025",
+        "pages": "239–241"
+      },
+      {
+        "title": "Organizational Silence: A Barrier to Change and Development in a Pluralistic World",
+        "author": "Morrison, Elizabeth Wolfe, and Frances J. Milliken",
+        "publisher": "Academy of Management Review",
+        "year": "2000",
+        "pages": "706–725",
+        "url": "https://journals.aom.org/doi/10.5465/AMR.2000.3707697"
       }
     ]
   },
@@ -411,13 +426,362 @@ export default definePuzzle(import.meta.url, {
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "What happens after someone points out a mistake?",
+    "summary": "Follow a warning from its first acknowledgment to the point where institutional learning succeeds or stalls.",
+    "estimatedMinutes": 2,
+    "content": {
+      "mediaType": "text/markdown",
+      "text": "Suppose a public office learns that several residents were wrongly told they had missed a filing deadline. One report may be a mistake. Repeated complaints, contradictory records, or a **near miss** in which a resident almost loses access to a service are reasons to ask whether the process itself is producing the problem.\n\nAn office can acknowledge a report and still explain it away. It might classify each case as an anomaly, blame another team, question the messenger’s credibility, or demand a new kind of proof after the original standard was met. The **recognition–reception gap** is the distance between recording the warning and letting it affect how the office understands and acts on the problem.\n\nWhen people expect speaking up to be futile or costly, information stops moving. That is **organizational silence**. Retaliation can produce it, as can a review controlled by the people whose work is under challenge, informal loyalty tests, or an appeal that exists on paper but is too hard to use. Low complaint numbers can then reflect inaccessible channels rather than improved service.\n\nA report or training session may show that something happened after the complaint. The stronger test is whether the office changes what generated the errors. It could revise how it calculates deadlines, reopen affected decisions, and check whether the same failures recur. **Non-corrigibility** develops when the people with power to make those changes are systematically shielded from challenges or able to absorb each warning without revisiting the policy."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "generative assistance",
         "kind": "generative"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }
 });
+puzzle.layout = {
+  "schemaVersion": 1,
+  "modes": {
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "when-correction-fails",
+      "puzzleRevision": "fnv1a32:d45af577",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:adverse outcome": {
+          "x": 813.15,
+          "y": 265.21,
+          "pinned": false
+        },
+        "term:contradictory evidence": {
+          "x": 702.16,
+          "y": 386.69,
+          "pinned": false
+        },
+        "term:near miss": {
+          "x": 817.22,
+          "y": 141.68,
+          "pinned": false
+        },
+        "term:recurring complaint": {
+          "x": 878.15,
+          "y": 405.99,
+          "pinned": false
+        },
+        "term:anomaly dismissal": {
+          "x": 478.79,
+          "y": 519.42,
+          "pinned": false
+        },
+        "term:blame shifting": {
+          "x": 355.61,
+          "y": 597,
+          "pinned": false
+        },
+        "term:messenger discrediting": {
+          "x": 196.68,
+          "y": 568.98,
+          "pinned": false
+        },
+        "term:goalpost movement": {
+          "x": 323.89,
+          "y": 454.94,
+          "pinned": false
+        },
+        "term:retaliation": {
+          "x": 202.28,
+          "y": 236.49,
+          "pinned": false
+        },
+        "term:captured review": {
+          "x": 73.12,
+          "y": 250.28,
+          "pinned": false
+        },
+        "term:loyalty test": {
+          "x": 138.41,
+          "y": 134.36,
+          "pinned": false
+        },
+        "term:inaccessible appeal": {
+          "x": 283.27,
+          "y": 119.25,
+          "pinned": false
+        },
+        "term:ritual investigation": {
+          "x": 682.24,
+          "y": 176.28,
+          "pinned": false
+        },
+        "term:symbolic reform": {
+          "x": 570.37,
+          "y": 288.19,
+          "pinned": false
+        },
+        "term:unrevised policy": {
+          "x": 450.03,
+          "y": 370.22,
+          "pinned": false
+        },
+        "term:recurrence without learning": {
+          "x": 492.9,
+          "y": 125.39,
+          "pinned": false
+        },
+        "term:recognition–reception gap": {
+          "x": 650.08,
+          "y": 575.69,
+          "pinned": false
+        },
+        "term:organizational silence": {
+          "x": 168.21,
+          "y": 384.57,
+          "pinned": false
+        },
+        "term:non-corrigibility": {
+          "x": 333.6,
+          "y": 272.59,
+          "pinned": false
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 3352.03,
+        "score": 3352.0258044802627
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T00:39:41.174Z"
+    },
+    "sets": {
+      "schemaVersion": 1,
+      "puzzleId": "when-correction-fails",
+      "puzzleRevision": "fnv1a32:d45af577",
+      "board": {
+        "width": 1050,
+        "height": 780
+      },
+      "stripHeight": 16,
+      "circles": {
+        "cluster:0": {
+          "x": 788.59,
+          "y": 398,
+          "pinned": false
+        },
+        "cluster:1": {
+          "x": 525,
+          "y": 231.79,
+          "pinned": false
+        },
+        "cluster:2": {
+          "x": 525,
+          "y": 564.21,
+          "pinned": false
+        },
+        "cluster:3": {
+          "x": 261.41,
+          "y": 398,
+          "pinned": false
+        }
+      },
+      "bridges": {
+        "term:recognition–reception gap": {
+          "x": 775.59,
+          "y": 196.1,
+          "pinned": false
+        },
+        "term:organizational silence": {
+          "x": 525,
+          "y": 398,
+          "pinned": false
+        },
+        "term:non-corrigibility": {
+          "x": 297.04,
+          "y": 577.27,
+          "pinned": false
+        }
+      },
+      "clusterTerms": {
+        "cluster:0": [
+          "adverse outcome",
+          "contradictory evidence",
+          "near miss",
+          "recurring complaint"
+        ],
+        "cluster:1": [
+          "anomaly dismissal",
+          "blame shifting",
+          "messenger discrediting",
+          "goalpost movement"
+        ],
+        "cluster:2": [
+          "retaliation",
+          "captured review",
+          "loyalty test",
+          "inaccessible appeal"
+        ],
+        "cluster:3": [
+          "ritual investigation",
+          "symbolic reform",
+          "unrevised policy",
+          "recurrence without learning"
+        ]
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "circleOverlaps": 0,
+        "headingOverlaps": 0,
+        "bridgeCircleOverlaps": 0,
+        "bridgeHeadingOverlaps": 0,
+        "bridgeBridgeOverlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "lineHeadingIntersections": 0,
+        "lineCircleIntersections": 0,
+        "totalLength": 368.44417455228745
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T00:39:43.126Z"
+    },
+    "star": {
+      "schemaVersion": 1,
+      "puzzleId": "when-correction-fails",
+      "puzzleRevision": "fnv1a32:d45af577",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:adverse outcome": {
+          "x": 839.05,
+          "y": 256.59
+        },
+        "term:contradictory evidence": {
+          "x": 687.51,
+          "y": 327.06
+        },
+        "term:near miss": {
+          "x": 911.65,
+          "y": 342.94
+        },
+        "term:recurring complaint": {
+          "x": 863.49,
+          "y": 581.18
+        },
+        "term:anomaly dismissal": {
+          "x": 695.66,
+          "y": 501.04
+        },
+        "term:blame shifting": {
+          "x": 589.63,
+          "y": 598
+        },
+        "term:messenger discrediting": {
+          "x": 324.08,
+          "y": 466.78
+        },
+        "term:goalpost movement": {
+          "x": 209.4,
+          "y": 598
+        },
+        "term:retaliation": {
+          "x": 190.21,
+          "y": 389.93
+        },
+        "term:captured review": {
+          "x": 67.25,
+          "y": 411.98
+        },
+        "term:loyalty test": {
+          "x": 57.8,
+          "y": 138.24
+        },
+        "term:inaccessible appeal": {
+          "x": 223.21,
+          "y": 111.45
+        },
+        "term:ritual investigation": {
+          "x": 502.37,
+          "y": 22
+        },
+        "term:symbolic reform": {
+          "x": 664.19,
+          "y": 22
+        },
+        "term:unrevised policy": {
+          "x": 384.45,
+          "y": 131.58
+        },
+        "term:recurrence without learning": {
+          "x": 838.76,
+          "y": 72.75
+        },
+        "term:recognition–reception gap": {
+          "x": 522.27,
+          "y": 439.57
+        },
+        "term:organizational silence": {
+          "x": 294.72,
+          "y": 278.27
+        },
+        "term:non-corrigibility": {
+          "x": 468.22,
+          "y": 263.87
+        },
+        "cluster:0": {
+          "x": 829.05,
+          "y": 422.26
+        },
+        "cluster:1": {
+          "x": 433.73,
+          "y": 598
+        },
+        "cluster:2": {
+          "x": 120.82,
+          "y": 266.83
+        },
+        "cluster:3": {
+          "x": 604,
+          "y": 164
+        }
+      },
+      "metrics": {
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "overlaps": 0
+      },
+      "source": "auto",
+      "savedAt": "2026-10-08T00:39:45.050Z"
+    }
+  },
+  "board": {
+    "sizeFactor": 1,
+    "source": "auto",
+    "savedAt": "2026-10-08T00:39:39.260Z"
+  }
+};
+puzzle.starLayout = puzzle.layout?.modes?.star || null;
+export default puzzle;

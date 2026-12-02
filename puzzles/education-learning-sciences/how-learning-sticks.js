@@ -45,9 +45,10 @@ const puzzle = definePuzzle(import.meta.url, {
       },
       {
         "title": "Making things hard on yourself, but in a good way: Creating desirable difficulties to enhance learning",
-        "author": "Robert A. Bjork and Elizabeth L. Bjork",
-        "publisher": "Psychology and the Real World",
-        "year": "2011"
+        "author": "Elizabeth L. Bjork and Robert A. Bjork",
+        "publisher": "In M. A. Gernsbacher et al. (eds.), Psychology and the Real World, Worth Publishers",
+        "year": "2011",
+        "pages": "56-64"
       },
       {
         "title": "Improving students' learning with effective learning techniques",
@@ -647,6 +648,9 @@ const puzzle = definePuzzle(import.meta.url, {
       {
         "name": "ZCode (GLM 5.3 Flash)",
         "reasoning": "high"
+      },
+      {
+        "name": "Claude"
       }
     ]
   }

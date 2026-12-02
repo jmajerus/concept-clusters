@@ -32,6 +32,23 @@
         "href": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3001369",
         "label": "Hotez, \"Mounting antiscience aggression\" (PLOS Biology, 2021)"
       }
+    ],
+    "citations": [
+      {
+        "title": "Recommendation CM/Rec(2024)2 on Countering the Use of Strategic Lawsuits Against Public Participation",
+        "author": "Council of Europe, Committee of Ministers",
+        "publisher": "Council of Europe",
+        "year": "2024",
+        "url": "https://search.coe.int/cm?i=0900001680af2805"
+      },
+      {
+        "title": "Journalism, Fake News & Disinformation: Handbook for Journalism Education and Training",
+        "author": "UNESCO",
+        "publisher": "UNESCO",
+        "year": "2018",
+        "pages": "Modules 5 and 6",
+        "url": "https://www.unesco.org/sites/default/files/journalism_fake_news_disinformation_print_friendly_0.pdf"
+      }
     ]
   },
   "clusters": [
@@ -309,12 +326,25 @@
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "What the record can still tell you",
+    "summary": "Trace what happens when pressure, repetition, and missing context change the evidence a reader can find.",
+    "estimatedMinutes": 3,
+    "content": {
+      "text": "Imagine finding three articles that repeat an accusation about a report. Two link to the first. A response is mentioned but the link to it has gone dead. The search results tell you what circulated and what remains easy to find. To judge the accusation, you need to reconstruct where it came from and what evidence accompanied it.\n\nPeople can face pressure over the cost of speaking. A **strategic lawsuit against public participation**, often called a SLAPP, can burden someone for taking part in public debate. A **chilling effect** is the deterrent effect that pressure can have on others who might speak. When a party apologizes or settles, the resulting document may say something about ending the dispute. Its wording and context determine what it actually concedes.\n\nA challenge to a messenger’s **credentials** can raise a legitimate question about expertise. An **ad hominem** substitutes an attack on the person for a response to their claim. Look at whether the same standards are applied across sources. **Corroboration** requires independent evidence. If several reports all trace back to the same article or document, they show wider circulation of one source. **Circular reporting** occurs when reports appear to confirm one another but ultimately draw on the same origin.\n\n**Provenance** is the history of where a claim or document came from and how it reached the record. **Search indexing** can preserve an accusation’s visibility after a rebuttal or surrounding material disappears. An excerpt can also lose context when it circulates alone. Check dates, versions, and links to original evidence. Look for responses as well as repetitions. The remaining record is evidence about what survived, and determining what happened can require more than that record supplies."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "Claude (Sonnet 5)",
         "model": "Claude Sonnet 5"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

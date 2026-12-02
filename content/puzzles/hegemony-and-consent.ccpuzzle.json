@@ -16,6 +16,16 @@
       {
         "href": "wiki:Antonio Gramsci"
       }
+    ],
+    "citations": [
+      {
+        "title": "Selections from the Prison Notebooks of Antonio Gramsci",
+        "author": "Gramsci, Antonio",
+        "publisher": "International Publishers, edited and translated by Quintin Hoare and Geoffrey Nowell Smith",
+        "year": "1971",
+        "pages": "The Intellectuals and State and Civil Society",
+        "url": "https://www.marxists.org/archive/gramsci/prison_notebooks/selections.htm"
+      }
     ]
   },
   "clusters": [
@@ -184,11 +194,24 @@
       }
     }
   ],
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "How an order becomes common sense",
+    "summary": "Explain how consent, institutions, and intellectual work sustain authority in Gramsci’s account.",
+    "estimatedMinutes": 3,
+    "content": {
+      "text": "A society can maintain an arrangement through laws and enforcement, and it can also teach people to regard that arrangement as reasonable or inevitable. Antonio Gramsci uses **hegemony** to examine how a group leads through ideas, alliances, and the consent it can win.\n\nThe **integral state** brings two aspects of rule into view. **Political society** includes institutions that can enforce decisions, such as courts and police. **Civil society** includes schools, unions, religious organizations, and other associations where people form habits and judgments. Coercion and consent can reinforce one another, and the two spheres are closely connected in practice.\n\n**Common sense** is the set of assumptions people draw on in ordinary life. It can contain beliefs from different times that sit uneasily together. **Organic intellectuals** help a social group organize its experience, formulate an outlook, and make it persuasive to others. They may work as organizers, teachers, or editors. **Traditional intellectuals** inherit roles with an apparent continuity and independence from newer social groups. Gramsci asks how both kinds of work shape what feels like ordinary judgment. **Intellectual and moral leadership** involves connecting a group’s outlook to concerns that others can recognize as their own.\n\nA **war of maneuver** is Gramsci’s metaphor for a direct contest over state power. A **war of position** describes a longer struggle in institutions and public life. The distinction helps explain why consent matters even when formal authority changes hands. A **counter-hegemony** develops when people make alternative assumptions and forms of organization credible. **Passive revolution** describes transformation that proceeds largely from above, changing some institutions while preserving important elements of the existing order."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "Claude"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

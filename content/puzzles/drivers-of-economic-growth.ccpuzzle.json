@@ -1,0 +1,405 @@
+{
+  "id": "drivers-of-economic-growth",
+  "title": "Drivers of Economic Growth — Why Living Standards Rise",
+  "category": "economics",
+  "subcategories": {
+    "economics": "macroeconomics"
+  },
+  "info": {
+    "text": "Long-run growth in living standards is growth in labor productivity, raised by deepening human and physical capital and by technology — invention put to work at scale — while compounding makes small rate differences into vast income gaps and powers followers' catch-up.",
+    "citations": [
+      {
+        "title": "Principles of Economics 3e, §20.2 Labor Productivity and Economic Growth",
+        "author": "Steven A. Greenlaw, David Shapiro, and Daniel MacDonald",
+        "publisher": "OpenStax",
+        "year": "2022",
+        "url": "https://openstax.org/books/principles-economics-3e/pages/20-2-labor-productivity-and-economic-growth"
+      },
+      {
+        "title": "Principles of Economics 3e, §20.3 Components of Economic Growth",
+        "author": "Steven A. Greenlaw, David Shapiro, and Daniel MacDonald",
+        "publisher": "OpenStax",
+        "year": "2022",
+        "url": "https://openstax.org/books/principles-economics-3e/pages/20-3-components-of-economic-growth"
+      },
+      {
+        "title": "Principles of Economics 3e, §20.4 Economic Convergence",
+        "author": "Steven A. Greenlaw, David Shapiro, and Daniel MacDonald",
+        "publisher": "OpenStax",
+        "year": "2022",
+        "url": "https://openstax.org/books/principles-economics-3e/pages/20-4-economic-convergence"
+      },
+      {
+        "title": "Capital in the Twenty-First Century (the r > g argument: capital's returns outpacing growth concentrate wealth)",
+        "author": "Thomas Piketty (trans. Arthur Goldhammer)",
+        "publisher": "Harvard University Press",
+        "year": "2014",
+        "url": "https://en.wikipedia.org/wiki/Capital_in_the_Twenty-First_Century"
+      },
+      {
+        "title": "Prebisch–Singer hypothesis / dependency theory — Raúl Prebisch and Hans Singer on the structurally declining terms of trade of the periphery",
+        "url": "https://en.wikipedia.org/wiki/Prebisch%E2%80%93Singer_hypothesis"
+      }
+    ]
+  },
+  "clusters": [
+    {
+      "id": "headline",
+      "name": "The headline",
+      "color": "teal",
+      "fact": "Long-run economic growth means average living standards rising — tracked as GDP per capita, output per person, climbing over decades rather than quarters. The rate matters more than any single year's level: it is the growth rate itself that compounds.",
+      "termInfo": {
+        "GDP per capita": "Total output divided by population — the standard gauge of average living standards, and the number long-run growth is about raising.",
+        "economic growth": {
+          "text": "The long-run rise in output, measured over decades rather than quarters; its rate is what compounds. Piketty's caveat complicates the headline: when the return on capital (r) exceeds the growth rate (g), inherited wealth concentrates faster than output grows — so growth alone does not guarantee widely shared living standards.",
+          "links": [
+            {
+              "href": "https://en.wikipedia.org/wiki/Capital_in_the_Twenty-First_Century",
+              "label": "Piketty, Capital in the Twenty-First Century"
+            }
+          ]
+        }
+      },
+      "info": {
+        "links": [
+          {
+            "href": "https://openstax.org/books/principles-economics-3e/pages/20-2-labor-productivity-and-economic-growth",
+            "label": "OpenStax: Labor Productivity and Economic Growth"
+          },
+          {
+            "href": "wiki:Economic growth"
+          }
+        ]
+      },
+      "seeds": [
+        "GDP per capita"
+      ],
+      "floatingTerms": [
+        "economic growth"
+      ],
+      "terms": [
+        "GDP per capita",
+        "economic growth"
+      ]
+    },
+    {
+      "id": "capital-deepening",
+      "name": "Accumulation: capital made deeper",
+      "color": "blue",
+      "fact": "When society raises capital per person — machines and structures, or the skills and knowledge of its workers — the result is capital deepening, paid for by saving and investment. Investment now pays off in higher productivity later; but each additional layer of capital adds less growth than the one before.",
+      "termInfo": {
+        "human capital deepening": "Raising the skills, knowledge, and expertise each worker carries — the human half of capital deepening, from education and experience.",
+        "physical capital deepening": "Raising the capital per person in machines, structures, and infrastructure — the result when society invests in more of it.",
+        "saving and investment": "The financing of capital deepening: resources set aside now become capital later — investment now pays off in higher productivity in the future."
+      },
+      "info": {
+        "links": [
+          {
+            "href": "https://openstax.org/books/principles-economics-3e/pages/20-3-components-of-economic-growth",
+            "label": "OpenStax: Components of Economic Growth"
+          },
+          {
+            "href": "wiki:Human capital"
+          }
+        ]
+      },
+      "seeds": [
+        "physical capital deepening",
+        "saving and investment"
+      ],
+      "floatingTerms": [
+        "human capital deepening"
+      ],
+      "terms": [
+        "physical capital deepening",
+        "human capital deepening",
+        "saving and investment"
+      ]
+    },
+    {
+      "id": "new-ways",
+      "name": "New ways of producing",
+      "color": "amber",
+      "fact": "Not all growth is accumulation. Technology — the joker in the deck — combines invention, an advance in knowledge, with innovation, putting knowledge to work, including new ways of organizing work. And applying it at scale brings economies of scale: the cost advantages that size itself confers, like an industrial oven against a residential one.",
+      "termInfo": {
+        "economies of scale": "The cost advantages industries obtain due to size — an industrial oven against a residential one; one of labor productivity's drivers.",
+        "invention": "An advance in knowledge — the first moment of technological change.",
+        "innovation": "Putting invention to work, including new ways of organizing work itself — the second moment of technological change.",
+        "technology": "The combination of invention and innovation — the joker in the deck, so broad it includes new ways of organizing work and innovative institutions."
+      },
+      "info": {
+        "links": [
+          {
+            "href": "https://openstax.org/books/principles-economics-3e/pages/20-2-labor-productivity-and-economic-growth",
+            "label": "OpenStax: Labor Productivity and Economic Growth"
+          },
+          {
+            "href": "wiki:Innovation"
+          }
+        ]
+      },
+      "seeds": [
+        "technology",
+        "innovation"
+      ],
+      "floatingTerms": [
+        "invention",
+        "economies of scale"
+      ],
+      "terms": [
+        "technology",
+        "invention",
+        "innovation",
+        "economies of scale"
+      ]
+    },
+    {
+      "id": "catch-up",
+      "name": "The catch-up question",
+      "color": "magenta",
+      "fact": "Economic convergence is the pattern in which lower-income economies grow faster than the high-income benchmark, helped by the advantages of backwardness — a country that is behind can apply existing technology cheaply — and by learning effects as countries copy market-friendly institutions. The fast followers do converge; for many economies the record runs the other way, and the gap has instead widened.",
+      "termInfo": {
+        "advantages of backwardness": "A country that is behind has extra potential for catching up: it can apply existing technology cheaply instead of paying to invent it.",
+        "economic convergence": {
+          "text": "The pattern in which lower-income economies grow faster than high-income ones, closing part of the gap. Heavily qualified empirically: Pritchett's 'Divergence, Big Time' found massive absolute divergence between 1870 and 1990 — the richest-to-poorest income ratio rising from roughly 9:1 to 45:1 — which is why the persistence of the gap, and not only the catching up, is the live question.",
+          "links": [
+            {
+              "href": "https://www.aeaweb.org/articles?id=10.1257/jep.11.3.3",
+              "label": "Pritchett, 'Divergence, Big Time' (JEP 1997)"
+            }
+          ]
+        },
+        "high-income countries": "The benchmark group of the convergence story — the United States, Canada, the EU countries, Japan, and peers — growing around 1.7–2.7% a year in recent decades.",
+        "learning effects": "Countries observing faster-growing peers can adopt market-friendly institutions — a second route by which followers speed up."
+      },
+      "info": {
+        "links": [
+          {
+            "href": "https://openstax.org/books/principles-economics-3e/pages/20-4-economic-convergence",
+            "label": "OpenStax: Economic Convergence"
+          },
+          {
+            "href": "wiki:Convergence (economics)"
+          }
+        ]
+      },
+      "seeds": [
+        "economic convergence",
+        "high-income countries"
+      ],
+      "floatingTerms": [
+        "advantages of backwardness",
+        "learning effects"
+      ],
+      "terms": [
+        "economic convergence",
+        "advantages of backwardness",
+        "learning effects",
+        "high-income countries"
+      ]
+    },
+    {
+      "id": "accounting",
+      "name": "The growth recipe on paper",
+      "color": "olive",
+      "fact": "The aggregate production function writes output as a function of its inputs — human capital, physical capital, and technology — and growth accounting divides the credit for growth among them. What the inputs cannot explain is the residual: the growth left over, which the accounting attributes to technology.",
+      "termInfo": {
+        "aggregate production function": "The accounting frame that writes output as a function of its inputs — human capital, physical capital, and technology; divided through by population, it becomes a per capita version.",
+        "the residual": "What growth accounting cannot explain with measured inputs — the growth left over, attributed to technology."
+      },
+      "info": {
+        "links": [
+          {
+            "href": "https://openstax.org/books/principles-economics-3e/pages/20-3-components-of-economic-growth",
+            "label": "OpenStax: Components of Economic Growth"
+          }
+        ]
+      },
+      "seeds": [
+        "aggregate production function"
+      ],
+      "floatingTerms": [
+        "the residual"
+      ],
+      "terms": [
+        "aggregate production function",
+        "the residual"
+      ]
+    }
+  ],
+  "bridges": [
+    {
+      "id": "bridge-diminishing-returns",
+      "term": "diminishing marginal returns",
+      "clusters": [
+        "capital-deepening",
+        "catch-up"
+      ],
+      "fact": "As societies keep adding capital per person, each layer buys less growth than the last — the diminishing marginal returns to deepening human and physical capital. That arithmetic is the sources' first argument for convergence: an economy far from the frontier has the most room left, so its extra layers still pay handsomely.",
+      "info": "The constraint on accumulation that gives followers their speed.",
+      "relationKind": "foundation",
+      "idealTerms": {
+        "capital-deepening": "physical capital deepening",
+        "catch-up": "economic convergence"
+      }
+    },
+    {
+      "id": "bridge-compound-growth",
+      "term": "compound growth rate",
+      "clusters": [
+        "headline",
+        "catch-up"
+      ],
+      "fact": "Growth compounds: each year's rate multiplies a base that includes all past growth, so small annual differences — 7% versus 2% — become vast gaps in GDP per capita, and closing even part of the distance to high-income countries takes decades of sustained growth.",
+      "info": "The arithmetic that makes rate differences into income gaps — and catch-up into a decades-long project.",
+      "relationKind": "foundation",
+      "idealTerms": {
+        "headline": "GDP per capita",
+        "catch-up": "high-income countries"
+      }
+    },
+    {
+      "id": "bridge-labor-productivity",
+      "term": "labor productivity",
+      "clusters": [
+        "new-ways",
+        "headline"
+      ],
+      "fact": "Labor productivity — the value each employed person creates per unit of input — is the engine of the headline: technological change and economies of scale raise it, and its growth rate is what moves GDP per capita, though the two are closely linked rather than identical.",
+      "info": "The engine between new ways of producing and the living-standards headline.",
+      "relationKind": "dynamic",
+      "idealTerms": {
+        "new-ways": "technology",
+        "headline": "GDP per capita"
+      },
+      "direction": {
+        "kind": "through",
+        "from": "new-ways",
+        "to": "headline"
+      }
+    }
+  ],
+  "lenses": [
+    {
+      "id": "swallowed-by-population",
+      "prompt": "A country's output rises 3% a year while its population also grows 3% a year. Which of these reveals that living standards did not improve?",
+      "explanation": "Total output did grow 3% — economic growth happened — but population grew just as fast, so output per person, the measure of average living standards, stood still. GDP per capita is the measure that separates growth people feel from growth that is merely arithmetic.",
+      "targets": [
+        "GDP per capita"
+      ],
+      "reasons": {
+        "GDP per capita": "Output per person — unchanged when output and population grow at the same rate, however impressive the total looks."
+      }
+    },
+    {
+      "id": "making-capital-deeper",
+      "prompt": "Which of these deepen a society's capital per person?",
+      "explanation": "Deepening is the act of raising capital per person, and it comes in the two flavors the recipe names: more and better machines and structures, and more skill and knowledge in each worker. Saving and investment is the financing that makes deepening possible — the payment, not the deepening itself — and economies of scale is a size advantage, not accumulation.",
+      "targets": [
+        "physical capital deepening",
+        "human capital deepening"
+      ],
+      "reasons": {
+        "human capital deepening": "Raising the skills and knowledge each worker carries — capital of the human kind.",
+        "physical capital deepening": "Raising the machines, structures, and infrastructure each worker has to work with."
+      }
+    },
+    {
+      "id": "two-moments-of-the-joker",
+      "prompt": "A firm discovers a cheaper battery chemistry in its lab, then reorganizes its whole production line to build it. Which of these name the two moments of that story?",
+      "explanation": "The lab result is invention — an advance in knowledge. Reorganizing production to use it is innovation, which the sources define broadly enough to include new ways of organizing work. Technology is the umbrella over both moments rather than a moment itself, and economies of scale is the cost advantage of applying things at size, not a step in the story.",
+      "targets": [
+        "invention",
+        "innovation"
+      ],
+      "reasons": {
+        "innovation": "Putting the advance to work — production reorganized, which includes new ways of organizing work.",
+        "invention": "The advance in knowledge itself — the cheaper chemistry discovered in the lab."
+      }
+    },
+    {
+      "id": "why-followers-run-faster",
+      "prompt": "Lower-income economies tend to grow faster than the frontier. Which of these are the sources' named reasons a country behind can catch up?",
+      "explanation": "All three named reasons come from the sources' case for convergence. Diminishing marginal returns mean the follower's extra layers of capital still pay handsomely while the leader's barely do; the advantages of backwardness let a follower apply existing technology cheaply instead of inventing it; and learning effects let it copy market-friendly institutions from those who ran the experiments first. Economic convergence is the pattern these produce, not one of the reasons; high-income countries are the benchmark being caught.",
+      "targets": [
+        "advantages of backwardness",
+        "diminishing marginal returns",
+        "learning effects"
+      ],
+      "reasons": {
+        "advantages of backwardness": "Being behind means existing technology can be adopted cheaply rather than invented.",
+        "diminishing marginal returns": "The leader's extra layers of capital buy little growth; the follower's still buy a lot.",
+        "learning effects": "Watching faster-growing peers makes market-friendly institutions available to copy."
+      }
+    },
+    {
+      "id": "what-compounding-does",
+      "prompt": "Two economies start equally poor. One grows 7% a year, the other 2%. Which of these describe what compounding does to the gap between them?",
+      "explanation": "Compounding multiplies each year's growth by a base that already includes past growth, so the 7% economy's lead does not add — it snowballs: the gap in GDP per capita opens wider every year, and what the fast economy is doing has a name, economic convergence — the pattern of lower-income economies growing faster than the benchmark. The same arithmetic is why the sources warn that catching up takes decades even at these rates.",
+      "targets": [
+        "compound growth rate",
+        "GDP per capita",
+        "economic convergence"
+      ],
+      "reasons": {
+        "compound growth rate": "The arithmetic itself: growth multiplied onto a base that includes all past growth.",
+        "economic convergence": "What the fast one is doing — growing faster than the benchmark, which is the pattern compounding makes visible.",
+        "GDP per capita": "The quantity the widening gap opens in — output per person, the living-standards measure."
+      }
+    },
+    {
+      "id": "the-residual",
+      "prompt": "Growth accounting explains part of an economy's growth with its measured inputs. Which of these names what the inputs cannot explain?",
+      "explanation": "The measured inputs — human capital, physical capital — explain part of the growth, and what they cannot explain is the residual, the leftover that accounting then attributes to technology. The aggregate production function is excluded: it is the frame doing the explaining, not the leftover the frame leaves behind.",
+      "targets": [
+        "the residual"
+      ],
+      "reasons": {
+        "the residual": "The growth left over after the measured inputs take their credit — attributed to technology."
+      }
+    }
+  ],
+  "relatedPuzzles": {
+    "entries": [
+      {
+        "id": "measuring-the-economy",
+        "reason": "How GDP per capita — the headline of this board — is measured from the year's output."
+      },
+      {
+        "id": "business-cycles-and-stabilization",
+        "reason": "The short-run swings around the long-run trend this board explains."
+      },
+      {
+        "id": "money-and-central-banking",
+        "reason": "How saving becomes investment through the banking system that creates money."
+      },
+      {
+        "id": "the-marxian-critique",
+        "reason": "The counterpoint: growth read as accumulation's compulsion, and convergence questioned from the dependency side."
+      },
+      {
+        "id": "requiem-for-the-american-dream",
+        "reason": "The critic's account of where four decades of growth's gains went, and by whose design."
+      },
+      {
+        "id": "the-critics-of-capitalism",
+        "reason": "Prebisch's center-periphery critique and dependency theory — the structural counterpoint to the convergence story told here."
+      }
+    ]
+  },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "content": {
+      "text": "For most of human history, most people lived near subsistence — and then, within the last two centuries, average living standards in some countries multiplied many times over. Explaining that escape is the economics of long-run growth, and it turns out the explanation has a short list of ingredients and one powerful piece of arithmetic.\r\n\r\n## The headline\r\n\r\nLong-run **economic growth** is tracked as **GDP per capita** — total output divided by population — because what matters for living standards is output per person, not output alone. And the arithmetic that governs it is compounding: a **compound growth rate** multiplies each year's growth by a base that already includes past growth, so small annual differences — 7% here, 2% there — become vast gaps over a generation.\r\n\r\n## Accumulation: capital made deeper\r\n\r\nThe first ingredient is accumulation. When society raises capital per person — **physical capital deepening** in machines and structures, **human capital deepening** in the skills and knowledge of its workforce — productivity rises. It is financed by **saving and investment**: investment now pays off in higher productivity later. But accumulation buys less as it goes: each additional layer of capital adds less growth than the one before — diminishing marginal returns — which is why deepening alone cannot carry an economy to the top.\r\n\r\n## New ways of producing\r\n\r\nThe second ingredient is not accumulation at all. **Technology** — the joker in the deck — combines **invention**, an advance in knowledge, with **innovation**, putting that knowledge to work, including new ways of organizing work itself. Applying it at scale brings **economies of scale**, the cost advantages that size confers. In growth accounting, whatever the measured inputs cannot explain — **the residual** of the **aggregate production function** — is credited to exactly this channel.\r\n\r\n## The catch-up question\r\n\r\nIf capital deepening runs into diminishing returns, how do poorer economies ever catch the rich ones? Through **economic convergence**: because they are further from the frontier, followers enjoy the **advantages of backwardness** — they can apply existing technology cheaply instead of inventing it — and **learning effects**, copying market-friendly institutions from those who ran the experiments first. Convergence is real but slow, and it works only where economic and educational institutions let it.\r\n\r\nThe through-lines: **labor productivity** — output per worker-hour — is the engine connecting the ingredients to the headline, since technological change and scale raise it and its growth is what lifts GDP per capita. Diminishing marginal returns to accumulation are the constraint that gives followers their speed. And compounding is the reason none of this is a quiet story: small differences in growth rates are the difference between staying put and joining the modern world."
+    }
+  },
+  "provenance": {
+    "collaboration": "ai",
+    "contributors": [
+      {
+        "name": "ZCode (GLM 5.3 Flash)",
+        "reasoning": "high"
+      }
+    ]
+  }
+}

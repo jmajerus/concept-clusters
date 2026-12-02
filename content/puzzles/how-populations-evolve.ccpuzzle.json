@@ -12,7 +12,6 @@
     "population genetics",
     "speciation"
   ],
-  "large": true,
   "info": {
     "text": "Evolution is change in populations across generations. Mutation supplies new variants, selection filters heritable differences through reproductive success, and chance or migration can also change allele frequencies.",
     "citations": [
@@ -29,15 +28,29 @@
         "publisher": "OpenStax",
         "year": "2018",
         "url": "https://openstax.org/books/biology-2e/pages/19-2-population-genetics"
+      },
+      {
+        "title": "Formation of New Species",
+        "author": "Mary Ann Clark, Matthew Douglas, and Jung Choi",
+        "publisher": "OpenStax",
+        "year": "2018",
+        "url": "https://openstax.org/books/biology-2e/pages/18-2-formation-of-new-species"
       }
     ]
   },
   "clusters": [
     {
-      "id": "cluster-heritable-variation",
+      "id": "heritable-variation",
       "name": "Heritable variation",
       "color": "teal",
       "fact": "Mutation can change genotype and sometimes phenotype; selection can produce evolutionary change only when relevant differences are heritable.",
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Genetic variation"
+          }
+        ]
+      },
       "seeds": [
         "mutation",
         "heritable variation"
@@ -51,20 +64,20 @@
         "genotype",
         "phenotype",
         "heritable variation"
-      ],
-      "info": {
-        "links": [
-          {
-            "href": "wiki:Genetic variation"
-          }
-        ]
-      }
+      ]
     },
     {
-      "id": "cluster-selection",
+      "id": "selection",
       "name": "Selection",
       "color": "blue",
       "fact": "Selection pressures produce differences in fitness; variants associated with greater reproductive success can become more common and contribute to adaptation.",
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Natural selection"
+          }
+        ]
+      },
       "seeds": [
         "selection pressure",
         "adaptation"
@@ -78,20 +91,20 @@
         "differential reproductive success",
         "fitness",
         "adaptation"
-      ],
-      "info": {
-        "links": [
-          {
-            "href": "wiki:Natural selection"
-          }
-        ]
-      }
+      ]
     },
     {
-      "id": "cluster-genetic-drift",
+      "id": "genetic-drift",
       "name": "Genetic drift",
       "color": "amber",
       "fact": "Genetic drift changes allele frequencies through chance sampling and is stronger at small effective population size, especially after bottlenecks.",
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Population genetics"
+          }
+        ]
+      },
       "seeds": [
         "genetic drift",
         "bottleneck effect"
@@ -103,20 +116,20 @@
         "genetic drift",
         "bottleneck effect",
         "effective population size"
-      ],
-      "info": {
-        "links": [
-          {
-            "href": "wiki:Population genetics"
-          }
-        ]
-      }
+      ]
     },
     {
-      "id": "cluster-gene-flow",
+      "id": "gene-flow",
       "name": "Gene flow",
       "color": "magenta",
       "fact": "Migration can move alleles between populations; the resulting gene flow and admixture may counter divergence or introduce variants into a new population.",
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Gene flow"
+          }
+        ]
+      },
       "seeds": [
         "gene flow",
         "migration"
@@ -128,20 +141,20 @@
         "gene flow",
         "migration",
         "admixture"
-      ],
-      "info": {
-        "links": [
-          {
-            "href": "wiki:Gene flow"
-          }
-        ]
-      }
+      ]
     },
     {
-      "id": "cluster-divergence",
+      "id": "divergence",
       "name": "Divergence",
       "color": "olive",
       "fact": "As lineages diverge, reproductive isolation can contribute to speciation; phylogenies represent branching descent from common ancestors.",
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Speciation"
+          }
+        ]
+      },
       "seeds": [
         "reproductive isolation",
         "speciation"
@@ -157,23 +170,16 @@
         "lineage",
         "common ancestor",
         "phylogeny"
-      ],
-      "info": {
-        "links": [
-          {
-            "href": "wiki:Speciation"
-          }
-        ]
-      }
+      ]
     }
   ],
   "bridges": [
     {
-      "id": "bridge-population",
+      "id": "population",
       "term": "population",
       "clusters": [
-        "cluster-heritable-variation",
-        "cluster-genetic-drift"
+        "heritable-variation",
+        "genetic-drift"
       ],
       "fact": "Evolutionary mechanisms act on variation within populations, and population size strongly shapes the importance of genetic drift.",
       "info": {
@@ -185,16 +191,16 @@
       },
       "relationKind": "foundation",
       "idealTerms": {
-        "cluster-heritable-variation": "heritable variation",
-        "cluster-genetic-drift": "genetic drift"
+        "heritable-variation": "heritable variation",
+        "genetic-drift": "genetic drift"
       }
     },
     {
-      "id": "bridge-natural-selection",
+      "id": "natural-selection",
       "term": "natural selection",
       "clusters": [
-        "cluster-heritable-variation",
-        "cluster-selection"
+        "heritable-variation",
+        "selection"
       ],
       "fact": "Natural selection requires heritable variation and changes populations when variants differ in survival or reproductive success under prevailing conditions.",
       "info": {
@@ -206,17 +212,17 @@
       },
       "relationKind": "dynamic",
       "idealTerms": {
-        "cluster-heritable-variation": "heritable variation",
-        "cluster-selection": "differential reproductive success"
+        "heritable-variation": "heritable variation",
+        "selection": "differential reproductive success"
       }
     },
     {
-      "id": "bridge-allele-frequency",
+      "id": "allele-frequency",
       "term": "allele frequency",
       "clusters": [
-        "cluster-selection",
-        "cluster-genetic-drift",
-        "cluster-gene-flow"
+        "selection",
+        "genetic-drift",
+        "gene-flow"
       ],
       "fact": "Selection, genetic drift, and gene flow can each change allele frequency through a different mechanism: filtering, chance sampling, or movement between populations.",
       "info": {
@@ -228,17 +234,17 @@
       },
       "relationKind": "dynamic",
       "idealTerms": {
-        "cluster-selection": "adaptation",
-        "cluster-genetic-drift": "genetic drift",
-        "cluster-gene-flow": "gene flow"
+        "selection": "adaptation",
+        "genetic-drift": "genetic drift",
+        "gene-flow": "gene flow"
       }
     },
     {
-      "id": "bridge-founder-effect",
+      "id": "founder-effect",
       "term": "founder effect",
       "clusters": [
-        "cluster-genetic-drift",
-        "cluster-divergence"
+        "genetic-drift",
+        "divergence"
       ],
       "fact": "When a small group establishes a new population, chance allele sampling can accelerate divergence from the source population.",
       "info": {
@@ -250,8 +256,8 @@
       },
       "relationKind": "dynamic",
       "idealTerms": {
-        "cluster-genetic-drift": "bottleneck effect",
-        "cluster-divergence": "reproductive isolation"
+        "genetic-drift": "bottleneck effect",
+        "divergence": "reproductive isolation"
       }
     }
   ],
@@ -326,11 +332,21 @@
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "Four ways the genetic makeup of a population can change",
+    "summary": "Tell selection, chance, migration, and new variation apart, then see how populations can diverge.",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "Imagine two populations of the same wildflower on neighboring islands. Some plants carry different versions of a gene, called **alleles**. The **allele frequency** is the proportion of gene copies in the population that have a particular version. Evolution can change those proportions over generations.\n\n**Mutation** can introduce an allele. An organism’s **genotype** is its genetic makeup, and its **phenotype** is an observable trait shaped by genes, development, and environment. When a trait varies in a way that can be inherited, differences in survival or reproduction can drive **natural selection**. If one inherited trait helps plants leave more offspring in a dry habitat, the associated alleles may become more common there. This relative contribution to later generations is **fitness**. Over time, selection can favor **adaptations** to local conditions.\n\n**Genetic drift** is change through chance. A storm could leave a random group of survivors whose allele frequencies differ from the original population. Such a sharp reduction is a **bottleneck**. A related change can happen when a few individuals start a new population. That is a **founder effect**. Drift is stronger at small **effective population size**, which reflects how many individuals contribute genetically across generations and how unequal those contributions are.\n\n**Gene flow** occurs when migrants or their genetic material contribute to reproduction in another population. Pollen moving between islands could introduce alleles and reduce some differences between them. If populations diverge enough that reproduction between them becomes limited, that **reproductive isolation** can contribute to **speciation**. A **phylogeny** represents how distinct lineages branch from common ancestors."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Codex"
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

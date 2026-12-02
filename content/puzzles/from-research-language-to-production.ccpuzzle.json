@@ -12,6 +12,11 @@
   ],
   "info": {
     "text": "A compelling language idea is only the beginning: production adoption also depends on evidence, developer tools, libraries, interoperability, and a credible promise that today's programs will keep working.",
+    "links": [
+      {
+        "href": "wiki:Programming language implementation"
+      }
+    ],
     "citations": [
       {
         "title": "The Koka Programming Language",
@@ -28,33 +33,14 @@
         "author": "The Rust project",
         "url": "https://doc.rust-lang.org/edition-guide/editions/"
       }
-    ],
-    "links": [
-      {
-        "href": "wiki:Programming language implementation"
-      }
     ]
   },
   "clusters": [
     {
-      "id": "cluster-establishing-the-idea",
+      "id": "establishing-the-idea",
       "name": "Establishing the idea",
       "color": "teal",
       "fact": "A research language makes an idea inspectable through precise semantics, an argument for its guarantees, a working compiler, and measurements that expose both benefits and costs.",
-      "seeds": [
-        "reference compiler",
-        "benchmark suite"
-      ],
-      "floatingTerms": [
-        "formal semantics",
-        "soundness argument"
-      ],
-      "terms": [
-        "formal semantics",
-        "soundness argument",
-        "reference compiler",
-        "benchmark suite"
-      ],
       "termInfo": {
         "formal semantics": {
           "text": "A mathematical account of how language constructs evaluate or otherwise acquire meaning.",
@@ -88,27 +74,27 @@
             }
           ]
         }
-      }
+      },
+      "seeds": [
+        "reference compiler",
+        "benchmark suite"
+      ],
+      "floatingTerms": [
+        "formal semantics",
+        "soundness argument"
+      ],
+      "terms": [
+        "formal semantics",
+        "soundness argument",
+        "reference compiler",
+        "benchmark suite"
+      ]
     },
     {
-      "id": "cluster-supporting-developers",
+      "id": "supporting-developers",
       "name": "Supporting developers",
       "color": "blue",
       "fact": "A language becomes usable day to day when diagnostics explain failures, editor tooling shortens feedback loops, package management connects libraries, and documentation teaches a shared way of working.",
-      "seeds": [
-        "language server",
-        "package manager"
-      ],
-      "floatingTerms": [
-        "actionable diagnostics",
-        "documentation"
-      ],
-      "terms": [
-        "actionable diagnostics",
-        "language server",
-        "package manager",
-        "documentation"
-      ],
       "termInfo": {
         "actionable diagnostics": {
           "text": "Compiler or tool messages that identify a problem in context and help the developer choose a repair.",
@@ -142,27 +128,27 @@
             }
           ]
         }
-      }
+      },
+      "seeds": [
+        "language server",
+        "package manager"
+      ],
+      "floatingTerms": [
+        "actionable diagnostics",
+        "documentation"
+      ],
+      "terms": [
+        "actionable diagnostics",
+        "language server",
+        "package manager",
+        "documentation"
+      ]
     },
     {
-      "id": "cluster-evolving-without-isolation",
+      "id": "evolving-without-isolation",
       "name": "Evolving without isolation",
       "color": "amber",
       "fact": "Production languages must coexist with existing systems and their own past: interoperability connects outside code, while specifications, compatibility policies, editions, and migration tools manage change over time.",
-      "seeds": [
-        "foreign-function interface",
-        "backward compatibility"
-      ],
-      "floatingTerms": [
-        "versioned editions",
-        "migration tooling"
-      ],
-      "terms": [
-        "foreign-function interface",
-        "backward compatibility",
-        "versioned editions",
-        "migration tooling"
-      ],
       "termInfo": {
         "foreign-function interface": {
           "text": "A defined boundary through which code can call routines or exchange data with another language or runtime.",
@@ -196,16 +182,30 @@
             }
           ]
         }
-      }
+      },
+      "seeds": [
+        "foreign-function interface",
+        "backward compatibility"
+      ],
+      "floatingTerms": [
+        "versioned editions",
+        "migration tooling"
+      ],
+      "terms": [
+        "foreign-function interface",
+        "backward compatibility",
+        "versioned editions",
+        "migration tooling"
+      ]
     }
   ],
   "bridges": [
     {
-      "id": "bridge-research-prototype",
+      "id": "research-prototype",
       "term": "research prototype",
       "clusters": [
-        "cluster-establishing-the-idea",
-        "cluster-supporting-developers"
+        "establishing-the-idea",
+        "supporting-developers"
       ],
       "fact": "A research prototype needs enough implementation and explanation for others to test the idea, but it may intentionally stop short of stable tooling, comprehensive documentation, and a broad package ecosystem.",
       "info": {
@@ -217,22 +217,22 @@
         ]
       },
       "relationKind": "continuity",
+      "idealTerms": {
+        "establishing-the-idea": "reference compiler",
+        "supporting-developers": "documentation"
+      },
       "direction": {
         "kind": "through",
-        "from": "cluster-establishing-the-idea",
-        "to": "cluster-supporting-developers"
-      },
-      "idealTerms": {
-        "cluster-establishing-the-idea": "reference compiler",
-        "cluster-supporting-developers": "documentation"
+        "from": "establishing-the-idea",
+        "to": "supporting-developers"
       }
     },
     {
-      "id": "bridge-production-readiness",
+      "id": "production-readiness",
       "term": "production readiness",
       "clusters": [
-        "cluster-supporting-developers",
-        "cluster-evolving-without-isolation"
+        "supporting-developers",
+        "evolving-without-isolation"
       ],
       "fact": "Production readiness is an ecosystem property, not a compiler switch: teams need dependable tools and libraries as well as a credible path for integration, upgrades, and long-term maintenance.",
       "info": {
@@ -245,16 +245,16 @@
       },
       "relationKind": "evaluation",
       "idealTerms": {
-        "cluster-supporting-developers": "package manager",
-        "cluster-evolving-without-isolation": "backward compatibility"
+        "supporting-developers": "package manager",
+        "evolving-without-isolation": "backward compatibility"
       }
     },
     {
-      "id": "bridge-implementation-strategy",
+      "id": "implementation-strategy",
       "term": "implementation strategy",
       "clusters": [
-        "cluster-establishing-the-idea",
-        "cluster-evolving-without-isolation"
+        "establishing-the-idea",
+        "evolving-without-isolation"
       ],
       "fact": "Choosing a runtime, native backend, source translation, or host platform affects both the research claim and the route to adoption because it determines performance tradeoffs and access to existing systems.",
       "info": {
@@ -266,22 +266,22 @@
         ]
       },
       "relationKind": "cross-cutting",
+      "idealTerms": {
+        "establishing-the-idea": "benchmark suite",
+        "evolving-without-isolation": "foreign-function interface"
+      },
       "direction": {
         "kind": "through",
-        "from": "cluster-establishing-the-idea",
-        "to": "cluster-evolving-without-isolation"
-      },
-      "idealTerms": {
-        "cluster-establishing-the-idea": "benchmark suite",
-        "cluster-evolving-without-isolation": "foreign-function interface"
+        "from": "establishing-the-idea",
+        "to": "evolving-without-isolation"
       }
     },
     {
-      "id": "bridge-stable-specification",
+      "id": "stable-specification",
       "term": "stable specification",
       "clusters": [
-        "cluster-establishing-the-idea",
-        "cluster-evolving-without-isolation"
+        "establishing-the-idea",
+        "evolving-without-isolation"
       ],
       "fact": "Research semantics can evolve freely while questions remain open; a stable public specification turns that account into a compatibility boundary that implementations and users can rely on.",
       "info": {
@@ -293,14 +293,14 @@
         ]
       },
       "relationKind": "continuity",
+      "idealTerms": {
+        "establishing-the-idea": "formal semantics",
+        "evolving-without-isolation": "backward compatibility"
+      },
       "direction": {
         "kind": "through",
-        "from": "cluster-establishing-the-idea",
-        "to": "cluster-evolving-without-isolation"
-      },
-      "idealTerms": {
-        "cluster-establishing-the-idea": "formal semantics",
-        "cluster-evolving-without-isolation": "backward compatibility"
+        "from": "establishing-the-idea",
+        "to": "evolving-without-isolation"
       }
     }
   ],
@@ -327,22 +327,22 @@
     {
       "id": "lowering-adoption-cost",
       "prompt": "Which concepts most directly reduce the effort required for developers and existing projects to adopt a language?",
-      "explanation": "Developers need help writing and debugging code, obtaining dependencies, calling existing systems, and moving old code forward. Together these capabilities make adoption operational rather than merely interesting.",
+      "explanation": "Developers need help writing and debugging code, obtaining dependencies, learning a shared way of working, calling existing systems, and moving old code forward. Together these capabilities make adoption operational rather than merely interesting.",
       "targets": [
         "actionable diagnostics",
         "language server",
         "package manager",
+        "documentation",
         "foreign-function interface",
-        "migration tooling",
-        "production readiness"
+        "migration tooling"
       ],
       "reasons": {
         "actionable diagnostics": "They turn rejection by the compiler into guidance a developer can act on.",
         "language server": "It brings navigation, completion, and feedback into everyday editing.",
         "package manager": "It makes reusable libraries discoverable and installable through a shared workflow.",
+        "documentation": "It teaches the shared model of the language and its tools that adoption otherwise has to reconstruct by trial and error.",
         "foreign-function interface": "It allows adoption without rewriting every dependency first.",
-        "migration tooling": "It automates part of the move from an older language version or codebase.",
-        "production readiness": "This bridge names the point at which the surrounding experience is dependable enough for sustained use."
+        "migration tooling": "It automates part of the move from an older language version or codebase."
       }
     },
     {
@@ -388,11 +388,20 @@
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "What a working compiler proves",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "A research prototype can demonstrate a striking language idea with a few carefully chosen programs. Formal semantics says what programs mean. A soundness argument connects the language's rules to a particular guarantee. A reference compiler makes the idea executable, and benchmarks measure costs on chosen workloads. Each answers a different question.\n\nConsider the first outside team to adopt the language. When their program fails to compile, they need a diagnostic that identifies the cause. A language server brings that feedback into their editor. Documentation and a package manager help them find and use code someone else wrote. A foreign-function interface lets them keep a library that already works.\n\nNow consider the same team a year later. A stable specification gives them a basis for expecting consistent behavior. Backward compatibility protects existing code, while versioned editions and migration tools can offer a path to changed rules. Production readiness includes the ability to keep a working program working through its next upgrade."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Codex"
+        "name": "Codex (GPT-6.2 Astra)",
+        "reasoning": "medium"
       }
     ]
   }

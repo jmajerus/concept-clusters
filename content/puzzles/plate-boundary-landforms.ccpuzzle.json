@@ -2,7 +2,6 @@
   "id": "plate-boundary-landforms",
   "title": "Where Plates Meet",
   "category": "science",
-  "large": true,
   "info": {
     "citations": [
       {
@@ -19,6 +18,13 @@
         "title": "The Himalayas: Two continents collide",
         "publisher": "U.S. Geological Survey",
         "url": "https://pubs.usgs.gov/gip/dynamic/himalaya.html"
+      },
+      {
+        "title": "Plate Tectonics",
+        "author": "Neser, Laura, et al.",
+        "publisher": "Introduction to Earth Science, Second Edition, Virginia Tech Publishing",
+        "year": "2025",
+        "url": "https://pressbooks.lib.vt.edu/introearthscience2e/chapter/plate-tectonics/"
       }
     ]
   },
@@ -297,12 +303,25 @@
       ]
     }
   ],
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "What the landscape reveals about plate motion",
+    "summary": "Recognize the landforms and earthquake patterns associated with spreading, subduction, collision, and sliding.",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "Tectonic plates are pieces of **lithosphere**, the rigid outer shell made of the crust and the uppermost mantle. The direction in which neighboring plates move helps explain the landforms and earthquake patterns along their boundaries.\n\nAt a **divergent boundary**, plates move apart. Where continents stretch, the surface can sink into a **rift valley**. At the **Mid-Atlantic Ridge**, mantle rises and partially melts as pressure falls. The magma supplies basaltic ocean crust. **Seafloor spreading** carries that new crust away from the ridge. As the uppermost mantle cools beneath it, it becomes part of the rigid oceanic lithosphere.\n\nAt a **subduction zone**, oceanic lithosphere bends downward beneath another plate. The **Mariana Trench** marks such a bend. The inclined band of earthquakes that traces a descending slab is called a **Wadati–Benioff zone**. Above the slab, magma often feeds a **volcanic arc**. At some trenches, sediment is scraped from the descending plate and piled into an **accretionary wedge**.\n\nContinental crust resists sinking. Where continents converge, layers can buckle and slide over one another along thrust faults. The crust shortens and thickens, forming ranges and high plateaus such as the **Himalayas** and the **Tibetan Plateau**. A **suture zone** marks where landmasses joined after an intervening ocean closed.\n\nAt a **transform boundary**, plates slide past one another along **strike-slip faults**. The **San Andreas Fault** is an example. A stream crossing an active fault can be offset sideways, and erosion along the fault can help form a linear valley. These traces point to lateral displacement. A ridge or trench records a different relationship between the plates."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "generative assistance",
         "kind": "generative"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

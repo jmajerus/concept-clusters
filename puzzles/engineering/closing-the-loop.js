@@ -3,11 +3,10 @@
 
 import { definePuzzle } from "../../modules/puzzleManifest.js";
 
-export default definePuzzle(import.meta.url, {
+const puzzle = definePuzzle(import.meta.url, {
   "id": "closing-the-loop",
   "title": "Closing the Loop",
   "category": "engineering",
-  "large": true,
   "info": {
     "text": "A control system becomes a loop only when it can compare desired and measured conditions, act on the difference, and remain usable despite delays and disturbances.",
     "links": [
@@ -284,13 +283,361 @@ export default definePuzzle(import.meta.url, {
       }
     }
   ],
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "Trace one correction around a thermostat",
+    "estimatedMinutes": 2,
+    "content": {
+      "mediaType": "text/markdown",
+      "text": "A thermostat is set to 20 degrees and its sensor reports 18. The setpoint is the desired value. Room temperature is the process variable, and the measurement signal is the sensor's representation of it. A comparator forms the error, here two degrees when measured temperature is subtracted from the setpoint.\n\nThe controller applies a control law to that error. Its control signal might command an actuator to open a heating valve. The valve is the final control element, the flow it changes is the manipulated variable, and the room and heating system form the process. Feedback closes the loop when the sensor measures the effect of that change and the controller acts again.\n\nAn open window introduces a disturbance. Dead time delays the observed response, measurement noise can produce a false fluctuation, and actuator saturation means a fully open valve cannot open any further. Tuning governs how strongly and how quickly the controller responds. With appreciable delay, a more aggressive correction can produce overshoot because earlier commands have yet to show their full effect."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "generative assistance",
         "kind": "generative"
+      },
+      {
+        "name": "Codex (GPT-6.2 Astra)",
+        "reasoning": "medium"
       }
     ]
   }
 });
+puzzle.layout = {
+  "schemaVersion": 1,
+  "modes": {
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "closing-the-loop",
+      "puzzleRevision": "fnv1a32:44bcf0da",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:setpoint": {
+          "x": 50.69,
+          "y": 291.07,
+          "pinned": false
+        },
+        "term:process variable": {
+          "x": 155.31,
+          "y": 356.89,
+          "pinned": false
+        },
+        "term:sensor": {
+          "x": 40.9,
+          "y": 382.64,
+          "pinned": false
+        },
+        "term:measurement signal": {
+          "x": 145.35,
+          "y": 202.12,
+          "pinned": false
+        },
+        "term:comparator": {
+          "x": 364.65,
+          "y": 127.14,
+          "pinned": false
+        },
+        "term:error signal": {
+          "x": 428.7,
+          "y": 28.87,
+          "pinned": false
+        },
+        "term:controller": {
+          "x": 475.25,
+          "y": 136.53,
+          "pinned": false
+        },
+        "term:control law": {
+          "x": 547.58,
+          "y": 48.23,
+          "pinned": false
+        },
+        "term:actuator": {
+          "x": 456.25,
+          "y": 268.34,
+          "pinned": false
+        },
+        "term:final control element": {
+          "x": 539.94,
+          "y": 379.77,
+          "pinned": false
+        },
+        "term:manipulated variable": {
+          "x": 363.2,
+          "y": 367.79,
+          "pinned": false
+        },
+        "term:process": {
+          "x": 367.11,
+          "y": 234.8,
+          "pinned": false
+        },
+        "term:disturbance": {
+          "x": 676.77,
+          "y": 164.19,
+          "pinned": false
+        },
+        "term:dead time": {
+          "x": 749.88,
+          "y": 80.68,
+          "pinned": false
+        },
+        "term:measurement noise": {
+          "x": 687.44,
+          "y": 299.97,
+          "pinned": false
+        },
+        "term:actuator saturation": {
+          "x": 814.56,
+          "y": 200.53,
+          "pinned": false
+        },
+        "term:feedback": {
+          "x": 261.09,
+          "y": 143.13,
+          "pinned": false
+        },
+        "term:control signal": {
+          "x": 564.17,
+          "y": 222.38,
+          "pinned": false
+        },
+        "term:tuning": {
+          "x": 648.93,
+          "y": 66.53,
+          "pinned": false
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 2598.2,
+        "score": 2598.1986800638583
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T00:40:13.867Z"
+    },
+    "sets": {
+      "schemaVersion": 1,
+      "puzzleId": "closing-the-loop",
+      "puzzleRevision": "fnv1a32:44bcf0da",
+      "board": {
+        "width": 1050,
+        "height": 780
+      },
+      "stripHeight": 16,
+      "circles": {
+        "cluster:0": {
+          "x": 814.07,
+          "y": 398,
+          "pinned": false
+        },
+        "cluster:1": {
+          "x": 525,
+          "y": 575.88,
+          "pinned": false
+        },
+        "cluster:2": {
+          "x": 525,
+          "y": 220.12,
+          "pinned": false
+        },
+        "cluster:3": {
+          "x": 235.93,
+          "y": 398,
+          "pinned": false
+        }
+      },
+      "bridges": {
+        "term:feedback": {
+          "x": 724.69,
+          "y": 542.09,
+          "pinned": false
+        },
+        "term:control signal": {
+          "x": 525,
+          "y": 398,
+          "pinned": false
+        },
+        "term:tuning": {
+          "x": 380.47,
+          "y": 486.94,
+          "pinned": false
+        }
+      },
+      "clusterTerms": {
+        "cluster:0": [
+          "setpoint",
+          "process variable",
+          "sensor",
+          "measurement signal"
+        ],
+        "cluster:1": [
+          "comparator",
+          "error signal",
+          "controller",
+          "control law"
+        ],
+        "cluster:2": [
+          "actuator",
+          "final control element",
+          "manipulated variable",
+          "process"
+        ],
+        "cluster:3": [
+          "disturbance",
+          "dead time",
+          "measurement noise",
+          "actuator saturation"
+        ]
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "circleOverlaps": 0,
+        "headingOverlaps": 0,
+        "bridgeCircleOverlaps": 0,
+        "bridgeHeadingOverlaps": 0,
+        "bridgeBridgeOverlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "lineHeadingIntersections": 0,
+        "lineCircleIntersections": 0,
+        "totalLength": 306.010486170382
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T00:40:15.970Z"
+    },
+    "star": {
+      "schemaVersion": 1,
+      "puzzleId": "closing-the-loop",
+      "puzzleRevision": "fnv1a32:44bcf0da",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:setpoint": {
+          "x": 163.56,
+          "y": 424.39
+        },
+        "term:process variable": {
+          "x": 73.04,
+          "y": 311.11
+        },
+        "term:sensor": {
+          "x": 154.22,
+          "y": 185.23
+        },
+        "term:measurement signal": {
+          "x": 441.06,
+          "y": 296.76
+        },
+        "term:comparator": {
+          "x": 582.91,
+          "y": 339.95
+        },
+        "term:error signal": {
+          "x": 891.22,
+          "y": 316.68
+        },
+        "term:controller": {
+          "x": 656.56,
+          "y": 427.59
+        },
+        "term:control law": {
+          "x": 633.51,
+          "y": 165.53
+        },
+        "term:actuator": {
+          "x": 569.59,
+          "y": 491.56
+        },
+        "term:final control element": {
+          "x": 663.62,
+          "y": 598
+        },
+        "term:manipulated variable": {
+          "x": 480.25,
+          "y": 598
+        },
+        "term:process": {
+          "x": 343.07,
+          "y": 595.61
+        },
+        "term:disturbance": {
+          "x": 282.89,
+          "y": 22
+        },
+        "term:dead time": {
+          "x": 519.05,
+          "y": 151.34
+        },
+        "term:measurement noise": {
+          "x": 496.33,
+          "y": 22
+        },
+        "term:actuator saturation": {
+          "x": 661.68,
+          "y": 22
+        },
+        "term:feedback": {
+          "x": 504.01,
+          "y": 413.81
+        },
+        "term:control signal": {
+          "x": 773.12,
+          "y": 478.87
+        },
+        "term:tuning": {
+          "x": 560.07,
+          "y": 241.65
+        },
+        "cluster:0": {
+          "x": 253.6,
+          "y": 297.05
+        },
+        "cluster:1": {
+          "x": 731.02,
+          "y": 291.1
+        },
+        "cluster:2": {
+          "x": 367.54,
+          "y": 457.64
+        },
+        "cluster:3": {
+          "x": 376.25,
+          "y": 138.09
+        }
+      },
+      "metrics": {
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "overlaps": 0
+      },
+      "source": "auto",
+      "savedAt": "2026-10-08T00:40:18.000Z"
+    }
+  },
+  "board": {
+    "sizeFactor": 1,
+    "source": "auto",
+    "savedAt": "2026-10-08T00:40:11.973Z"
+  }
+};
+puzzle.starLayout = puzzle.layout?.modes?.star || null;
+export default puzzle;

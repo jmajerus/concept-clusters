@@ -17,6 +17,57 @@
       {
         "href": "wiki:Eugene V. Debs"
       }
+    ],
+    "citations": [
+      {
+        "title": "How I Became a Socialist",
+        "author": "Eugene V. Debs",
+        "publisher": "The Comrade",
+        "year": "1902",
+        "url": "https://ehistory.osu.edu/exhibitions/1912/1912documents/HowIBecameSocialist"
+      },
+      {
+        "title": "The Pullman Story, Part 2",
+        "author": "National Park Service",
+        "publisher": "Pullman National Historical Park",
+        "url": "https://www.nps.gov/pull/learn/historyculture/the-pullman-story-part-2.htm"
+      },
+      {
+        "title": "In re Debs",
+        "author": "Supreme Court of the United States",
+        "publisher": "United States Reports",
+        "year": "1895",
+        "pages": "158 U.S. 564",
+        "url": "https://tile.loc.gov/storage-services/service/ll/usrep/usrep158/usrep158564/usrep158564.pdf"
+      },
+      {
+        "title": "Speech Given by Eugene V. Debs in Canton, Ohio",
+        "author": "Eugene V. Debs",
+        "publisher": "National Archives, Record Group 21",
+        "year": "1918",
+        "pages": "June 16, 1918",
+        "url": "https://docsteach.org/document/debs-speech-canton/"
+      },
+      {
+        "title": "Debs v. United States",
+        "author": "Supreme Court of the United States",
+        "publisher": "United States Reports",
+        "year": "1919",
+        "pages": "249 U.S. 211",
+        "url": "https://tile.loc.gov/storage-services/service/ll/usrep/usrep249/usrep249211/usrep249211.pdf"
+      },
+      {
+        "title": "Eugene Debs: Topics in Chronicling America",
+        "author": "Library of Congress",
+        "url": "https://guides.loc.gov/chronicling-america-eugene-debs"
+      },
+      {
+        "title": "Free Speech on Trial",
+        "author": "Glenn V. Longacre",
+        "publisher": "Prologue, National Archives",
+        "year": "2017",
+        "url": "https://www.archives.gov/publications/prologue/2017/winter/debs-canton"
+      }
     ]
   },
   "clusters": [
@@ -212,11 +263,24 @@
       }
     }
   ],
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "What the strike and the speech put on trial",
+    "summary": "Eugene V. Debs’s two imprisonments trace a move from industrial unionism to socialism and an antiwar campaign fought from prison.",
+    "estimatedMinutes": 3,
+    "content": {
+      "text": "Eugene V. Debs served the first of two prison terms for his part in a dispute over who could stop a railroad. The second prison term followed a speech about who decides to go to war and who is sent to fight it. Debs came to see the two episodes as questions about whose interests federal power served.\n\n## A union across trades\n\nThe **American Railway Union**, founded in 1893, was an experiment in **industrial unionism**. Workers doing different jobs on a railroad would organize as people whose work depended on one another. The union crossed craft boundaries while excluding Black railroad workers. Both facts matter to an account of whose solidarity it could mobilize.\n\nPullman workers struck in 1894 after wages fell while the rents the company charged in its town stayed high. The railway union backed them by refusing to handle Pullman cars. The **Pullman boycott** could turn a dispute at one company into a national one. A **federal injunction** intervened in the name of keeping interstate commerce and the mails moving. Federal troops helped break the strike, and Debs served six months for contempt of court.\n\n## From union power to political power\n\nIn his 1902 account of how he became a socialist, Debs recalls the defeat and the reading he did in the Woodstock jail. The experience forced him to reckon with powers an industrial union could not match. For him, **class struggle** described a conflict over the institutions that set the terms of work, including the government that could intervene in a strike. He took that argument into electoral politics with the **Socialist Party of America**, campaigning in 1908 aboard a train known as the **Red Special**.\n\n## A campaign from prison\n\nIn his 1918 **Canton speech**, Debs described the war through the same division of interests. He argued that people who had little say in declaring wars did most of the fighting and dying. He was convicted under the **Espionage Act** for the speech. The Supreme Court upheld the conviction in 1919, and he ran for president from federal prison in 1920, receiving almost a million votes.\n\nThe two cases involved different uses of federal law. The first constrained the organized withdrawal of labor. The second punished speech the government treated as obstructing the war effort. For Debs, entering politics had started as an answer to the limits of the strike. His last campaign took place under the limits the government had placed on the speaker himself."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "Claude"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

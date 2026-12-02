@@ -2,12 +2,19 @@
   "id": "performance-creates-meaning",
   "title": "Performance creates meaning",
   "category": "humanities",
-  "large": true,
   "info": {
     "text": "A theatrical performance creates meaning through interaction among the written work, embodied choices, design, and an audience responding in shared time and space.",
     "links": [
       {
         "href": "wiki:Theatre"
+      }
+    ],
+    "citations": [
+      {
+        "title": "Approaching Drama",
+        "author": "Maricopa Community Colleges",
+        "publisher": "An Introduction to Literature",
+        "url": "https://open.maricopa.edu/introlit/chapter/approaching-drama/"
       }
     ]
   },
@@ -462,12 +469,25 @@
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "How a stage scene acquires meaning",
+    "summary": "Follow one line from script to actor, staging, and audience.",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "An actor says, “I kept your seat.” Delivered warmly, the line may welcome someone back. After a long pause, with the speaker standing between the visitor and the seat, it may sound like an accusation. The words stay the same while choices about voice, movement, and space change the relationship onstage.\n\nA **dramatic text** offers dialogue, actions, and stage directions. The plot controls when information arrives. If the audience already knows that the visitor plans to leave again, while the character speaking does not, the line can carry **dramatic irony**. Spectators hear a significance the speaker misses.\n\nActors make an interpretation audible and visible. They can give the words a **subtext**, an unspoken intention or feeling, through vocal delivery and gesture. **Blocking** is the arrangement of actors’ positions and movements. **Pacing** affects how long an audience has to register a glance, a pause, or a shift in power. Lighting can isolate the chair, costume can suggest a status difference, and sound can make a silence feel conspicuous. The **mise-en-scène** is the overall arrangement of the staged scene, including bodies, movement, and the space they occupy.\n\nSpectators bring expectations and share attention in real time. A **theatrical convention** gives them a way to understand a device, such as a character speaking directly to the audience while another acts as though they cannot hear. Laughter, silence, and applause are responses to what people perceive together. A later audience may respond differently to the same production."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "generative assistance",
         "kind": "generative"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

@@ -3,7 +3,7 @@
 
 import { definePuzzle } from "../../modules/puzzleManifest.js";
 
-export default definePuzzle(import.meta.url, {
+const puzzle = definePuzzle(import.meta.url, {
   "id": "learning-from-examples",
   "title": "Learning from examples",
   "category": "computer-science",
@@ -24,7 +24,7 @@ export default definePuzzle(import.meta.url, {
   },
   "clusters": [
     {
-      "id": "cluster-training-data",
+      "id": "training-data",
       "name": "Training data",
       "color": "teal",
       "fact": "Learning begins with a training set made of examples: features describe what the model may use, while labels provide the target answer in supervised learning.",
@@ -74,7 +74,7 @@ export default definePuzzle(import.meta.url, {
       }
     },
     {
-      "id": "cluster-fitting-a-model",
+      "id": "fitting-a-model",
       "name": "Fitting a model",
       "color": "blue",
       "fact": "Training adjusts a model's parameters to reduce a loss function; gradient descent is one family of methods for finding parameter changes that lower that error.",
@@ -124,7 +124,7 @@ export default definePuzzle(import.meta.url, {
       }
     },
     {
-      "id": "cluster-checking-generalization",
+      "id": "checking-generalization",
       "name": "Checking generalization",
       "color": "amber",
       "fact": "A useful model must generalize beyond its training examples: validation data guides choices, test data supports a final estimate, and an evaluation metric reveals whether apparent learning is really overfitting.",
@@ -176,7 +176,7 @@ export default definePuzzle(import.meta.url, {
   ],
   "bridges": [
     {
-      "id": "bridge-supervised-learning",
+      "id": "supervised-learning",
       "term": "supervised learning",
       "clusters": [
         0,
@@ -203,7 +203,7 @@ export default definePuzzle(import.meta.url, {
       }
     },
     {
-      "id": "bridge-hyperparameter",
+      "id": "hyperparameter",
       "term": "hyperparameter",
       "clusters": [
         1,
@@ -230,7 +230,7 @@ export default definePuzzle(import.meta.url, {
       }
     },
     {
-      "id": "bridge-data-leakage",
+      "id": "data-leakage",
       "term": "data leakage",
       "clusters": [
         0,
@@ -261,22 +261,22 @@ export default definePuzzle(import.meta.url, {
     {
       "id": "defined-before-fitting",
       "prompt": "Which concepts must be defined or assembled before fitting can begin?",
-      "explanation": "Learning needs examples arranged into a training set, a representation in features, target labels when supervision is used, a model to adjust, and a loss that states what counts as error.",
+      "explanation": "Learning needs examples, a representation in features, target labels when supervision is used, a model to adjust, a loss that states what counts as error, and hyperparameters chosen around training rather than learned by it -- all settled before fitting starts.",
       "targets": [
         "example",
         "feature",
         "label",
-        "training set",
         "model",
-        "loss function"
+        "loss function",
+        "hyperparameter"
       ],
       "reasons": {
         "example": "Examples are the individual cases from which the system learns.",
         "feature": "Features determine what information from each example the model can use.",
         "label": "In supervised learning, labels supply the target answer.",
-        "training set": "The training set is the collection actually used for fitting.",
         "model": "A model supplies the adjustable form that will be fitted.",
-        "loss function": "The loss function defines the error that fitting will try to reduce."
+        "loss function": "The loss function defines the error that fitting will try to reduce.",
+        "hyperparameter": "A hyperparameter such as a learning rate is chosen before fitting begins, not produced by it."
       }
     },
     {
@@ -333,12 +333,306 @@ export default definePuzzle(import.meta.url, {
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "Learning a rule that holds up tomorrow",
+    "estimatedMinutes": 2,
+    "content": {
+      "mediaType": "text/markdown",
+      "text": "Suppose a library wants to predict next week's book returns. A past loan is an example, the loan length is a feature, and whether the book came back on time is a label. In supervised learning the training set pairs features with known labels. Only information available when making a future prediction belongs among its inputs.\n\nA model uses adjustable parameters to turn those features into a prediction. A loss function measures how costly its mistakes are. Gradient descent uses the slope of the loss to adjust parameters. A hyperparameter, such as the learning rate, governs how that fitting proceeds.\n\nUse a validation set to choose settings and an untouched test set for the final estimate of performance. Choose an evaluation metric that reflects the decision the library cares about. If training performance improves while validation performance deteriorates, the model may be overfitting. If a feature records the eventual return date, even excellent test scores can be misleading. That is data leakage because the answer has slipped into the inputs."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Codex"
+        "name": "Codex (GPT-6.2 Astra)",
+        "reasoning": "medium"
       }
     ]
   }
 });
+puzzle.layout = {
+  "schemaVersion": 1,
+  "modes": {
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "learning-from-examples",
+      "puzzleRevision": "fnv1a32:6eb18845",
+      "board": {
+        "width": 640,
+        "height": 460
+      },
+      "nodes": {
+        "term:example": {
+          "x": 595.95,
+          "y": 192.65,
+          "pinned": false
+        },
+        "term:feature": {
+          "x": 568.53,
+          "y": 104.73,
+          "pinned": false
+        },
+        "term:label": {
+          "x": 513.13,
+          "y": 170.25,
+          "pinned": false
+        },
+        "term:training set": {
+          "x": 463.13,
+          "y": 81.87,
+          "pinned": false
+        },
+        "term:model": {
+          "x": 358.03,
+          "y": 437,
+          "pinned": false
+        },
+        "term:parameter": {
+          "x": 336.64,
+          "y": 347.44,
+          "pinned": false
+        },
+        "term:loss function": {
+          "x": 462.72,
+          "y": 437,
+          "pinned": false
+        },
+        "term:gradient descent": {
+          "x": 243.94,
+          "y": 433.88,
+          "pinned": false
+        },
+        "term:validation set": {
+          "x": 290.51,
+          "y": 170.25,
+          "pinned": false
+        },
+        "term:test set": {
+          "x": 233.49,
+          "y": 67.75,
+          "pinned": false
+        },
+        "term:evaluation metric": {
+          "x": 145.31,
+          "y": 158.81,
+          "pinned": false
+        },
+        "term:overfitting": {
+          "x": 135.37,
+          "y": 23,
+          "pinned": false
+        },
+        "term:supervised learning": {
+          "x": 479.33,
+          "y": 289.14,
+          "pinned": false
+        },
+        "term:hyperparameter": {
+          "x": 229.66,
+          "y": 292.1,
+          "pinned": false
+        },
+        "term:data leakage": {
+          "x": 343.3,
+          "y": 51.56,
+          "pinned": false
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 2010.52,
+        "score": 2010.51696226762
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T00:34:44.682Z"
+    },
+    "sets": {
+      "schemaVersion": 1,
+      "puzzleId": "learning-from-examples",
+      "puzzleRevision": "fnv1a32:6eb18845",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "stripHeight": 16,
+      "circles": {
+        "cluster:0": {
+          "x": 480,
+          "y": 428.98,
+          "pinned": false
+        },
+        "cluster:1": {
+          "x": 696.21,
+          "y": 262.51,
+          "pinned": false
+        },
+        "cluster:2": {
+          "x": 263.79,
+          "y": 262.51,
+          "pinned": false
+        }
+      },
+      "bridges": {
+        "term:supervised learning": {
+          "x": 684.27,
+          "y": 441.91,
+          "pinned": false
+        },
+        "term:hyperparameter": {
+          "x": 480,
+          "y": 262.51,
+          "pinned": false
+        },
+        "term:data leakage": {
+          "x": 298.35,
+          "y": 419.28,
+          "pinned": false
+        }
+      },
+      "clusterTerms": {
+        "cluster:0": [
+          "example",
+          "feature",
+          "label",
+          "training set"
+        ],
+        "cluster:1": [
+          "model",
+          "parameter",
+          "loss function",
+          "gradient descent"
+        ],
+        "cluster:2": [
+          "validation set",
+          "test set",
+          "evaluation metric",
+          "overfitting"
+        ]
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "circleOverlaps": 0,
+        "headingOverlaps": 0,
+        "bridgeCircleOverlaps": 0,
+        "bridgeHeadingOverlaps": 0,
+        "bridgeBridgeOverlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "lineHeadingIntersections": 0,
+        "lineCircleIntersections": 0,
+        "totalLength": 416.97898967645074
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T00:34:47.652Z"
+    },
+    "star": {
+      "schemaVersion": 1,
+      "puzzleId": "learning-from-examples",
+      "puzzleRevision": "fnv1a32:6eb18845",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:example": {
+          "x": 382.27,
+          "y": 22
+        },
+        "term:feature": {
+          "x": 567.52,
+          "y": 22
+        },
+        "term:label": {
+          "x": 368.52,
+          "y": 112.56
+        },
+        "term:training set": {
+          "x": 571.63,
+          "y": 177.87
+        },
+        "term:model": {
+          "x": 217.86,
+          "y": 526.04
+        },
+        "term:parameter": {
+          "x": 403.54,
+          "y": 503.56
+        },
+        "term:loss function": {
+          "x": 276.29,
+          "y": 292.68
+        },
+        "term:gradient descent": {
+          "x": 148.95,
+          "y": 430.04
+        },
+        "term:validation set": {
+          "x": 527.64,
+          "y": 495.24
+        },
+        "term:test set": {
+          "x": 653.28,
+          "y": 258.81
+        },
+        "term:evaluation metric": {
+          "x": 846.63,
+          "y": 438.85
+        },
+        "term:overfitting": {
+          "x": 753.45,
+          "y": 543.68
+        },
+        "term:supervised learning": {
+          "x": 416.05,
+          "y": 230.98
+        },
+        "term:hyperparameter": {
+          "x": 441.17,
+          "y": 384.89
+        },
+        "term:data leakage": {
+          "x": 547.15,
+          "y": 303.07
+        },
+        "cluster:0": {
+          "x": 474.87,
+          "y": 89.96
+        },
+        "cluster:1": {
+          "x": 298.6,
+          "y": 431.09
+        },
+        "cluster:2": {
+          "x": 671.45,
+          "y": 407.36
+        }
+      },
+      "metrics": {
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "overlaps": 0
+      },
+      "source": "auto",
+      "savedAt": "2026-10-08T00:34:50.430Z"
+    }
+  },
+  "board": {
+    "sizeFactor": 1,
+    "source": "auto",
+    "savedAt": "2026-10-08T00:34:41.624Z"
+  }
+};
+puzzle.starLayout = puzzle.layout?.modes?.star || null;
+export default puzzle;

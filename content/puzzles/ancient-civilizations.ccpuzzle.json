@@ -2,12 +2,29 @@
   "id": "ancient-civilizations",
   "title": "Ancient civilizations",
   "category": "history-society",
+  "info": {
+    "citations": [
+      {
+        "title": "Making Sense of World History",
+        "author": "Szostak, Rick",
+        "publisher": "Routledge",
+        "year": "2021",
+        "pages": "273–275, 324–327"
+      },
+      {
+        "title": "British Museum Magazine, Autumn 2020",
+        "author": "British Museum",
+        "year": "2020",
+        "url": "https://www.britishmuseum.org/sites/default/files/2020-11/British_Museum_Magazine_Autumn2020_reducedsize.pdf#page=25"
+      }
+    ]
+  },
   "clusters": [
     {
       "id": "mesopotamia",
       "name": "Mesopotamia",
       "color": "teal",
-      "fact": "Mesopotamia, between the Tigris and Euphrates, gave rise to the first cities and the earliest writing.",
+      "fact": "Some of the earliest known cities and writing developed in Mesopotamia, in the region of the Tigris and Euphrates.",
       "termInfo": {
         "cuneiform": {
           "links": [
@@ -123,7 +140,7 @@
       "id": "indus-valley",
       "name": "Indus Valley",
       "color": "amber",
-      "fact": "The Indus Valley civilization built precisely planned cities with advanced sanitation, long before most of the ancient world.",
+      "fact": "Indus cities such as Mohenjo-daro had planned streets and extensive drainage. Standardized weights are evidence of shared practices of measurement.",
       "termInfo": {
         "Mohenjo-daro": {
           "links": [
@@ -187,7 +204,7 @@
         "mesopotamia",
         "ancient-egypt"
       ],
-      "fact": "Writing systems bridge the two: cuneiform and hieroglyphics both emerged as river-valley civilizations needed to track trade and law.",
+      "fact": "Scribes in Mesopotamia and Egypt used different writing systems to record matters such as transactions, administration, and royal authority.",
       "info": {
         "links": [
           {
@@ -204,10 +221,10 @@
       "id": "trade",
       "term": "trade",
       "clusters": [
-        "ancient-egypt",
+        "mesopotamia",
         "indus-valley"
       ],
-      "fact": "Trade bridges the two: Egyptian and Indus Valley merchants exchanged goods across the Arabian Sea, linking two of the era's great river civilizations.",
+      "fact": "Indus seals found in Mesopotamia and Mesopotamian references to Meluhha, generally identified with the Indus region, give evidence of long-distance trade.",
       "info": {
         "links": [
           {
@@ -221,11 +238,24 @@
       }
     }
   ],
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "Rivers, cities, and what survives",
+    "summary": "Compare three early urban civilizations and the different kinds of evidence they left.",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "The Tigris and Euphrates, the Nile, and the rivers of the Indus region supported farming and helped connect settlements. The societies that grew along them organized labor, authority, and exchange in different ways. Their remains also give us different kinds of evidence.\n\nIn **Mesopotamia**, cities such as Uruk developed among the waterways of what is now Iraq. A **ziggurat** was a stepped platform associated with a temple. Scribes pressed wedge-shaped marks into clay to write **cuneiform**. Surviving tablets record transactions and other activities. The stone monument bearing **Hammurabi’s Code**, from a later Babylonian kingdom, shows how a king presented his authority to administer justice.\n\nIn **ancient Egypt**, the agricultural communities of the Nile valley came under rulers known as **pharaohs**. The pyramids at Giza were royal tombs. Egyptian **hieroglyphs** used signs for sounds and meanings and appear on monuments, including inscriptions that present claims about the ruler and the gods.\n\nAt **Mohenjo-daro**, in present-day Pakistan, excavated streets and drains reveal a planned urban settlement. Standardized stone weights suggest shared practices of measurement, and artifacts and records connect the Indus region to Mesopotamia through trade. Short inscriptions survive on Indus seals, but their signs have yet to be deciphered. Urban planning gives us evidence of coordination here, while surviving texts in Egypt and Mesopotamia let us ask different questions about authority and daily life."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "Claude (Sonnet 5)"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

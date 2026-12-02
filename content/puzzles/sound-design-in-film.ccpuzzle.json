@@ -16,20 +16,6 @@
       "name": "Diegetic sound",
       "color": "teal",
       "fact": "Diegetic sound is anything the characters themselves could plausibly hear: dialogue between them, the footsteps and clatter built afterward through foley, the hum of a location's ambient sound, and music that has a source inside the scene itself.",
-      "seeds": [
-        "dialogue",
-        "ambient sound"
-      ],
-      "floatingTerms": [
-        "foley",
-        "source music"
-      ],
-      "terms": [
-        "dialogue",
-        "foley",
-        "ambient sound",
-        "source music"
-      ],
       "termInfo": {
         "ambient sound": {
           "text": "The hum, traffic, or chatter that fills a location, usually captured live along with dialogue.",
@@ -70,25 +56,27 @@
             "href": "wiki:Diegesis"
           }
         ]
-      }
+      },
+      "seeds": [
+        "dialogue",
+        "ambient sound"
+      ],
+      "floatingTerms": [
+        "foley",
+        "source music"
+      ],
+      "terms": [
+        "dialogue",
+        "foley",
+        "ambient sound",
+        "source music"
+      ]
     },
     {
       "id": "cluster-non-diegetic-sound",
       "name": "Non-diegetic sound",
       "color": "blue",
       "fact": "Non-diegetic sound reaches only the audience, never the characters: an orchestral score, a narrator's voice-over no one in the scene can hear, and a leitmotif that returns each time to cue a character or idea before a single word is spoken.",
-      "seeds": [
-        "score",
-        "voice-over narration"
-      ],
-      "floatingTerms": [
-        "leitmotif"
-      ],
-      "terms": [
-        "score",
-        "voice-over narration",
-        "leitmotif"
-      ],
       "termInfo": {
         "leitmotif": {
           "text": "A short, recurring musical phrase tied to a character, place, or idea, returning each time it matters.",
@@ -121,27 +109,25 @@
             "href": "wiki:Diegesis"
           }
         ]
-      }
+      },
+      "seeds": [
+        "score",
+        "voice-over narration"
+      ],
+      "floatingTerms": [
+        "leitmotif"
+      ],
+      "terms": [
+        "score",
+        "voice-over narration",
+        "leitmotif"
+      ]
     },
     {
       "id": "cluster-sound-editing-and-design",
       "name": "Sound editing and design",
       "color": "amber",
       "fact": "Sound editing and design shapes everything that ends up in the mix: a J cut lets the next scene's sound arrive before its picture does, ADR replaces dialogue after the fact when the set recording won't work, sound mixing balances every layer together, and sometimes the most powerful choice is silence.",
-      "seeds": [
-        "sound mixing",
-        "silence"
-      ],
-      "floatingTerms": [
-        "J cut",
-        "ADR"
-      ],
-      "terms": [
-        "J cut",
-        "ADR",
-        "sound mixing",
-        "silence"
-      ],
       "termInfo": {
         "ADR": {
           "text": "Automated Dialogue Replacement -- re-recording an actor's lines in a studio to replace dialogue that couldn't be used from the set.",
@@ -177,7 +163,21 @@
             "href": "wiki:Sound design"
           }
         ]
-      }
+      },
+      "seeds": [
+        "sound mixing",
+        "silence"
+      ],
+      "floatingTerms": [
+        "J cut",
+        "ADR"
+      ],
+      "terms": [
+        "J cut",
+        "ADR",
+        "sound mixing",
+        "silence"
+      ]
     }
   ],
   "bridges": [
@@ -239,14 +239,14 @@
         ]
       },
       "relationKind": "dynamic",
+      "idealTerms": {
+        "cluster-non-diegetic-sound": "score",
+        "cluster-sound-editing-and-design": "sound mixing"
+      },
       "direction": {
         "kind": "through",
         "from": "cluster-sound-editing-and-design",
         "to": "cluster-non-diegetic-sound"
-      },
-      "idealTerms": {
-        "cluster-non-diegetic-sound": "score",
-        "cluster-sound-editing-and-design": "sound mixing"
       }
     }
   ],
@@ -320,11 +320,24 @@
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "Listening to a film",
+    "summary": "The source of a sound and the way it is edited can change our sense of a scene.",
+    "estimatedMinutes": 3,
+    "content": {
+      "text": "A film's soundtrack tells us about its world and guides our attention. Diegetic sound belongs to that world: characters can potentially hear dialogue, ambient traffic, or source music playing on a radio. Foley recreates everyday sounds such as footsteps or rustling clothing in post-production; it can still represent a sound within the scene even though it was recorded later.\n\nNon-diegetic sound is presented to the audience from outside the story world. A score may support mood or anticipation; a leitmotif is a recurring musical phrase associated with a person, place, or idea. Voice-over narration can also address us from outside the immediate scene. The boundary can be deliberately ambiguous: a sound representing one character's memory or imagination is often called metadiegetic, because it belongs to that character's experience without being audible to others in the scene.\n\nSound editing and mixing shape how those layers meet. Sync sound is recorded on set in step with the picture; ADR replaces dialogue through later recording. A J cut lets sound from the next scene begin before its image appears, carrying the listener across an edit. A needle drop uses an existing recording, which may come from within the story or accompany it from outside. Mixing balances dialogue, effects, music, and silence; each can change what the same image seems to mean."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "Claude"
+      },
+      {
+        "name": "Codex (GPT-6.1 Terra)",
+        "reasoning": "medium"
       }
     ]
   }

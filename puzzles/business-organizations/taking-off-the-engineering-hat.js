@@ -3,7 +3,7 @@
 
 import { definePuzzle } from "../../modules/puzzleManifest.js";
 
-export default definePuzzle(import.meta.url, {
+const puzzle = definePuzzle(import.meta.url, {
   "id": "taking-off-the-engineering-hat",
   "title": "Taking Off the Engineering Hat",
   "category": "business-organizations",
@@ -30,20 +30,32 @@ export default definePuzzle(import.meta.url, {
         "author": "Howard S. Schwartz",
         "publisher": "Columbia Journal of World Business, 22(1)",
         "year": "1987",
-        "pages": "59-67"
+        "pages": "59-67",
+        "url": "https://www.researchgate.net/publication/40955166_On_the_psychodynamics_of_organizational_disaster_The_case_of_the_space_shuttle_Challenger"
       },
       {
-        "title": "Narcissistic Process and Corporate Decay: The Theory of the Organization Ideal",
+        "title": "Narcissistic Process and Corporate Decay: The Theory of the Organizational Ideal",
         "author": "Howard S. Schwartz",
         "publisher": "New York University Press",
-        "year": "1990"
+        "year": "1990",
+        "pages": "Chs. 2 and 4–6",
+        "url": "https://www.jstor.org/stable/j.ctt9qfxqm"
       },
       {
         "title": "On the Psychodynamics of Organizational Totalitarianism",
         "author": "Howard S. Schwartz",
         "publisher": "Journal of Management, 13(1)",
         "year": "1987",
-        "pages": "41-54"
+        "pages": "41-54",
+        "url": "https://journals.sagepub.com/doi/10.1177/014920638701300104"
+      },
+      {
+        "title": "Report of the Presidential Commission on the Space Shuttle Challenger Accident",
+        "author": "Presidential Commission on the Space Shuttle Challenger Accident",
+        "publisher": "U.S. Government Printing Office",
+        "year": "1986",
+        "pages": "Vol. 1, ch. 5, especially pp. 91–94",
+        "url": "https://www.nasa.gov/history/rogersrep/v1ch5.htm"
       }
     ]
   },
@@ -171,12 +183,231 @@ export default definePuzzle(import.meta.url, {
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "When bad news threatens belonging",
+    "summary": "How Howard S. Schwartz explains an organization’s investment in its own perfection, and what that interpretation adds to the record of the Challenger launch decision.",
+    "estimatedMinutes": 3,
+    "content": {
+      "mediaType": "text/markdown",
+      "text": "A safety standard can give an engineer grounds to interrupt a launch. A belief that the organization already embodies the standard can make the same interruption feel like disloyalty. Howard S. Schwartz’s account of the **organization ideal** asks how a standard that should expose failings can end up protecting an organization from seeing them.\n\n## The promise of the organization ideal\n\nSchwartz starts from Freud’s **ego ideal**, the standard against which a person judges who they are and how they fall short. An organization can offer a collective answer to that private shortfall. If the institution is imagined as perfect, belonging to it can feel like a way to share in its perfection. Schwartz calls the wish behind that promise a **return to narcissism**, a wish to occupy a secure and cherished place in a world arranged around oneself.\n\nAn actual organization will disappoint that wish. Schwartz describes one way to keep it alive as **advancement as attainment**. Rank comes to indicate closeness to the ideal. The idea of perfection can then be encountered in a superior’s judgment, and disagreeing with the judgment can feel like forfeiting one’s own standing in the institution. Schwartz uses **organizational totalitarianism** for the pattern in which leaders’ understanding of the institution is imposed as the standard by which members must understand themselves and their work.\n\n## What changed in the launch discussion\n\nOn the evening of January 27, 1986, Morton Thiokol initially recommended delaying *Challenger*’s launch. Its engineers were concerned about how seals in the solid rocket boosters would perform in the forecast cold. During a private management discussion, senior executive Jerry Mason asked Bob Lund, the vice president for engineering, to assess the decision from his role as a manager. Thiokol’s management reversed the recommendation while engineers remained opposed. The Rogers Commission found that key NASA decision-makers had been unaware of the initial recommendation and the continuing objections. The shuttle broke apart after launch the next morning, and all seven crew members died.\n\nThe Commission traced the decision through testimony and records. Schwartz uses that record to ask what a change of **role** could do to the force of the evidence. The engineering question concerned what the hardware could be expected to do under those conditions. In his interpretation, the organization’s commitment to appearing reliable made it harder for managers to recognize evidence of their own fallibility. **Reality testing** breaks down when evidence can be gathered and voiced yet still fail to change the decision. Distance from the work increases that possibility when people with authority hear only what has survived the passage upward.\n\nAn organization’s ideals can guide scrutiny if they give people standing to raise unwelcome facts. In Schwartz’s account, the organization ideal demands that the facts confirm what authority already represents. The revealing question is what happens to a warning after someone has spoken it."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "Claude"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }
 });
+puzzle.layout = {
+  "schemaVersion": 1,
+  "modes": {
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "taking-off-the-engineering-hat",
+      "puzzleRevision": "fnv1a32:caa4aefc",
+      "board": {
+        "width": 640,
+        "height": 460
+      },
+      "nodes": {
+        "term:organization ideal": {
+          "x": 78.7,
+          "y": 153.03,
+          "pinned": false
+        },
+        "term:ego ideal": {
+          "x": 50.92,
+          "y": 23,
+          "pinned": false
+        },
+        "term:return to narcissism": {
+          "x": 191.34,
+          "y": 28.88,
+          "pinned": false
+        },
+        "term:advancement as attainment": {
+          "x": 231.53,
+          "y": 254.29,
+          "pinned": false
+        },
+        "term:organizational totalitarianism": {
+          "x": 523.5,
+          "y": 222.33,
+          "pinned": false
+        },
+        "term:loss of reality testing": {
+          "x": 534.37,
+          "y": 437,
+          "pinned": false
+        },
+        "term:repressed dissent": {
+          "x": 380.28,
+          "y": 356.2,
+          "pinned": false
+        },
+        "term:distance from reality": {
+          "x": 351.97,
+          "y": 103.6,
+          "pinned": false
+        },
+        "term:role": {
+          "x": 368.59,
+          "y": 229.24,
+          "pinned": false
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 1698.6,
+        "score": 1698.604492313993
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T01:14:58.300Z"
+    },
+    "sets": {
+      "schemaVersion": 1,
+      "puzzleId": "taking-off-the-engineering-hat",
+      "puzzleRevision": "fnv1a32:caa4aefc",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "stripHeight": 16,
+      "circles": {
+        "cluster:0": {
+          "x": 640.73,
+          "y": 254.55,
+          "pinned": false
+        },
+        "cluster:1": {
+          "x": 319.27,
+          "y": 381.45,
+          "pinned": false
+        }
+      },
+      "bridges": {
+        "term:role": {
+          "x": 509.85,
+          "y": 390.06,
+          "pinned": false
+        }
+      },
+      "clusterTerms": {
+        "cluster:0": [
+          "organization ideal",
+          "ego ideal",
+          "return to narcissism",
+          "advancement as attainment"
+        ],
+        "cluster:1": [
+          "organizational totalitarianism",
+          "loss of reality testing",
+          "repressed dissent",
+          "distance from reality"
+        ]
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "circleOverlaps": 0,
+        "headingOverlaps": 0,
+        "bridgeCircleOverlaps": 0,
+        "bridgeHeadingOverlaps": 0,
+        "bridgeBridgeOverlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "lineHeadingIntersections": 0,
+        "lineCircleIntersections": 0,
+        "totalLength": 81.9178698206391
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T01:15:01.126Z"
+    },
+    "star": {
+      "schemaVersion": 1,
+      "puzzleId": "taking-off-the-engineering-hat",
+      "puzzleRevision": "fnv1a32:caa4aefc",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:organization ideal": {
+          "x": 245.31,
+          "y": 22
+        },
+        "term:ego ideal": {
+          "x": 550.17,
+          "y": 22
+        },
+        "term:return to narcissism": {
+          "x": 693.25,
+          "y": 23.28
+        },
+        "term:advancement as attainment": {
+          "x": 462.31,
+          "y": 274.1
+        },
+        "term:organizational totalitarianism": {
+          "x": 845.49,
+          "y": 284.28
+        },
+        "term:loss of reality testing": {
+          "x": 855.52,
+          "y": 503
+        },
+        "term:repressed dissent": {
+          "x": 706.26,
+          "y": 598
+        },
+        "term:distance from reality": {
+          "x": 649.07,
+          "y": 198.93
+        },
+        "term:role": {
+          "x": 529.24,
+          "y": 147.23
+        },
+        "cluster:0": {
+          "x": 413.25,
+          "y": 80.32
+        },
+        "cluster:1": {
+          "x": 640.74,
+          "y": 411.41
+        }
+      },
+      "metrics": {
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "overlaps": 0
+      },
+      "source": "auto",
+      "savedAt": "2026-10-08T01:15:04.029Z"
+    }
+  },
+  "board": {
+    "sizeFactor": 1,
+    "source": "auto",
+    "savedAt": "2026-10-08T01:14:55.408Z"
+  }
+};
+puzzle.starLayout = puzzle.layout?.modes?.star || null;
+export default puzzle;

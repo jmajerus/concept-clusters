@@ -1,0 +1,373 @@
+{
+  "id": "requiem-for-the-american-dream",
+  "title": "Requiem for the American Dream — Chomsky's Principles of Concentrated Wealth and Power",
+  "category": "economics",
+  "subcategories": {
+    "economics": "macroeconomics"
+  },
+  "info": {
+    "text": "Noam Chomsky's Requiem for the American Dream argues that the concentration of wealth and power of the last four decades was made by design — through engineered elections, manufactured consent, a financialized and deregulated economy, and a burdened, indebted majority — all in service of the first principle: reducing democracy.",
+    "citations": [
+      {
+        "title": "Requiem for the American Dream: The 10 Principles of Concentration of Wealth & Power",
+        "author": "Noam Chomsky, with Peter Hutchison, Kelly Nyks, and Jared P. Scott",
+        "publisher": "Seven Stories Press",
+        "year": "2017",
+        "url": "https://en.wikipedia.org/wiki/Requiem_for_the_American_Dream"
+      },
+      {
+        "title": "Requiem for the American Dream (documentary film)",
+        "author": "dir. Peter D. Hutchison, Kelly Nyks, and Jared P. Scott",
+        "publisher": "PDA Films",
+        "year": "2015"
+      },
+      {
+        "title": "Powell Memorandum (1971), by Lewis F. Powell Jr.",
+        "url": "https://en.wikipedia.org/wiki/Lewis_F._Powell_Jr."
+      },
+      {
+        "title": "Capital in the Twenty-First Century — the empirical economics of wealth concentration from a mainstream economist, corroborating the film's direction of travel",
+        "author": "Thomas Piketty (trans. Arthur Goldhammer)",
+        "publisher": "Harvard University Press",
+        "year": "2014",
+        "url": "https://en.wikipedia.org/wiki/Capital_in_the_Twenty-First_Century"
+      }
+    ]
+  },
+  "clusters": [
+    {
+      "id": "the-diagnosis",
+      "name": "The diagnosis",
+      "color": "teal",
+      "fact": "The film's diagnosis: over the last four decades, wealth and power have been deliberately concentrated in a small minority — what Citigroup's analysts called a plutonomy, an economy of and for the rich. Chomsky dates the turn to the 1970s and the neoliberal doctrine that reorganized economic life around markets and capital.",
+      "termInfo": {
+        "concentration of wealth and power": "The film's founding fact and book title: since the 1970s, wealth and power have been deliberately concentrated in a small minority — the phenomenon the ten principles maintain.",
+        "neoliberalism": "The doctrine era since the 1970s that reorganized economic life around markets and capital — the film's name for the program of the redesign.",
+        "plutonomy": "Citigroup analysts' coinage, quoted approvingly by the film: an economy of and for the rich, in which the rich are so dominant that their spending alone matters."
+      },
+      "info": {
+        "links": [
+          {
+            "href": "https://en.wikipedia.org/wiki/Requiem_for_the_American_Dream",
+            "label": "Requiem for the American Dream"
+          },
+          {
+            "href": "wiki:Plutonomy"
+          }
+        ]
+      },
+      "seeds": [
+        "concentration of wealth and power",
+        "neoliberalism"
+      ],
+      "floatingTerms": [
+        "plutonomy"
+      ],
+      "terms": [
+        "concentration of wealth and power",
+        "neoliberalism",
+        "plutonomy"
+      ]
+    },
+    {
+      "id": "democratic-rollback",
+      "name": "Democratic rollback",
+      "color": "blue",
+      "fact": "Two of the ten principles describe the political rollback: elections engineered through money, gerrymandering, and demobilization, and a population marginalized — disengaged and distrustful — so that majorities cannot act against wealth.",
+      "termInfo": {
+        "engineer elections": "Principle 7: removing electoral politics from the influence of the majority — through money in campaigns, gerrymandering, and voter demobilization.",
+        "marginalize the population": "Principle 10: a public disengaged, distrusting, and turned inward — because a marginalized population cannot act against wealth."
+      },
+      "info": {
+        "links": [
+          {
+            "href": "https://en.wikipedia.org/wiki/Requiem_for_the_American_Dream",
+            "label": "Requiem for the American Dream"
+          }
+        ]
+      },
+      "seeds": [
+        "marginalize the population"
+      ],
+      "floatingTerms": [
+        "engineer elections"
+      ],
+      "terms": [
+        "engineer elections",
+        "marginalize the population"
+      ]
+    },
+    {
+      "id": "manufacturing-belief",
+      "name": "Manufacturing belief",
+      "color": "amber",
+      "fact": "Belief is managed, the film argues, not by dictatorship but by inherited technique: shaping ideology so that solidarities and public commitments of an earlier era feel impossible, and manufacturing consent along the line Chomsky and Herman drew from Edward Bernays's propaganda to the modern media system.",
+      "termInfo": {
+        "manufacture consent": "Principle 9, carrying the title of Chomsky and Herman's 1988 book: the media system, through its structure and dependence on power, delivers the wealthy's frame without needing orders — a lineage the film traces to Edward Bernays's propaganda.",
+        "shape ideology": "Principle 2: reshaping what seems thinkable — so that the solidarities and public commitments of an earlier era feel impossible or shameful."
+      },
+      "info": {
+        "links": [
+          {
+            "href": "https://en.wikipedia.org/wiki/Requiem_for_the_American_Dream",
+            "label": "Requiem for the American Dream"
+          },
+          {
+            "href": "wiki:Manufacturing Consent"
+          }
+        ]
+      },
+      "seeds": [
+        "manufacture consent"
+      ],
+      "floatingTerms": [
+        "shape ideology"
+      ],
+      "terms": [
+        "shape ideology",
+        "manufacture consent"
+      ]
+    },
+    {
+      "id": "the-redesigned-economy",
+      "name": "The redesigned economy",
+      "color": "magenta",
+      "fact": "The economy itself was redesigned: financialization moved the center of profit from production to finance, production was offshored, and regulators were run by the industries they police — the film treats all three as decisions made by design, in the interest of the concentrated few.",
+      "termInfo": {
+        "financialization": "The shift of the economy's center of profit from production to finance — one of the redesign moves the film dates to the 1970s turn.",
+        "redesign the economy": "Principle 3: the deliberate restructuring of the economy — financialization, offshoring of production, and more — presented as decisions made by design, not natural evolution.",
+        "run the regulators": "Principle 6: regulatory bodies captured, staffed, and overseen by the industries they were created to police."
+      },
+      "info": {
+        "links": [
+          {
+            "href": "https://en.wikipedia.org/wiki/Requiem_for_the_American_Dream",
+            "label": "Requiem for the American Dream"
+          }
+        ]
+      },
+      "seeds": [
+        "financialization",
+        "redesign the economy"
+      ],
+      "floatingTerms": [
+        "run the regulators"
+      ],
+      "terms": [
+        "redesign the economy",
+        "financialization",
+        "run the regulators"
+      ]
+    },
+    {
+      "id": "the-burdened-majority",
+      "name": "The burdened majority",
+      "color": "olive",
+      "fact": "The bill lands below. Losses were socialized in the rescue of banks too big to fail; solidarity was attacked — Social Security, public provision — because it binds people together; and debt plus precarity keep the rabble in line, too insecure to demand very much.",
+      "termInfo": {
+        "attack solidarity": "Principle 5: the campaign against Social Security, public provision, and anything that binds people together — because solidarity makes majorities dangerous.",
+        "keep the rabble in line": "Principle 8: discipline by debt and precarity — student loans, insecurity, instability — a population too strapped to demand very much.",
+        "shift the burden": "Principle 4: moving the costs of the system onto the middle class and the poor — through the bailout's socialized losses, stagnant wages, and cut public services.",
+        "too big to fail": "The guarantee that the largest banks will be rescued whatever they do — the film's emblem of profits privatized and losses socialized."
+      },
+      "info": {
+        "links": [
+          {
+            "href": "https://en.wikipedia.org/wiki/Requiem_for_the_American_Dream",
+            "label": "Requiem for the American Dream"
+          }
+        ]
+      },
+      "seeds": [
+        "too big to fail",
+        "attack solidarity"
+      ],
+      "floatingTerms": [
+        "shift the burden",
+        "keep the rabble in line"
+      ],
+      "terms": [
+        "shift the burden",
+        "too big to fail",
+        "attack solidarity",
+        "keep the rabble in line"
+      ]
+    }
+  ],
+  "bridges": [
+    {
+      "id": "bridge-reduce-democracy",
+      "term": "reduce democracy",
+      "clusters": [
+        "democratic-rollback",
+        "manufacturing-belief"
+      ],
+      "fact": "The film's first principle is the thesis the others serve: a democracy in which majorities can act against wealth is the threat, and shaping ideology and engineering elections are two of its instruments of reduction.",
+      "info": "Principle 1 — the hub the other principles orbit.",
+      "relationKind": "dynamic",
+      "idealTerms": {
+        "democratic-rollback": "engineer elections",
+        "manufacturing-belief": "shape ideology"
+      },
+      "direction": {
+        "kind": "inward"
+      }
+    },
+    {
+      "id": "bridge-the-bailout",
+      "term": "the bailout",
+      "clusters": [
+        "the-redesigned-economy",
+        "the-burdened-majority"
+      ],
+      "fact": "The 2008 crisis is the film's centerpiece proof: a financialized, under-regulated economy crashed, and the response socialized the banks' losses — the burden shifted downward while the institutions were saved. Too big to fail was the guarantee; austerity and unemployment afterwards were the bill.",
+      "info": "Where the redesign met its crisis — and who paid.",
+      "relationKind": "dynamic",
+      "idealTerms": {
+        "the-redesigned-economy": "redesign the economy",
+        "the-burdened-majority": "shift the burden"
+      },
+      "direction": {
+        "kind": "through",
+        "from": "the-redesigned-economy",
+        "to": "the-burdened-majority"
+      }
+    },
+    {
+      "id": "bridge-powell-memorandum",
+      "term": "the Powell Memorandum",
+      "clusters": [
+        "the-diagnosis",
+        "manufacturing-belief"
+      ],
+      "fact": "The film dates the campaign to 1971, when Lewis Powell's memorandum called corporate America to political mobilization — textbooks, media, scholars, think tanks. Historians read it as the opening of the neoliberal era the diagnosis describes and the blueprint for the belief-management that followed.",
+      "info": "The 1971 opening shot: business mobilized to shape what Americans think.",
+      "relationKind": "foundation",
+      "idealTerms": {
+        "the-diagnosis": "neoliberalism",
+        "manufacturing-belief": "shape ideology"
+      }
+    },
+    {
+      "id": "bridge-the-wealthy-minority",
+      "term": "the wealthy minority",
+      "clusters": [
+        "the-diagnosis",
+        "the-redesigned-economy"
+      ],
+      "fact": "The redesigned economy has a client: the plutonomy is not a side effect of financialization and deregulation but their purpose — gains concentrating at the top by design, which is the concentration of wealth and power the film set out to explain.",
+      "info": "Who the redesign was for.",
+      "relationKind": "foundation",
+      "idealTerms": {
+        "the-diagnosis": "concentration of wealth and power",
+        "the-redesigned-economy": "financialization"
+      }
+    }
+  ],
+  "lenses": [
+    {
+      "id": "the-name-and-the-era",
+      "prompt": "Which of these names the concentrated economy itself, and which names the doctrine era that built it?",
+      "explanation": "Plutonomy is the concentrated economy itself — Citigroup's name for an economy of and for the rich. Neoliberalism is the doctrine era whose program built it. Concentration of wealth and power is excluded here because it is the film's overall thesis — the phenomenon to be explained — rather than one of the two things that name and date it.",
+      "targets": [
+        "neoliberalism",
+        "plutonomy"
+      ],
+      "reasons": {
+        "neoliberalism": "The doctrine era since the 1970s — markets and capital reorganizing economic life.",
+        "plutonomy": "Citigroup's own coinage: an economy of and for the wealthy few."
+      }
+    },
+    {
+      "id": "instruments-of-reduction",
+      "prompt": "Which of these does the film present as instruments serving the first principle — reducing democracy to something wealth can live with?",
+      "explanation": "Four instruments, one first principle. Engineering elections and marginalizing the population are the political track; shaping ideology and manufacturing consent are the belief track — and the film's claim is that both tracks serve the same end, reducing democracy to a form wealth can live with. Reduce democracy itself is excluded: it is principle 1, the end the instruments serve, not one of them.",
+      "targets": [
+        "engineer elections",
+        "marginalize the population",
+        "shape ideology",
+        "manufacture consent"
+      ],
+      "reasons": {
+        "engineer elections": "Money, gerrymandering, and demobilization deciding who can vote and whose vote counts.",
+        "manufacture consent": "The media system delivering the wealthy's frame without needing orders.",
+        "marginalize the population": "Disengagement and distrust replacing opposition.",
+        "shape ideology": "Making solidarities and public commitments feel impossible or shameful."
+      }
+    },
+    {
+      "id": "capture-at-the-watchtower",
+      "prompt": "The film's example of the fox guarding the henhouse: the regulators meant to police finance are staffed, funded, and overseen by it. Which of these names that principle?",
+      "explanation": "Run the regulators is the film's sixth principle: capture, staffing, and oversight by the regulated industry itself. Financialization is excluded because it is the migration of profit to finance; redesign the economy is the umbrella decision those moves belong to, not the capture mechanism this principle names.",
+      "targets": [
+        "run the regulators"
+      ],
+      "reasons": {
+        "run the regulators": "Regulatory bodies run in the interest of the industries they were created to police."
+      }
+    },
+    {
+      "id": "what-the-rescue-showed",
+      "prompt": "Which of these does the film use the 2008 bank rescue to demonstrate?",
+      "explanation": "The rescue demonstrated two of the principles at once: too big to fail — the guarantee that the largest banks will be saved whatever they do — and shifting the burden, as losses were socialized while homes and jobs were lost. Attacking solidarity is the longer campaign against public provision, and keeping the rabble in line is the quieter discipline of debt and precarity; both run alongside the bailout story but are not what the rescue itself demonstrated.",
+      "targets": [
+        "shift the burden",
+        "too big to fail"
+      ],
+      "reasons": {
+        "shift the burden": "Losses socialized downward: the banks saved, the population billed.",
+        "too big to fail": "The guarantee that made the rescue automatic — institutions too large to be allowed to collapse."
+      }
+    },
+    {
+      "id": "the-start-of-the-cycle",
+      "prompt": "Wealth begets power, power begets policy, policy begets wealth. Which of these does the film place at the start of the cycle?",
+      "explanation": "The cycle is the film's engine: wealth buys power, power writes policy, policy concentrates wealth. What sits at the start is the concentration itself — the title phrase of the book, the phenomenon the nine other principles maintain. Plutonomy and neoliberalism are later products of the cycle — the economy it creates and the doctrine it thinks in — not its starting point.",
+      "targets": [
+        "concentration of wealth and power"
+      ],
+      "reasons": {
+        "concentration of wealth and power": "The film's founding fact — the concentration everything else is organized to protect and extend."
+      }
+    }
+  ],
+  "relatedPuzzles": {
+    "entries": [
+      {
+        "id": "business-cycles-and-stabilization",
+        "reason": "The 2008 crisis and bailout the film centers on, told through the orthodox AD/AS and stabilization framework."
+      },
+      {
+        "id": "money-and-central-banking",
+        "reason": "The Fed and bank-rescue machinery the film holds responsible for socializing losses — seen from the inside."
+      },
+      {
+        "id": "the-marxian-critique",
+        "reason": "The structural cousin: Chomsky's institutional story of concentration alongside the Marxian account of exploitation and fetishism."
+      },
+      {
+        "id": "measuring-the-economy",
+        "reason": "The headline numbers the film argues conceal who the economy has been built to serve."
+      },
+      {
+        "id": "drivers-of-economic-growth",
+        "reason": "Growth whose gains, on the film's account, concentrated at the top rather than lifting the majority."
+      }
+    ]
+  },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "content": {
+      "text": "In 2015, three filmmakers sat Noam Chomsky — institute professor emeritus at MIT, and for half a century one of the most cited public intellectuals alive — in front of a camera and asked him to say plainly what has happened to American economic life. The result, Requiem for the American Dream, is his answer: a feature documentary, expanded in 2017 into a book, that organizes four years of interviews into ten principles of the concentration of wealth and power. This board takes those principles seriously as a single argument about how the economy was turned.\r\n\r\n## The claim\r\n\r\nChomsky's diagnosis is not that inequality happened, but that it was made. Since the 1970s, he argues, policy has deliberately concentrated wealth in a small minority — what Citigroup's own analysts, in memos the film is fond of, called a **plutonomy**: an economy of and for the rich. The era has a name, **neoliberalism**, and a founding document, the **Powell Memorandum** of 1971, in which the corporate lawyer Lewis Powell — weeks before joining the Supreme Court — urged business to mobilize over textbooks, media, and politics. Historians read that memo as a call to arms; the film treats it as the start of the campaign.\r\n\r\n## The instruments: belief and elections\r\n\r\nTwo principles describe the management of what Americans think. **Shaping ideology** means making the solidarities of an earlier era — unions, Social Security, public provision — feel impossible or shameful. **Manufacturing consent** is the older Chomsky theme, reaching back through the propaganda analyst Edward Bernays to the media system he and Edward Herman mapped in 1988: a free press that, through its structure and its dependence on power, delivers the wealthy's frame without needing orders. Alongside belief runs the political track: **engineering elections** through money, gerrymandering, and demobilization, and **marginalizing the population** until disengagement replaces opposition.\r\n\r\n## The economic redesign\r\n\r\nThe third set of principles concerns the economy itself. **Financialization** shifted the center of profit from making things to moving money; production was offshored; and, in the film's phrase, the regulators were **run** by the industries they were meant to police. None of this, Chomsky insists, was natural evolution — each piece was lobbied, legislated, and appointed into place.\r\n\r\n## The bill\r\n\r\nThe 2008 crisis is the argument's centerpiece. A financialized, under-policed system crashed, and the rescue **socialized the losses**: the banks were saved because they were **too big to fail**, while millions lost homes and jobs. **Shifting the burden** downward is principle four, and the attack on solidarity — on Social Security and everything public that binds people together — is principle five, aimed at the programs that make majorities dangerous. **Keeping the rabble in line** is the quieter mechanism: student debt, precarity, insecurity — a population too strapped to demand very much.\r\n\r\nThe cycle the film draws is simple and unsentimental: wealth begets power, power begets policy, and policy begets wealth — with the reduction of democracy as both means and end. Play this board against its shelf-mates: the orthodox boards explain how the economy is measured, financed, and stabilized; this one is the critic's account of who it has been built to serve. Fellow documentaries — Inside Job, Inequality for All, Capital in the Twenty-First Century — walk nearby ground with different emphases."
+    }
+  },
+  "provenance": {
+    "collaboration": "ai",
+    "contributors": [
+      {
+        "name": "ZCode (GLM 5.3 Flash)",
+        "reasoning": "high"
+      }
+    ]
+  }
+}

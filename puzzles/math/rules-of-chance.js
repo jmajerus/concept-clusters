@@ -547,139 +547,139 @@ puzzle.layout = {
       "puzzleId": "rules-of-chance",
       "puzzleRevision": "fnv1a32:627612fd",
       "board": {
-        "width": 1010,
-        "height": 650
+        "width": 1100,
+        "height": 710
       },
       "nodes": {
         "term:outcome": {
-          "x": 692.93,
-          "y": 52
+          "x": 737.93,
+          "y": 82
         },
         "term:event": {
-          "x": 854.74,
-          "y": 52
+          "x": 899.74,
+          "y": 82
         },
         "term:experiment": {
-          "x": 908.5,
-          "y": 110.21
+          "x": 989.24,
+          "y": 127.3
         },
         "term:sample space": {
-          "x": 860.38,
-          "y": 280.23
+          "x": 905.38,
+          "y": 310.23
         },
         "term:union": {
-          "x": 222.59,
-          "y": 352.32
+          "x": 235.82,
+          "y": 376.36
         },
         "term:mutually exclusive": {
-          "x": 126.7,
-          "y": 317.36
+          "x": 129.01,
+          "y": 321.55
         },
         "term:intersection": {
-          "x": 107.8,
-          "y": 172.83
+          "x": 110.11,
+          "y": 166.1
         },
         "term:complement": {
-          "x": 142.87,
-          "y": 70.78
+          "x": 187.87,
+          "y": 100.78
         },
         "term:addition rule": {
-          "x": 266.9,
-          "y": 70.19
+          "x": 326.79,
+          "y": 128.98
         },
         "term:conditional probability": {
-          "x": 446.91,
-          "y": 598
+          "x": 491.91,
+          "y": 628
         },
         "term:independence": {
-          "x": 285.09,
-          "y": 598
+          "x": 330.09,
+          "y": 628
         },
         "term:multiplication rule": {
-          "x": 135.39,
-          "y": 598
+          "x": 180.39,
+          "y": 628
         },
         "term:Bayes' theorem": {
-          "x": 157.59,
-          "y": 459.4
+          "x": 169.83,
+          "y": 498.34
         },
         "term:factorial": {
-          "x": 830.74,
-          "y": 400.57
+          "x": 875.74,
+          "y": 430.57
         },
         "term:permutation": {
-          "x": 881.31,
-          "y": 504.19
+          "x": 926.31,
+          "y": 534.19
         },
         "term:combination": {
-          "x": 833.38,
-          "y": 598
+          "x": 878.38,
+          "y": 628
         },
         "term:equally likely": {
-          "x": 638.76,
-          "y": 598
+          "x": 683.76,
+          "y": 628
         },
         "term:expected value": {
-          "x": 398.19,
-          "y": 52
+          "x": 443.19,
+          "y": 82
         },
         "term:law of large numbers": {
-          "x": 557.58,
-          "y": 52
+          "x": 602.58,
+          "y": 82
         },
         "term:influence": {
-          "x": 300.02,
-          "y": 295.87
+          "x": 345.02,
+          "y": 325.87
         },
         "term:reduced sample space": {
-          "x": 526.04,
-          "y": 357
+          "x": 558.13,
+          "y": 375.09
         },
         "term:classical probability": {
-          "x": 703.58,
-          "y": 324.01
+          "x": 758.51,
+          "y": 371.88
         },
         "term:replacement": {
-          "x": 558.6,
-          "y": 502.63
+          "x": 603.6,
+          "y": 532.63
         },
         "term:weighted average": {
-          "x": 593.34,
-          "y": 197
+          "x": 638.34,
+          "y": 227
         },
         "term:convergence": {
-          "x": 425.42,
-          "y": 261.37
+          "x": 470.42,
+          "y": 291.37
         },
         "cluster:0": {
-          "x": 768.99,
-          "y": 145.53
+          "x": 845.76,
+          "y": 197.37
         },
         "cluster:1": {
-          "x": 212.66,
-          "y": 201.97
+          "x": 257.66,
+          "y": 231.97
         },
         "cluster:2": {
-          "x": 332.26,
-          "y": 449.77
+          "x": 377.26,
+          "y": 479.77
         },
         "cluster:3": {
-          "x": 728.79,
-          "y": 505.83
+          "x": 773.79,
+          "y": 535.83
         },
         "cluster:4": {
-          "x": 460.53,
-          "y": 152.38
+          "x": 505.53,
+          "y": 182.38
         }
       },
       "metrics": {
         "lineCrossings": 0,
         "edgeNodeIntersections": 0,
         "edgeTitleIntersections": 0,
-        "overlaps": 3
+        "overlaps": 0
       },
       "source": "author",
-      "savedAt": "2026-10-17T03:27:35.830Z"
+      "savedAt": "2026-12-02T06:43:39.692Z"
     },
     "sets": {
       "schemaVersion": 1,
@@ -982,9 +982,9 @@ puzzle.layout = {
     }
   },
   "board": {
-    "sizeFactor": 1.05,
+    "sizeFactor": 1.15,
     "source": "author",
-    "savedAt": "2026-10-17T03:26:56.870Z",
+    "savedAt": "2026-12-02T06:42:44.720Z",
     "lensFlowTrace": true
   }
 };

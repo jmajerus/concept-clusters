@@ -23,15 +23,29 @@
         "publisher": "OpenStax",
         "year": "2019",
         "url": "https://openstax.org/books/chemistry-2e/pages/4-4-reaction-yields"
+      },
+      {
+        "title": "Reaction Stoichiometry",
+        "author": "Paul Flowers et al.",
+        "publisher": "OpenStax",
+        "year": "2019",
+        "url": "https://openstax.org/books/chemistry-2e/pages/4-3-reaction-stoichiometry"
       }
     ]
   },
   "clusters": [
     {
-      "id": "cluster-writing-the-change",
+      "id": "writing-the-change",
       "name": "Writing the change",
       "color": "teal",
       "fact": "A chemical equation places reactants before an arrow and products after it, using coefficients for relative amounts and state symbols for physical form.",
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Chemical equation"
+          }
+        ]
+      },
       "seeds": [
         "reactant",
         "product"
@@ -45,20 +59,20 @@
         "product",
         "coefficient",
         "state symbol"
-      ],
-      "info": {
-        "links": [
-          {
-            "href": "wiki:Chemical equation"
-          }
-        ]
-      }
+      ]
     },
     {
-      "id": "cluster-conserving-atoms",
+      "id": "conserving-atoms",
       "name": "Conserving atoms",
       "color": "blue",
       "fact": "A balanced equation expresses conservation of mass by preserving the count of every kind of atom across the reaction arrow.",
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Conservation of mass"
+          }
+        ]
+      },
       "seeds": [
         "balanced equation",
         "conservation of mass"
@@ -70,20 +84,20 @@
         "balanced equation",
         "atom count",
         "conservation of mass"
-      ],
-      "info": {
-        "links": [
-          {
-            "href": "wiki:Conservation of mass"
-          }
-        ]
-      }
+      ]
     },
     {
-      "id": "cluster-stoichiometric-quantities",
+      "id": "stoichiometric-quantities",
       "name": "Stoichiometric quantities",
       "color": "amber",
       "fact": "Mole ratios identify limiting and excess reactants and predict theoretical yield; comparing actual with theoretical yield gives percent yield.",
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Stoichiometry"
+          }
+        ]
+      },
       "seeds": [
         "mole ratio",
         "limiting reactant"
@@ -101,23 +115,16 @@
         "theoretical yield",
         "actual yield",
         "percent yield"
-      ],
-      "info": {
-        "links": [
-          {
-            "href": "wiki:Stoichiometry"
-          }
-        ]
-      }
+      ]
     }
   ],
   "bridges": [
     {
-      "id": "bridge-chemical-formula",
+      "id": "chemical-formula",
       "term": "chemical formula",
       "clusters": [
-        "cluster-writing-the-change",
-        "cluster-conserving-atoms"
+        "writing-the-change",
+        "conserving-atoms"
       ],
       "fact": "A chemical formula fixes which elements and how many atoms make up each substance; balancing preserves those formulas and changes only coefficients.",
       "info": {
@@ -129,16 +136,16 @@
       },
       "relationKind": "foundation",
       "idealTerms": {
-        "cluster-writing-the-change": "coefficient",
-        "cluster-conserving-atoms": "atom count"
+        "writing-the-change": "coefficient",
+        "conserving-atoms": "atom count"
       }
     },
     {
-      "id": "bridge-stoichiometry",
+      "id": "stoichiometry",
       "term": "stoichiometry",
       "clusters": [
-        "cluster-writing-the-change",
-        "cluster-stoichiometric-quantities"
+        "writing-the-change",
+        "stoichiometric-quantities"
       ],
       "fact": "Stoichiometry turns the identities and coefficients in a balanced equation into quantitative relationships between reactants and products.",
       "info": {
@@ -150,8 +157,8 @@
       },
       "relationKind": "foundation",
       "idealTerms": {
-        "cluster-writing-the-change": "coefficient",
-        "cluster-stoichiometric-quantities": "mole ratio"
+        "writing-the-change": "coefficient",
+        "stoichiometric-quantities": "mole ratio"
       }
     }
   ],
@@ -214,11 +221,21 @@
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "Read the equation before doing the arithmetic",
+    "summary": "Balance an equation by conserving atoms, then use its coefficients to reason about amounts and yield.",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "A chemical equation names what reacts, what forms, and the proportions in which the substances take part. Consider this equation for a precipitation reaction.\n\n**CaCl₂(aq) + Na₂CO₃(aq) → CaCO₃(s) + 2 NaCl(aq)**\n\nThe substances to the left of the arrow are **reactants**. Those on the right are **products**. The state symbol **(aq)** means dissolved in water, and **(s)** means solid. The subscript ₂ in CaCl₂ belongs to its chemical formula. It says there are two chlorine atoms for each calcium atom in the formula unit. A **coefficient**, such as the 2 in front of NaCl, multiplies the entire formula.\n\nA **balanced equation** has the same number of atoms of each element on both sides. There are two chlorine atoms on the left in CaCl₂ and two on the right in 2 NaCl. There are also two sodium atoms on each side. Changing coefficients preserves the identities of the substances while accounting for the atoms. Changing a subscript would describe a different substance.\n\n**Stoichiometry** uses those balanced coefficients as ratios. One mole of CaCl₂ reacts with one mole of Na₂CO₃, forming one mole of CaCO₃. If 0.10 mole of CaCl₂ reacts with 0.15 mole of Na₂CO₃, the CaCl₂ is the **limiting reactant** and Na₂CO₃ is in **excess**. The **theoretical yield** of CaCO₃ is 0.10 mole. If 0.08 mole is collected, that is the **actual yield**. The **percent yield** is actual divided by theoretical, expressed as a percentage, here 80%."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Codex"
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

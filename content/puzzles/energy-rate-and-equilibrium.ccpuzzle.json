@@ -45,15 +45,36 @@
         "publisher": "OpenStax",
         "year": "2019",
         "url": "https://openstax.org/books/chemistry-2e/pages/13-3-shifting-equilibria-le-chateliers-principle"
+      },
+      {
+        "title": "Collision Theory",
+        "author": "Paul Flowers et al.",
+        "publisher": "OpenStax",
+        "year": "2019",
+        "url": "https://openstax.org/books/chemistry-2e/pages/12-5-collision-theory"
+      },
+      {
+        "title": "Catalysis",
+        "author": "Paul Flowers et al.",
+        "publisher": "OpenStax",
+        "year": "2019",
+        "url": "https://openstax.org/books/chemistry-2e/pages/12-7-catalysis"
       }
     ]
   },
   "clusters": [
     {
-      "id": "cluster-reaction-energy",
+      "id": "reaction-energy",
       "name": "Reaction energy",
       "color": "teal",
       "fact": "Reactions cross an activation barrier; the net enthalpy change may release heat to the surroundings or absorb heat from them.",
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Thermochemistry"
+          }
+        ]
+      },
       "seeds": [
         "exothermic",
         "endothermic"
@@ -67,20 +88,20 @@
         "exothermic",
         "endothermic",
         "enthalpy change"
-      ],
-      "info": {
-        "links": [
-          {
-            "href": "wiki:Thermochemistry"
-          }
-        ]
-      }
+      ]
     },
     {
-      "id": "cluster-reaction-kinetics",
+      "id": "reaction-kinetics",
       "name": "Reaction kinetics",
       "color": "blue",
       "fact": "Concentration and exposed surface area affect collision frequency, while catalysts provide a different pathway; all can change reaction speed.",
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Chemical kinetics"
+          }
+        ]
+      },
       "seeds": [
         "concentration",
         "catalyst"
@@ -94,20 +115,20 @@
         "surface area",
         "collision frequency",
         "catalyst"
-      ],
-      "info": {
-        "links": [
-          {
-            "href": "wiki:Chemical kinetics"
-          }
-        ]
-      }
+      ]
     },
     {
-      "id": "cluster-chemical-equilibrium",
+      "id": "chemical-equilibrium",
       "name": "Chemical equilibrium",
       "color": "amber",
       "fact": "At dynamic equilibrium opposing rates are equal. The reaction quotient locates the current composition relative to equilibrium, and Le Châtelier's principle predicts responses to disturbances.",
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Chemical equilibrium"
+          }
+        ]
+      },
       "seeds": [
         "dynamic equilibrium",
         "equilibrium constant"
@@ -123,24 +144,17 @@
         "reaction quotient",
         "equilibrium position",
         "Le Châtelier's principle"
-      ],
-      "info": {
-        "links": [
-          {
-            "href": "wiki:Chemical equilibrium"
-          }
-        ]
-      }
+      ]
     }
   ],
   "bridges": [
     {
-      "id": "bridge-temperature",
+      "id": "temperature",
       "term": "temperature",
       "clusters": [
-        "cluster-reaction-energy",
-        "cluster-reaction-kinetics",
-        "cluster-chemical-equilibrium"
+        "reaction-energy",
+        "reaction-kinetics",
+        "chemical-equilibrium"
       ],
       "fact": "Temperature changes molecular energy and collision success, often changing reaction rate; it can also shift the equilibrium composition.",
       "info": {
@@ -152,17 +166,17 @@
       },
       "relationKind": "dynamic",
       "idealTerms": {
-        "cluster-reaction-energy": "activation energy",
-        "cluster-reaction-kinetics": "concentration",
-        "cluster-chemical-equilibrium": "equilibrium position"
+        "reaction-energy": "activation energy",
+        "reaction-kinetics": "concentration",
+        "chemical-equilibrium": "equilibrium position"
       }
     },
     {
-      "id": "bridge-reaction-rate",
+      "id": "reaction-rate",
       "term": "reaction rate",
       "clusters": [
-        "cluster-reaction-energy",
-        "cluster-reaction-kinetics"
+        "reaction-energy",
+        "reaction-kinetics"
       ],
       "fact": "Reaction rate measures how quickly reactants are consumed or products formed, reflecting both the activation barrier and conditions affecting successful collisions.",
       "info": {
@@ -174,16 +188,16 @@
       },
       "relationKind": "dynamic",
       "idealTerms": {
-        "cluster-reaction-energy": "activation energy",
-        "cluster-reaction-kinetics": "concentration"
+        "reaction-energy": "activation energy",
+        "reaction-kinetics": "concentration"
       }
     },
     {
-      "id": "bridge-reversible-reaction",
+      "id": "reversible-reaction",
       "term": "reversible reaction",
       "clusters": [
-        "cluster-reaction-energy",
-        "cluster-chemical-equilibrium"
+        "reaction-energy",
+        "chemical-equilibrium"
       ],
       "fact": "A reversible reaction proceeds in both directions; dynamic equilibrium occurs when its forward and reverse rates match.",
       "info": {
@@ -195,8 +209,8 @@
       },
       "relationKind": "dynamic",
       "idealTerms": {
-        "cluster-reaction-energy": "enthalpy change",
-        "cluster-chemical-equilibrium": "dynamic equilibrium"
+        "reaction-energy": "enthalpy change",
+        "chemical-equilibrium": "dynamic equilibrium"
       }
     }
   ],
@@ -265,11 +279,21 @@
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "Three questions about the same reaction",
+    "summary": "Separate heat transfer, reaction speed, and the composition reached at equilibrium.",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "A reaction can release heat and still proceed slowly. It can proceed quickly and still leave a mixture of reactants and products. Energy, rate, and equilibrium describe three different aspects of a chemical change.\n\nAt constant pressure, the **enthalpy change** tells us how much heat the reacting system releases or absorbs. An **exothermic** reaction releases heat to its surroundings. An **endothermic** reaction absorbs it. The **activation energy** concerns the barrier the reaction must cross along a particular pathway. Even an exothermic reaction can face a high barrier, so the direction of heat transfer alone tells us little about its speed.\n\n**Kinetics** studies that speed. Higher concentration can increase collision frequency in many reactions. Grinding a solid can expose more surface to a reacting substance. Raising temperature typically makes a greater fraction of collisions energetic enough to react. A **catalyst** provides a pathway with a lower barrier and can speed the approach to equilibrium.\n\nIn a **reversible reaction**, both forward and reverse changes can occur. At **dynamic equilibrium** their rates are equal, so the amounts stop changing overall while reactions continue. The **reaction quotient** Q describes the present mixture in the same form that the **equilibrium constant** K describes the equilibrium condition. If Q is below K, the forward reaction temporarily predominates. If Q is above K, the reverse reaction predominates.\n\n**Le Châtelier’s principle** predicts how an equilibrium responds to changes such as adding a reactant or changing temperature. Raising the temperature favors the endothermic direction and changes K. A catalyst can bring the system to that equilibrium sooner while leaving K unchanged."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Codex"
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

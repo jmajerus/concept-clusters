@@ -3,7 +3,7 @@
 
 import { definePuzzle } from "../../modules/puzzleManifest.js";
 
-export default definePuzzle(import.meta.url, {
+const puzzle = definePuzzle(import.meta.url, {
   "id": "what-the-camera-knows",
   "title": "What the camera knows",
   "category": "film",
@@ -228,13 +228,305 @@ export default definePuzzle(import.meta.url, {
     }
   ],
   "lensMode": "sequential",
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "Whose view is this?",
+    "summary": "Camera position and movement can align us with a character, survey a space, or unsettle perception.",
+    "estimatedMinutes": 3,
+    "content": {
+      "mediaType": "text/markdown",
+      "text": "A camera gives viewers access to a scene, but its position does not always belong to a character. Alignment brings us close to someone's experience. A point-of-view shot represents what a character sees; an eyeline match joins a shot of someone looking to a shot of what they look at. A reaction shot lets us read their response. A subjective camera can go further, using blur or distortion to suggest an altered state of perception.\n\nA surveying view gives a broader perspective. An establishing shot introduces a setting, a long shot places a figure within it, and a high-angle shot looks down from above. A bird's-eye view looks directly down. Such angles can provide spatial context or make a person seem small, but they do not automatically prove that no character could occupy the same position.\n\nOther techniques make the image itself feel unstable. A Dutch tilt cants the frame; a whip pan turns so quickly that the image blurs. A dolly zoom moves the camera while zooming in the opposite direction, keeping the subject roughly the same size as the background changes. A slow zoom changes the framing gradually without moving the camera. A surveillance shot can combine alignment with survey: we may share a watcher's view of a person who does not know they are being watched. The resulting knowledge also raises a question of power: who can look, and who is exposed to that look?"
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "generative assistance",
         "kind": "generative"
+      },
+      {
+        "name": "Codex (GPT-6.1 Terra)",
+        "reasoning": "medium"
       }
     ]
   }
 });
+puzzle.layout = {
+  "schemaVersion": 1,
+  "modes": {
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "what-the-camera-knows",
+      "puzzleRevision": "fnv1a32:8aee32de",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:point-of-view shot": {
+          "x": 459.32,
+          "y": 374.33,
+          "pinned": false
+        },
+        "term:eyeline match": {
+          "x": 561.77,
+          "y": 478.37,
+          "pinned": false
+        },
+        "term:reaction shot": {
+          "x": 438.11,
+          "y": 517,
+          "pinned": false
+        },
+        "term:subjective camera": {
+          "x": 316.91,
+          "y": 443.31,
+          "pinned": false
+        },
+        "term:establishing shot": {
+          "x": 585.87,
+          "y": 103,
+          "pinned": false
+        },
+        "term:high-angle shot": {
+          "x": 516.94,
+          "y": 233.89,
+          "pinned": false
+        },
+        "term:long shot": {
+          "x": 642.38,
+          "y": 219.33,
+          "pinned": false
+        },
+        "term:bird's-eye view": {
+          "x": 730.75,
+          "y": 133.48,
+          "pinned": false
+        },
+        "term:Dutch tilt": {
+          "x": 394.99,
+          "y": 199.32,
+          "pinned": false
+        },
+        "term:dolly zoom": {
+          "x": 345.92,
+          "y": 298.89,
+          "pinned": false
+        },
+        "term:whip pan": {
+          "x": 330.82,
+          "y": 116.59,
+          "pinned": false
+        },
+        "term:slow zoom": {
+          "x": 287.32,
+          "y": 208.35,
+          "pinned": false
+        },
+        "term:surveillance shot": {
+          "x": 615.57,
+          "y": 346.42,
+          "pinned": false
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 1910.86,
+        "score": 1910.8628670578257
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "fixed": true,
+      "source": "author",
+      "savedAt": "2026-12-01T07:41:50.907Z"
+    },
+    "sets": {
+      "schemaVersion": 1,
+      "puzzleId": "what-the-camera-knows",
+      "puzzleRevision": "fnv1a32:8aee32de",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "stripHeight": 16,
+      "circles": {
+        "cluster:0": {
+          "x": 304.29,
+          "y": 468.15,
+          "pinned": false
+        },
+        "cluster:1": {
+          "x": 304.29,
+          "y": 167.85,
+          "pinned": false
+        },
+        "cluster:2": {
+          "x": 602.94,
+          "y": 333.03,
+          "pinned": true
+        }
+      },
+      "bridges": {
+        "term:surveillance shot": {
+          "x": 388.47,
+          "y": 325.01,
+          "pinned": true
+        }
+      },
+      "clusterTerms": {
+        "cluster:0": [
+          "point-of-view shot",
+          "eyeline match",
+          "reaction shot",
+          "subjective camera"
+        ],
+        "cluster:1": [
+          "establishing shot",
+          "high-angle shot",
+          "long shot",
+          "bird's-eye view"
+        ],
+        "cluster:2": [
+          "Dutch tilt",
+          "dolly zoom",
+          "whip pan",
+          "slow zoom"
+        ]
+      },
+      "memberOrders": {
+        "cluster:0": [
+          "reaction shot",
+          "point-of-view shot",
+          "subjective camera",
+          "eyeline match"
+        ],
+        "cluster:1": [
+          "long shot",
+          "establishing shot",
+          "bird's-eye view",
+          "high-angle shot"
+        ],
+        "cluster:2": [
+          "slow zoom",
+          "dolly zoom",
+          "Dutch tilt",
+          "whip pan"
+        ]
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "circleOverlaps": 0,
+        "headingOverlaps": 0,
+        "bridgeCircleOverlaps": 0,
+        "bridgeHeadingOverlaps": 0,
+        "bridgeBridgeOverlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "lineHeadingIntersections": 0,
+        "lineCircleIntersections": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 235.8344431009771
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "fixed": true,
+      "source": "author",
+      "savedAt": "2026-12-01T07:41:45.157Z"
+    },
+    "star": {
+      "schemaVersion": 1,
+      "puzzleId": "what-the-camera-knows",
+      "puzzleRevision": "fnv1a32:8aee32de",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:point-of-view shot": {
+          "x": 401.35,
+          "y": 157.5
+        },
+        "term:eyeline match": {
+          "x": 338.29,
+          "y": 22
+        },
+        "term:reaction shot": {
+          "x": 472.19,
+          "y": 22
+        },
+        "term:subjective camera": {
+          "x": 618.73,
+          "y": 22
+        },
+        "term:establishing shot": {
+          "x": 260.7,
+          "y": 589.61
+        },
+        "term:high-angle shot": {
+          "x": 291.13,
+          "y": 267.74
+        },
+        "term:long shot": {
+          "x": 170.36,
+          "y": 490.75
+        },
+        "term:bird's-eye view": {
+          "x": 162.52,
+          "y": 363.39
+        },
+        "term:Dutch tilt": {
+          "x": 779.6,
+          "y": 333.69
+        },
+        "term:dolly zoom": {
+          "x": 812.67,
+          "y": 443.83
+        },
+        "term:whip pan": {
+          "x": 757.78,
+          "y": 537.64
+        },
+        "term:slow zoom": {
+          "x": 653.76,
+          "y": 555.58
+        },
+        "term:surveillance shot": {
+          "x": 436.23,
+          "y": 315.95
+        },
+        "cluster:0": {
+          "x": 534.66,
+          "y": 126.09
+        },
+        "cluster:1": {
+          "x": 311.01,
+          "y": 428.77
+        },
+        "cluster:2": {
+          "x": 657.29,
+          "y": 412.37
+        }
+      },
+      "metrics": {
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "edgeTitleIntersections": 0,
+        "overlaps": 0
+      },
+      "source": "author",
+      "savedAt": "2026-12-01T07:41:29.124Z"
+    }
+  },
+  "board": {
+    "sizeFactor": 1,
+    "source": "auto",
+    "savedAt": "2026-10-08T01:38:39.364Z"
+  }
+};
+puzzle.starLayout = puzzle.layout?.modes?.star || null;
+export default puzzle;

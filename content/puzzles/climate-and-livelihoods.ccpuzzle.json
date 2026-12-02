@@ -5,12 +5,49 @@
   "subcategories": {
     "atmospheric-science": "climatology"
   },
-  "large": true,
   "info": {
     "text": "Regional patterns emerge from relationships among climate, ecosystems, livelihoods, and human adaptations; no single feature defines an entire region.",
     "links": [
       {
         "href": "wiki:Regional geography"
+      }
+    ],
+    "citations": [
+      {
+        "title": "Mediterranean Region",
+        "author": "Intergovernmental Panel on Climate Change",
+        "publisher": "Climate Change 2022: Impacts, Adaptation and Vulnerability",
+        "year": "2022",
+        "pages": "Cross-Chapter Paper 4",
+        "url": "https://www.ipcc.ch/report/ar6/wg2/chapter/ccp4/"
+      },
+      {
+        "title": "Africa",
+        "author": "Intergovernmental Panel on Climate Change",
+        "publisher": "Climate Change 2022: Impacts, Adaptation and Vulnerability",
+        "year": "2022",
+        "pages": "Chapter 9",
+        "url": "https://www.ipcc.ch/report/ar6/wg2/chapter/chapter-9/"
+      },
+      {
+        "title": "Basin Irrigation",
+        "author": "Food and Agriculture Organization",
+        "publisher": "Irrigation Water Management: Irrigation Methods",
+        "pages": "Chapter 2",
+        "url": "https://www.fao.org/4/s8684e/s8684e03.htm"
+      },
+      {
+        "title": "Permafrost: A Building Problem in Alaska",
+        "author": "University of Alaska Fairbanks Cooperative Extension Service",
+        "url": "https://www.uaf.edu/ces/publications/database/housing/permafrost-building-problem.php"
+      },
+      {
+        "title": "Polar Regions",
+        "author": "Intergovernmental Panel on Climate Change",
+        "publisher": "Climate Change 2022: Impacts, Adaptation and Vulnerability",
+        "year": "2022",
+        "pages": "Cross-Chapter Paper 6",
+        "url": "https://www.ipcc.ch/report/ar6/wg2/chapter/ccp6/"
       }
     ]
   },
@@ -437,11 +474,21 @@
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "How people live with regional climates",
+    "summary": "Compare the roles of rainfall timing, ecosystems, and local decisions in four regions.",
+    "estimatedMinutes": 3,
+    "content": {
+      "text": "An annual rainfall total tells you how much water arrived. It leaves open when it arrived, how reliably it returns, and who can use it. Those questions help explain why similar amounts of rain can support different ecosystems and livelihoods.\n\nIn a **dry-summer climate** around the Mediterranean, much rain falls outside the hottest months. Some plants have tough leaves, a trait of **sclerophyll vegetation** that can help them endure dry periods. **Olive cultivation** is one established livelihood. **Terraced farming** can make steep slopes workable, while choices about irrigation depend on water supply, labor, and local institutions.\n\nA **seasonal monsoon** brings much of the annual rain during part of the year in many places. In parts of Asia, that timing supports **wet-rice agriculture**, while terraces, canals, and rules for sharing water can help farmers manage uneven supply. **Monsoon forest** refers to forest shaped in part by that seasonal cycle. Clearing or cultivating land can change the vegetation that remains.\n\nIn the **Sahel**, rainfall varies considerably between places and years. Where pasture is seasonal, **mobile pastoralism** can let herders move animals toward available water and grazing. **Transhumance** is regular seasonal movement between grazing areas. Access to routes and pasture depends on agreements and land rights as well as rain.\n\nIn some northern regions, **permafrost** is ground that remains at or below freezing for at least two consecutive years. **Arctic tundra** has a short growing season, and some communities practice **reindeer herding** across seasonal ranges. Where buildings stand on frozen ground, elevated foundations can help limit the heat they transfer into it. In every region, **land use** and **water management** depend on both the opportunities an environment offers and the choices people can make within it."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Codex (GPT-5.6 Sol)"
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

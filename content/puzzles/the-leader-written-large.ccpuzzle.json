@@ -9,7 +9,6 @@
   "subcategories": {
     "psychology": "psychoanalysis"
   },
-  "large": true,
   "tags": [
     "book"
   ],
@@ -25,7 +24,17 @@
         "title": "The Neurotic Organization: Diagnosing and Changing Counterproductive Styles of Management",
         "author": "Manfred F. R. Kets de Vries and Danny Miller",
         "publisher": "Jossey-Bass",
-        "year": "1984"
+        "year": "1984",
+        "pages": "Ch. 1, especially pp. 23–38",
+        "url": "https://www.wiley.com/en-gb/The%2BNeurotic%2BOrganization%3A%2BDiagnosing%2Band%2BChanging%2BCounterproductive%2BStyles%2Bof%2BManagement-p-9780875896069"
+      },
+      {
+        "title": "Neurotic Style and Organizational Pathology",
+        "author": "Manfred F. R. Kets de Vries and Danny Miller",
+        "publisher": "Strategic Management Journal, 5(1)",
+        "year": "1984",
+        "pages": "35–55",
+        "url": "https://sms.onlinelibrary.wiley.com/doi/10.1002/smj.4250050104"
       }
     ]
   },
@@ -233,11 +242,24 @@
       }
     }
   ],
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "How a leader’s habits become company policy",
+    "summary": "Four patterns from Kets de Vries and Miller that show how a leadership group’s preoccupations can become reporting systems, rules, and ways of making decisions.",
+    "estimatedMinutes": 3,
+    "content": {
+      "text": "Two firms require executives to approve every exception. In one, the request goes upstairs because senior managers suspect that people are concealing bad news. In the other, it goes upstairs because a departure from procedure feels intolerable. Their charts could look alike. The approval means something different to the people who insist on it.\n\nManfred Kets de Vries and Danny Miller looked for this connection between the preoccupations of executives and the way an organization does its work. A leader’s reaction to uncertainty can become a rule about what gets reported, whom the firm promotes, or whose permission is needed. Once executives recruit and reward people who share that reaction, it can shape decisions even when the leader is absent. The authors’ labels describe recurring patterns across leadership, strategy, and structure. A single demanding boss or one detailed procedure gives little evidence about the pattern.\n\n## What tighter control is meant to prevent\n\nIn the **paranoid organization**, suspicion becomes a reason to centralize control and build elaborate information systems. The firm scans competitors for signs of hostility and scrutinizes people inside for evidence that they are withholding something. The question every report must answer is where the next threat is coming from. The system can register danger well and give a hostile meaning to ordinary events.\n\nIn the **compulsive organization**, a manager’s need for predictability takes the form of rigid hierarchy, exact standards, and **ritualized procedure**. An exception passes through several approvals because it threatens a system meant to anticipate every move. This can produce **tunnel vision**. People inside know which form is overdue while missing that customers have moved on or that the procedure produces the wrong result.\n\n## Who is allowed to take the initiative?\n\nThe authors’ **dramatic organization** concentrates authority around leaders drawn to visibility and bold moves. An expansion can be announced on the strength of one executive’s conviction before anyone has adequately tested its cost or demand. The organization acts quickly, while information arriving from people closer to the work has little chance to change the decision. The power to depart from routine belongs to the person at the center.\n\nThe **depressive organization** keeps familiar operations going through routines and turns inward as confidence in new action ebbs. An organization that once relied on a founder for every significant initiative can find itself in this position after the founder leaves. People who were rewarded for anticipating someone else’s decisions may now hesitate to propose one of their own. The rules keep yesterday’s work moving, while questions about what the firm should do next go unanswered.\n\nThe pattern becomes visible over time in whose judgment is invited, which mistakes are feared, and how the firm responds when someone proposes an exception. The same formal chart can serve very different purposes, and a new chart can leave the old purpose intact."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "Claude"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

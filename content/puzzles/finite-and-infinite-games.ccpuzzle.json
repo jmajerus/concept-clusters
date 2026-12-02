@@ -15,6 +15,16 @@
       {
         "href": "wiki:Finite and Infinite Games"
       }
+    ],
+    "citations": [
+      {
+        "title": "Finite and Infinite Games: A Vision of Life as Play and Possibility",
+        "author": "James P. Carse",
+        "publisher": "Free Press",
+        "year": "1986",
+        "pages": "Chs. 1–2, especially pp. 21–26",
+        "url": "https://www.simonandschuster.com/books/Finite-and-Infinite-Games/James-Carse/9781476731711"
+      }
     ]
   },
   "clusters": [
@@ -344,11 +354,24 @@
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "To play as a mortal",
+    "summary": "Why death looks like defeat when life is the prize, and what it means to begin something others will carry on.",
+    "estimatedMinutes": 3,
+    "content": {
+      "text": "A finite game succeeds by ending. Once the outcome is settled, no further move can change who won. James P. Carse takes that ordinary fact to an unsettling question. What happens when we make life itself the prize? Then death looks like defeat. And the life we already have can become something we spend trying to win a life we can never lose.\n\n## What a victory can preserve\n\nA **finite game** has **boundaries** that say who can play and when it ends. Its **rules** let the players recognise a result. A winner can receive a **title** that holds the result in public memory. The title can even outlast the person who earned it. Carse sees in this a temptation to confuse an achievement that stays on record with a person who goes on living. A title endures precisely because the contest that conferred it is over.\n\n## Death in the course of play\n\nAn **infinite player** also dies. For Carse, the death takes place in the course of a shared activity whose future has always depended on other people. Imagine a teacher who dies before seeing where a student will take a question they once pursued together. The student may follow it far enough to overturn the teacher’s answer. The absence of the teacher is real. So is the continuation of the inquiry, now in the hands of someone who can take it somewhere neither person foresaw.\n\nThat possibility of **surprise** is part of what makes the play worth continuing. A **horizon** is the reach of what the participants can see from where they are. It moves as people act and respond. The rules may need to change to give others room to enter, take responsibility, or do something the people who began the work had never considered. For Carse, to play as a mortal is to take part knowing that what you begin may one day depend entirely on the freedom of others.\n\n## What the living can carry forward\n\nCarse calls the aspect of **society** that preserves offices, awards, and rank finite. Through **veiling**, its roles and rules can come to seem inevitable even though people made them. **Culture** lives when people do something original with what they inherit. Carse calls such a departure **deviancy**. A title points back to an outcome. A **name**, given before any achievement, addresses a person whose next act is open.\n\nIn Carse’s terms, **power** can settle an outcome. **Strength** is the capacity to begin something that invites others to act freely, even when their actions undo part of what you intended. He uses **evil** for the attempt to impose a final outcome on all play and silence what others could begin. That gives mortality its force in the argument. We each come to an end, and while we are alive we can share in work whose future is still open to people we may never meet."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "Claude"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

@@ -22,6 +22,48 @@ const puzzle = definePuzzle(import.meta.url, {
       {
         "href": "wiki:Martin Luther King Jr."
       }
+    ],
+    "citations": [
+      {
+        "title": "Beyond Vietnam: A Time to Break Silence",
+        "author": "Martin Luther King Jr.",
+        "publisher": "Riverside Church address, New York",
+        "year": "1967",
+        "pages": "April 4, 1967",
+        "url": "https://www.hawaii.edu/mauispeech/html/mlkbeyondvietnam.html"
+      },
+      {
+        "title": "Nonviolence and Racial Justice",
+        "author": "Martin Luther King Jr.",
+        "publisher": "The Christian Century",
+        "year": "1957",
+        "url": "https://kinginstitute.stanford.edu/king-papers/documents/nonviolence-and-racial-justice"
+      },
+      {
+        "title": "Where Do We Go from Here: Chaos or Community?",
+        "author": "Martin Luther King Jr.",
+        "publisher": "Beacon Press",
+        "year": "2010",
+        "pages": "Ch. 6, “The World House”",
+        "url": "https://books.google.com/books/about/Where_Do_We_Go_from_Here.html?id=_0nxQAAACAAJ"
+      },
+      {
+        "title": "All Labor Has Dignity",
+        "author": "Martin Luther King Jr.",
+        "year": "1968",
+        "pages": "March 18, 1968, Memphis",
+        "url": "https://cooperative-individualism.org/king-martin-luther_all-labor-has-dignity-1968-mar.pdf"
+      },
+      {
+        "title": "Poor People’s Campaign",
+        "publisher": "The Martin Luther King, Jr. Research and Education Institute",
+        "url": "https://kinginstitute.stanford.edu/poor-peoples-campaign"
+      },
+      {
+        "title": "Memphis Sanitation Workers’ Strike",
+        "publisher": "The Martin Luther King, Jr. Research and Education Institute",
+        "url": "https://kinginstitute.stanford.edu/memphis-sanitation-workers-strike"
+      }
     ]
   },
   "clusters": [
@@ -174,6 +216,16 @@ const puzzle = definePuzzle(import.meta.url, {
       }
     }
   ],
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "Whose life is the measure?",
+    "summary": "Martin Luther King Jr. on the links among racism, extreme materialism, and militarism, and how the Beloved Community informed his last campaigns.",
+    "estimatedMinutes": 3,
+    "content": {
+      "mediaType": "text/markdown",
+      "text": "In April 1967, Martin Luther King Jr. took the pulpit at Riverside Church to speak against the war in Vietnam. A year later, in Memphis, he stood with sanitation workers demanding safer work, union recognition, and a living wage. To read the two moments together is to ask what King meant when he said a society could change what it valued.\n\n## The giant triplets\n\nIn **Beyond Vietnam**, King links racism, extreme materialism, and militarism. He calls them the **giant triplets** because they reinforce one another. The war was taking resources away from efforts to address poverty at home. It was also bearing down on people whose lives and choices American policy gave too little weight. King calls a society **thing-oriented** when it treats weapons, profits, and property as more important than the people those things ought to serve. The **radical revolution of values** asks who gets to set that order of importance and whose life counts when the costs come due. He develops the same argument in the chapter called “The World House,” where peace requires people to recognize how much of their future is already shared.\n\n## What reconciliation asks\n\nThe **Beloved Community** gives that change a social form. King uses **agape** for a love that seeks another person’s good without depending on affection or repayment. It can sustain opposition to what someone does while still seeking a future in which both can live under just conditions. In his account of nonviolence, **redemptive suffering** describes the possibility that bearing the cost of resistance without retaliation can expose injustice and open others to change. The work of changing the conditions that produce that suffering remains.\n\n## Whose labor counts\n\nBlack sanitation workers in Memphis carried signs reading **I Am a Man**. The words made a public claim about the standing of people whose work the city relied on. King’s support for the strike brought that claim into the larger struggle over work and poverty. The **Poor People’s Campaign** sought to bring people from different racial and regional communities to Washington to press demands for economic justice. Its organizers carried it forward after King was killed. They built **Resurrection City**, a temporary settlement on the National Mall, where people living with the consequences of poverty could press their claims in their own voices.\n\nA person-oriented society would have to listen to those voices where decisions are made. That is what links Riverside to Memphis. A demand for union recognition or enough pay to live on can test the same priorities King asked the country to reconsider in its conduct abroad."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
@@ -182,6 +234,10 @@ const puzzle = definePuzzle(import.meta.url, {
       },
       {
         "name": "Muse Code (Spark 1.3)",
+        "reasoning": "high"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
         "reasoning": "high"
       }
     ]

@@ -28,19 +28,49 @@
         "title": "The Political Theories of Modern Pacifism: An Analysis and Criticism",
         "author": "Mulford Q. Sibley",
         "publisher": "Pacifist Research Bureau",
-        "year": "1944"
+        "year": "1944",
+        "url": "https://digitalcommons.fau.edu/prism/221/"
       },
       {
         "title": "Conscription of Conscience: The American State and the Conscientious Objector, 1940-1947",
         "author": "Mulford Q. Sibley and Philip E. Jacob",
         "publisher": "Cornell University Press",
-        "year": "1952"
+        "year": "1952",
+        "url": "https://openlibrary.org/works/OL1215104W/Conscription_of_conscience"
       },
       {
         "title": "The Obligation to Disobey: Conscience and the Law",
         "author": "Mulford Q. Sibley",
         "publisher": "Council on Religion and International Affairs",
-        "year": "1970"
+        "year": "1970",
+        "url": "https://books.google.com/books/about/The_Obligation_to_Disobey_Conscience_the.html?id=b8hCAAAAIAAJ"
+      },
+      {
+        "title": "The Political Theories of Modern Religious Pacifism",
+        "author": "Mulford Q. Sibley",
+        "publisher": "American Political Science Review, 37(3)",
+        "year": "1943",
+        "url": "https://www.cambridge.org/core/journals/american-political-science-review/article/abs/political-theories-of-modern-religious-pacifism/1A558259C4EA7BBAA10A4D1229CD9F87"
+      },
+      {
+        "title": "Selective Training and Service Act of 1940",
+        "author": "United States Congress",
+        "year": "1940",
+        "pages": "§ 5(g)",
+        "url": "https://tile.loc.gov/storage-services/service/ll/uscode/uscode1940-00305/uscode1940-003050a005/uscode1940-003050a005.pdf"
+      },
+      {
+        "title": "A Tribute to Mulford Q. Sibley",
+        "author": "Minnesota Public Radio",
+        "year": "1989",
+        "pages": "Retirement address excerpt, recorded June 1982",
+        "url": "https://archive.mpr.org/stories/1989/05/26/a-tribute-to-mulford-q-sibley"
+      },
+      {
+        "title": "Mulford Q. Sibley: An Inventory of His Papers",
+        "author": "Minnesota Historical Society",
+        "pages": "Correspondence and Related Material",
+        "url": "https://storage.googleapis.com/mnhs-finding-aids-public/library/findaids/00318.html"
       }
     ]
   },
@@ -217,11 +247,24 @@
       }
     }
   ],
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "What exactly is the objector refusing?",
+    "summary": "Mulford Q. Sibley on the grounds of pacifism, the choices faced by wartime objectors, and when conscience might require public disobedience.",
+    "estimatedMinutes": 3,
+    "content": {
+      "text": "Two people can refuse to carry a weapon and disagree about almost everything the refusal means. One may think bearing arms violates a religious obligation. Another may think violence worsens the conditions it is meant to remedy. A third may object to providing any service that helps a war go forward. The political theorist Mulford Q. Sibley studied these differences because each can lead to a different answer when the state offers a compromise.\n\n## Where the refusal comes from\n\n**Religious pacifism** grounds refusal in an account of what a person owes to God or to other beings. The Quaker **peace testimony** was part of Sibley’s own tradition. His study also examined arguments grounded in Hindu religious thought, where the relationship between a person and the whole can give nonviolence a different basis. **Political pacifism** can start with the consequences of the means used. A person may argue that coercion and killing reproduce the relationships a movement needs to change. A religious conviction can inform that judgment too.\n\n## What the state permits the objector to refuse\n\nIn *Conscription of Conscience*, Sibley and Philip E. Jacob studied how the United States administered conscientious objection during World War II. A recognized **conscientious objector** might be assigned **noncombatant service** within the armed forces. A person also opposed to noncombatant military service could be assigned **civilian work of national importance**. Each accommodation drew a different boundary around what the state would ask someone to do.\n\n**Absolutist refusal** raised a further question. If accepting an alternative assignment itself counted as cooperating with conscription, a person could reject both options and risk imprisonment. The administrative category tells us which acts someone refused. To understand why, we still have to ask what that person thought accepting the assignment would make them responsible for.\n\n## When objection becomes a public obligation\n\nSibley’s later work asks when conscience makes disobedience a duty. In a recorded retirement address, he points to the danger of obedience growing habitual. There is a public consequence to practicing a refusal of conscience. Other people can hear what obedience requires of them and weigh it for themselves. Sibley brought that question into university life when he publicly defended the **Student Peace Union** as its faculty adviser. His interest in **utopian political thought** addressed it from another direction. Thinking through institutions that do not yet exist can expose which features of the present are choices people have learned to treat as inevitable."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "Claude"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

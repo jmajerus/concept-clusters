@@ -3,10 +3,28 @@
 
 import { definePuzzle } from "../../modules/puzzleManifest.js";
 
-export default definePuzzle(import.meta.url, {
+const puzzle = definePuzzle(import.meta.url, {
   "id": "sociology-paradigms",
   "title": "Sociological paradigms",
   "category": "sociology",
+  "info": {
+    "citations": [
+      {
+        "title": "Theoretical Perspectives in Sociology",
+        "author": "OpenStax",
+        "publisher": "Introduction to Sociology 3e",
+        "year": "2021",
+        "url": "https://openstax.org/books/introduction-sociology-3e/pages/1-3-theoretical-perspectives-in-sociology"
+      },
+      {
+        "title": "The Presentation of Self in Everyday Life",
+        "author": "Goffman, Erving",
+        "publisher": "Doubleday Anchor Books",
+        "year": "1959",
+        "pages": "Chapter 1"
+      }
+    ]
+  },
   "clusters": [
     {
       "id": "structural-functionalism",
@@ -214,12 +232,286 @@ export default definePuzzle(import.meta.url, {
       ]
     }
   ],
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "One school, three sociological questions",
+    "summary": "See how functionalism, conflict theory, and interactionism explain different aspects of the same institution.",
+    "estimatedMinutes": 2,
+    "content": {
+      "mediaType": "text/markdown",
+      "text": "A school teaches students, distributes opportunities, and gives people labels that affect daily life. Three sociological traditions can investigate the same school while asking different questions about what is happening.\n\n**Structural functionalism** asks how parts of society work together and what consequences they have for the larger system. A **manifest function** is intended and recognized, such as teaching reading. A **latent function** is an unintended or less recognized contribution, such as creating lasting friendships across neighborhoods. Schools can foster **social cohesion** by teaching shared practices. A routine can also have harmful consequences that a functional analysis must take into account.\n\n**Conflict theory** asks how power and inequality shape institutions. If advanced classes bring opportunities but entry depends on access to tutoring, the school may help reproduce an existing advantage. **Class struggle** is one form of conflict over resources and control. In the Marxist tradition, **false consciousness** describes an understanding that obscures the relations of power shaping a person’s interests. Where a functionalist sees **socialization** teaching shared norms, a conflict theorist may ask whose norms are taught and whom they benefit.\n\n**Symbolic interactionism** follows meaning as people make it in everyday encounters. A label such as “gifted” or “disruptive” can affect how a teacher responds and how a student understands their place. **Dramaturgy**, associated with Erving Goffman, treats interaction as a kind of performance in which people manage the impressions they give. When studying **deviance**, a conflict theorist might ask who has the power to define a behavior as deviant. An interactionist might follow what happens to someone once that label enters their daily relationships."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "Claude (Sonnet 5)"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }
 });
+puzzle.layout = {
+  "schemaVersion": 1,
+  "modes": {
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "sociology-paradigms",
+      "puzzleRevision": "fnv1a32:d0698fe5",
+      "board": {
+        "width": 640,
+        "height": 460
+      },
+      "nodes": {
+        "term:social cohesion": {
+          "x": 570.75,
+          "y": 270.65,
+          "pinned": false
+        },
+        "term:manifest function": {
+          "x": 431.11,
+          "y": 321.88,
+          "pinned": false
+        },
+        "term:latent function": {
+          "x": 549.82,
+          "y": 411.59,
+          "pinned": false
+        },
+        "term:class struggle": {
+          "x": 346.31,
+          "y": 184.81,
+          "pinned": false
+        },
+        "term:power": {
+          "x": 312.02,
+          "y": 82.55,
+          "pinned": false
+        },
+        "term:inequality": {
+          "x": 469.52,
+          "y": 194.49,
+          "pinned": false
+        },
+        "term:false consciousness": {
+          "x": 433.5,
+          "y": 59.88,
+          "pinned": false
+        },
+        "term:meaning-making": {
+          "x": 218.84,
+          "y": 136.84,
+          "pinned": false
+        },
+        "term:symbols": {
+          "x": 109.92,
+          "y": 102.68,
+          "pinned": false
+        },
+        "term:micro-level interaction": {
+          "x": 94.45,
+          "y": 244.53,
+          "pinned": false
+        },
+        "term:dramaturgy": {
+          "x": 245.84,
+          "y": 257.46,
+          "pinned": false
+        },
+        "term:socialization": {
+          "x": 573.95,
+          "y": 134.48,
+          "pinned": false
+        },
+        "term:deviance": {
+          "x": 246.15,
+          "y": 23,
+          "pinned": false
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 1910.57,
+        "score": 1910.5724367127902
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T00:24:46.794Z"
+    },
+    "sets": {
+      "schemaVersion": 1,
+      "puzzleId": "sociology-paradigms",
+      "puzzleRevision": "fnv1a32:d0698fe5",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "stripHeight": 16,
+      "circles": {
+        "cluster:0": {
+          "x": 257.57,
+          "y": 262.11,
+          "pinned": false
+        },
+        "cluster:1": {
+          "x": 480,
+          "y": 429.77,
+          "pinned": false
+        },
+        "cluster:2": {
+          "x": 702.43,
+          "y": 262.11,
+          "pinned": false
+        }
+      },
+      "bridges": {
+        "term:socialization": {
+          "x": 442.32,
+          "y": 272.4,
+          "pinned": false
+        },
+        "term:deviance": {
+          "x": 664.75,
+          "y": 419.48,
+          "pinned": false
+        }
+      },
+      "clusterTerms": {
+        "cluster:0": [
+          "social cohesion",
+          "manifest function",
+          "latent function"
+        ],
+        "cluster:1": [
+          "class struggle",
+          "power",
+          "inequality",
+          "false consciousness"
+        ],
+        "cluster:2": [
+          "meaning-making",
+          "symbols",
+          "micro-level interaction",
+          "dramaturgy"
+        ]
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "circleOverlaps": 0,
+        "headingOverlaps": 0,
+        "bridgeCircleOverlaps": 0,
+        "bridgeHeadingOverlaps": 0,
+        "bridgeBridgeOverlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "lineHeadingIntersections": 0,
+        "lineCircleIntersections": 0,
+        "totalLength": 196.58468987660763
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T00:24:49.670Z"
+    },
+    "star": {
+      "schemaVersion": 1,
+      "puzzleId": "sociology-paradigms",
+      "puzzleRevision": "fnv1a32:d0698fe5",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:social cohesion": {
+          "x": 370.62,
+          "y": 260.8
+        },
+        "term:manifest function": {
+          "x": 193.96,
+          "y": 563.13
+        },
+        "term:latent function": {
+          "x": 136.78,
+          "y": 421.37
+        },
+        "term:class struggle": {
+          "x": 670.18,
+          "y": 22
+        },
+        "term:power": {
+          "x": 653.21,
+          "y": 214.32
+        },
+        "term:inequality": {
+          "x": 498.62,
+          "y": 234.58
+        },
+        "term:false consciousness": {
+          "x": 779.9,
+          "y": 132.14
+        },
+        "term:meaning-making": {
+          "x": 728.19,
+          "y": 296.9
+        },
+        "term:symbols": {
+          "x": 831.84,
+          "y": 353.59
+        },
+        "term:micro-level interaction": {
+          "x": 812.77,
+          "y": 498.84
+        },
+        "term:dramaturgy": {
+          "x": 679.1,
+          "y": 579.26
+        },
+        "term:socialization": {
+          "x": 473.43,
+          "y": 356.36
+        },
+        "term:deviance": {
+          "x": 594.31,
+          "y": 286.17
+        },
+        "cluster:0": {
+          "x": 311.58,
+          "y": 425.35
+        },
+        "cluster:1": {
+          "x": 576.01,
+          "y": 129.27
+        },
+        "cluster:2": {
+          "x": 627.52,
+          "y": 432.09
+        }
+      },
+      "metrics": {
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "overlaps": 0
+      },
+      "source": "auto",
+      "savedAt": "2026-10-08T00:24:52.398Z"
+    }
+  },
+  "board": {
+    "sizeFactor": 1,
+    "source": "auto",
+    "savedAt": "2026-10-08T00:24:43.972Z"
+  }
+};
+puzzle.starLayout = puzzle.layout?.modes?.star || null;
+export default puzzle;

@@ -3,16 +3,35 @@
 
 import { definePuzzle } from "../../modules/puzzleManifest.js";
 
-export default definePuzzle(import.meta.url, {
+const puzzle = definePuzzle(import.meta.url, {
   "id": "river-basins-and-human-life",
   "title": "River basins and human life",
   "category": "geography",
-  "large": true,
   "info": {
     "text": "River basins connect headwaters, tributaries, floodplains, and deltas with livelihoods, hazards, infrastructure, and cooperation across an entire drainage system.",
     "links": [
       {
         "href": "wiki:Drainage basin"
+      }
+    ],
+    "citations": [
+      {
+        "title": "Watersheds and Drainage Basins",
+        "author": "U.S. Geological Survey",
+        "publisher": "Water Science School",
+        "url": "https://www.usgs.gov/water-science-school/science/watersheds-and-drainage-basins"
+      },
+      {
+        "title": "Water",
+        "author": "Neser, Laura, et al.",
+        "publisher": "Introduction to Earth Science, Second Edition, Virginia Tech Publishing",
+        "year": "2025",
+        "url": "https://pressbooks.lib.vt.edu/introearthscience2e/chapter/water/"
+      },
+      {
+        "title": "MRC Procedures",
+        "author": "Mekong River Commission",
+        "url": "https://www.mrcmekong.org/mrc-procedures/"
       }
     ]
   },
@@ -445,13 +464,362 @@ export default definePuzzle(import.meta.url, {
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "What flows through a river basin",
+    "summary": "Follow water and sediment across a basin and see how shared rivers connect livelihoods, risks, and decisions.",
+    "estimatedMinutes": 2,
+    "content": {
+      "mediaType": "text/markdown",
+      "text": "A drop of rain on a hillside can enter a small stream, join a larger river, and travel far from where it fell. A **river basin**, also called a watershed or drainage basin, is the land that drains toward a common outlet. Its boundaries follow the shape of the land. Human boundaries often run across it.\n\nWater gathers in the **headwaters** and through a **tributary network**. A **floodplain** is land beside a channel that the river can spread onto during floods. Floodwater can leave sediment behind and connect habitats that are separated at lower flow. A **delta** can form where a river enters standing water and deposits enough sediment to build land. The shape of the delta depends partly on what arrives from upstream.\n\nPeople use rivers for **irrigation**, **navigation**, **hydropower**, and **inland fisheries**. A **reservoir** can store water for later release. The timing and amount released can affect navigation, crops, and downstream habitats. **Drought** can sharpen competition for water, and **seasonal flooding** can support some activities while threatening homes or infrastructure. **Bank erosion** can move the channel, and pollution entering one tributary can travel downstream.\n\n**Watershed management** considers these connections across the whole basin. **Dam operation** can coordinate releases with other uses. **Floodplain zoning** shapes where development goes, and flood-control measures can change where and when water spreads. A **transboundary river** crosses political borders. **Water-sharing agreements** and shared monitoring give communities a way to account for upstream and downstream effects when they make decisions."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "generative assistance",
         "kind": "generative"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }
 });
+puzzle.layout = {
+  "schemaVersion": 1,
+  "modes": {
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "river-basins-and-human-life",
+      "puzzleRevision": "fnv1a32:800d950b",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:headwaters": {
+          "x": 132.78,
+          "y": 477.81,
+          "pinned": false
+        },
+        "term:tributary network": {
+          "x": 194.96,
+          "y": 360.19,
+          "pinned": false
+        },
+        "term:floodplain": {
+          "x": 65.19,
+          "y": 389.54,
+          "pinned": false
+        },
+        "term:delta": {
+          "x": 37.75,
+          "y": 480.71,
+          "pinned": false
+        },
+        "term:irrigation": {
+          "x": 690.09,
+          "y": 334.02,
+          "pinned": false
+        },
+        "term:navigation": {
+          "x": 756.15,
+          "y": 423.22,
+          "pinned": false
+        },
+        "term:hydropower": {
+          "x": 717.09,
+          "y": 226.35,
+          "pinned": false
+        },
+        "term:inland fisheries": {
+          "x": 817.51,
+          "y": 308.74,
+          "pinned": false
+        },
+        "term:seasonal flooding": {
+          "x": 368.58,
+          "y": 146.94,
+          "pinned": false
+        },
+        "term:drought": {
+          "x": 390.35,
+          "y": 25.26,
+          "pinned": false
+        },
+        "term:bank erosion": {
+          "x": 283.13,
+          "y": 36.87,
+          "pinned": false
+        },
+        "term:water pollution": {
+          "x": 497.59,
+          "y": 72.77,
+          "pinned": false
+        },
+        "term:dam operation": {
+          "x": 526.13,
+          "y": 335.53,
+          "pinned": false
+        },
+        "term:water-sharing agreement": {
+          "x": 434.59,
+          "y": 468.45,
+          "pinned": false
+        },
+        "term:floodplain zoning": {
+          "x": 387.93,
+          "y": 300.84,
+          "pinned": false
+        },
+        "term:watershed management": {
+          "x": 617.66,
+          "y": 456.8,
+          "pinned": false
+        },
+        "term:reservoir": {
+          "x": 613.89,
+          "y": 257.69,
+          "pinned": false
+        },
+        "term:flood control": {
+          "x": 496.87,
+          "y": 208.97,
+          "pinned": false
+        },
+        "term:transboundary river": {
+          "x": 263.63,
+          "y": 525.72,
+          "pinned": false
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 2870.21,
+        "score": 2870.209709684475
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T00:30:18.237Z"
+    },
+    "sets": {
+      "schemaVersion": 1,
+      "puzzleId": "river-basins-and-human-life",
+      "puzzleRevision": "fnv1a32:800d950b",
+      "board": {
+        "width": 1050,
+        "height": 780
+      },
+      "stripHeight": 16,
+      "circles": {
+        "cluster:0": {
+          "x": 781.74,
+          "y": 398,
+          "pinned": false
+        },
+        "cluster:1": {
+          "x": 268.26,
+          "y": 398,
+          "pinned": false
+        },
+        "cluster:2": {
+          "x": 525,
+          "y": 231.88,
+          "pinned": false
+        },
+        "cluster:3": {
+          "x": 525,
+          "y": 564.12,
+          "pinned": false
+        }
+      },
+      "bridges": {
+        "term:reservoir": {
+          "x": 323.09,
+          "y": 554.6,
+          "pinned": false
+        },
+        "term:flood control": {
+          "x": 499.13,
+          "y": 387.28,
+          "pinned": false
+        },
+        "term:transboundary river": {
+          "x": 779.02,
+          "y": 533.1,
+          "pinned": false
+        }
+      },
+      "clusterTerms": {
+        "cluster:0": [
+          "headwaters",
+          "tributary network",
+          "floodplain",
+          "delta"
+        ],
+        "cluster:1": [
+          "irrigation",
+          "navigation",
+          "hydropower",
+          "inland fisheries"
+        ],
+        "cluster:2": [
+          "seasonal flooding",
+          "drought",
+          "bank erosion",
+          "water pollution"
+        ],
+        "cluster:3": [
+          "dam operation",
+          "water-sharing agreement",
+          "floodplain zoning",
+          "watershed management"
+        ]
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "circleOverlaps": 0,
+        "headingOverlaps": 0,
+        "bridgeCircleOverlaps": 0,
+        "bridgeHeadingOverlaps": 0,
+        "bridgeBridgeOverlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "lineHeadingIntersections": 0,
+        "lineCircleIntersections": 0,
+        "totalLength": 301.7226405718518
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T00:30:20.442Z"
+    },
+    "star": {
+      "schemaVersion": 1,
+      "puzzleId": "river-basins-and-human-life",
+      "puzzleRevision": "fnv1a32:800d950b",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:headwaters": {
+          "x": 777.9,
+          "y": 348.39
+        },
+        "term:tributary network": {
+          "x": 860.82,
+          "y": 457.61
+        },
+        "term:floodplain": {
+          "x": 769.42,
+          "y": 572.78
+        },
+        "term:delta": {
+          "x": 671.34,
+          "y": 557.73
+        },
+        "term:irrigation": {
+          "x": 581.32,
+          "y": 598
+        },
+        "term:navigation": {
+          "x": 466.22,
+          "y": 598
+        },
+        "term:hydropower": {
+          "x": 409.93,
+          "y": 485.71
+        },
+        "term:inland fisheries": {
+          "x": 332.36,
+          "y": 598
+        },
+        "term:seasonal flooding": {
+          "x": 233.07,
+          "y": 224.82
+        },
+        "term:drought": {
+          "x": 100.86,
+          "y": 431.58
+        },
+        "term:bank erosion": {
+          "x": 107.3,
+          "y": 309.22
+        },
+        "term:water pollution": {
+          "x": 89.31,
+          "y": 173.36
+        },
+        "term:dam operation": {
+          "x": 523.03,
+          "y": 233.79
+        },
+        "term:water-sharing agreement": {
+          "x": 680.82,
+          "y": 185.67
+        },
+        "term:floodplain zoning": {
+          "x": 385.97,
+          "y": 182.35
+        },
+        "term:watershed management": {
+          "x": 341.59,
+          "y": 22
+        },
+        "term:reservoir": {
+          "x": 478.89,
+          "y": 397.72
+        },
+        "term:flood control": {
+          "x": 380.14,
+          "y": 328.17
+        },
+        "term:transboundary river": {
+          "x": 612.57,
+          "y": 356.73
+        },
+        "cluster:0": {
+          "x": 717.75,
+          "y": 463.18
+        },
+        "cluster:1": {
+          "x": 524.39,
+          "y": 499.41
+        },
+        "cluster:2": {
+          "x": 236.45,
+          "y": 396.48
+        },
+        "cluster:3": {
+          "x": 522.81,
+          "y": 68.21
+        }
+      },
+      "metrics": {
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "overlaps": 0
+      },
+      "source": "auto",
+      "savedAt": "2026-10-08T00:30:22.392Z"
+    }
+  },
+  "board": {
+    "sizeFactor": 1,
+    "source": "auto",
+    "savedAt": "2026-10-08T00:30:16.074Z"
+  }
+};
+puzzle.starLayout = puzzle.layout?.modes?.star || null;
+export default puzzle;

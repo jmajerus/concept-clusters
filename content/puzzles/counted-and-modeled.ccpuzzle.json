@@ -25,6 +25,28 @@
         "href": "wiki:Scientific method",
         "label": "Scientific method"
       }
+    ],
+    "citations": [
+      {
+        "title": "Principles of Epidemiology in Public Health Practice",
+        "author": "Centers for Disease Control and Prevention",
+        "year": "2012",
+        "pages": "3rd edition, Lessons 1 and 5",
+        "url": "https://stacks.cdc.gov/view/cdc/6914"
+      },
+      {
+        "title": "Global Excess Deaths Associated with the COVID-19 Pandemic",
+        "author": "World Health Organization",
+        "url": "https://www.who.int/news-room/questions-and-answers/item/global-excess-deaths-associated-with-the-COVID-19-pandemic/"
+      },
+      {
+        "title": "Use and Misuse of Population Attributable Fractions",
+        "author": "Rockhill, Beverly, Beth Newman, and Clarice Weinberg",
+        "publisher": "American Journal of Public Health",
+        "year": "1998",
+        "pages": "15–19",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1508384/"
+      }
     ]
   },
   "clusters": [
@@ -32,13 +54,13 @@
       "id": "directly-counted",
       "name": "Directly counted",
       "color": "teal",
-      "fact": "A counted event is one with a record attached — a certificate, a confirmed test, a registry entry. Its strength is that it happened. Its limit is that it can only see what someone recorded.",
+      "fact": "A direct count tallies records that meet stated criteria within a period and population. It depends on which events are identified and recorded and how accurately they are classified.",
       "termInfo": {
         "death certificate": "The official document recording a death and the cause assigned to it by a certifying clinician.",
         "laboratory-confirmed case": "An event established by a test result rather than by clinical judgment or self-report.",
         "notifiable disease report": "A case a clinician or laboratory is legally required to report to a public health authority.",
         "vital statistics": {
-          "text": "The systematic civil registration of births, deaths, and causes of death.",
+          "text": "Statistics compiled from records of vital events, such as births, deaths, and causes of death.",
           "links": [
             {
               "href": "wiki:Public records"
@@ -72,7 +94,7 @@
       "id": "estimated-from-incomplete-counts",
       "name": "Estimated from incomplete counts",
       "color": "blue",
-      "fact": "Where recording is known to be incomplete, the gap itself is estimated — which requires a model of what complete recording would have produced, and therefore a stated assumption.",
+      "fact": "Recording gaps such as underreporting can require estimating missing events. A modeled baseline answers a separate question about how many events would ordinarily be expected in a defined population and time.",
       "termInfo": {
         "case ascertainment": "The proportion of true cases a surveillance system actually detects and records.",
         "expected baseline": "The number of events that would have been expected in a period absent the event under study, derived from historical trend.",
@@ -105,7 +127,7 @@
       "id": "attributed-from-individual-records",
       "name": "Attributed from individual records",
       "color": "amber",
-      "fact": "Linking individual outcomes to individual exposures answers a question no aggregate can: not how many events occurred, but how many occurred in one group and not the other.",
+      "fact": "Linking individual records can show how often outcomes occurred in different exposure groups over a specified interval. A causal interpretation requires evidence and assumptions about how comparable those groups are.",
       "termInfo": {
         "bounded time window": "An explicitly stated start and end date, outside which the study makes no claim at all.",
         "cohort comparison": "Following two groups that differ in one exposure and comparing what happens to each.",
@@ -138,7 +160,7 @@
       "id": "projected-under-a-counterfactual",
       "name": "Projected under a counterfactual",
       "color": "magenta",
-      "fact": "A projection answers a question no count can reach — what would have happened otherwise — and pays for that reach with assumptions it is obliged to declare.",
+      "fact": "A counterfactual describes what would happen under a specified alternative. A scenario projection estimates outcomes under stated assumptions, and sensitivity analysis checks how results change when those assumptions change.",
       "termInfo": {
         "counterfactual scenario": "A specified alternative world used as the comparison against which an effect is measured.",
         "modeling assumption": "An input a model requires but cannot observe, chosen and stated by the people who built it.",
@@ -176,7 +198,7 @@
         "directly-counted",
         "estimated-from-incomplete-counts"
       ],
-      "fact": "Excess mortality is computed from counted deaths but exists only relative to a modeled baseline. It is the point at which a count becomes an estimate — which is why it usually exceeds the official tally, and why it belongs to neither category alone.",
+      "fact": "Excess mortality compares observed deaths with an estimate of expected deaths for the same population and period. The difference can be positive or negative and does not by itself assign individual causes of death.",
       "info": "The difference between deaths actually observed in a period and the deaths that would have been expected without the event under study.",
       "conceptId": "excess-mortality",
       "relationKind": "dynamic",
@@ -192,7 +214,7 @@
         "estimated-from-incomplete-counts",
         "attributed-from-individual-records"
       ],
-      "fact": "An attributable fraction needs both an observed outcome and a specified alternative. The figure is meaningless without saying which of the two is doing more of the work — and conflating a share attributed from records with a total projected from a scenario is the most common way a consequence argument discredits itself.",
+      "fact": "An attributable fraction estimates what share of cases would be absent under a specified alternative exposure or scenario if the causal assumptions hold. Individual records can inform the estimate, and the result still depends on the stated comparison.",
       "info": "The proportion of outcomes in a population that can be ascribed to a particular exposure rather than to background risk.",
       "conceptId": "attributable-fraction",
       "relationKind": "evaluation",
@@ -208,7 +230,7 @@
         "attributed-from-individual-records",
         "projected-under-a-counterfactual"
       ],
-      "fact": "An attribution study and a scenario projection rest on the same foundation: a method stated in advance. Without it a reader cannot tell where the estimate could be wrong, and is left taking the figure on trust — which is the one thing a number is supposed to make unnecessary.",
+      "fact": "A declared method identifies the population, time period, data, comparison, and assumptions. It lets readers assess an attribution study or scenario projection and see where the result is sensitive to uncertainty.",
       "info": {
         "text": "The published account of how an estimate was produced, which is what makes it checkable by someone who did not produce it.",
         "links": [
@@ -279,12 +301,25 @@
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "What was recorded, estimated, or projected?",
+    "summary": "Separate observed records, modeled baselines, comparisons between groups, and counterfactual estimates.",
+    "estimatedMinutes": 3,
+    "content": {
+      "text": "Imagine a city records 100 deaths during an unusually hot week. There are different ways to ask what that number means, and they require different kinds of evidence.\n\n**Direct counts** come from records such as death certificates, confirmed test results, or notifiable disease reports. **Vital statistics** summarize records of events such as births and deaths. A count depends on what qualifies for recording and what gets recorded. **Case ascertainment** is the process of finding or identifying cases. Gaps in testing, access, or reporting can leave events out.\n\nTo estimate **excess mortality**, analysts compare recorded deaths with an **expected baseline** for the same time and population. If the expected count is 80, the estimated excess is 20. The baseline is itself an estimate, and the difference alone leaves the causes of the additional deaths open. In another week, recorded deaths could be below the baseline.\n\nResearchers can also **link records** for individuals and compare outcomes in groups with different exposures over a specified time. A **cohort comparison** can show whether an outcome is more frequent in one group. Interpreting the difference as causal requires examining other differences between the groups. A **confidence interval** expresses uncertainty under the analysis. It cannot correct an incomplete record or make groups comparable.\n\nA **counterfactual** describes what would happen under a specified alternative, such as lower exposure. A **scenario projection** estimates outcomes under stated assumptions. An **attributable fraction** estimates the share of cases that would be absent under a stated alternative if the causal assumptions hold. **Sensitivity analysis** asks how much the result changes when those assumptions change. A useful report tells you which inputs were observed, what had to be estimated, and which comparison the conclusion rests on."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "Claude (Sonnet 5)",
         "model": "Claude Sonnet 5"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

@@ -9,12 +9,28 @@
   "subcategories": {
     "psychology": "psychoanalysis"
   },
-  "large": true,
   "info": {
     "text": "How Lacanian thought relates image, language, and what resists symbolization.",
     "links": [
       {
         "href": "wiki:Jacques Lacan"
+      }
+    ],
+    "citations": [
+      {
+        "title": "Lacan: A Beginner’s Guide",
+        "author": "Bailly, Lionel",
+        "publisher": "Oneworld Publications",
+        "year": "2012",
+        "pages": "Chapters 4–6",
+        "url": "https://www.simonandschuster.com.au/books/Lacan/Lionel-Bailly/Beginners-Guides/9781780741628"
+      },
+      {
+        "title": "Jacques Lacan",
+        "author": "Johnston, Adrian",
+        "publisher": "Stanford Encyclopedia of Philosophy",
+        "pages": "Section 2.1",
+        "url": "https://plato.stanford.edu/entries/lacan/"
       }
     ]
   },
@@ -316,11 +332,24 @@
       }
     }
   ],
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "Image, language, and what resists them",
+    "summary": "Distinguish Lacan’s three registers and follow how they interact in an example.",
+    "estimatedMinutes": 3,
+    "content": {
+      "text": "Imagine someone giving a speech. They picture themselves as poised, address an audience whose judgment matters to them, then find their voice catching in a way they cannot readily explain. Lacan’s three registers offer different questions about the same moment.\n\nThe **Imaginary** concerns images and identification. In Lacan’s account of the **mirror stage**, the child identifies with a visible image of bodily unity. The image can promise a coherence the child does not yet feel in their movements. Lacan calls the image of oneself as complete or admirable the **ideal ego**. Identification can also foster rivalry when another person seems to embody that image better.\n\nThe **Symbolic** concerns the language and social rules through which someone has a place as a speaking subject. A **signifier**, such as a name or title, takes meaning through its relations with other signs. The **big Other** names the broader order of language and expectations to which speech is addressed. The **ego ideal** is the point from which one imagines being judged. The **Name-of-the-Father**, in Lacan’s early account, names a function of symbolic law that introduces limits into desire and kinship.\n\nThe **Real** marks what resists being fully put into images or words. A bodily disturbance can illustrate such a limit when the speaker’s familiar story about themselves no longer explains what is happening. **Jouissance** describes an excessive satisfaction that can exceed ordinary pleasure and may be painful.\n\nIn Lacan’s later **Borromean knot**, three rings hold together even though no pair is linked on its own. Cutting one releases the other two. The image emphasizes how each register depends on its relation to the other two."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "Claude (Sonnet 5)"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

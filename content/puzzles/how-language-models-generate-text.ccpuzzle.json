@@ -10,7 +10,6 @@
     "generative AI",
     "language models"
   ],
-  "large": true,
   "info": {
     "text": "A language model does not write a whole response at once: it represents text as tokens, transforms their context through attention, and repeatedly chooses a possible next token.",
     "links": [
@@ -21,24 +20,10 @@
   },
   "clusters": [
     {
-      "id": "cluster-representing-text",
+      "id": "representing-text",
       "name": "Representing text",
       "color": "teal",
       "fact": "A tokenizer divides text into tokens, embeddings turn token identities into learned vectors, and a context window limits how much of the sequence can influence the current prediction.",
-      "seeds": [
-        "tokenizer",
-        "token"
-      ],
-      "floatingTerms": [
-        "embedding",
-        "context window"
-      ],
-      "terms": [
-        "tokenizer",
-        "token",
-        "embedding",
-        "context window"
-      ],
       "termInfo": {
         "tokenizer": {
           "text": "The component and rule set that converts text to token identifiers and back again.",
@@ -72,27 +57,27 @@
             }
           ]
         }
-      }
+      },
+      "seeds": [
+        "tokenizer",
+        "token"
+      ],
+      "floatingTerms": [
+        "embedding",
+        "context window"
+      ],
+      "terms": [
+        "tokenizer",
+        "token",
+        "embedding",
+        "context window"
+      ]
     },
     {
-      "id": "cluster-computing-attention",
+      "id": "computing-attention",
       "name": "Computing attention",
       "color": "blue",
       "fact": "Self-attention compares each position's query with other positions' keys, turns those matches into attention weights, and uses the weights to combine value vectors into contextual representations.",
-      "seeds": [
-        "query vector",
-        "key vector"
-      ],
-      "floatingTerms": [
-        "value vector",
-        "attention weight"
-      ],
-      "terms": [
-        "query vector",
-        "key vector",
-        "value vector",
-        "attention weight"
-      ],
       "termInfo": {
         "query vector": {
           "text": "A learned projection representing what the current position is seeking from other positions.",
@@ -126,27 +111,27 @@
             }
           ]
         }
-      }
+      },
+      "seeds": [
+        "query vector",
+        "key vector"
+      ],
+      "floatingTerms": [
+        "value vector",
+        "attention weight"
+      ],
+      "terms": [
+        "query vector",
+        "key vector",
+        "value vector",
+        "attention weight"
+      ]
     },
     {
-      "id": "cluster-scoring-the-next-token",
+      "id": "scoring-the-next-token",
       "name": "Scoring the next token",
       "color": "amber",
       "fact": "For next-token prediction, the model assigns a logit to each vocabulary item and softmax converts those scores into a probability distribution.",
-      "seeds": [
-        "logits",
-        "next-token prediction"
-      ],
-      "floatingTerms": [
-        "vocabulary",
-        "softmax"
-      ],
-      "terms": [
-        "vocabulary",
-        "logits",
-        "softmax",
-        "next-token prediction"
-      ],
       "termInfo": {
         "vocabulary": {
           "text": "The finite inventory of token identifiers among which the model assigns next-token scores.",
@@ -180,25 +165,27 @@
             }
           ]
         }
-      }
+      },
+      "seeds": [
+        "logits",
+        "next-token prediction"
+      ],
+      "floatingTerms": [
+        "vocabulary",
+        "softmax"
+      ],
+      "terms": [
+        "vocabulary",
+        "logits",
+        "softmax",
+        "next-token prediction"
+      ]
     },
     {
-      "id": "cluster-decoding-a-continuation",
+      "id": "decoding-a-continuation",
       "name": "Decoding a continuation",
       "color": "magenta",
       "fact": "A decoding strategy turns the probability distribution into an emitted token: it may take the highest score or sample, while controls such as temperature reshape the choice.",
-      "seeds": [
-        "sampling",
-        "temperature"
-      ],
-      "floatingTerms": [
-        "greedy decoding"
-      ],
-      "terms": [
-        "greedy decoding",
-        "sampling",
-        "temperature"
-      ],
       "termInfo": {
         "greedy decoding": {
           "text": "Choosing the highest-probability token at each generation step.",
@@ -224,16 +211,28 @@
             }
           ]
         }
-      }
+      },
+      "seeds": [
+        "sampling",
+        "temperature"
+      ],
+      "floatingTerms": [
+        "greedy decoding"
+      ],
+      "terms": [
+        "greedy decoding",
+        "sampling",
+        "temperature"
+      ]
     }
   ],
   "bridges": [
     {
-      "id": "bridge-positional-encoding",
+      "id": "positional-encoding",
       "term": "positional encoding",
       "clusters": [
-        "cluster-representing-text",
-        "cluster-computing-attention"
+        "representing-text",
+        "computing-attention"
       ],
       "fact": "Because attention alone does not inherently say which token came first, positional information is added to token representations so attention can use sequence order.",
       "info": {
@@ -245,22 +244,22 @@
         ]
       },
       "relationKind": "foundation",
+      "idealTerms": {
+        "representing-text": "embedding",
+        "computing-attention": "query vector"
+      },
       "direction": {
         "kind": "through",
-        "from": "cluster-representing-text",
-        "to": "cluster-computing-attention"
-      },
-      "idealTerms": {
-        "cluster-representing-text": "embedding",
-        "cluster-computing-attention": "query vector"
+        "from": "representing-text",
+        "to": "computing-attention"
       }
     },
     {
-      "id": "bridge-transformer",
+      "id": "transformer",
       "term": "transformer",
       "clusters": [
-        "cluster-computing-attention",
-        "cluster-scoring-the-next-token"
+        "computing-attention",
+        "scoring-the-next-token"
       ],
       "fact": "A transformer stacks attention and feedforward computations to build contextual representations; a language-model output layer then turns the final representations into next-token scores.",
       "info": {
@@ -272,23 +271,23 @@
         ]
       },
       "relationKind": "foundation",
+      "idealTerms": {
+        "computing-attention": "attention weight",
+        "scoring-the-next-token": "logits"
+      },
       "direction": {
         "kind": "through",
-        "from": "cluster-computing-attention",
-        "to": "cluster-scoring-the-next-token"
-      },
-      "idealTerms": {
-        "cluster-computing-attention": "attention weight",
-        "cluster-scoring-the-next-token": "logits"
+        "from": "computing-attention",
+        "to": "scoring-the-next-token"
       }
     },
     {
-      "id": "bridge-autoregressive-loop",
+      "id": "autoregressive-loop",
       "term": "autoregressive loop",
       "clusters": [
-        "cluster-representing-text",
-        "cluster-scoring-the-next-token",
-        "cluster-decoding-a-continuation"
+        "representing-text",
+        "scoring-the-next-token",
+        "decoding-a-continuation"
       ],
       "fact": "After a token is chosen, it is appended to the represented sequence and becomes part of the context used to predict the following token; generation is this loop repeated many times.",
       "info": {
@@ -301,9 +300,9 @@
       },
       "relationKind": "dynamic",
       "idealTerms": {
-        "cluster-representing-text": "context window",
-        "cluster-scoring-the-next-token": "next-token prediction",
-        "cluster-decoding-a-continuation": "sampling"
+        "representing-text": "context window",
+        "scoring-the-next-token": "next-token prediction",
+        "decoding-a-continuation": "sampling"
       }
     }
   ],
@@ -406,11 +405,20 @@
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "One more token",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "Give a language model the words “The concert starts at”. A tokenizer maps the text to tokens, which may be words, word fragments or punctuation. An embedding turns each token identity into a learned vector. Position information lets the transformer distinguish word order, and the context window bounds the sequence available for this prediction.\n\nIn self-attention, a query vector at the current position is compared with key vectors at eligible positions. The resulting attention weights determine how much of each corresponding value vector to mix into the current representation. This lets earlier text influence the prediction even when several words intervene.\n\nThe model outputs a score, or logit, for each token in its vocabulary. Softmax converts the scores into probabilities. Greedy decoding chooses the highest-scoring token. Sampling draws from the distribution, and temperature changes how concentrated that distribution is. After a choice such as “ noon”, the model incorporates that token into the context and predicts again. This autoregressive loop means two plausible first choices can lead to quite different sentences."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Codex"
+        "name": "Codex (GPT-6.2 Astra)",
+        "reasoning": "medium"
       }
     ]
   }

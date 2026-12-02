@@ -19,24 +19,10 @@
   },
   "clusters": [
     {
-      "id": "cluster-training-data",
+      "id": "training-data",
       "name": "Training data",
       "color": "teal",
       "fact": "Learning begins with a training set made of examples: features describe what the model may use, while labels provide the target answer in supervised learning.",
-      "seeds": [
-        "feature",
-        "label"
-      ],
-      "floatingTerms": [
-        "example",
-        "training set"
-      ],
-      "terms": [
-        "example",
-        "feature",
-        "label",
-        "training set"
-      ],
       "termInfo": {
         "example": {
           "text": "One case presented to a learning system, usually as an input and sometimes with a target output.",
@@ -70,27 +56,27 @@
             }
           ]
         }
-      }
+      },
+      "seeds": [
+        "feature",
+        "label"
+      ],
+      "floatingTerms": [
+        "example",
+        "training set"
+      ],
+      "terms": [
+        "example",
+        "feature",
+        "label",
+        "training set"
+      ]
     },
     {
-      "id": "cluster-fitting-a-model",
+      "id": "fitting-a-model",
       "name": "Fitting a model",
       "color": "blue",
       "fact": "Training adjusts a model's parameters to reduce a loss function; gradient descent is one family of methods for finding parameter changes that lower that error.",
-      "seeds": [
-        "model",
-        "loss function"
-      ],
-      "floatingTerms": [
-        "parameter",
-        "gradient descent"
-      ],
-      "terms": [
-        "model",
-        "parameter",
-        "loss function",
-        "gradient descent"
-      ],
       "termInfo": {
         "model": {
           "text": "A mathematical or computational structure that maps inputs to predictions.",
@@ -124,27 +110,27 @@
             }
           ]
         }
-      }
+      },
+      "seeds": [
+        "model",
+        "loss function"
+      ],
+      "floatingTerms": [
+        "parameter",
+        "gradient descent"
+      ],
+      "terms": [
+        "model",
+        "parameter",
+        "loss function",
+        "gradient descent"
+      ]
     },
     {
-      "id": "cluster-checking-generalization",
+      "id": "checking-generalization",
       "name": "Checking generalization",
       "color": "amber",
       "fact": "A useful model must generalize beyond its training examples: validation data guides choices, test data supports a final estimate, and an evaluation metric reveals whether apparent learning is really overfitting.",
-      "seeds": [
-        "test set",
-        "overfitting"
-      ],
-      "floatingTerms": [
-        "validation set",
-        "evaluation metric"
-      ],
-      "terms": [
-        "validation set",
-        "test set",
-        "evaluation metric",
-        "overfitting"
-      ],
       "termInfo": {
         "validation set": {
           "text": "Held-out data used during development to compare choices without fitting ordinary model parameters on it.",
@@ -178,16 +164,30 @@
             }
           ]
         }
-      }
+      },
+      "seeds": [
+        "test set",
+        "overfitting"
+      ],
+      "floatingTerms": [
+        "validation set",
+        "evaluation metric"
+      ],
+      "terms": [
+        "validation set",
+        "test set",
+        "evaluation metric",
+        "overfitting"
+      ]
     }
   ],
   "bridges": [
     {
-      "id": "bridge-supervised-learning",
+      "id": "supervised-learning",
       "term": "supervised learning",
       "clusters": [
-        "cluster-training-data",
-        "cluster-fitting-a-model"
+        "training-data",
+        "fitting-a-model"
       ],
       "fact": "Supervised learning connects labeled examples to fitting: the model predicts from features, compares each prediction with its label, and adjusts parameters to reduce the resulting loss.",
       "info": {
@@ -199,22 +199,22 @@
         ]
       },
       "relationKind": "foundation",
+      "idealTerms": {
+        "training-data": "label",
+        "fitting-a-model": "loss function"
+      },
       "direction": {
         "kind": "through",
-        "from": "cluster-training-data",
-        "to": "cluster-fitting-a-model"
-      },
-      "idealTerms": {
-        "cluster-training-data": "label",
-        "cluster-fitting-a-model": "loss function"
+        "from": "training-data",
+        "to": "fitting-a-model"
       }
     },
     {
-      "id": "bridge-hyperparameter",
+      "id": "hyperparameter",
       "term": "hyperparameter",
       "clusters": [
-        "cluster-fitting-a-model",
-        "cluster-checking-generalization"
+        "fitting-a-model",
+        "checking-generalization"
       ],
       "fact": "A hyperparameter controls training or model structure but is not fitted like an ordinary parameter; developers commonly compare hyperparameter choices using validation performance.",
       "info": {
@@ -226,22 +226,22 @@
         ]
       },
       "relationKind": "evaluation",
+      "idealTerms": {
+        "fitting-a-model": "parameter",
+        "checking-generalization": "validation set"
+      },
       "direction": {
         "kind": "through",
-        "from": "cluster-checking-generalization",
-        "to": "cluster-fitting-a-model"
-      },
-      "idealTerms": {
-        "cluster-fitting-a-model": "parameter",
-        "cluster-checking-generalization": "validation set"
+        "from": "checking-generalization",
+        "to": "fitting-a-model"
       }
     },
     {
-      "id": "bridge-data-leakage",
+      "id": "data-leakage",
       "term": "data leakage",
       "clusters": [
-        "cluster-training-data",
-        "cluster-checking-generalization"
+        "training-data",
+        "checking-generalization"
       ],
       "fact": "Data leakage breaks the boundary between learning and evaluation: information unavailable in real use, or reserved for validation or testing, slips into training and makes performance look better than it is.",
       "info": {
@@ -253,14 +253,14 @@
         ]
       },
       "relationKind": "contrast",
+      "idealTerms": {
+        "training-data": "training set",
+        "checking-generalization": "test set"
+      },
       "direction": {
         "kind": "through",
-        "from": "cluster-checking-generalization",
-        "to": "cluster-training-data"
-      },
-      "idealTerms": {
-        "cluster-training-data": "training set",
-        "cluster-checking-generalization": "test set"
+        "from": "checking-generalization",
+        "to": "training-data"
       }
     }
   ],
@@ -268,22 +268,22 @@
     {
       "id": "defined-before-fitting",
       "prompt": "Which concepts must be defined or assembled before fitting can begin?",
-      "explanation": "Learning needs examples arranged into a training set, a representation in features, target labels when supervision is used, a model to adjust, and a loss that states what counts as error.",
+      "explanation": "Learning needs examples, a representation in features, target labels when supervision is used, a model to adjust, a loss that states what counts as error, and hyperparameters chosen around training rather than learned by it -- all settled before fitting starts.",
       "targets": [
         "example",
         "feature",
         "label",
-        "training set",
         "model",
-        "loss function"
+        "loss function",
+        "hyperparameter"
       ],
       "reasons": {
         "example": "Examples are the individual cases from which the system learns.",
         "feature": "Features determine what information from each example the model can use.",
         "label": "In supervised learning, labels supply the target answer.",
-        "training set": "The training set is the collection actually used for fitting.",
         "model": "A model supplies the adjustable form that will be fitted.",
-        "loss function": "The loss function defines the error that fitting will try to reduce."
+        "loss function": "The loss function defines the error that fitting will try to reduce.",
+        "hyperparameter": "A hyperparameter such as a learning rate is chosen before fitting begins, not produced by it."
       }
     },
     {
@@ -340,11 +340,20 @@
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "Learning a rule that holds up tomorrow",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "Suppose a library wants to predict next week's book returns. A past loan is an example, the loan length is a feature, and whether the book came back on time is a label. In supervised learning the training set pairs features with known labels. Only information available when making a future prediction belongs among its inputs.\n\nA model uses adjustable parameters to turn those features into a prediction. A loss function measures how costly its mistakes are. Gradient descent uses the slope of the loss to adjust parameters. A hyperparameter, such as the learning rate, governs how that fitting proceeds.\n\nUse a validation set to choose settings and an untouched test set for the final estimate of performance. Choose an evaluation metric that reflects the decision the library cares about. If training performance improves while validation performance deteriorates, the model may be overfitting. If a feature records the eventual return date, even excellent test scores can be misleading. That is data leakage because the answer has slipped into the inputs."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Codex"
+        "name": "Codex (GPT-6.2 Astra)",
+        "reasoning": "medium"
       }
     ]
   }

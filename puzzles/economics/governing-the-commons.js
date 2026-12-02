@@ -33,7 +33,24 @@ const puzzle = definePuzzle(import.meta.url, {
         "title": "Governing the Commons: The Evolution of Institutions for Collective Action",
         "author": "Ostrom, Elinor",
         "publisher": "Cambridge University Press",
-        "year": "1990"
+        "year": "1990",
+        "pages": "Ch. 3, especially pp. 71–73 and 88–102",
+        "url": "https://www.cambridge.org/core/books/abs/governing-the-commons/analyzing-longenduring-selforganized-and-selfgoverned-cprs/DABCDC0E47B234610BE5EFE959583404"
+      },
+      {
+        "title": "The Tragedy of the Commons",
+        "author": "Garrett Hardin",
+        "publisher": "Science",
+        "year": "1968",
+        "pages": "1243–1248",
+        "url": "https://doi.org/10.1126/science.162.3859.1243"
+      },
+      {
+        "title": "Beyond Markets and States: Polycentric Governance of Complex Economic Systems",
+        "author": "Elinor Ostrom",
+        "publisher": "Nobel Prize Outreach",
+        "year": "2009",
+        "url": "https://www.nobelprize.org/uploads/2018/06/ostrom_lecture.pdf"
       }
     ]
   },
@@ -285,11 +302,25 @@ const puzzle = definePuzzle(import.meta.url, {
       }
     }
   ],
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "How a commons earns cooperation",
+    "summary": "Why a resource can be shared without being open to everyone, and how users make restraint credible through rules they can monitor, contest, and revise.",
+    "estimatedMinutes": 3,
+    "content": {
+      "mediaType": "text/markdown",
+      "text": "An irrigator who takes an extra turn at the canal gets the benefit on their own field. The cost falls downstream. Water in this setting is a **common-pool resource**. It is difficult to exclude people from drawing it, and water taken by one user leaves less for others. Garrett Hardin’s pasture has the same underlying incentive. Each herder gains from adding an animal while sharing the cost of overgrazing with everyone else. In the parable, the pasture is effectively **open access**. It lacks a group with recognised rights and working rules for restraint. Elinor Ostrom studied what changes when users can build those arrangements.\n\n## Who gets water, and who gets a say?\n\nIn the irrigation communities Ostrom describes around Valencia, a claim to canal water was tied to land with irrigation rights, and the basic allocation was proportional to the area of eligible land. The **boundaries** made it possible to tell whose claim was recognised. The rule connected a share of the water to conditions in that place. Ostrom calls this fit **congruence**. In her enduring cases, most people subject to the operating rules could participate in modifying them through **collective-choice arrangements**. They had a way to respond when experience revealed a rule was unworkable.\n\n## How restraint becomes credible\n\nA schedule asks something costly of a farmer whose land is dry. **Monitoring** by users or people answerable to them can give that farmer a reason to believe others are observing their turns too. **Graduated sanctions** make room for a modest response to an initial lapse and a stronger one if it persists or causes more harm. And people need a way to contest an accusation or settle an ambiguity. In Valencia, delegates from the canal communities came together in a water court that heard disputes publicly. Enforcement and a place to challenge it help make a promise to take turns a **credible commitment**. When users keep the rule willingly because they expect others to keep it and know violations can be addressed, Ostrom calls the pattern **quasi-voluntary compliance**.\n\n## How local rules reach beyond one canal\n\nThe right to organise matters because an outside authority can recognise a community’s rule-making or override it. One canal can handle many of its own disputes, while several canals drawing from a common river need ways to coordinate. Ostrom called the organisation of work across these levels **nested enterprises**. Her later work used **polycentric governance** for systems with multiple centres of decision-making. The scope of a problem helps determine where to handle it. A dispute over one farmer’s turn can be heard locally, while sharing a river during a dry season calls for decisions across canals."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "Claude"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

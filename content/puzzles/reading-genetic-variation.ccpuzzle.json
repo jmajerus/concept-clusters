@@ -11,9 +11,13 @@
     "genetic variation",
     "variant interpretation"
   ],
-  "large": true,
   "info": {
     "text": "A genomic difference is first described, then supported—or rejected—by sequence evidence, and only then interpreted in population, functional, or clinical context. A variant is not automatically harmful, and a reference sequence is a coordinate system for comparison rather than a universal biological norm.",
+    "links": [
+      {
+        "href": "https://www.genome.gov/genetics-glossary/Polymorphism"
+      }
+    ],
     "citations": [
       {
         "title": "Talking Glossary of Genomic and Genetic Terms",
@@ -30,34 +34,31 @@
         "author": "EMBL-EBI Training",
         "year": "2023",
         "url": "https://www.ebi.ac.uk/training/materials/genome-bioinformatics-resequencing-and-variant-calling-materials"
-      }
-    ],
-    "links": [
+      },
       {
-        "href": "https://www.genome.gov/genetics-glossary/Polymorphism"
+        "title": "A Draft Human Pangenome Reference",
+        "author": "Liao, Wen-Wei, et al.",
+        "publisher": "Nature",
+        "year": "2023",
+        "pages": "312–324",
+        "url": "https://doi.org/10.1038/s41586-023-05896-x"
+      },
+      {
+        "title": "Standards and Guidelines for the Interpretation of Sequence Variants",
+        "author": "Richards, Sue, et al.",
+        "publisher": "Genetics in Medicine",
+        "year": "2015",
+        "pages": "405–424",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25741868/"
       }
     ]
   },
   "clusters": [
     {
-      "id": "cluster-describing-sequence-differences",
+      "id": "describing-sequence-differences",
       "name": "Describing sequence differences",
       "color": "teal",
       "fact": "Variants range from single-nucleotide substitutions and small insertions or deletions to larger structural changes such as inversions, duplications, and translocations.",
-      "seeds": [
-        "single-nucleotide variant",
-        "structural variant"
-      ],
-      "floatingTerms": [
-        "insertion",
-        "deletion"
-      ],
-      "terms": [
-        "single-nucleotide variant",
-        "insertion",
-        "deletion",
-        "structural variant"
-      ],
       "termInfo": {
         "single-nucleotide variant": {
           "text": "A difference at one nucleotide position relative to a comparison sequence.",
@@ -91,25 +92,27 @@
             }
           ]
         }
-      }
+      },
+      "seeds": [
+        "single-nucleotide variant",
+        "structural variant"
+      ],
+      "floatingTerms": [
+        "insertion",
+        "deletion"
+      ],
+      "terms": [
+        "single-nucleotide variant",
+        "insertion",
+        "deletion",
+        "structural variant"
+      ]
     },
     {
-      "id": "cluster-collecting-read-evidence",
+      "id": "collecting-read-evidence",
       "name": "Collecting read evidence",
       "color": "blue",
       "fact": "Reads are aligned to a reference, their mapping confidence is assessed, and allele depth records how many observations support each sequence at a site.",
-      "seeds": [
-        "read alignment",
-        "allele depth"
-      ],
-      "floatingTerms": [
-        "mapping quality"
-      ],
-      "terms": [
-        "read alignment",
-        "mapping quality",
-        "allele depth"
-      ],
       "termInfo": {
         "read alignment": {
           "text": "The placement of sequencing reads against a reference representation to identify likely corresponding positions.",
@@ -135,27 +138,25 @@
             }
           ]
         }
-      }
+      },
+      "seeds": [
+        "read alignment",
+        "allele depth"
+      ],
+      "floatingTerms": [
+        "mapping quality"
+      ],
+      "terms": [
+        "read alignment",
+        "mapping quality",
+        "allele depth"
+      ]
     },
     {
-      "id": "cluster-inferring-and-filtering-genotypes",
+      "id": "inferring-and-filtering-genotypes",
       "name": "Inferring and filtering genotypes",
       "color": "cyan",
       "fact": "A variant caller uses an evidence model to compare possible genotypes, reports confidence, and applies or exposes filters that distinguish usable calls from weak candidates.",
-      "seeds": [
-        "variant caller",
-        "genotype quality"
-      ],
-      "floatingTerms": [
-        "genotype likelihood",
-        "call filter"
-      ],
-      "terms": [
-        "variant caller",
-        "genotype likelihood",
-        "genotype quality",
-        "call filter"
-      ],
       "termInfo": {
         "variant caller": {
           "text": "Software that uses sequencing evidence and a statistical model to identify candidate variants and often infer genotypes.",
@@ -189,27 +190,27 @@
             }
           ]
         }
-      }
+      },
+      "seeds": [
+        "variant caller",
+        "genotype quality"
+      ],
+      "floatingTerms": [
+        "genotype likelihood",
+        "call filter"
+      ],
+      "terms": [
+        "variant caller",
+        "genotype likelihood",
+        "genotype quality",
+        "call filter"
+      ]
     },
     {
-      "id": "cluster-interpreting-possible-significance",
+      "id": "interpreting-possible-significance",
       "name": "Interpreting possible significance",
       "color": "amber",
       "fact": "Interpretation combines population frequency, predicted molecular consequence, phenotype evidence, and an explicit evidence framework; no single ingredient automatically proves pathogenicity.",
-      "seeds": [
-        "allele frequency",
-        "predicted consequence"
-      ],
-      "floatingTerms": [
-        "phenotype evidence",
-        "classification"
-      ],
-      "terms": [
-        "allele frequency",
-        "predicted consequence",
-        "phenotype evidence",
-        "classification"
-      ],
       "termInfo": {
         "allele frequency": {
           "text": "The proportion of sampled chromosome copies carrying a particular allele in a population or dataset.",
@@ -243,16 +244,30 @@
             }
           ]
         }
-      }
+      },
+      "seeds": [
+        "allele frequency",
+        "predicted consequence"
+      ],
+      "floatingTerms": [
+        "phenotype evidence",
+        "classification"
+      ],
+      "terms": [
+        "allele frequency",
+        "predicted consequence",
+        "phenotype evidence",
+        "classification"
+      ]
     }
   ],
   "bridges": [
     {
-      "id": "bridge-reference-sequence",
+      "id": "reference-sequence",
       "term": "reference sequence",
       "clusters": [
-        "cluster-describing-sequence-differences",
-        "cluster-collecting-read-evidence"
+        "describing-sequence-differences",
+        "collecting-read-evidence"
       ],
       "fact": "Variant descriptions and read alignments are relative to a specified reference representation, which supplies coordinates and comparison alleles rather than a universal standard of normality.",
       "info": {
@@ -265,16 +280,16 @@
       },
       "relationKind": "foundation",
       "idealTerms": {
-        "cluster-describing-sequence-differences": "deletion",
-        "cluster-collecting-read-evidence": "read alignment"
+        "describing-sequence-differences": "deletion",
+        "collecting-read-evidence": "read alignment"
       }
     },
     {
-      "id": "bridge-genotype",
+      "id": "genotype",
       "term": "genotype",
       "clusters": [
-        "cluster-inferring-and-filtering-genotypes",
-        "cluster-interpreting-possible-significance"
+        "inferring-and-filtering-genotypes",
+        "interpreting-possible-significance"
       ],
       "fact": "A genotype is inferred from sequence evidence at a locus and then becomes one input to population, trait, or clinical interpretation.",
       "info": {
@@ -286,22 +301,22 @@
         ]
       },
       "relationKind": "evaluation",
+      "idealTerms": {
+        "inferring-and-filtering-genotypes": "genotype quality",
+        "interpreting-possible-significance": "phenotype evidence"
+      },
       "direction": {
         "kind": "through",
-        "from": "cluster-inferring-and-filtering-genotypes",
-        "to": "cluster-interpreting-possible-significance"
-      },
-      "idealTerms": {
-        "cluster-inferring-and-filtering-genotypes": "genotype quality",
-        "cluster-interpreting-possible-significance": "phenotype evidence"
+        "from": "inferring-and-filtering-genotypes",
+        "to": "interpreting-possible-significance"
       }
     },
     {
-      "id": "bridge-variant-annotation",
+      "id": "variant-annotation",
       "term": "variant annotation",
       "clusters": [
-        "cluster-describing-sequence-differences",
-        "cluster-interpreting-possible-significance"
+        "describing-sequence-differences",
+        "interpreting-possible-significance"
       ],
       "fact": "Variant annotation connects a described sequence difference with genes, transcripts, population databases, and predicted consequences, but the annotation itself is not proof of biological effect.",
       "info": {
@@ -313,23 +328,23 @@
         ]
       },
       "relationKind": "evaluation",
+      "idealTerms": {
+        "describing-sequence-differences": "single-nucleotide variant",
+        "interpreting-possible-significance": "predicted consequence"
+      },
       "direction": {
         "kind": "through",
-        "from": "cluster-describing-sequence-differences",
-        "to": "cluster-interpreting-possible-significance"
-      },
-      "idealTerms": {
-        "cluster-describing-sequence-differences": "single-nucleotide variant",
-        "cluster-interpreting-possible-significance": "predicted consequence"
+        "from": "describing-sequence-differences",
+        "to": "interpreting-possible-significance"
       }
     },
     {
-      "id": "bridge-pangenome",
+      "id": "pangenome",
       "term": "pangenome",
       "clusters": [
-        "cluster-describing-sequence-differences",
-        "cluster-collecting-read-evidence",
-        "cluster-interpreting-possible-significance"
+        "describing-sequence-differences",
+        "collecting-read-evidence",
+        "interpreting-possible-significance"
       ],
       "fact": "A pangenome represents sequences from many individuals, broadening the reference framework used to detect and interpret genomic diversity.",
       "info": {
@@ -342,9 +357,9 @@
       },
       "relationKind": "cross-cutting",
       "idealTerms": {
-        "cluster-describing-sequence-differences": "structural variant",
-        "cluster-collecting-read-evidence": "read alignment",
-        "cluster-interpreting-possible-significance": "allele frequency"
+        "describing-sequence-differences": "structural variant",
+        "collecting-read-evidence": "read alignment",
+        "interpreting-possible-significance": "allele frequency"
       }
     }
   ],
@@ -390,19 +405,19 @@
     {
       "id": "uncertainty-at-every-stage",
       "prompt": "Which concepts make uncertainty visible from read evidence through biological interpretation?",
-      "explanation": "Read support may be uneven, genotype confidence is estimated, callers use models and thresholds, consequences are predictions, phenotype evidence may be incomplete, and classifications can remain uncertain or change with new evidence.",
+      "explanation": "Read placement itself is uncertain, read support may be uneven, genotype confidence is estimated, consequences are predictions, phenotype evidence may be incomplete, and classifications can remain uncertain or change with new evidence.",
       "targets": [
+        "mapping quality",
         "allele depth",
         "genotype quality",
-        "variant caller",
         "predicted consequence",
         "phenotype evidence",
         "classification"
       ],
       "reasons": {
+        "mapping quality": "It scores confidence that a read was even aligned to the correct location, before any variant is called from it.",
         "allele depth": "Limited or imbalanced read support can weaken a call.",
         "genotype quality": "It explicitly scores confidence in a genotype inference.",
-        "variant caller": "Its model, filters, and assumptions affect which candidates are reported.",
         "predicted consequence": "It is an annotation-based prediction, not direct proof of effect.",
         "phenotype evidence": "Observed associations may be incomplete, variable, or confounded.",
         "classification": "It may be uncertain and is revisable when the evidence changes."
@@ -424,11 +439,21 @@
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "A sequence difference is the start of a question",
+    "summary": "Distinguish a sequence difference from the evidence for a genotype and from its interpretation.",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "Two people can have different DNA letters at the same location. Calling one letter a **variant** means it differs from a specified **reference sequence**, which provides coordinates and a comparison. A difference from a reference can be common, rare, or somewhere in between. A **pangenome** represents sequence from multiple individuals so a reference can reflect more of a population’s diversity.\n\nA **single-nucleotide variant** is a difference at one DNA letter. An **insertion** adds sequence relative to the reference, and a **deletion** removes it. Larger **structural variants** can include duplications, inversions, and rearrangements. To look for a difference, researchers compare **reads**, the sequence records of DNA fragments, with the reference. **Read alignment** places a record at a candidate location. **Mapping quality** estimates confidence in that placement. **Allele depth** counts observations supporting the different versions at a site.\n\nA **variant caller** compares possible **genotypes** using those observations. For example, at a human site with two chromosome copies, the possibilities might be A/A, A/G, and G/G. A **genotype likelihood** describes how well the observed data fit a proposed genotype. **Genotype quality** summarizes confidence in the reported call under the model. A **call filter** can flag findings whose evidence is too uncertain for a particular use.\n\n**Variant annotation** adds context, such as which transcript a difference affects or how frequent it is in population data. **Interpretation** asks what that evidence means for a specific question. A predicted consequence, a frequency estimate, and evidence about an observed trait can bear on the answer. Each comes with its own uncertainty. A well-supported genotype can still have an uncertain biological significance."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Codex"
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

@@ -144,6 +144,30 @@ export const CATEGORIES = {
           text: "How genes are transcribed into RNA and processed—and how measuring which transcripts are present reveals what a cell is actually doing.",
           link: "wiki:Transcriptomics"
         }
+      },
+      "cell-biology": {
+        title: "Cell Biology",
+        info: {
+          text: "How cellular structures, compartments, transport, signaling, and division organize the basic units of life."
+        }
+      },
+      genetics: {
+        title: "Genetics",
+        info: {
+          text: "How genes and genetic variation are inherited, expressed, and linked to traits, from crosses to molecular mechanisms."
+        }
+      },
+      "evolutionary-biology": {
+        title: "Evolutionary Biology",
+        info: {
+          text: "How mutation, selection, drift, gene flow, and common ancestry explain biological diversity and adaptation."
+        }
+      },
+      immunology: {
+        title: "Immunology",
+        info: {
+          text: "How immune cells and molecules recognize threats, coordinate innate and adaptive defenses, and maintain tolerance and memory."
+        }
       }
     }
   },
@@ -251,18 +275,43 @@ export const CATEGORIES = {
       extraLink: "wiki:Organizational behavior"
     }
   },
-  "Engineering": {
+  Engineering: {
+    slug: "engineering",
     domain: "computing-engineering",
     info: {
       text: "How designed systems sense conditions, make decisions, act on the world, and remain dependable under real constraints.",
       link: "wiki:Engineering"
     },
     subcategories: {
-      "electronics": {
+      electronics: {
         title: "Electronics",
         info: {
           text: "How circuits represent, transform, store, and control electrical energy and information—from basic network laws to embedded systems.",
           link: "wiki:Electronics"
+        }
+      },
+      "mechanical-engineering": {
+        title: "Mechanical Engineering",
+        info: {
+          text: "How machines and thermal or fluid systems are designed using mechanics, energy transfer, and practical performance constraints."
+        }
+      },
+      "civil-structural-engineering": {
+        title: "Civil & Structural Engineering",
+        info: {
+          text: "How buildings, bridges, foundations, and infrastructure are designed to carry loads and serve communities reliably."
+        }
+      },
+      "control-systems": {
+        title: "Control Systems",
+        info: {
+          text: "How dynamic systems are modeled, sensed, and regulated through feedback, stability analysis, and controller design."
+        }
+      },
+      "materials-engineering": {
+        title: "Materials Engineering",
+        info: {
+          text: "How material structure, processing, properties, and failure mechanisms guide the selection and design of engineering materials."
         }
       }
     }
@@ -553,7 +602,8 @@ export const CATEGORIES = {
       "Anatomy & Physiology"
     ]
   },
-  "Bioethics": {
+  Bioethics: {
+    slug: "bioethics",
     domain: "health-medicine",
     info: {
       text: "How medical care raises questions of consent, vulnerability, trust, and harm that clinical facts alone don't settle.",
@@ -821,6 +871,13 @@ export const CATEGORIES = {
       link: "wiki:Religious studies"
     },
     subcategories: {
+      "belief-and-cosmology": {
+        title: "Belief & Cosmology",
+        info: {
+          text: "The categories of belief that recur across traditions: the sacred, the human condition, and the path toward resolution.",
+          link: "wiki:Religious cosmology"
+        }
+      },
       "ritual-and-practice": {
         title: "Ritual & Practice",
         info: {
@@ -854,6 +911,7 @@ export const CATEGORIES = {
   },
   Botany: {
     slug: "botany",
+    domain: "life-sciences",
     info: {
       text: "The scientific branch of biology that focuses on the study of plants, including their structure, growth, reproduction, metabolism, and interactions with the environment.",
       link: "wiki:Biology"
@@ -1113,6 +1171,107 @@ export const CATEGORIES = {
           link: "wiki:Urban geography"
         }
       }
+    }
+  },
+  "Agriculture & Food Systems": {
+    slug: "agriculture-food-systems",
+    domain: "life-sciences",
+    info: {
+      text: "How crops, soils, livestock, and biological production systems are managed to produce food, and how production connects to resource use and food supply systems."
+    }
+  },
+  Biochemistry: {
+    slug: "biochemistry",
+    domain: "life-sciences",
+    info: {
+      text: "How biomolecules, enzymes, metabolic pathways, and energy transformations produce and regulate the chemical processes of living systems."
+    }
+  },
+  "Communication & Journalism": {
+    slug: "communication-journalism",
+    domain: "communication-media",
+    info: {
+      text: "How people exchange meaning through interpersonal and public communication, and how journalists gather, verify, organize, and report information."
+    }
+  },
+  Design: {
+    slug: "design",
+    domain: "art-design",
+    info: {
+      text: "How graphic, industrial, interaction, service, and information design translate human needs into usable forms, products, and experiences."
+    }
+  },
+  "Environmental Science & Sustainability": {
+    slug: "environmental-science-sustainability",
+    domain: "earth-environment",
+    info: {
+      text: "How physical, chemical, biological, and human systems interact to produce environmental problems, and how assessment, conservation, and resource management address them."
+    }
+  },
+  "Human Anatomy": {
+    slug: "human-anatomy",
+    domain: "health-medicine",
+    info: {
+      text: "How the human body's tissues, organs, and systems are structured and arranged, and how their spatial relationships support clinical understanding."
+    }
+  },
+  "Law & Governance": {
+    slug: "law-governance",
+    domain: "social-sciences",
+    info: {
+      text: "Constitutional structure, rights, procedure, regulation, and international law — how rules bind institutions and people.",
+      link: "wiki:Law"
+    },
+    subcategories: {
+      "constitutional-structure": {
+        title: "Constitutional Structure",
+        info: {
+          text: "How public power is allocated, limited, and reviewed — separation of powers, federalism, and judicial review.",
+          link: "wiki:Constitutional law"
+        }
+      },
+      "rights-and-procedure": {
+        title: "Rights & Procedure",
+        info: {
+          text: "How legal process and rights claims constrain state and private action.",
+          link: "wiki:Due process"
+        }
+      }
+    }
+  },
+  Neuroscience: {
+    slug: "neuroscience",
+    domain: "life-sciences",
+    info: {
+      text: "How nervous systems are organized and function across molecules, cells, circuits, and behavior, connecting biological mechanisms with sensation, action, and cognition."
+    }
+  },
+  "Oceanography & Marine Science": {
+    slug: "oceanography-marine-science",
+    domain: "earth-environment",
+    info: {
+      text: "How ocean circulation, waves, marine chemistry, seafloor processes, and ocean ecosystems interact within the Earth system."
+    }
+  },
+  Pharmacology: {
+    slug: "pharmacology",
+    domain: "health-medicine",
+    info: {
+      text: "How drugs act on biological targets, how dose shapes effects, and how absorption, distribution, metabolism, elimination, and toxicity determine their behavior in the body."
+    }
+  },
+  Statistics: {
+    slug: "statistics",
+    domain: "sciences-mathematics",
+    info: {
+      text: "How study design, probability models, estimation, inference, and statistical modeling turn data into conclusions while accounting for uncertainty."
+    }
+  },
+  "Theatre, Dance & Performance": {
+    slug: "theatre-dance-performance",
+    domain: "art-design",
+    info: {
+      text: "How acting, staging, choreography, dramaturgy, and embodied performance create meaning through movement, space, and live encounter."
     }
   }
 };

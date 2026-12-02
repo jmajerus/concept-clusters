@@ -11,9 +11,13 @@
     "system safety",
     "Rust"
   ],
-  "large": true,
   "info": {
     "text": "A language can make failure explicit without deciding how a whole system should survive it. Reliable error handling joins typed representation and local recovery to containment boundaries, verification tools, and deliberate degradation policies.",
+    "links": [
+      {
+        "href": "wiki:Exception handling"
+      }
+    ],
     "citations": [
       {
         "title": "Recoverable Errors with Result",
@@ -53,33 +57,14 @@
         "author": "The Erlang/OTP project",
         "url": "https://www.erlang.org/docs/27/system/sup_princ.html"
       }
-    ],
-    "links": [
-      {
-        "href": "wiki:Exception handling"
-      }
     ]
   },
   "clusters": [
     {
-      "id": "cluster-representing-and-forwarding-failure",
+      "id": "representing-and-forwarding-failure",
       "name": "Representing and forwarding failure",
       "color": "teal",
       "fact": "Rust's Result makes anticipated failure explicit; Err carries the error, the question-mark operator returns it early, and From-based conversion adapts it to the enclosing function's error type.",
-      "seeds": [
-        "Result<T, E>",
-        "question-mark operator"
-      ],
-      "floatingTerms": [
-        "Err value",
-        "error conversion"
-      ],
-      "terms": [
-        "Result<T, E>",
-        "Err value",
-        "question-mark operator",
-        "error conversion"
-      ],
       "termInfo": {
         "Result<T, E>": {
           "text": "Rust's success-or-failure enum, containing either Ok(T) or Err(E).",
@@ -113,27 +98,27 @@
             }
           ]
         }
-      }
+      },
+      "seeds": [
+        "Result<T, E>",
+        "question-mark operator"
+      ],
+      "floatingTerms": [
+        "Err value",
+        "error conversion"
+      ],
+      "terms": [
+        "Result<T, E>",
+        "Err value",
+        "question-mark operator",
+        "error conversion"
+      ]
     },
     {
-      "id": "cluster-handling-with-context",
+      "id": "handling-with-context",
       "name": "Handling with context",
       "color": "blue",
       "fact": "Handling begins when code uses local context to choose rather than merely forward: inspect the error, add diagnostic context, retry under a policy, or return a defined fallback value.",
-      "seeds": [
-        "pattern match",
-        "retry policy"
-      ],
-      "floatingTerms": [
-        "context enrichment",
-        "fallback value"
-      ],
-      "terms": [
-        "pattern match",
-        "context enrichment",
-        "retry policy",
-        "fallback value"
-      ],
       "termInfo": {
         "pattern match": {
           "text": "Explicitly branching on success and failure variants so each case can receive different behavior.",
@@ -167,27 +152,27 @@
             }
           ]
         }
-      }
+      },
+      "seeds": [
+        "pattern match",
+        "retry policy"
+      ],
+      "floatingTerms": [
+        "context enrichment",
+        "fallback value"
+      ],
+      "terms": [
+        "pattern match",
+        "context enrichment",
+        "retry policy",
+        "fallback value"
+      ]
     },
     {
-      "id": "cluster-containing-system-impact",
+      "id": "containing-system-impact",
       "name": "Containing system impact",
       "color": "amber",
       "fact": "System safety depends on blast-radius decisions: recovery boundaries choose responses, supervisors isolate tasks, circuit breakers stop amplification, and degraded modes preserve useful service.",
-      "seeds": [
-        "recovery boundary",
-        "degraded mode"
-      ],
-      "floatingTerms": [
-        "task supervision",
-        "circuit breaker"
-      ],
-      "terms": [
-        "recovery boundary",
-        "task supervision",
-        "circuit breaker",
-        "degraded mode"
-      ],
       "termInfo": {
         "recovery boundary": {
           "text": "A component boundary with enough context and authority to choose retry, fallback, isolation, rejection, or shutdown.",
@@ -221,27 +206,27 @@
             }
           ]
         }
-      }
+      },
+      "seeds": [
+        "recovery boundary",
+        "degraded mode"
+      ],
+      "floatingTerms": [
+        "task supervision",
+        "circuit breaker"
+      ],
+      "terms": [
+        "recovery boundary",
+        "task supervision",
+        "circuit breaker",
+        "degraded mode"
+      ]
     },
     {
-      "id": "cluster-hardening-current-systems",
+      "id": "hardening-current-systems",
       "name": "Hardening current systems",
       "color": "magenta",
       "fact": "Existing Rust systems can be hardened through scoped lint policy, panic-reachability analysis, injected failures, and restricted profiles that turn safety expectations into repeatable checks.",
-      "seeds": [
-        "deny-unwrap lint",
-        "fault injection"
-      ],
-      "floatingTerms": [
-        "panic-path analysis",
-        "restricted safety profile"
-      ],
-      "terms": [
-        "deny-unwrap lint",
-        "panic-path analysis",
-        "fault injection",
-        "restricted safety profile"
-      ],
       "termInfo": {
         "deny-unwrap lint": {
           "text": "A project rule that rejects unwrap-like calls in selected crates or modules; Clippy already provides an unwrap_used restriction lint.",
@@ -275,27 +260,27 @@
             }
           ]
         }
-      }
+      },
+      "seeds": [
+        "deny-unwrap lint",
+        "fault injection"
+      ],
+      "floatingTerms": [
+        "panic-path analysis",
+        "restricted safety profile"
+      ],
+      "terms": [
+        "deny-unwrap lint",
+        "panic-path analysis",
+        "fault injection",
+        "restricted safety profile"
+      ]
     },
     {
-      "id": "cluster-exploring-language-level-alternatives",
+      "id": "exploring-language-level-alternatives",
       "name": "Exploring language-level alternatives",
       "color": "olive",
       "fact": "Longer-term designs could track failure as an effect, delimit it with handlers or structured regions, and attach checked restart or escalation policies to supervised tasks.",
-      "seeds": [
-        "effect handler",
-        "structured failure region"
-      ],
-      "floatingTerms": [
-        "failure effect",
-        "typed supervision policy"
-      ],
-      "terms": [
-        "failure effect",
-        "effect handler",
-        "structured failure region",
-        "typed supervision policy"
-      ],
       "termInfo": {
         "failure effect": {
           "text": "A type-and-effect annotation recording that a computation may raise or signal specified failures.",
@@ -329,16 +314,30 @@
             }
           ]
         }
-      }
+      },
+      "seeds": [
+        "effect handler",
+        "structured failure region"
+      ],
+      "floatingTerms": [
+        "failure effect",
+        "typed supervision policy"
+      ],
+      "terms": [
+        "failure effect",
+        "effect handler",
+        "structured failure region",
+        "typed supervision policy"
+      ]
     }
   ],
   "bridges": [
     {
-      "id": "bridge-unwrap",
+      "id": "unwrap",
       "term": "unwrap",
       "clusters": [
-        "cluster-representing-and-forwarding-failure",
-        "cluster-containing-system-impact"
+        "representing-and-forwarding-failure",
+        "containing-system-impact"
       ],
       "fact": "Unwrap crosses from representation to containment by converting Err into a panic. Cloudflare's official postmortem identifies that exact transition; how far the panic then travels depends on worker and system boundaries.",
       "info": {
@@ -353,22 +352,22 @@
         ]
       },
       "relationKind": "dynamic",
+      "idealTerms": {
+        "representing-and-forwarding-failure": "Err value",
+        "containing-system-impact": "recovery boundary"
+      },
       "direction": {
         "kind": "through",
-        "from": "cluster-representing-and-forwarding-failure",
-        "to": "cluster-containing-system-impact"
-      },
-      "idealTerms": {
-        "cluster-representing-and-forwarding-failure": "Err value",
-        "cluster-containing-system-impact": "recovery boundary"
+        "from": "representing-and-forwarding-failure",
+        "to": "containing-system-impact"
       }
     },
     {
-      "id": "bridge-failure-policy",
+      "id": "failure-policy",
       "term": "failure policy",
       "clusters": [
-        "cluster-handling-with-context",
-        "cluster-containing-system-impact"
+        "handling-with-context",
+        "containing-system-impact"
       ],
       "fact": "A failure policy joins local evidence to system intent: it decides which errors merit retry or fallback, which component should be isolated, and when reduced service is safer than continued escalation.",
       "info": {
@@ -380,23 +379,23 @@
         ]
       },
       "relationKind": "foundation",
+      "idealTerms": {
+        "handling-with-context": "retry policy",
+        "containing-system-impact": "degraded mode"
+      },
       "direction": {
         "kind": "through",
-        "from": "cluster-handling-with-context",
-        "to": "cluster-containing-system-impact"
-      },
-      "idealTerms": {
-        "cluster-handling-with-context": "retry policy",
-        "cluster-containing-system-impact": "degraded mode"
+        "from": "handling-with-context",
+        "to": "containing-system-impact"
       }
     },
     {
-      "id": "bridge-staged-evolution",
+      "id": "staged-evolution",
       "term": "staged evolution",
       "clusters": [
-        "cluster-containing-system-impact",
-        "cluster-hardening-current-systems",
-        "cluster-exploring-language-level-alternatives"
+        "containing-system-impact",
+        "hardening-current-systems",
+        "exploring-language-level-alternatives"
       ],
       "fact": "Improvement need not wait for a redesigned language: containment patterns can be adopted now, tools and profiles can verify them next, and research mechanisms can test which guarantees deserve eventual language support.",
       "info": {
@@ -409,9 +408,9 @@
       },
       "relationKind": "continuity",
       "idealTerms": {
-        "cluster-containing-system-impact": "recovery boundary",
-        "cluster-hardening-current-systems": "restricted safety profile",
-        "cluster-exploring-language-level-alternatives": "structured failure region"
+        "containing-system-impact": "recovery boundary",
+        "hardening-current-systems": "restricted safety profile",
+        "exploring-language-level-alternatives": "structured failure region"
       }
     }
   ],
@@ -436,14 +435,14 @@
     {
       "id": "limiting-the-blast-radius",
       "prompt": "Which concepts express where failure should stop or what limited behavior should follow?",
-      "explanation": "Boundaries contain propagation, supervision isolates and restarts work, circuit breakers stop repeated calls, degraded modes preserve selected functions, and proposed language mechanisms could make those scopes and policies checkable.",
+      "explanation": "Boundaries contain propagation, supervision isolates and restarts work, circuit breakers stop repeated calls, degraded modes preserve selected functions, a proposed structured region could make that scope checkable, and a failure policy is the explicit rule choosing among all of these.",
       "targets": [
         "recovery boundary",
         "task supervision",
         "circuit breaker",
         "degraded mode",
         "structured failure region",
-        "typed supervision policy"
+        "failure policy"
       ],
       "reasons": {
         "recovery boundary": "It is the point with enough context and authority to choose a response.",
@@ -451,7 +450,7 @@
         "circuit breaker": "It prevents repeated calls from amplifying an already observed downstream failure.",
         "degraded mode": "It preserves a deliberate subset of service rather than collapsing entirely.",
         "structured failure region": "It would delimit the scope within which failure may propagate.",
-        "typed supervision policy": "It would make permitted restart, disable, or escalation behavior part of a checked contract."
+        "failure policy": "It is the explicit rule mapping a class of failure to which of these limited behaviors should follow."
       }
     },
     {
@@ -531,11 +530,20 @@
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "Who decides what happens after an error?",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "Suppose a report generator cannot read an optional chart file. In Rust, a function returning Result<T, E> can return an Err value. The question-mark operator propagates the error to the caller, converting the error type when appropriate. A higher-level caller may know which report and chart were involved and can add that context. Calling unwrap on the error would instead take a panic path.\n\nThe report generator is a recovery boundary if it can make a meaningful decision there. It might supply a fallback chart or issue a partial report in degraded mode. A bounded retry policy helps with transient failures. Task supervision can contain a failed job, while a circuit breaker can temporarily stop calls to a dependency that repeatedly fails.\n\nA deny-unwrap lint can rule out a particular risky operation in checked code. Panic-path analysis and fault injection examine other ways failure can spread. Language research asks whether failure effects, handlers or typed supervision policies could make parts of this policy explicit and checkable. The practical design question stays the same throughout. Which caller has enough context and authority to recover?"
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Codex"
+        "name": "Codex (GPT-6.2 Astra)",
+        "reasoning": "medium"
       }
     ]
   }

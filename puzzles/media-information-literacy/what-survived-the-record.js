@@ -3,7 +3,7 @@
 
 import { definePuzzle } from "../../modules/puzzleManifest.js";
 
-export default definePuzzle(import.meta.url, {
+const puzzle = definePuzzle(import.meta.url, {
   "id": "what-survived-the-record",
   "title": "What survived the record",
   "category": "media-information-literacy",
@@ -36,6 +36,23 @@ export default definePuzzle(import.meta.url, {
       {
         "href": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3001369",
         "label": "Hotez, \"Mounting antiscience aggression\" (PLOS Biology, 2021)"
+      }
+    ],
+    "citations": [
+      {
+        "title": "Recommendation CM/Rec(2024)2 on Countering the Use of Strategic Lawsuits Against Public Participation",
+        "author": "Council of Europe, Committee of Ministers",
+        "publisher": "Council of Europe",
+        "year": "2024",
+        "url": "https://search.coe.int/cm?i=0900001680af2805"
+      },
+      {
+        "title": "Journalism, Fake News & Disinformation: Handbook for Journalism Education and Training",
+        "author": "UNESCO",
+        "publisher": "UNESCO",
+        "year": "2018",
+        "pages": "Modules 5 and 6",
+        "url": "https://www.unesco.org/sites/default/files/journalism_fake_news_disinformation_print_friendly_0.pdf"
       }
     ]
   },
@@ -298,13 +315,362 @@ export default definePuzzle(import.meta.url, {
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "What the record can still tell you",
+    "summary": "Trace what happens when pressure, repetition, and missing context change the evidence a reader can find.",
+    "estimatedMinutes": 3,
+    "content": {
+      "mediaType": "text/markdown",
+      "text": "Imagine finding three articles that repeat an accusation about a report. Two link to the first. A response is mentioned but the link to it has gone dead. The search results tell you what circulated and what remains easy to find. To judge the accusation, you need to reconstruct where it came from and what evidence accompanied it.\n\nPeople can face pressure over the cost of speaking. A **strategic lawsuit against public participation**, often called a SLAPP, can burden someone for taking part in public debate. A **chilling effect** is the deterrent effect that pressure can have on others who might speak. When a party apologizes or settles, the resulting document may say something about ending the dispute. Its wording and context determine what it actually concedes.\n\nA challenge to a messenger’s **credentials** can raise a legitimate question about expertise. An **ad hominem** substitutes an attack on the person for a response to their claim. Look at whether the same standards are applied across sources. **Corroboration** requires independent evidence. If several reports all trace back to the same article or document, they show wider circulation of one source. **Circular reporting** occurs when reports appear to confirm one another but ultimately draw on the same origin.\n\n**Provenance** is the history of where a claim or document came from and how it reached the record. **Search indexing** can preserve an accusation’s visibility after a rebuttal or surrounding material disappears. An excerpt can also lose context when it circulates alone. Check dates, versions, and links to original evidence. Look for responses as well as repetitions. The remaining record is evidence about what survived, and determining what happened can require more than that record supplies."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "Claude (Sonnet 5)",
         "model": "Claude Sonnet 5"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }
 });
+puzzle.layout = {
+  "schemaVersion": 1,
+  "modes": {
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "what-survived-the-record",
+      "puzzleRevision": "fnv1a32:d556bf77",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:strategic lawsuit": {
+          "x": 239.87,
+          "y": 321.97,
+          "pinned": false
+        },
+        "term:chilling effect": {
+          "x": 318.4,
+          "y": 448.36,
+          "pinned": false
+        },
+        "term:resource asymmetry": {
+          "x": 167.11,
+          "y": 462.5,
+          "pinned": false
+        },
+        "term:coerced apology": {
+          "x": 91.25,
+          "y": 329.09,
+          "pinned": false
+        },
+        "term:ad hominem": {
+          "x": 359.14,
+          "y": 23,
+          "pinned": false
+        },
+        "term:credential challenge": {
+          "x": 493.9,
+          "y": 69,
+          "pinned": false
+        },
+        "term:special pleading": {
+          "x": 229.8,
+          "y": 34.62,
+          "pinned": false
+        },
+        "term:manufactured controversy": {
+          "x": 341.32,
+          "y": 176.76,
+          "pinned": false
+        },
+        "term:circular reporting": {
+          "x": 744.43,
+          "y": 372.21,
+          "pinned": false
+        },
+        "term:amplification network": {
+          "x": 867.17,
+          "y": 253.37,
+          "pinned": false
+        },
+        "term:appearance of independence": {
+          "x": 679.3,
+          "y": 197.36,
+          "pinned": false
+        },
+        "term:laundered claim": {
+          "x": 890.75,
+          "y": 413.02,
+          "pinned": false
+        },
+        "term:search indexing": {
+          "x": 592.95,
+          "y": 384.01,
+          "pinned": false
+        },
+        "term:decontextualization": {
+          "x": 669.66,
+          "y": 518.81,
+          "pinned": false
+        },
+        "term:removed rebuttal": {
+          "x": 512.02,
+          "y": 505.11,
+          "pinned": false
+        },
+        "term:unanswered claim": {
+          "x": 447.9,
+          "y": 370.83,
+          "pinned": false
+        },
+        "term:weaponized retraction": {
+          "x": 151.58,
+          "y": 179.4,
+          "pinned": false
+        },
+        "term:corroboration": {
+          "x": 640.99,
+          "y": 30.86,
+          "pinned": false
+        },
+        "term:provenance": {
+          "x": 808.71,
+          "y": 509.61,
+          "pinned": false
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 3398.74,
+        "score": 3398.7370364627277
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T00:42:07.707Z"
+    },
+    "sets": {
+      "schemaVersion": 1,
+      "puzzleId": "what-survived-the-record",
+      "puzzleRevision": "fnv1a32:d556bf77",
+      "board": {
+        "width": 1050,
+        "height": 780
+      },
+      "stripHeight": 16,
+      "circles": {
+        "cluster:0": {
+          "x": 778.07,
+          "y": 234.88,
+          "pinned": false
+        },
+        "cluster:1": {
+          "x": 778.07,
+          "y": 561.12,
+          "pinned": false
+        },
+        "cluster:2": {
+          "x": 271.93,
+          "y": 561.12,
+          "pinned": false
+        },
+        "cluster:3": {
+          "x": 271.93,
+          "y": 234.88,
+          "pinned": false
+        }
+      },
+      "bridges": {
+        "term:weaponized retraction": {
+          "x": 752.2,
+          "y": 387.28,
+          "pinned": false
+        },
+        "term:corroboration": {
+          "x": 525,
+          "y": 561.12,
+          "pinned": false
+        },
+        "term:provenance": {
+          "x": 297.8,
+          "y": 387.28,
+          "pinned": false
+        }
+      },
+      "clusterTerms": {
+        "cluster:0": [
+          "strategic lawsuit",
+          "chilling effect",
+          "resource asymmetry",
+          "coerced apology"
+        ],
+        "cluster:1": [
+          "ad hominem",
+          "credential challenge",
+          "special pleading",
+          "manufactured controversy"
+        ],
+        "cluster:2": [
+          "circular reporting",
+          "amplification network",
+          "appearance of independence",
+          "laundered claim"
+        ],
+        "cluster:3": [
+          "search indexing",
+          "decontextualization",
+          "removed rebuttal",
+          "unanswered claim"
+        ]
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "circleOverlaps": 0,
+        "headingOverlaps": 0,
+        "bridgeCircleOverlaps": 0,
+        "bridgeHeadingOverlaps": 0,
+        "bridgeBridgeOverlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "lineHeadingIntersections": 0,
+        "lineCircleIntersections": 0,
+        "totalLength": 323.4677550390038
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T00:42:10.139Z"
+    },
+    "star": {
+      "schemaVersion": 1,
+      "puzzleId": "what-survived-the-record",
+      "puzzleRevision": "fnv1a32:d556bf77",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:strategic lawsuit": {
+          "x": 322.28,
+          "y": 37.89
+        },
+        "term:chilling effect": {
+          "x": 440.65,
+          "y": 137.61
+        },
+        "term:resource asymmetry": {
+          "x": 471.2,
+          "y": 22
+        },
+        "term:coerced apology": {
+          "x": 518.93,
+          "y": 260.02
+        },
+        "term:ad hominem": {
+          "x": 765.31,
+          "y": 216.47
+        },
+        "term:credential challenge": {
+          "x": 667.11,
+          "y": 305.96
+        },
+        "term:special pleading": {
+          "x": 889.6,
+          "y": 598
+        },
+        "term:manufactured controversy": {
+          "x": 864.4,
+          "y": 302.85
+        },
+        "term:circular reporting": {
+          "x": 438.05,
+          "y": 572.98
+        },
+        "term:amplification network": {
+          "x": 613.66,
+          "y": 598
+        },
+        "term:appearance of independence": {
+          "x": 520.02,
+          "y": 365.02
+        },
+        "term:laundered claim": {
+          "x": 384.14,
+          "y": 260.39
+        },
+        "term:search indexing": {
+          "x": 67.25,
+          "y": 292.13
+        },
+        "term:decontextualization": {
+          "x": 132.03,
+          "y": 425.65
+        },
+        "term:removed rebuttal": {
+          "x": 70.4,
+          "y": 142.99
+        },
+        "term:unanswered claim": {
+          "x": 176.19,
+          "y": 44.71
+        },
+        "term:weaponized retraction": {
+          "x": 861.29,
+          "y": 112.64
+        },
+        "term:corroboration": {
+          "x": 605.38,
+          "y": 446.46
+        },
+        "term:provenance": {
+          "x": 271.11,
+          "y": 386.63
+        },
+        "cluster:0": {
+          "x": 640.17,
+          "y": 100.75
+        },
+        "cluster:1": {
+          "x": 771.31,
+          "y": 476.25
+        },
+        "cluster:2": {
+          "x": 433.58,
+          "y": 433.05
+        },
+        "cluster:3": {
+          "x": 216.63,
+          "y": 232.81
+        }
+      },
+      "metrics": {
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "overlaps": 0
+      },
+      "source": "auto",
+      "savedAt": "2026-10-08T00:42:12.622Z"
+    }
+  },
+  "board": {
+    "sizeFactor": 1,
+    "source": "auto",
+    "savedAt": "2026-10-08T00:42:04.627Z"
+  }
+};
+puzzle.starLayout = puzzle.layout?.modes?.star || null;
+export default puzzle;

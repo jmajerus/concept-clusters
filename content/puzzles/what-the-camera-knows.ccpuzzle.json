@@ -235,12 +235,25 @@
     }
   ],
   "lensMode": "sequential",
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "Whose view is this?",
+    "summary": "Camera position and movement can align us with a character, survey a space, or unsettle perception.",
+    "estimatedMinutes": 3,
+    "content": {
+      "text": "A camera gives viewers access to a scene, but its position does not always belong to a character. Alignment brings us close to someone's experience. A point-of-view shot represents what a character sees; an eyeline match joins a shot of someone looking to a shot of what they look at. A reaction shot lets us read their response. A subjective camera can go further, using blur or distortion to suggest an altered state of perception.\n\nA surveying view gives a broader perspective. An establishing shot introduces a setting, a long shot places a figure within it, and a high-angle shot looks down from above. A bird's-eye view looks directly down. Such angles can provide spatial context or make a person seem small, but they do not automatically prove that no character could occupy the same position.\n\nOther techniques make the image itself feel unstable. A Dutch tilt cants the frame; a whip pan turns so quickly that the image blurs. A dolly zoom moves the camera while zooming in the opposite direction, keeping the subject roughly the same size as the background changes. A slow zoom changes the framing gradually without moving the camera. A surveillance shot can combine alignment with survey: we may share a watcher's view of a person who does not know they are being watched. The resulting knowledge also raises a question of power: who can look, and who is exposed to that look?"
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "generative assistance",
         "kind": "generative"
+      },
+      {
+        "name": "Codex (GPT-6.1 Terra)",
+        "reasoning": "medium"
       }
     ]
   }

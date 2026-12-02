@@ -33,6 +33,17 @@ const puzzle = definePuzzle(import.meta.url, {
         "author": "Shay, Jonathan",
         "publisher": "Atheneum",
         "year": "1994"
+      },
+      {
+        "title": "The Iliad, trans. A. T. Murray (Loeb Classical Library)",
+        "author": "Homer",
+        "year": "1924"
+      },
+      {
+        "title": "The Evil Hours: A Biography of Post-Traumatic Stress Disorder",
+        "author": "Morris, David J.",
+        "publisher": "Houghton Mifflin Harcourt",
+        "year": "2015"
       }
     ]
   },
@@ -52,9 +63,7 @@ const puzzle = definePuzzle(import.meta.url, {
         "legitimate authority"
       ],
       "termInfo": {
-        "indignant rage": {
-          "text": "Shay's preferred translation of the Homeric word usually rendered 'wrath' -- a controlled, dignity-driven anger at being wronged by a legitimate authority, distinct from the uncontrolled fury of the berserk state to come."
-        },
+        "indignant rage": "Shay's preferred translation of the Homeric word usually rendered 'wrath' -- a controlled, dignity-driven anger at being wronged by a legitimate authority, distinct from the uncontrolled fury of the berserk state to come.",
         "themis": {
           "text": "The Homeric Greek word for custom, or 'what's right' -- the shared, unwritten standard of proper conduct that binds a fighting unit together.",
           "links": [
@@ -88,13 +97,9 @@ const puzzle = definePuzzle(import.meta.url, {
         "moral horizon"
       ],
       "termInfo": {
-        "interrupted grief": {
-          "text": "Mourning for a dead comrade that combat culture prevents a soldier from completing -- grief with nowhere sanctioned to go."
-        }
+        "interrupted grief": "Mourning for a dead comrade that combat culture prevents a soldier from completing -- grief with nowhere sanctioned to go."
       },
-      "info": {
-        "text": "How a soldier's sense of who is worth protecting and mourning narrows, under the pressure of betrayal and combat, down to a small circle of trusted comrades."
-      }
+      "info": "How a soldier's sense of who is worth protecting and mourning narrows, under the pressure of betrayal and combat, down to a small circle of trusted comrades."
     },
     {
       "id": "the-berserk-state",
@@ -111,19 +116,11 @@ const puzzle = definePuzzle(import.meta.url, {
         "loss of restraint"
       ],
       "termInfo": {
-        "berserk state": {
-          "text": "A documented, extreme combat state -- an almost trance-like fury in which fear, exhaustion, and restraint fall away -- that Shay finds equally in Homer's Achilles and in his Vietnam veteran patients."
-        },
-        "dishonoring the enemy": {
-          "text": "Treating a defeated enemy's body with deliberate contempt -- refusing burial, mutilating the corpse -- rather than the minimal respect a soldier's own side would expect in death."
-        },
-        "loss of restraint": {
-          "text": "The disappearance, in the berserk state, of the normal inner checks that distinguish a disciplined combatant from an indiscriminate killer."
-        }
+        "berserk state": "A documented, extreme combat state -- an almost trance-like fury in which fear, exhaustion, and restraint fall away -- that Shay finds equally in Homer's Achilles and in his Vietnam veteran patients.",
+        "dishonoring the enemy": "Treating a defeated enemy's body with deliberate contempt -- refusing burial, mutilating the corpse -- rather than the minimal respect a soldier's own side would expect in death.",
+        "loss of restraint": "The disappearance, in the berserk state, of the normal inner checks that distinguish a disciplined combatant from an indiscriminate killer."
       },
-      "info": {
-        "text": "The extreme combat state at the center of both Homer's Iliad and Shay's Vietnam veteran patients' testimony: total fury, loss of restraint, and indifference to one's own survival."
-      }
+      "info": "The extreme combat state at the center of both Homer's Iliad and Shay's Vietnam veteran patients' testimony: total fury, loss of restraint, and indifference to one's own survival."
     },
     {
       "id": "the-undoing-of-character",
@@ -149,9 +146,7 @@ const puzzle = definePuzzle(import.meta.url, {
           ]
         }
       },
-      "info": {
-        "text": "The lasting damage combat trauma does to a person's basic capacity for trust and connection -- the book's subtitle names this its central concern."
-      }
+      "info": "The lasting damage combat trauma does to a person's basic capacity for trust and connection -- the book's subtitle names this its central concern."
     },
     {
       "id": "healing-and-griefwork",
@@ -185,9 +180,7 @@ const puzzle = definePuzzle(import.meta.url, {
           ]
         }
       },
-      "info": {
-        "text": "Shay's proposed path back from moral injury: officially sanctioned mourning, and a community able to hear a veteran's story without flinching from it."
-      }
+      "info": "Shay's proposed path back from moral injury: officially sanctioned mourning, and a community able to hear a veteran's story without flinching from it."
     }
   ],
   "bridges": [
@@ -274,19 +267,27 @@ const puzzle = definePuzzle(import.meta.url, {
     "entries": [
       {
         "id": "exit-voice-and-loyalty",
-        "reason": "Shay's soldier can't simply exit a combat unit when authority betrays him; Hirschman's framework for what people do when exit is costly or impossible -- voice, or a loyalty that curdles into something else -- names the trap Shay's veterans are caught inside.",
-        "via": [
-          "betrayal",
-          "loyalty"
-        ]
+        "reason": "Shay's soldier can't simply exit a combat unit when authority betrays him; Hirschman's framework for what people do when exit is costly or impossible -- voice, or a loyalty that curdles into something else -- names the trap Shay's veterans are caught inside."
       }
     ]
+  },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "Betrayal, grief, and the way home",
+    "summary": "How Jonathan Shay reads Vietnam veterans' testimony against Homer's Iliad: moral injury begins with a betrayal of what's right by those in authority, narrows a soldier's world, can turn into berserk fury, and heals only through a community that will listen.",
+    "estimatedMinutes": 5,
+    "content": {
+      "mediaType": "text/markdown",
+      "text": "::: {.epigraph}\r\nThe wrath sing, goddess, of Peleus’ son, Achilles, that destructive wrath which brought countless woes upon the Achaeans\r\n\r\n— Homer, *Iliad* 1.1–2, trans. A. T. Murray\r\n:::\r\n\r\nJonathan Shay spent years as a psychiatrist treating Vietnam veterans in Boston. In *Achilles in Vietnam* (1994) he read their testimony beside Homer's *Iliad* and found the same wound in both, nearly three thousand years apart. His question is what combat does to a person's character, and why some of that damage does not heal on its own. His answer is that the deepest injury of war is usually not fear or horror. It is betrayal.\r\n\r\n## What's right, and who can betray it\r\n\r\nEvery fighting unit lives inside an unwritten moral order: who gets what, who owes whom, what a commander may and may not ask. Homer's word for it is **themis**, roughly \"what's right.\" Soldiers carry it without needing to name it, and they stake their lives on it being kept.\r\n\r\n::: {.note .definition}\r\n**Moral injury**, Shay's term, is the wound left when someone who holds **legitimate authority** over a soldier betrays themis in a situation with high stakes. The authority matters. A random disaster is tragic; a betrayal by the people entitled to command you is a moral wound.\r\n:::\r\n\r\nThe *Iliad* opens with exactly this. Agamemnon, the commander, takes the prize Achilles won fairly in battle. Achilles' response is not yet the fury the poem becomes famous for. Shay renders the Greek word usually translated \"wrath\" as **indignant rage**: a cold, dignified anger at being wronged by someone who had no right to do it.\r\n\r\n## The circle shrinks\r\n\r\nAn army is a **moral community** before it is a fighting force, and a betrayal at the top breaks the wider community first. What is left of trust shrinks. A soldier's **moral horizon**, the circle of people whose welfare he feels bound to care for, narrows from the army to his unit and then to one or two **special comrades**, the few people he can still rely on.\r\n\r\nThat narrowing makes each of those few people enormously important. When one of them dies, the loss is total. Military culture often leaves no room to mourn, so the soldier is left with **interrupted grief**: mourning that has nowhere sanctioned to go. Clinicians today call unresolved loss of this kind **complicated grief**.\r\n\r\n## When grief becomes fury\r\n\r\nIn Shay's account, blocked grief does not fade. It can turn into the **berserk state**, a documented condition of almost trance-like fury in which fear and exhaustion vanish. With it comes **loss of restraint**, the disappearance of the inner checks that separate a disciplined soldier from an indiscriminate killer. Achilles enters this state after his closest companion, Patroclus, is killed. He kills without mercy and then spends days dragging Hector's corpse behind his chariot. Shay treats this as the paradigm of **dishonoring the enemy**: refusing a dead opponent even the minimal respect one's own side would expect.\r\n\r\n## What stays broken\r\n\r\nSurviving the berserk state does not end the injury. What Shay calls the undoing of character is lasting **loss of trust**: the expectation that others will betray you, which often shows up as **social withdrawal** from family, friends, and the civilian world. Shay borrows **moral luck** from philosophers such as Bernard Williams and Thomas Nagel to make an uncomfortable point. Whether a soldier's character held or broke depended largely on circumstances he never chose. It was not a measure of who was the better person.\r\n\r\n## The way back\r\n\r\nShay's path back runs through other people. **Griefwork**, Freud's term for the labor of mourning, has to be made possible and officially sanctioned, not merely tolerated. **Communalization** means telling what happened to a community able to hear it without turning away. Healing needs someone willing to keep **bearing witness**. Strong **unit cohesion**, the bond within stable units that serve and return together, makes both easier. Shay argues that the Vietnam-era practice of rotating soldiers in and out one at a time destroyed it.\r\n\r\nThe journalist and Marine veteran David J. Morris puts the underlying principle plainly: the fateful responsibilities of soldiering \"were never intended to be borne alone.\"\r\n\r\n::: {.note .insight}\r\nWhat breaks in moral injury is a relationship before it is a mind, and what repairs it is also a relationship. Betrayal starts it, the narrowing of trust and blocked grief drive it, and a community willing to listen is what lets a soldier come home.\r\n:::"
+    }
   },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Claude"
+        "name": "Claude (Opus 5.5)",
+        "model": "Claude Opus 5.5",
+        "reasoning": "medium"
       }
     ]
   }

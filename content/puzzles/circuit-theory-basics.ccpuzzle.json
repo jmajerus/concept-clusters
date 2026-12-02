@@ -5,7 +5,6 @@
   "subcategories": {
     "engineering": "electronics"
   },
-  "large": true,
   "tags": [
     "electronics",
     "circuits"
@@ -308,11 +307,20 @@
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "Follow charge and energy through a divider",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "Connect two equal resistors in series across an ideal 6 V source. The current has one path, so the same current passes through both resistors. Ohm's law relates a resistor's voltage drop to that current and its resistance. Equal resistances therefore have equal drops. Kirchhoff's voltage law requires the drops around the loop to balance the source, giving 3 V across each resistor.\n\nA node joins circuit elements at a common potential. Attach another resistor across the lower resistor and the two parallel branches share a voltage. Kirchhoff's current law balances the currents entering and leaving their junction. The parallel pair has a lower equivalent resistance than the original lower resistor, so the midpoint voltage falls. A voltage divider is sensitive to its load.\n\nCurrent measures charge per unit time and voltage measures energy per unit charge. Their product is power. Under the passive sign convention, current entering the positive terminal gives positive absorbed power. A resistor dissipates energy as heat. Capacitors and inductors can store energy in electric and magnetic fields, respectively, and return it later."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Codex (GPT-5.6 Sol)"
+        "name": "Codex (GPT-6.2 Astra)",
+        "reasoning": "medium"
       }
     ]
   }

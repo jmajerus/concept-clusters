@@ -2,7 +2,6 @@
   "id": "the-web-canon",
   "title": "The Web Canon",
   "category": "computer-science",
-  "large": true,
   "info": {
     "text": "The web platform's standard account of its rise: immediate distribution, a browser security boundary, and native-like capabilities progressively reintroduced through standardized APIs.",
     "links": [
@@ -449,12 +448,24 @@
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "Why a browser asks permission",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "A shareable URL can launch a drawing editor across operating systems. The publisher can update it centrally, and the user can try it without a conventional installation. Opening a link also means running code selected by someone else. The browser mediates what that code may do through origin boundaries, permission prompts, storage limits and control over its lifetime.\n\nConsider saving a drawing. An installed editor may already have access to project files through the operating system. A browser editor can request access to a user-selected file through a supported File System Access API. The selected file, permission and browser implementation all matter. Saving data under the site's origin instead gives it a different lifetime and quota.\n\nSimilar distinctions apply to computation and devices. WebGPU exposes graphics computation, WebCodecs provides media primitives, and WebHID can mediate access to eligible peripherals. Service workers can respond to particular events, but the browser controls when they run. For each capability, ask who grants access, what resource the grant covers and how long the application can rely on it."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "generative assistance",
         "kind": "generative"
+      },
+      {
+        "name": "Codex (GPT-6.2 Astra)",
+        "reasoning": "medium"
       }
     ]
   }

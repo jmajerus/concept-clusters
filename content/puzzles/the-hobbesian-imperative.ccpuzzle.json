@@ -47,18 +47,10 @@
       "color": "teal",
       "fact": "Machiavelli severs statecraft from conventional morality entirely: a ruler's necessità to preserve the state can require actions no private person's virtue would permit.",
       "termInfo": {
-        "feared rather than loved": {
-          "text": "Machiavelli's judgment that a prince who cannot be both should prefer being feared, since fear is a stabler foundation for obedience than love."
-        },
-        "fortuna": {
-          "text": "The unpredictable turn of circumstance a ruler cannot control but must anticipate and bend toward advantage."
-        },
-        "necessità": {
-          "text": "The plea of necessity that licenses a ruler to act against conventional morality when the survival of the state is at stake."
-        },
-        "the lion and the fox": {
-          "text": "Machiavelli's image for the two capacities a ruler must combine: the fox's cunning to recognize traps, the lion's force to frighten off threats."
-        },
+        "feared rather than loved": "Machiavelli's judgment that a prince who cannot be both should prefer being feared, since fear is a stabler foundation for obedience than love.",
+        "fortuna": "The unpredictable turn of circumstance a ruler cannot control but must anticipate and bend toward advantage.",
+        "necessità": "The plea of necessity that licenses a ruler to act against conventional morality when the survival of the state is at stake.",
+        "the lion and the fox": "Machiavelli's image for the two capacities a ruler must combine: the fox's cunning to recognize traps, the lion's force to frighten off threats.",
         "virtù": {
           "text": "The distinct set of capacities — decisiveness, adaptability, controlled ruthlessness — a ruler needs to seize and hold power, deliberately distinct from private moral virtue.",
           "links": [
@@ -99,9 +91,7 @@
             }
           ]
         },
-        "sovereign": {
-          "text": "The single, absolute authority Hobbes argues must hold undivided power for the social contract's peace to actually hold."
-        },
+        "sovereign": "The single, absolute authority Hobbes argues must hold undivided power for the social contract's peace to actually hold.",
         "state of nature": {
           "text": "Hobbes's hypothetical condition of humanity with no common power to keep everyone in awe — the baseline his politics reasons from.",
           "links": [
@@ -138,12 +128,8 @@
             }
           ]
         },
-        "interest defined as power": {
-          "text": "Morgenthau's key analytic move: read every state's action as a bid to acquire, maintain, or demonstrate power, rather than take its stated ideals at face value."
-        },
-        "six principles of realism": {
-          "text": "Morgenthau's own six-point definition of political realism, laid out in Politics Among Nations, distinguishing it from moralistic and legalistic approaches to foreign policy."
-        }
+        "interest defined as power": "Morgenthau's key analytic move: read every state's action as a bid to acquire, maintain, or demonstrate power, rather than take its stated ideals at face value.",
+        "six principles of realism": "Morgenthau's own six-point definition of political realism, laid out in Politics Among Nations, distinguishing it from moralistic and legalistic approaches to foreign policy."
       },
       "seeds": [
         "balance of power",
@@ -167,7 +153,7 @@
         "hobbes-leviathan",
         "morgenthaus-realism"
       ],
-      "fact": "Realist international-relations theory borrows Hobbes's state of nature wholesale: with no common power standing above sovereign states, Morgenthau treats the international system itself as permanently anarchic, and a self-help balance of power as the nearest thing to Hobbes's absent sovereign.",
+      "fact": "Realist international-relations theory borrows Hobbes's state of nature wholesale: with no common power standing above sovereign states, realists treat the international system itself as permanently anarchic, and Morgenthau's self-help balance of power is the nearest thing to Hobbes's absent sovereign.",
       "relationKind": "foundation",
       "idealTerms": {
         "hobbes-leviathan": "state of nature",
@@ -243,11 +229,23 @@
       }
     }
   ],
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "content": {
+      "text": "## Politics grounded in power\r\n\r\nPolitical realism explains politics by the pursuit and balancing of power. It judges conduct by what preserves the state. It treats appeals to justice, ideology, and good intention as things power explains, rather than explanations in their own right. Three texts written across four centuries laid its foundations.\r\n\r\n## Machiavelli and the prince's necessity\r\n\r\nNiccolò Machiavelli wrote *The Prince* (written 1513, published 1532) as advice to a ruler on how to take and hold a state. He separated the qualities a ruler needs from those admired in a private person:\r\n\r\n- **Virtù** is the ruler's capacity: decisiveness, adaptability, and readiness to act harshly when required.\r\n- **Fortuna** is circumstance. No one controls it, but a capable ruler can anticipate it and turn it to advantage.\r\n- **Necessità** is the condition under which preserving the state requires acting against conventional morality. A prince who wants to survive, Machiavelli wrote, must learn to do so.\r\n\r\nTwo of his images became famous. Asked whether it is better to be loved or feared, he answered that it is best to be both. If a prince must choose, fear is safer, because love rests on the subjects' will and fear rests on the prince's. A ruler must also combine the lion and the fox: the fox to recognize traps, the lion to frighten off wolves.\r\n\r\n## Hobbes and the state of nature\r\n\r\nThomas Hobbes wrote *Leviathan* (1651) in the wake of the English Civil War. It imagines human beings with no common power over them. In this state of nature, rough equality, competition for scarce goods, mutual distrust, and the desire for reputation produce a war of every person against every other. Life there is, in Hobbes's words, \"solitary, poor, nasty, brutish, and short.\"\r\n\r\nThe way out is a social contract. Each person gives up the right to govern themselves to a sovereign, on condition that everyone else does the same. Hobbes argued that this sovereign's power must be absolute and undivided, because divided authority leads back to war.\r\n\r\nMachiavelli and Hobbes start from the same view of human nature. People are self-interested and competitive, and any stable political order has to be built to withstand that. Neither rests politics on the hope that people will be better.\r\n\r\n## Morgenthau and the national interest\r\n\r\nHans Morgenthau's *Politics Among Nations* (1948) brought realism into the academic study of international relations. Later editions open with his six principles of political realism. The first holds that politics follows objective laws rooted in human nature. The second holds that a state's conduct is best understood through its interest defined as power. Morgenthau warned against reading foreign policy through statesmen's professed ideals or private motives.\r\n\r\nRealists observe that states stand toward one another as Hobbes's individuals did, with no sovereign above them. They call this condition anarchy, in the literal sense of having no ruler. Under anarchy a state can rely only on its own strength and its alliances. A balance of power, a distribution of strength in which no single state can dominate the rest, becomes the main source of order.\r\n\r\nThe doctrine that a state's survival justifies acts that would be wrong for a private person is older than Morgenthau. It is called raison d'état, reason of state. The term spread in the late sixteenth century, and Cardinal Richelieu practiced it in seventeenth-century France. It runs from Machiavelli's necessità to the national interest of modern realism."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Claude"
+        "name": "Claude (Opus 5.5)",
+        "model": "Claude Opus 5.5",
+        "reasoning": "medium"
+      },
+      {
+        "name": "Muse Code (Spark 1.3)",
+        "reasoning": "high"
       }
     ]
   }

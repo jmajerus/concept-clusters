@@ -2,12 +2,31 @@
   "id": "river-basins-and-human-life",
   "title": "River basins and human life",
   "category": "geography",
-  "large": true,
   "info": {
     "text": "River basins connect headwaters, tributaries, floodplains, and deltas with livelihoods, hazards, infrastructure, and cooperation across an entire drainage system.",
     "links": [
       {
         "href": "wiki:Drainage basin"
+      }
+    ],
+    "citations": [
+      {
+        "title": "Watersheds and Drainage Basins",
+        "author": "U.S. Geological Survey",
+        "publisher": "Water Science School",
+        "url": "https://www.usgs.gov/water-science-school/science/watersheds-and-drainage-basins"
+      },
+      {
+        "title": "Water",
+        "author": "Neser, Laura, et al.",
+        "publisher": "Introduction to Earth Science, Second Edition, Virginia Tech Publishing",
+        "year": "2025",
+        "url": "https://pressbooks.lib.vt.edu/introearthscience2e/chapter/water/"
+      },
+      {
+        "title": "MRC Procedures",
+        "author": "Mekong River Commission",
+        "url": "https://www.mrcmekong.org/mrc-procedures/"
       }
     ]
   },
@@ -455,12 +474,25 @@
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "What flows through a river basin",
+    "summary": "Follow water and sediment across a basin and see how shared rivers connect livelihoods, risks, and decisions.",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "A drop of rain on a hillside can enter a small stream, join a larger river, and travel far from where it fell. A **river basin**, also called a watershed or drainage basin, is the land that drains toward a common outlet. Its boundaries follow the shape of the land. Human boundaries often run across it.\n\nWater gathers in the **headwaters** and through a **tributary network**. A **floodplain** is land beside a channel that the river can spread onto during floods. Floodwater can leave sediment behind and connect habitats that are separated at lower flow. A **delta** can form where a river enters standing water and deposits enough sediment to build land. The shape of the delta depends partly on what arrives from upstream.\n\nPeople use rivers for **irrigation**, **navigation**, **hydropower**, and **inland fisheries**. A **reservoir** can store water for later release. The timing and amount released can affect navigation, crops, and downstream habitats. **Drought** can sharpen competition for water, and **seasonal flooding** can support some activities while threatening homes or infrastructure. **Bank erosion** can move the channel, and pollution entering one tributary can travel downstream.\n\n**Watershed management** considers these connections across the whole basin. **Dam operation** can coordinate releases with other uses. **Floodplain zoning** shapes where development goes, and flood-control measures can change where and when water spreads. A **transboundary river** crosses political borders. **Water-sharing agreements** and shared monitoring give communities a way to account for upstream and downstream effects when they make decisions."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "generative assistance",
         "kind": "generative"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

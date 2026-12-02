@@ -1,0 +1,286 @@
+{
+  "id": "amino-acid-side-chains",
+  "title": "Amino Acid Side Chains and Protein Behavior",
+  "category": "biochemistry",
+  "info": {
+    "text": "Explore how selected amino acid side chains differ in polarity and charge and how those differences affect protein behavior near physiological pH.",
+    "citations": [
+      {
+        "title": "Biology for AP Courses: Proteins",
+        "publisher": "OpenStax",
+        "url": "https://openstax.org/books/biology-ap-courses/pages/3-4-proteins"
+      },
+      {
+        "title": "Organic Chemistry: Structures of Amino Acids",
+        "publisher": "OpenStax",
+        "url": "https://openstax.org/books/organic-chemistry/pages/26-1-structures-of-amino-acids"
+      },
+      {
+        "title": "The Molecular Composition of Cells",
+        "author": "Geoffrey M. Cooper",
+        "publisher": "The Cell: A Molecular Approach",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK9879/"
+      },
+      {
+        "title": "Proteoform: a single term describing protein complexity",
+        "author": "Lloyd M. Smith, Neil L. Kelleher, and the Consortium for Top Down Proteomics",
+        "publisher": "Nature Methods",
+        "year": "2013",
+        "pages": "186–187",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4114032/"
+      }
+    ]
+  },
+  "clusters": [
+    {
+      "id": "nonpolar",
+      "name": "Nonpolar side chains",
+      "color": "teal",
+      "fact": "These examples have predominantly nonpolar side chains, which often pack away from water in soluble proteins.",
+      "termInfo": {
+        "alanine": "Its small methyl side chain is nonpolar.",
+        "valine": "Its branched hydrocarbon side chain is nonpolar.",
+        "leucine": "Its branched hydrocarbon side chain is larger than alanine's and predominantly nonpolar.",
+        "phenylalanine": "Its side chain contains a largely nonpolar aromatic ring.",
+        "methionine": "Its sulfur-containing thioether side chain is predominantly nonpolar."
+      },
+      "info": {
+        "text": "Selected side chains with predominantly nonpolar character.",
+        "links": [
+          "https://openstax.org/books/biology-ap-courses/pages/3-4-proteins"
+        ]
+      },
+      "seeds": [
+        "alanine",
+        "valine"
+      ],
+      "floatingTerms": [
+        "leucine",
+        "phenylalanine",
+        "methionine"
+      ],
+      "terms": [
+        "alanine",
+        "valine",
+        "leucine",
+        "phenylalanine",
+        "methionine"
+      ]
+    },
+    {
+      "id": "polar",
+      "name": "Polar, uncharged side chains",
+      "color": "blue",
+      "fact": "These side chains are polar and generally uncharged around physiological pH; several can participate in hydrogen bonding.",
+      "termInfo": {
+        "serine": "Its hydroxyl-bearing side chain is polar and can participate in hydrogen bonds.",
+        "threonine": "Its side chain has a hydroxyl group and can participate in hydrogen bonds.",
+        "asparagine": "Its uncharged amide side chain can participate in hydrogen bonds.",
+        "glutamine": "Its uncharged amide side chain has one more carbon than asparagine's.",
+        "cysteine": "Its thiol side chain is generally uncharged near pH 7; pairs of cysteines can form disulfide bonds."
+      },
+      "info": {
+        "text": "Selected polar side chains without a typical net side-chain charge near pH 7.",
+        "links": [
+          "https://openstax.org/books/biology-ap-courses/pages/3-4-proteins"
+        ]
+      },
+      "seeds": [
+        "serine",
+        "threonine"
+      ],
+      "floatingTerms": [
+        "asparagine",
+        "glutamine",
+        "cysteine"
+      ],
+      "terms": [
+        "serine",
+        "threonine",
+        "asparagine",
+        "glutamine",
+        "cysteine"
+      ]
+    },
+    {
+      "id": "acidic",
+      "name": "Acidic side chains",
+      "color": "amber",
+      "fact": "Aspartate and glutamate usually carry negatively charged side-chain carboxylate groups near physiological pH.",
+      "termInfo": {
+        "aspartate": "Its side-chain carboxyl group is usually deprotonated and negatively charged near pH 7.",
+        "glutamate": "Its side-chain carboxyl group is usually negative near pH 7; its side chain is longer than aspartate's."
+      },
+      "info": {
+        "text": "Two acidic side chains are normally deprotonated near pH 7.",
+        "links": [
+          "https://openstax.org/books/organic-chemistry/pages/26-1-structures-of-amino-acids"
+        ]
+      },
+      "seeds": [
+        "aspartate"
+      ],
+      "floatingTerms": [
+        "glutamate"
+      ],
+      "terms": [
+        "aspartate",
+        "glutamate"
+      ]
+    },
+    {
+      "id": "basic",
+      "name": "Basic side chains",
+      "color": "magenta",
+      "fact": "Lysine and arginine side chains are normally positively charged near physiological pH.",
+      "termInfo": {
+        "lysine": "Its side-chain amino group is usually positively charged near pH 7.",
+        "arginine": "Its guanidinium side-chain group is usually positively charged near pH 7."
+      },
+      "info": {
+        "text": "Two basic side chains are normally protonated near pH 7.",
+        "links": [
+          "https://openstax.org/books/organic-chemistry/pages/26-1-structures-of-amino-acids"
+        ]
+      },
+      "seeds": [
+        "lysine"
+      ],
+      "floatingTerms": [
+        "arginine"
+      ],
+      "terms": [
+        "lysine",
+        "arginine"
+      ]
+    }
+  ],
+  "bridges": [
+    {
+      "id": "salt-bridge",
+      "term": "salt bridge",
+      "clusters": [
+        "acidic",
+        "basic"
+      ],
+      "fact": "A negatively charged acidic side chain can attract a positively charged basic side chain to form a salt bridge.",
+      "info": {
+        "text": "An ionic attraction between oppositely charged groups.",
+        "links": [
+          "https://www.ncbi.nlm.nih.gov/books/NBK9879/"
+        ]
+      },
+      "relationKind": "dynamic"
+    },
+    {
+      "id": "hydrogen-bonding",
+      "term": "hydrogen bonding",
+      "clusters": [
+        "polar",
+        "basic"
+      ],
+      "fact": "Polar uncharged and basic side chains can form hydrogen bonds with suitable partners.",
+      "info": {
+        "text": "The detailed donor and acceptor roles depend on the side-chain chemistry.",
+        "links": [
+          "https://www.ncbi.nlm.nih.gov/books/NBK9879/"
+        ]
+      },
+      "relationKind": "cross-cutting"
+    },
+    {
+      "id": "aqueous-environment",
+      "term": "aqueous environment",
+      "clusters": [
+        "nonpolar",
+        "polar"
+      ],
+      "fact": "In many soluble proteins, nonpolar groups tend to pack away from water while polar groups can interact with it; individual placement depends on context.",
+      "info": {
+        "text": "Water helps shape the energetic consequences of exposing different side chains.",
+        "links": [
+          "https://www.ncbi.nlm.nih.gov/books/NBK9879/"
+        ]
+      },
+      "relationKind": "contrast"
+    }
+  ],
+  "lenses": [
+    {
+      "id": "charged",
+      "prompt": "Which listed side chains contain a carboxylate group or an amide group?",
+      "explanation": "Aspartate and glutamate have carboxylate side chains near pH 7; asparagine and glutamine have related amide side chains that are uncharged.",
+      "targets": [
+        "aspartate",
+        "glutamate",
+        "asparagine",
+        "glutamine"
+      ],
+      "reasons": {
+        "aspartate": "Its side chain has a carboxylate group near pH 7.",
+        "glutamate": "Its side chain has a carboxylate group near pH 7.",
+        "asparagine": "Its side chain contains an amide.",
+        "glutamine": "Its side chain contains an amide."
+      }
+    },
+    {
+      "id": "hydroxyl",
+      "prompt": "Which listed amino acids have hydroxyl groups in their side chains?",
+      "explanation": "Serine and threonine both contain side-chain hydroxyl groups. Cysteine has a sulfur-containing thiol instead.",
+      "targets": [
+        "serine",
+        "threonine"
+      ],
+      "reasons": {
+        "serine": "Its side chain contains a hydroxyl group.",
+        "threonine": "Its side chain contains a hydroxyl group."
+      }
+    },
+    {
+      "id": "sulfur",
+      "prompt": "Which listed amino acids have sulfur in their side chains?",
+      "explanation": "Cysteine has a thiol and methionine has a thioether. Their shared element does not make their chemical behavior identical.",
+      "targets": [
+        "cysteine",
+        "methionine"
+      ],
+      "reasons": {
+        "cysteine": "Its thiol contains sulfur.",
+        "methionine": "Its thioether contains sulfur."
+      }
+    }
+  ],
+  "relatedPuzzles": {
+    "entries": [
+      {
+        "id": "protein-structure-and-folding",
+        "reason": "Review how side-chain interactions contribute to protein structure and folding."
+      },
+      {
+        "id": "enzymes-catalysis-and-control",
+        "reason": "Explore how a protein's active site and regulation contribute to catalysis."
+      },
+      {
+        "id": "proteomics-from-peptides-to-proteoforms",
+        "reason": "See how proteomics identifies proteins and distinguishes molecular forms with different sequences or modifications."
+      }
+    ]
+  },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "Why side chains matter",
+    "estimatedMinutes": 4,
+    "content": {
+      "text": "Amino acids in a protein share a peptide backbone but differ in their side chains. Side-chain shape, polarity and charge influence how a polypeptide interacts with water, other parts of itself and binding partners. The categories here describe selected examples around physiological pH, roughly 7; local surroundings can alter a group's behavior.\n\nNonpolar side chains such as alanine, valine, leucine, phenylalanine and methionine generally interact less favorably with water than polar groups do. In many soluble proteins they tend to be buried, although membrane environments and local structure can change that pattern. Serine and threonine have polar hydroxyl groups; asparagine and glutamine have polar amides. Cysteine has a sulfur-containing thiol and can form a covalent disulfide bond with another cysteine.\n\nAspartate and glutamate usually have negatively charged side-chain carboxylates near pH 7. Lysine and arginine usually have positively charged side chains. Oppositely charged groups can attract in a salt bridge; polar and charged groups can also participate in hydrogen bonds with suitable partners. These are tendencies, not guarantees: geometry, water and the protein's surroundings matter.\n\nHistidine is not included in this selection. Its side chain can gain or lose a proton near physiological pH, depending on its environment, which helps explain its role in many enzyme active sites. A substitution that changes a side chain's size, polarity or charge can alter folding, binding or catalysis, though the effect depends on its position and context. In proteomics, a sequence change or chemical modification can contribute to a distinct proteoform; methods that identify proteins investigate these molecular differences."
+    }
+  },
+  "provenance": {
+    "collaboration": "ai",
+    "contributors": [
+      {
+        "name": "Codex (GPT-6.1 Terra)",
+        "reasoning": "high"
+      }
+    ]
+  }
+}

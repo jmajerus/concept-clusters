@@ -2,12 +2,26 @@
   "id": "when-systems-stop-seeing-people",
   "title": "When systems stop seeing people",
   "category": "history-society",
-  "large": true,
   "info": {
     "text": "How administrative representations, institutional roles, and procedural routines can obscure human consequences—and how corrective capacity restores judgment.",
     "links": [
       {
         "href": "wiki:Dehumanization"
+      }
+    ],
+    "citations": [
+      {
+        "title": "The Struggle Against Dehumanization in the Age of AI",
+        "author": "Majerus, John",
+        "year": "2025",
+        "pages": "257–259, 266"
+      },
+      {
+        "title": "Administrative Burden: Policymaking by Other Means",
+        "author": "Herd, Pamela, and Donald P. Moynihan",
+        "publisher": "Russell Sage Foundation",
+        "year": "2018",
+        "url": "https://doi.org/10.7758/9781610448789"
       }
     ]
   },
@@ -417,12 +431,25 @@
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "Keeping people visible in administrative decisions",
+    "summary": "Trace how one eligibility decision can lose sight of a person and how review can restore judgment.",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "Imagine a household applying for emergency housing. The office records an eligibility category, asks a worker to check documents, and measures how quickly cases are processed. Each practice helps manage a large caseload. A problem arises when a missing document is enough to close the case even though the reason it is missing could be essential to judging eligibility fairly.\n\n**Administrative abstraction** means representing people through records, categories, or statistics. It makes consistent decisions easier and leaves out details that someone must sometimes recover. **Role insulation** occurs when work is divided so that each person sees only their assigned step. The clerk checks the form, a supervisor tracks processing time, and nobody sees what the denial means for the household. Together, an incomplete record and divided responsibility can create **moral distance** from the consequences.\n\n**Procedural dominance** occurs when completing a checklist or documenting compliance substitutes for judging the result. John Majerus calls one form of this **proceduralized moral abdication**. People hand over their own responsibility for foreseeable harm to an approved procedure. The same rule can be applied consistently and still produce a result that deserves review.\n\n**Corrective capacity** is the ability to receive contrary evidence and act on it. A usable appeal lets the household explain the missing document. A reviewer with bounded discretion can consider alternate evidence and give reasons others can examine. Protected dissent lets staff report recurring problems, and a feedback loop carries those findings back to the people who can revise the rule. **Accountability** asks how the decision was made, what happened to the people affected, and who has authority to correct it."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "generative assistance",
         "kind": "generative"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

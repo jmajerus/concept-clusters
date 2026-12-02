@@ -8,6 +8,20 @@
       {
         "href": "wiki:Art history"
       }
+    ],
+    "citations": [
+      {
+        "title": "A Degree in a Book: Art History",
+        "author": "Finlay, John",
+        "publisher": "Arcturus Publishing",
+        "year": "2023",
+        "pages": "18–20"
+      },
+      {
+        "title": "Las Meninas",
+        "author": "Museo Nacional del Prado",
+        "url": "https://content.cdnprado.net/doclinks/pdf/aprende/educacion/accesibles/guia_visual_museo-del-prado_en.pdf#page=37"
+      }
     ]
   },
   "clusters": [
@@ -285,12 +299,25 @@
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "From looking to interpretation",
+    "summary": "See how composition and historical context work together in Velázquez’s Las Meninas.",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "In Diego Velázquez’s *Las Meninas*, light falls on the young Infanta Margarita near the center of the painting. A small mirror on the back wall reflects the king and queen. The brightness and placement of the child draw the eye quickly, while the much smaller reflection carries enormous social weight. This tension opens a question about what makes someone central to a painting.\n\n**Visual elements** include line, color, light and shadow, and texture. You can notice them before deciding what they mean. **Composition** concerns how those elements work together. A **focal point** draws attention, **balance** describes how areas of visual weight relate, and **scale** gives a sense of relative size. Lines receding through the room establish **perspective**, making the doorway and mirror appear distant. These choices create a **visual hierarchy**, an order in which details come forward or take on importance.\n\n**Iconography** identifies subjects by connecting visible details with a tradition. Costume, gestures, and attendants help a viewer read court rank. Details whose meaning would have been familiar in one setting may need historical explanation in another. **Patronage**, or support by someone who commissions or sustains the work, helps explain why a court artist made a painting on this scale and for whom it could be seen. The work’s setting in the Spanish royal palace gives its arrangement of painter, attendants, and royalty a significance that a description of light and color alone cannot supply.\n\nA good interpretation brings those kinds of evidence together. The reflected monarchs belong to the social center of the scene even as the composition gives the child the clearest light."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "generative assistance",
         "kind": "generative"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

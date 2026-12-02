@@ -2,7 +2,6 @@
   "id": "closing-the-loop",
   "title": "Closing the Loop",
   "category": "engineering",
-  "large": true,
   "info": {
     "text": "A control system becomes a loop only when it can compare desired and measured conditions, act on the difference, and remain usable despite delays and disturbances.",
     "links": [
@@ -295,12 +294,24 @@
       }
     }
   ],
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "Trace one correction around a thermostat",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "A thermostat is set to 20 degrees and its sensor reports 18. The setpoint is the desired value. Room temperature is the process variable, and the measurement signal is the sensor's representation of it. A comparator forms the error, here two degrees when measured temperature is subtracted from the setpoint.\n\nThe controller applies a control law to that error. Its control signal might command an actuator to open a heating valve. The valve is the final control element, the flow it changes is the manipulated variable, and the room and heating system form the process. Feedback closes the loop when the sensor measures the effect of that change and the controller acts again.\n\nAn open window introduces a disturbance. Dead time delays the observed response, measurement noise can produce a false fluctuation, and actuator saturation means a fully open valve cannot open any further. Tuning governs how strongly and how quickly the controller responds. With appreciable delay, a more aggressive correction can produce overshoot because earlier commands have yet to show their full effect."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "generative assistance",
         "kind": "generative"
+      },
+      {
+        "name": "Codex (GPT-6.2 Astra)",
+        "reasoning": "medium"
       }
     ]
   }

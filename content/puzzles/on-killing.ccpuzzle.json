@@ -28,6 +28,22 @@
         "author": "Grossman, Dave",
         "publisher": "Back Bay Books",
         "year": "1996"
+      },
+      {
+        "title": "S.L.A. Marshall and the Ratio of Fire",
+        "author": "Roger J. Spiller",
+        "publisher": "The RUSI Journal, 133(4)",
+        "year": "1988",
+        "pages": "63–71",
+        "url": "https://gwern.net/doc/history/s-l-a-marshall/1988-spiller.pdf"
+      },
+      {
+        "title": "Moral Injury and Moral Repair in War Veterans: A Preliminary Model and Intervention Strategy",
+        "author": "Brett T. Litz, Nathan Stein, Eileen Delaney, Leslie Lebowitz, William P. Nash, Caroline Silva, and Shira Maguen",
+        "publisher": "Clinical Psychology Review, 29(8)",
+        "year": "2009",
+        "pages": "695–706",
+        "url": "https://doi.org/10.1016/j.cpr.2009.07.003"
       }
     ]
   },
@@ -321,11 +337,24 @@
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "What the ratio of fire cannot tell us",
+    "summary": "Dave Grossman’s argument about reluctance, distance, and the cost of killing, read alongside a challenge to its historical evidence.",
+    "estimatedMinutes": 3,
+    "content": {
+      "text": "A soldier who did not fire and a soldier who fired can appear as two marks in a table. The table may tell us something about what happened. It leaves open what either person saw, intended, or had an opportunity to do. Dave Grossman’s *On Killing* takes up the larger question hiding inside such a measure. What does it take for people to kill in war, and what happens to them afterward?\n\n## The distance between a measure and a motive\n\nGrossman reasons from a proposed **resistance to killing**. He reads some displays of threat and surrender as ways a confrontation can end before it becomes lethal. An important historical premise is S. L. A. Marshall’s **ratio of fire**, an estimate of the share of infantry who fired during an engagement. Roger Spiller examined the record behind Marshall’s World War II figures and found serious grounds for doubting how they had been obtained. There is also a question even a well-measured firing rate leaves unanswered. Firing, hitting, and intending to kill are different things. A rate of fire alone cannot establish an instinct, or tell us how much training changed it.\n\n## Distance and permission\n\nGrossman uses **distance** for several features of an encounter. Physical separation can place the other person beyond ordinary perception. Mechanical distance arises when a device mediates the encounter. Cultural distance concerns whether the people involved see themselves as belonging to a common world. Moral distance comes from a judgment about who is right and whose life matters. These forms of distance can come apart. Two people can be physically close while one has been taught to regard the other as outside any obligation of care.\n\nGrossman also asks what training and institutional **authorization** do to the experience of acting. An order can locate a decision in a chain of command. The person carrying it out can still remember it as something they did. That tension helps explain why an institution's account of an action and the participant's account of living with it may diverge.\n\n## What happens afterward\n\nGrossman describes accounts of exhilaration, guilt, and later attempts to make sense of the act. These are possibilities people report under very different circumstances. A response may come late, return repeatedly, or never follow the sequence Grossman describes. Later work on **moral injury** asks what happens when acting, failing to act, or witnessing an act comes into conflict with deeply held commitments. It gives language to distress that a tally of rounds fired could never register."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "Claude"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

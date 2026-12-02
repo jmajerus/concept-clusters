@@ -10,9 +10,13 @@
     "language research",
     "developer experience"
   ],
-  "large": true,
   "info": {
     "text": "Language ergonomics is not the absence of complexity but a decision about where complexity lives: in source code, compiler inference, diagnostics, tools, runtime machinery, or explicit escape hatches.",
+    "links": [
+      {
+        "href": "wiki:Programming language design"
+      }
+    ],
     "citations": [
       {
         "title": "Rust's language ergonomics initiative",
@@ -36,33 +40,14 @@
         "author": "The Unison project",
         "url": "https://www.unison-lang.org/docs/the-big-idea/"
       }
-    ],
-    "links": [
-      {
-        "href": "wiki:Programming language design"
-      }
     ]
   },
   "clusters": [
     {
-      "id": "cluster-readable-by-default",
+      "id": "readable-by-default",
       "name": "Readable by default",
       "color": "teal",
       "fact": "A readable surface reduces interpretation overhead through a small syntax, local inference, immutable values, and predictable rules for what each name denotes.",
-      "seeds": [
-        "minimal syntax",
-        "local type inference"
-      ],
-      "floatingTerms": [
-        "immutable values",
-        "predictable name resolution"
-      ],
-      "terms": [
-        "minimal syntax",
-        "local type inference",
-        "immutable values",
-        "predictable name resolution"
-      ],
       "termInfo": {
         "minimal syntax": {
           "text": "A deliberately limited collection of grammatical forms and special cases that must be learned and recognized.",
@@ -96,27 +81,27 @@
             }
           ]
         }
-      }
+      },
+      "seeds": [
+        "minimal syntax",
+        "local type inference"
+      ],
+      "floatingTerms": [
+        "immutable values",
+        "predictable name resolution"
+      ],
+      "terms": [
+        "minimal syntax",
+        "local type inference",
+        "immutable values",
+        "predictable name resolution"
+      ]
     },
     {
-      "id": "cluster-guided-by-feedback",
+      "id": "guided-by-feedback",
       "name": "Guided by feedback",
       "color": "blue",
       "fact": "A compiler feels collaborative when it responds quickly, identifies the relevant source, explains errors in programmer-facing terms, and brings those results directly into the editor.",
-      "seeds": [
-        "source-aware diagnostics",
-        "fast incremental build"
-      ],
-      "floatingTerms": [
-        "error localization",
-        "editor integration"
-      ],
-      "terms": [
-        "source-aware diagnostics",
-        "error localization",
-        "fast incremental build",
-        "editor integration"
-      ],
       "termInfo": {
         "source-aware diagnostics": {
           "text": "Messages that preserve source names and context while explaining what the checker expected and observed.",
@@ -150,27 +135,27 @@
             }
           ]
         }
-      }
+      },
+      "seeds": [
+        "source-aware diagnostics",
+        "fast incremental build"
+      ],
+      "floatingTerms": [
+        "error localization",
+        "editor integration"
+      ],
+      "terms": [
+        "source-aware diagnostics",
+        "error localization",
+        "fast incremental build",
+        "editor integration"
+      ]
     },
     {
-      "id": "cluster-designed-for-change",
+      "id": "designed-for-change",
       "name": "Designed for change",
       "color": "amber",
       "fact": "Ergonomics extends beyond writing a line: formatters settle style, package tools coordinate reuse, structured refactoring records semantic replacements, and content addressing separates identity from names.",
-      "seeds": [
-        "canonical formatter",
-        "integrated package manager"
-      ],
-      "floatingTerms": [
-        "structured refactoring",
-        "content-addressed definitions"
-      ],
-      "terms": [
-        "canonical formatter",
-        "integrated package manager",
-        "structured refactoring",
-        "content-addressed definitions"
-      ],
       "termInfo": {
         "canonical formatter": {
           "text": "A standard tool that chooses a consistent source layout, minimizing manual style decisions and formatting-only disputes.",
@@ -204,27 +189,27 @@
             }
           ]
         }
-      }
+      },
+      "seeds": [
+        "canonical formatter",
+        "integrated package manager"
+      ],
+      "floatingTerms": [
+        "structured refactoring",
+        "content-addressed definitions"
+      ],
+      "terms": [
+        "canonical formatter",
+        "integrated package manager",
+        "structured refactoring",
+        "content-addressed definitions"
+      ]
     },
     {
-      "id": "cluster-choosing-who-carries-the-burden",
+      "id": "choosing-who-carries-the-burden",
       "name": "Choosing who carries the burden",
       "color": "magenta",
       "fact": "Safety and performance costs can be assigned differently: a borrow checker makes ownership constraints static, automatic memory management hides most lifetime decisions, effect inference reconstructs behavior, and an unsafe escape hatch marks where proof returns to the programmer.",
-      "seeds": [
-        "borrow checking",
-        "automatic memory management"
-      ],
-      "floatingTerms": [
-        "effect inference",
-        "unsafe escape hatch"
-      ],
-      "terms": [
-        "borrow checking",
-        "automatic memory management",
-        "effect inference",
-        "unsafe escape hatch"
-      ],
       "termInfo": {
         "borrow checking": {
           "text": "Static checking that references obey an ownership and aliasing discipline intended to prevent invalid memory access.",
@@ -258,16 +243,30 @@
             }
           ]
         }
-      }
+      },
+      "seeds": [
+        "borrow checking",
+        "automatic memory management"
+      ],
+      "floatingTerms": [
+        "effect inference",
+        "unsafe escape hatch"
+      ],
+      "terms": [
+        "borrow checking",
+        "automatic memory management",
+        "effect inference",
+        "unsafe escape hatch"
+      ]
     }
   ],
   "bridges": [
     {
-      "id": "bridge-elm",
+      "id": "elm",
       "term": "Elm",
       "clusters": [
-        "cluster-readable-by-default",
-        "cluster-guided-by-feedback"
+        "readable-by-default",
+        "guided-by-feedback"
       ],
       "fact": "Elm couples a constrained functional language with a compiler designed as an assistant: inference keeps routine types concise, while human-centered messages localize mismatches, add context, and avoid cascades.",
       "info": {
@@ -280,17 +279,17 @@
       },
       "relationKind": "cross-cutting",
       "idealTerms": {
-        "cluster-readable-by-default": "local type inference",
-        "cluster-guided-by-feedback": "source-aware diagnostics"
+        "readable-by-default": "local type inference",
+        "guided-by-feedback": "source-aware diagnostics"
       }
     },
     {
-      "id": "bridge-roc",
+      "id": "roc",
       "term": "Roc",
       "clusters": [
-        "cluster-readable-by-default",
-        "cluster-guided-by-feedback",
-        "cluster-choosing-who-carries-the-burden"
+        "readable-by-default",
+        "guided-by-feedback",
+        "choosing-who-carries-the-burden"
       ],
       "fact": "Roc explicitly defines friendliness across syntax, semantics, and tools, targets fast feedback loops, and chooses automatic memory management while pursuing performance through static analysis and platform-specific strategies.",
       "info": {
@@ -306,17 +305,17 @@
       },
       "relationKind": "cross-cutting",
       "idealTerms": {
-        "cluster-readable-by-default": "predictable name resolution",
-        "cluster-guided-by-feedback": "fast incremental build",
-        "cluster-choosing-who-carries-the-burden": "automatic memory management"
+        "readable-by-default": "predictable name resolution",
+        "guided-by-feedback": "fast incremental build",
+        "choosing-who-carries-the-burden": "automatic memory management"
       }
     },
     {
-      "id": "bridge-unison",
+      "id": "unison",
       "term": "Unison",
       "clusters": [
-        "cluster-guided-by-feedback",
-        "cluster-designed-for-change"
+        "guided-by-feedback",
+        "designed-for-change"
       ],
       "fact": "Unison stores definitions by content rather than treating files and names as their identity; its codebase manager uses that structure for type-directed interaction, nonbreaking renames, dependency management, and structured refactoring sessions.",
       "info": {
@@ -329,8 +328,8 @@
       },
       "relationKind": "cross-cutting",
       "idealTerms": {
-        "cluster-guided-by-feedback": "editor integration",
-        "cluster-designed-for-change": "content-addressed definitions"
+        "guided-by-feedback": "editor integration",
+        "designed-for-change": "content-addressed definitions"
       }
     }
   ],
@@ -359,19 +358,19 @@
     {
       "id": "complexity-moved-not-erased",
       "prompt": "Which concepts illustrate different places a language can put complexity that programmers would otherwise manage themselves?",
-      "explanation": "Inference can remove annotations, formatting can become automatic, refactoring can become structural, a borrow checker can prove resource rules, memory management can move into generated/runtime machinery, and effect inference can recover behavior without spelling out every detail.",
+      "explanation": "Inference can remove annotations, a codebase model can track semantic change instead of relying on file-and-name identity, a borrow checker can prove resource rules, memory management can move into generated/runtime machinery, and effect inference can recover behavior without spelling out every detail.",
       "targets": [
         "local type inference",
-        "canonical formatter",
         "structured refactoring",
+        "content-addressed definitions",
         "borrow checking",
         "automatic memory management",
         "effect inference"
       ],
       "reasons": {
         "local type inference": "The compiler reconstructs nearby type information instead of requiring repetitive annotations.",
-        "canonical formatter": "A tool owns routine layout decisions instead of each author negotiating them.",
         "structured refactoring": "The codebase model tracks semantic change instead of relying only on textual edits.",
+        "content-addressed definitions": "Stable semantic identity moves the burden of tracking what a name refers to into the codebase system itself.",
         "borrow checking": "Static rules and analysis replace some manual memory reasoning, while still requiring the programmer to satisfy the model.",
         "automatic memory management": "Allocation lifetimes move into compiler-generated or runtime mechanisms.",
         "effect inference": "The checker derives some behavioral information rather than demanding every effect annotation."
@@ -433,11 +432,20 @@
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "The cost of one small edit",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "Imagine renaming a value in a large program. Predictable name resolution lets you tell which definition each use refers to. Local type inference saves you from restating types the compiler can infer nearby. Immutable values make it easier to reason about what can have changed since a line ran.\n\nNow imagine the rename breaks a caller. A source-aware diagnostic points to the relevant expression and explains the mismatch. An incremental build checks the affected code quickly enough that the programmer still remembers the edit. Editor integration brings that feedback to the place where a correction can be made.\n\nA structured rename follows references even where the same spelling has another meaning. A canonical formatter settles layout choices automatically. Unison takes a different approach to identity by identifying definitions by content, allowing a name to change independently. Each convenience distributes work differently. Borrow checking asks the author to satisfy rules about ownership, while automatic memory management shifts much of the work of reclaiming storage to the runtime. Ergonomics depends on which burden a programmer encounters, how often, and how clearly the tools explain it."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Codex"
+        "name": "Codex (GPT-6.2 Astra)",
+        "reasoning": "medium"
       }
     ]
   }

@@ -11,7 +11,6 @@
     "organelles",
     "membranes"
   ],
-  "large": true,
   "info": {
     "text": "A eukaryotic cell is not a bag of interchangeable parts: membranes regulate exchange, genetic information is selectively used, and organelles divide production, transport, energy conversion, and recycling into coordinated compartments.",
     "citations": [
@@ -28,15 +27,43 @@
         "publisher": "OpenStax",
         "year": "2018",
         "url": "https://openstax.org/books/biology-2e/pages/5-2-passive-transport"
+      },
+      {
+        "title": "The Endomembrane System and Proteins",
+        "author": "Mary Ann Clark, Matthew Douglas, and Jung Choi",
+        "publisher": "OpenStax",
+        "year": "2018",
+        "url": "https://openstax.org/books/biology-2e/pages/4-4-the-endomembrane-system-and-proteins"
+      },
+      {
+        "title": "Active Transport",
+        "author": "Mary Ann Clark, Matthew Douglas, and Jung Choi",
+        "publisher": "OpenStax",
+        "year": "2018",
+        "url": "https://openstax.org/books/biology-2e/pages/5-3-active-transport"
+      },
+      {
+        "title": "Bulk Transport",
+        "author": "Mary Ann Clark, Matthew Douglas, and Jung Choi",
+        "publisher": "OpenStax",
+        "year": "2018",
+        "url": "https://openstax.org/books/biology-2e/pages/5-4-bulk-transport"
       }
     ]
   },
   "clusters": [
     {
-      "id": "cluster-boundary-and-exchange",
+      "id": "boundary-and-exchange",
       "name": "Boundary and exchange",
       "color": "teal",
       "fact": "The plasma membrane is a selectively permeable phospholipid bilayer whose channels and receptors regulate movement and communication across the cell boundary.",
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Cell membrane"
+          }
+        ]
+      },
       "seeds": [
         "plasma membrane",
         "channel protein"
@@ -52,20 +79,20 @@
         "channel protein",
         "concentration gradient",
         "membrane receptor"
-      ],
-      "info": {
-        "links": [
-          {
-            "href": "wiki:Cell membrane"
-          }
-        ]
-      }
+      ]
     },
     {
-      "id": "cluster-information-and-control",
+      "id": "information-and-control",
       "name": "Information and control",
       "color": "blue",
       "fact": "The nucleus houses chromosomes, while transcription selectively copies genomic information into RNA for use elsewhere in the cell.",
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Cell nucleus"
+          }
+        ]
+      },
       "seeds": [
         "nucleus",
         "chromosome"
@@ -79,20 +106,20 @@
         "chromosome",
         "transcription",
         "RNA"
-      ],
-      "info": {
-        "links": [
-          {
-            "href": "wiki:Cell nucleus"
-          }
-        ]
-      }
+      ]
     },
     {
-      "id": "cluster-building-and-delivery",
+      "id": "building-and-delivery",
       "name": "Building and delivery",
       "color": "amber",
       "fact": "Ribosomes synthesize proteins; rough ER, smooth ER, and the Golgi divide protein processing, lipid synthesis, modification, and routing among compartments.",
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Endomembrane system"
+          }
+        ]
+      },
       "seeds": [
         "ribosome",
         "Golgi apparatus"
@@ -108,20 +135,20 @@
         "smooth endoplasmic reticulum",
         "Golgi apparatus",
         "protein modification"
-      ],
-      "info": {
-        "links": [
-          {
-            "href": "wiki:Endomembrane system"
-          }
-        ]
-      }
+      ]
     },
     {
-      "id": "cluster-recycling-and-structure",
+      "id": "recycling-and-structure",
       "name": "Recycling and structure",
       "color": "magenta",
       "fact": "Lysosomes digest selected material, peroxisomes carry out specialized oxidative reactions, and the cytoskeleton supports cell shape and internal movement.",
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Organelle"
+          }
+        ]
+      },
       "seeds": [
         "lysosome",
         "cytoskeleton"
@@ -133,20 +160,20 @@
         "lysosome",
         "peroxisome",
         "cytoskeleton"
-      ],
-      "info": {
-        "links": [
-          {
-            "href": "wiki:Organelle"
-          }
-        ]
-      }
+      ]
     },
     {
-      "id": "cluster-energy-transformation",
+      "id": "energy-transformation",
       "name": "Energy transformation",
       "color": "olive",
       "fact": "Mitochondria use cellular respiration to generate much of a eukaryotic cell's ATP; chloroplasts in plants and algae capture light energy into chemical form.",
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Bioenergetics"
+          }
+        ]
+      },
       "seeds": [
         "mitochondrion",
         "ATP"
@@ -158,23 +185,16 @@
         "mitochondrion",
         "ATP",
         "chloroplast"
-      ],
-      "info": {
-        "links": [
-          {
-            "href": "wiki:Bioenergetics"
-          }
-        ]
-      }
+      ]
     }
   ],
   "bridges": [
     {
-      "id": "bridge-active-transport",
+      "id": "active-transport",
       "term": "active transport",
       "clusters": [
-        "cluster-boundary-and-exchange",
-        "cluster-energy-transformation"
+        "boundary-and-exchange",
+        "energy-transformation"
       ],
       "fact": "Active transport couples selective membrane movement to cellular energy, allowing substances to move against an electrochemical gradient.",
       "info": {
@@ -186,16 +206,16 @@
       },
       "relationKind": "dynamic",
       "idealTerms": {
-        "cluster-boundary-and-exchange": "concentration gradient",
-        "cluster-energy-transformation": "ATP"
+        "boundary-and-exchange": "concentration gradient",
+        "energy-transformation": "ATP"
       }
     },
     {
-      "id": "bridge-protein",
+      "id": "protein",
       "term": "protein",
       "clusters": [
-        "cluster-information-and-control",
-        "cluster-building-and-delivery"
+        "information-and-control",
+        "building-and-delivery"
       ],
       "fact": "Information copied from chromosomes guides protein synthesis, after which cellular machinery can fold, modify, and deliver the product.",
       "info": {
@@ -207,18 +227,18 @@
       },
       "relationKind": "dynamic",
       "idealTerms": {
-        "cluster-information-and-control": "transcription",
-        "cluster-building-and-delivery": "ribosome"
+        "information-and-control": "transcription",
+        "building-and-delivery": "ribosome"
       }
     },
     {
-      "id": "bridge-vesicle",
+      "id": "vesicle",
       "term": "vesicle",
       "clusters": [
-        "cluster-boundary-and-exchange",
-        "cluster-building-and-delivery"
+        "boundary-and-exchange",
+        "building-and-delivery"
       ],
-      "fact": "Membrane-bound vesicles transport cargo within the endomembrane system and can fuse with the plasma membrane to release or receive material.",
+      "fact": "Membrane-bound vesicles carry cargo between compartments. A vesicle can fuse with the plasma membrane to release cargo, while a patch of plasma membrane can bud inward to bring material into the cell.",
       "info": {
         "links": [
           {
@@ -228,8 +248,8 @@
       },
       "relationKind": "dynamic",
       "idealTerms": {
-        "cluster-boundary-and-exchange": "plasma membrane",
-        "cluster-building-and-delivery": "Golgi apparatus"
+        "boundary-and-exchange": "plasma membrane",
+        "building-and-delivery": "Golgi apparatus"
       }
     }
   ],
@@ -237,14 +257,14 @@
     {
       "id": "membrane-bound-compartments",
       "prompt": "Which concepts are membrane-bound compartments within a eukaryotic cell?",
-      "explanation": "The nucleus, endoplasmic reticulum, Golgi, mitochondria, and lysosomes each enclose a specialized internal environment. Ribosomes and the cytoskeleton are cellular structures but are not membrane-bound organelles.",
+      "explanation": "The nucleus, both kinds of endoplasmic reticulum, the Golgi, mitochondria, and (in plants and algae) chloroplasts each enclose a specialized internal environment. Lysosomes and peroxisomes are membrane-bound too but are not this board's focus here; ribosomes and the cytoskeleton are cellular structures but are not membrane-bound organelles.",
       "targets": [
         "nucleus",
         "rough endoplasmic reticulum",
+        "smooth endoplasmic reticulum",
         "Golgi apparatus",
         "mitochondrion",
-        "lysosome",
-        "peroxisome"
+        "chloroplast"
       ]
     },
     {
@@ -291,11 +311,21 @@
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "How a cell divides its work",
+    "summary": "Follow material and information across the compartments of a eukaryotic cell.",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "A plant leaf cell takes up materials, responds to signals, makes molecules, and moves cargo. Its compartments let different tasks happen in different places while staying connected.\n\nThe **plasma membrane** is a **phospholipid bilayer** that separates the inside from the surroundings. A **channel protein** can let particular substances cross. For an uncharged substance moving passively, a **concentration gradient** drives net movement from higher to lower concentration. **Active transport** uses energy to move substances against the direction they would otherwise tend to move. A **membrane receptor** lets a signal outside the cell change activity inside it.\n\nThe **nucleus** houses chromosomes. **Transcription** copies selected information into **RNA**. A **ribosome** can use a messenger RNA to make a protein. Some proteins, including many destined for secretion or the membrane, begin processing in the **rough endoplasmic reticulum**. The **smooth endoplasmic reticulum** makes many lipids. The **Golgi apparatus** modifies and sorts cargo. A **vesicle** is a membrane-bound packet that can carry cargo between compartments or fuse with the plasma membrane to release it. Cells can also take material in when a patch of membrane folds inward and buds off.\n\nIn animal cells, **lysosomes** digest and recycle selected material. Plant cells often do similar work in vacuoles. **Peroxisomes** carry out specialized oxidative reactions. The **cytoskeleton** helps give the cell its shape and provides tracks for internal movement. **Mitochondria** use energy from cellular respiration to make much of the cell’s **ATP**, a molecule that helps drive cellular work. In a leaf cell, **chloroplasts** also capture energy from light and use it to help build sugars."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Codex"
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

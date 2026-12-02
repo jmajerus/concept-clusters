@@ -344,11 +344,20 @@
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "What survives the trip from specimen to file?",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "A specimen is physical material. An assay measures some property of it. In a sequencing assay, a sequence record represents calls about molecular letters, and a quality score records uncertainty in a call. A sample identifier ties the record back to the material, even when several files come from the same specimen.\n\nA file format determines what travels with those letters. FASTA can carry a sequence and a header. FASTQ also carries a quality value for each called position. Converting FASTQ to FASTA can preserve every letter while losing the ability to distinguish a confident call from an uncertain one. SAM and its binary counterpart BAM describe sequence alignments. VCF records variants relative to a reference.\n\nAn accession identifies a deposited record. Metadata describes its context, and a controlled vocabulary helps different contributors describe comparable things consistently. A schema defines the fields and their meanings. Even a position needs a coordinate system and reference version to be interpretable. Provenance connects all these representations back to the measurement and the transformations that produced them."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Codex"
+        "name": "Codex (GPT-6.2 Astra)",
+        "reasoning": "medium"
       }
     ]
   }

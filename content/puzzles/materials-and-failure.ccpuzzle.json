@@ -1,0 +1,380 @@
+{
+  "id": "materials-and-failure",
+  "title": "Materials and Failure — What Things Are Made Of and Why They Break",
+  "category": "engineering",
+  "subcategories": {
+    "engineering": "materials-engineering"
+  },
+  "info": {
+    "text": "Every part is a bet placed in four moves: choose a material family, let processing write its interior structure, read the property dials that structure produces, and know which failure mode will eventually call the bet.",
+    "links": [
+      {
+        "href": "wiki:Materials science"
+      },
+      {
+        "href": "wiki:Fracture"
+      }
+    ]
+  },
+  "clusters": [
+    {
+      "id": "materials-classes",
+      "name": "The material families",
+      "color": "teal",
+      "fact": "Engineers choose among four structural families, and the choice is the first mechanical decision: each class bonds atoms together in its own way and inherits a personality — metals give, ceramics resist, polymers stretch, composites combine.",
+      "termInfo": {
+        "ceramics": "Compounds of metals with nonmetals, ionically or covalently bonded — extremely hard, stiff, and heat-resistant, but brittle: they fracture rather than bend.",
+        "composites": "Two or more phases combined on purpose — strong fibers held in a weaker matrix — to get properties neither phase has alone, as in carbon-fiber or glass-reinforced plastic.",
+        "metals": "Materials with metallic bonding and free electrons — strong, stiff, and ductile, able to bend and conduct; the backbone of structural engineering, from steel to titanium alloys.",
+        "polymers": "Long molecular chains (plastics and rubbers) — light, cheap, and easy to shape, but low-strength with pronounced creep and temperature sensitivity."
+      },
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Materials science"
+          }
+        ]
+      },
+      "seeds": [
+        "metals",
+        "ceramics"
+      ],
+      "floatingTerms": [
+        "polymers",
+        "composites"
+      ],
+      "terms": [
+        "metals",
+        "ceramics",
+        "polymers",
+        "composites"
+      ]
+    },
+    {
+      "id": "structure-processing",
+      "name": "Inside the solid",
+      "color": "blue",
+      "fact": "A solid's interior is a landscape of grains, boundaries, and line defects, and processing — above all heat treatment — is the lever that rewrites that landscape without changing what the material is made of.",
+      "termInfo": {
+        "dislocation": "A line defect that lets crystal layers slip a row of bonds at a time — the carrier of plastic deformation, and the reason metals can bend instead of shatter.",
+        "grain boundary": "The junction where two differently-oriented crystals meet; it blocks dislocation motion (smaller grains mean stronger metal) and can be the route a crack prefers.",
+        "heat treatment": "Controlled heating and cooling that rewrites a material's interior — annealing to soften, quenching to harden, tempering to toughen — without changing its composition.",
+        "microstructure": "The fine internal architecture a microscope reveals — grains, boundaries, phases, defects — which processing can rewrite and which sets the material's actual behavior."
+      },
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Microstructure"
+          }
+        ]
+      },
+      "seeds": [
+        "microstructure",
+        "heat treatment"
+      ],
+      "floatingTerms": [
+        "grain boundary",
+        "dislocation"
+      ],
+      "terms": [
+        "microstructure",
+        "heat treatment",
+        "grain boundary",
+        "dislocation"
+      ]
+    },
+    {
+      "id": "property-menu",
+      "name": "The property dials",
+      "color": "amber",
+      "fact": "Whatever the material, a designer reads the same five dials: how far it deflects under load, how much stress it takes before permanent change, how much it can bend before breaking, how hard it is to scratch or dent, and how much energy it drinks on the way to fracture.",
+      "termInfo": {
+        "ductility": "How much a material can stretch and deform plastically before fracture — the property that lets a part warn you by bending first.",
+        "hardness": "Resistance to permanent surface indentation and scratching — closely related to strength and often the property that decides wear life.",
+        "stiffness": "How much a material deflects under a given load — its resistance to elastic bending or stretching, measured by the elastic modulus.",
+        "toughness": "The energy a material absorbs before fracture — the marriage of strength and ductility that describes how much punishment it survives on the way down.",
+        "yield strength": "The stress at which elastic gives way to permanent plastic deformation — the practical design ceiling for ductile metals."
+      },
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Strength of materials"
+          }
+        ]
+      },
+      "seeds": [
+        "stiffness",
+        "ductility"
+      ],
+      "floatingTerms": [
+        "yield strength",
+        "hardness",
+        "toughness"
+      ],
+      "terms": [
+        "stiffness",
+        "yield strength",
+        "ductility",
+        "hardness",
+        "toughness"
+      ]
+    },
+    {
+      "id": "failure-modes",
+      "name": "How parts die",
+      "color": "magenta",
+      "fact": "Parts die in a few ways: suddenly with warning (ductile fracture), suddenly without any (brittle fracture), slowly under repeated loads (fatigue), or slowly under steady load and heat (creep) — resisted by fracture toughness and often triggered at a stress concentration.",
+      "termInfo": {
+        "brittle fracture": "Sudden failure with no warning deformation — the crack spreads in moments, often along cleavage planes, absorbing almost no energy.",
+        "creep": "Slow, continuous deformation under a steady load at elevated temperature — the reason turbine blades slowly stretch over years of service.",
+        "ductile fracture": "Failure preceded by extensive plastic deformation — the crack grows slowly, absorbing energy, and the part visibly deforms before it separates.",
+        "fatigue": "Crack initiation and growth under repeated, cyclic loading at stresses well below the yield strength — damage that accumulates invisibly until sudden final fracture.",
+        "fracture toughness": "A material's resistance to crack growth when a flaw already exists — the property that decides whether a small crack stays small or turns catastrophic.",
+        "stress concentration": "A hole, notch, sharp corner, or inclusion that crowds stress lines together locally — the favored site where fatigue cracks are born."
+      },
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Fracture"
+          }
+        ]
+      },
+      "seeds": [
+        "fatigue",
+        "brittle fracture"
+      ],
+      "floatingTerms": [
+        "creep",
+        "stress concentration",
+        "ductile fracture",
+        "fracture toughness"
+      ],
+      "terms": [
+        "fatigue",
+        "creep",
+        "stress concentration",
+        "ductile fracture",
+        "brittle fracture",
+        "fracture toughness"
+      ]
+    }
+  ],
+  "bridges": [
+    {
+      "id": "bonding-sets-menu",
+      "term": "bonding",
+      "clusters": [
+        "materials-classes",
+        "property-menu"
+      ],
+      "fact": "Bonding style gives each class its mechanical personality: the free-electron metallic bond lets layers of atoms slide, so metals bend and dent; tight ionic and covalent bonds lock ceramics into rigid networks that are hard but cannot give; long entangled molecular chains let polymers stretch and creep under load.",
+      "info": {
+        "text": "The way atoms hold together — metallic, ionic, covalent, or molecular — which is the deep reason each material class behaves the way it does.",
+        "links": [
+          {
+            "href": "wiki:Chemical bond"
+          }
+        ]
+      },
+      "relationKind": "foundation",
+      "direction": {
+        "kind": "outward"
+      }
+    },
+    {
+      "id": "chain",
+      "term": "processing → structure → properties",
+      "clusters": [
+        "structure-processing",
+        "property-menu"
+      ],
+      "fact": "The field's core chain: a processing step such as heat treatment rewrites the microstructure — grain size, dislocation tangles, precipitated phases — and the rewritten structure is what moves the measured properties. The same steel can be soft enough to bend or hard enough to hold an edge depending on what its heat treatment did to its interior.",
+      "info": {
+        "text": "Processing determines structure, structure determines properties, and properties control performance in service.",
+        "links": [
+          {
+            "href": "wiki:Materials science"
+          }
+        ]
+      },
+      "relationKind": "dynamic",
+      "idealTerms": {
+        "structure-processing": "heat treatment"
+      },
+      "direction": {
+        "kind": "through",
+        "from": "structure-processing",
+        "to": "property-menu"
+      }
+    },
+    {
+      "id": "design-limit",
+      "term": "design limit",
+      "clusters": [
+        "property-menu",
+        "failure-modes"
+      ],
+      "fact": "The property values set where a part sits relative to its limits: a working stress below the yield strength stays elastic, a ductile part warns by bending before it breaks, and toughness is the energy the material can absorb on the way down. Designs are chosen so ordinary service never crosses these lines.",
+      "info": {
+        "text": "The property value a designer refuses to exceed in service — the boundary between elastic safety and permanent change or fracture.",
+        "links": [
+          {
+            "href": "wiki:Yield (engineering)"
+          }
+        ]
+      },
+      "relationKind": "dynamic",
+      "idealTerms": {
+        "property-menu": "yield strength"
+      },
+      "direction": {
+        "kind": "through",
+        "from": "property-menu",
+        "to": "failure-modes"
+      }
+    },
+    {
+      "id": "crack-path",
+      "term": "crack path",
+      "clusters": [
+        "structure-processing",
+        "failure-modes"
+      ],
+      "fact": "Cracks start and travel through structure: fatigue cracks nucleate at stress concentrations like inclusions and surface scratches, brittle cracks split along cleavage planes or run along grain boundaries, and the easy glide of dislocations is what ductile fracture spends. Change the microstructure and you change where the failure begins.",
+      "info": {
+        "text": "The route a crack takes through a material, set by its grains, boundaries, and defects.",
+        "links": [
+          {
+            "href": "wiki:Fracture"
+          }
+        ]
+      },
+      "relationKind": "dynamic",
+      "idealTerms": {
+        "structure-processing": "microstructure"
+      },
+      "direction": {
+        "kind": "through",
+        "from": "structure-processing",
+        "to": "failure-modes"
+      }
+    },
+    {
+      "id": "failure-character",
+      "term": "failure mode",
+      "clusters": [
+        "materials-classes",
+        "failure-modes"
+      ],
+      "fact": "Each class fails in character: ceramics and glasses shatter suddenly in brittle fracture with no warning bend, metals typically accumulate fatigue damage under repeated loads and flow in creep at high temperature, and polymers creep at temperatures close to room temperature. Knowing the class largely tells you how the part will die.",
+      "info": {
+        "text": "The way a part gives out — sudden or gradual, with warning or without — which is characteristic of its material class.",
+        "links": [
+          {
+            "href": "wiki:Fracture"
+          }
+        ]
+      },
+      "relationKind": "dynamic",
+      "direction": {
+        "kind": "through",
+        "from": "materials-classes",
+        "to": "failure-modes"
+      }
+    }
+  ],
+  "lenses": [
+    {
+      "id": "bends-first",
+      "prompt": "Parts from which two families typically announce that they are about to fail by visibly bending and stretching first?",
+      "explanation": "Ceramics and composites fracture with little visible bending; the two families whose parts visibly stretch and yield first are the metals and the polymers.",
+      "targets": [
+        "metals",
+        "polymers"
+      ],
+      "reasons": {
+        "metals": "Metallic bonding lets crystal layers slide, so a ductile metal part deforms visibly before it separates.",
+        "polymers": "Long molecular chains stretch and flow, so plastic parts sag and stretch well before breaking."
+      }
+    },
+    {
+      "id": "residents",
+      "prompt": "Which two residents of the solid's interior are the usual places where deformation and cracks get their start — one the junction grains must cross, one the line defect that lets layers slip?",
+      "explanation": "Microstructure is the whole landscape, and heat treatment is the lever that rewrites it — neither is a resident of the landscape itself; the junction where grains meet and the line defect that lets layers slip are.",
+      "targets": [
+        "grain boundary",
+        "dislocation"
+      ],
+      "reasons": {
+        "dislocation": "It is the line defect whose motion is plastic deformation itself — and what ductile fracture spends.",
+        "grain boundary": "It is the junction where differently-oriented crystals meet — the route brittle cracks often prefer and the obstacle dislocations must pass."
+      }
+    },
+    {
+      "id": "hook-and-file",
+      "prompt": "A crane hook must visibly bend and stretch long before it can possibly break, while a file's surface must resist being scratched away — which two property dials do those demands name?",
+      "explanation": "Ductility is the guarantee of warning before fracture, and hardness is the resistance to scratching and indentation — the two dials those demands name.",
+      "targets": [
+        "ductility",
+        "hardness"
+      ],
+      "reasons": {
+        "ductility": "It is the capacity to deform plastically before fracture — the visible warning the hook must give.",
+        "hardness": "It is resistance to surface indentation and scratching — exactly what keeps a file cutting."
+      }
+    },
+    {
+      "id": "slow-deaths",
+      "prompt": "Which two failure modes give a part a long life of quietly accumulating damage before the end, rather than striking the first time a limit is crossed?",
+      "explanation": "Ductile and brittle fracture are single-event outcomes of one overload; fatigue and creep are the two ways damage accumulates gradually — under cycling load, and under steady load and heat.",
+      "targets": [
+        "fatigue",
+        "creep"
+      ],
+      "reasons": {
+        "creep": "It is slow, continuous deformation under steady load and elevated temperature, stretching the part over years.",
+        "fatigue": "It is crack growth under repeated load cycles at stresses the part survives individually, each cycle adding a small increment of damage."
+      }
+    },
+    {
+      "id": "ceramic-story",
+      "prompt": "A ceramic cutting tool stays hard even at red heat but shatters when dropped — which property dial does it win at, and which failure mode does dropping deliver?",
+      "explanation": "Bonding that resists indentation gives ceramics their extreme hardness, and the same inability to deform plastically is why they fail in brittle fracture — the property and the failure are one story told from two clusters.",
+      "targets": [
+        "hardness",
+        "brittle fracture"
+      ],
+      "reasons": {
+        "brittle fracture": "It is sudden failure with no warning deformation — exactly what a drop delivers to a material that cannot bend.",
+        "hardness": "It is resistance to indentation and scratching, where ceramics outperform nearly everything — including at high temperature."
+      }
+    }
+  ],
+  "lensMode": "sequential",
+  "relatedPuzzles": {
+    "entries": [
+      {
+        "id": "shaping-the-response",
+        "reason": "The control-systems companion: a material choice decides what a part can survive, and feedback decides how its behavior is governed in service — together, how engineered systems are made dependable."
+      }
+    ]
+  },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "What Things Are Made Of",
+    "summary": "The four material families, the hidden interior that processing rewrites, the property dials designers read, and the few ways parts actually die.",
+    "estimatedMinutes": 9,
+    "content": {
+      "text": "Pick up anything engineered — a bicycle frame, a turbine blade, a coffee mug — and you are holding a decision about matter. Engineers choose among four structural families: metals, with their slippery metallic bonds, strong and willing to bend; ceramics, ionically and covalently locked into rigid networks, extremely hard but unable to give; polymers, long molecular chains that stretch and flow; and composites, which embed strong fibers in a weaker matrix to combine what single materials cannot offer. The family sets the personality; the rest is detail.\r\n\r\n## The interior is the real material\r\n\r\nWhat a part is made of matters less than how its interior is arranged. Look closely at any metal and you find a patchwork of tiny crystals — grains — separated by grain boundaries, threaded with dislocations, the line defects whose slippage is literally what bending is. This interior landscape is the microstructure, and it is not fixed: heat treatment — annealing, quenching, tempering — rewrites it at will. The same steel can leave the shop soft enough to bend or hard enough to hold an edge, depending on what heat did to its insides. That is the field's central chain: processing writes structure, and structure decides behavior.\r\n\r\n## Reading the dials\r\n\r\nDesigners describe any material with a handful of dials. Stiffness: how much it deflects under load. Yield strength: the stress at which elastic recovery ends and permanent deformation begins. Ductility: how far it can stretch before fracture. Hardness: its resistance to scratching and denting. Toughness: how much energy it absorbs on the way to breaking. The dials trade against each other — hardness against ductility, strength against toughness — which is why choosing a material is engineering, not shopping.\r\n\r\n## How parts die\r\n\r\nEvery part ends in one of a few ways. Ductile fracture comes with a long, visible warning: the part bends, necks, and then tears. Brittle fracture comes with none: the crack flashes through in an instant. More insidious are the slow deaths. Fatigue grows cracks invisibly, cycle by cycle, at stresses far below the yield strength — usually starting at a stress concentration such as a hole or a scratch. Creep slowly stretches parts that carry steady load at high temperature. And standing against sudden crack growth is fracture toughness — the property that decides whether a small flaw stays a small flaw.\r\n\r\n## One chain\r\n\r\nPut the pieces together and every part is a single story: a class chosen for its bonding, a structure written by its processing, properties that follow from that structure, and a failure mode waiting at the end of the dial readings. Ceramics shatter because their bonds cannot slide; metals fatigue because their dislocations carry load year after year. Learn to read the chain and the material tells you how its story ends."
+    }
+  },
+  "provenance": {
+    "collaboration": "ai",
+    "contributors": [
+      {
+        "name": "ZCode (GLM 5.3 Flash)",
+        "reasoning": "high"
+      }
+    ]
+  }
+}

@@ -3,7 +3,7 @@
 
 import { definePuzzle } from "../../modules/puzzleManifest.js";
 
-export default definePuzzle(import.meta.url, {
+const puzzle = definePuzzle(import.meta.url, {
   "id": "when-biology-becomes-data",
   "title": "When biology becomes data",
   "category": "biology",
@@ -337,12 +337,306 @@ export default definePuzzle(import.meta.url, {
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "What survives the trip from specimen to file?",
+    "estimatedMinutes": 2,
+    "content": {
+      "mediaType": "text/markdown",
+      "text": "A specimen is physical material. An assay measures some property of it. In a sequencing assay, a sequence record represents calls about molecular letters, and a quality score records uncertainty in a call. A sample identifier ties the record back to the material, even when several files come from the same specimen.\n\nA file format determines what travels with those letters. FASTA can carry a sequence and a header. FASTQ also carries a quality value for each called position. Converting FASTQ to FASTA can preserve every letter while losing the ability to distinguish a confident call from an uncertain one. SAM and its binary counterpart BAM describe sequence alignments. VCF records variants relative to a reference.\n\nAn accession identifies a deposited record. Metadata describes its context, and a controlled vocabulary helps different contributors describe comparable things consistently. A schema defines the fields and their meanings. Even a position needs a coordinate system and reference version to be interpretable. Provenance connects all these representations back to the measurement and the transformations that produced them."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Codex"
+        "name": "Codex (GPT-6.2 Astra)",
+        "reasoning": "medium"
       }
     ]
   }
 });
+puzzle.layout = {
+  "schemaVersion": 1,
+  "modes": {
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "when-biology-becomes-data",
+      "puzzleRevision": "fnv1a32:e89c5668",
+      "board": {
+        "width": 640,
+        "height": 460
+      },
+      "nodes": {
+        "term:specimen": {
+          "x": 555.15,
+          "y": 337.07,
+          "pinned": false
+        },
+        "term:assay": {
+          "x": 601.87,
+          "y": 412.75,
+          "pinned": false
+        },
+        "term:nucleotide sequence": {
+          "x": 425.22,
+          "y": 308.4,
+          "pinned": false
+        },
+        "term:quality score": {
+          "x": 500.03,
+          "y": 437,
+          "pinned": false
+        },
+        "term:FASTA": {
+          "x": 150.52,
+          "y": 266.33,
+          "pinned": false
+        },
+        "term:FASTQ": {
+          "x": 71.36,
+          "y": 258.96,
+          "pinned": false
+        },
+        "term:SAM/BAM": {
+          "x": 117.99,
+          "y": 186.94,
+          "pinned": false
+        },
+        "term:VCF": {
+          "x": 194.66,
+          "y": 207.94,
+          "pinned": false
+        },
+        "term:accession": {
+          "x": 468.44,
+          "y": 23,
+          "pinned": false
+        },
+        "term:metadata": {
+          "x": 460.42,
+          "y": 124.21,
+          "pinned": false
+        },
+        "term:controlled vocabulary": {
+          "x": 333.11,
+          "y": 67.57,
+          "pinned": false
+        },
+        "term:provenance": {
+          "x": 561.47,
+          "y": 77.53,
+          "pinned": false
+        },
+        "term:sample identifier": {
+          "x": 553.41,
+          "y": 210.33,
+          "pinned": false
+        },
+        "term:coordinate system": {
+          "x": 264.45,
+          "y": 294.26,
+          "pinned": false
+        },
+        "term:schema": {
+          "x": 212.28,
+          "y": 123.26,
+          "pinned": false
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 1969.14,
+        "score": 1969.1387109021643
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T00:48:51.983Z"
+    },
+    "sets": {
+      "schemaVersion": 1,
+      "puzzleId": "when-biology-becomes-data",
+      "puzzleRevision": "fnv1a32:e89c5668",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "stripHeight": 16,
+      "circles": {
+        "cluster:0": {
+          "x": 251.62,
+          "y": 257.28,
+          "pinned": false
+        },
+        "cluster:1": {
+          "x": 480,
+          "y": 439.43,
+          "pinned": false
+        },
+        "cluster:2": {
+          "x": 708.38,
+          "y": 257.28,
+          "pinned": false
+        }
+      },
+      "bridges": {
+        "term:sample identifier": {
+          "x": 480,
+          "y": 257.28,
+          "pinned": false
+        },
+        "term:coordinate system": {
+          "x": 292.27,
+          "y": 421.9,
+          "pinned": false
+        },
+        "term:schema": {
+          "x": 633.99,
+          "y": 444.44,
+          "pinned": false
+        }
+      },
+      "clusterTerms": {
+        "cluster:0": [
+          "specimen",
+          "assay",
+          "nucleotide sequence",
+          "quality score"
+        ],
+        "cluster:1": [
+          "FASTA",
+          "FASTQ",
+          "SAM/BAM",
+          "VCF"
+        ],
+        "cluster:2": [
+          "accession",
+          "metadata",
+          "controlled vocabulary",
+          "provenance"
+        ]
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "circleOverlaps": 0,
+        "headingOverlaps": 0,
+        "bridgeCircleOverlaps": 0,
+        "bridgeHeadingOverlaps": 0,
+        "bridgeBridgeOverlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "lineHeadingIntersections": 0,
+        "lineCircleIntersections": 0,
+        "totalLength": 403.2434207660466
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T00:48:54.049Z"
+    },
+    "star": {
+      "schemaVersion": 1,
+      "puzzleId": "when-biology-becomes-data",
+      "puzzleRevision": "fnv1a32:e89c5668",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:specimen": {
+          "x": 423.1,
+          "y": 529.68
+        },
+        "term:assay": {
+          "x": 193.59,
+          "y": 553.36
+        },
+        "term:nucleotide sequence": {
+          "x": 244.31,
+          "y": 236.27
+        },
+        "term:quality score": {
+          "x": 109.19,
+          "y": 430.39
+        },
+        "term:FASTA": {
+          "x": 314.06,
+          "y": 22
+        },
+        "term:FASTQ": {
+          "x": 635.58,
+          "y": 22
+        },
+        "term:SAM/BAM": {
+          "x": 527.17,
+          "y": 238.76
+        },
+        "term:VCF": {
+          "x": 348.83,
+          "y": 174.66
+        },
+        "term:accession": {
+          "x": 861.47,
+          "y": 426.6
+        },
+        "term:metadata": {
+          "x": 534.75,
+          "y": 533.68
+        },
+        "term:controlled vocabulary": {
+          "x": 666.73,
+          "y": 227.77
+        },
+        "term:provenance": {
+          "x": 790.42,
+          "y": 589.66
+        },
+        "term:sample identifier": {
+          "x": 483.21,
+          "y": 413.57
+        },
+        "term:coordinate system": {
+          "x": 405.04,
+          "y": 274.95
+        },
+        "term:schema": {
+          "x": 567.16,
+          "y": 321.72
+        },
+        "cluster:0": {
+          "x": 290.29,
+          "y": 431.06
+        },
+        "cluster:1": {
+          "x": 474.79,
+          "y": 72.41
+        },
+        "cluster:2": {
+          "x": 684.26,
+          "y": 442.94
+        }
+      },
+      "metrics": {
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "overlaps": 0
+      },
+      "source": "auto",
+      "savedAt": "2026-10-08T00:48:56.034Z"
+    }
+  },
+  "board": {
+    "sizeFactor": 1,
+    "source": "auto",
+    "savedAt": "2026-10-08T00:48:49.782Z"
+  }
+};
+puzzle.starLayout = puzzle.layout?.modes?.star || null;
+export default puzzle;

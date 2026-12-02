@@ -3,14 +3,13 @@
 
 import { definePuzzle } from "../../modules/puzzleManifest.js";
 
-export default definePuzzle(import.meta.url, {
+const puzzle = definePuzzle(import.meta.url, {
   "id": "operational-amplifiers",
   "title": "Operational Amplifiers",
   "category": "engineering",
   "subcategories": {
     "engineering": "electronics"
   },
-  "large": true,
   "tags": [
     "electronics",
     "analog",
@@ -357,12 +356,336 @@ export default definePuzzle(import.meta.url, {
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "When an amplifier follows and when it switches",
+    "estimatedMinutes": 2,
+    "content": {
+      "mediaType": "text/markdown",
+      "text": "An operational amplifier responds to the voltage difference between its two inputs. The ideal model gives it extremely large open-loop gain and infinite input impedance, so no current enters the input pins. A small difference can therefore demand a very large output. A real device can only swing across a limited voltage range.\n\nNegative feedback feeds part of the output back in a direction that reduces the input difference. While the device operates linearly, the two input voltages become nearly equal. This virtual short is an equality of voltage, with no wire carrying current between the pins. Resistor ratios then set the closed-loop gain. An inverting stage reverses the input's sign, while a non-inverting stage preserves it.\n\nA comparator uses the sign of an input difference to choose an output state. A Schmitt trigger adds hysteresis so the rising and falling trip points differ, helping a noisy signal switch cleanly. For a linear amplifier, check different limits. Input offset voltage creates a small persistent error, gain-bandwidth product limits usable bandwidth at a chosen gain, and slew rate limits how fast the output can move. Once the output saturates, the virtual-short assumption no longer predicts its behavior."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "Cursor"
+      },
+      {
+        "name": "Codex (GPT-6.2 Astra)",
+        "reasoning": "medium"
       }
     ]
   }
 });
+puzzle.layout = {
+  "schemaVersion": 1,
+  "modes": {
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "operational-amplifiers",
+      "puzzleRevision": "fnv1a32:ab431552",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:differential input": {
+          "x": 661.89,
+          "y": 299.6,
+          "pinned": false
+        },
+        "term:open-loop gain": {
+          "x": 672.62,
+          "y": 151.18,
+          "pinned": false
+        },
+        "term:infinite input impedance": {
+          "x": 824.62,
+          "y": 222.01,
+          "pinned": false
+        },
+        "term:inverting amplifier": {
+          "x": 433.78,
+          "y": 422.97,
+          "pinned": false
+        },
+        "term:non-inverting amplifier": {
+          "x": 284.69,
+          "y": 524.34,
+          "pinned": false
+        },
+        "term:closed-loop gain": {
+          "x": 399.39,
+          "y": 268.52,
+          "pinned": false
+        },
+        "term:virtual short": {
+          "x": 297.39,
+          "y": 363.44,
+          "pinned": false
+        },
+        "term:comparator": {
+          "x": 543.52,
+          "y": 508.87,
+          "pinned": false
+        },
+        "term:Schmitt trigger": {
+          "x": 667.79,
+          "y": 483.83,
+          "pinned": false
+        },
+        "term:hysteresis": {
+          "x": 571.47,
+          "y": 401.45,
+          "pinned": false
+        },
+        "term:trip point": {
+          "x": 610.88,
+          "y": 597,
+          "pinned": false
+        },
+        "term:slew rate": {
+          "x": 387.85,
+          "y": 142.29,
+          "pinned": false
+        },
+        "term:gain-bandwidth product": {
+          "x": 250.63,
+          "y": 191.11,
+          "pinned": false
+        },
+        "term:input offset voltage": {
+          "x": 315.79,
+          "y": 23,
+          "pinned": false
+        },
+        "term:output voltage swing": {
+          "x": 488.29,
+          "y": 45.71,
+          "pinned": false
+        },
+        "term:negative feedback": {
+          "x": 536.51,
+          "y": 203.04,
+          "pinned": false
+        },
+        "term:saturation": {
+          "x": 445.94,
+          "y": 561.78,
+          "pinned": false
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 2738.92,
+        "score": 2738.9244987108395
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T01:34:51.918Z"
+    },
+    "sets": {
+      "schemaVersion": 1,
+      "puzzleId": "operational-amplifiers",
+      "puzzleRevision": "fnv1a32:ab431552",
+      "board": {
+        "width": 1050,
+        "height": 780
+      },
+      "stripHeight": 16,
+      "circles": {
+        "cluster:0": {
+          "x": 525,
+          "y": 563.39,
+          "pinned": false
+        },
+        "cluster:1": {
+          "x": 525,
+          "y": 232.61,
+          "pinned": false
+        },
+        "cluster:2": {
+          "x": 803.23,
+          "y": 398,
+          "pinned": false
+        },
+        "cluster:3": {
+          "x": 246.77,
+          "y": 398,
+          "pinned": false
+        }
+      },
+      "bridges": {
+        "term:negative feedback": {
+          "x": 525,
+          "y": 398,
+          "pinned": false
+        },
+        "term:saturation": {
+          "x": 719.27,
+          "y": 260.15,
+          "pinned": false
+        }
+      },
+      "clusterTerms": {
+        "cluster:0": [
+          "differential input",
+          "open-loop gain",
+          "infinite input impedance"
+        ],
+        "cluster:1": [
+          "inverting amplifier",
+          "non-inverting amplifier",
+          "closed-loop gain",
+          "virtual short"
+        ],
+        "cluster:2": [
+          "comparator",
+          "Schmitt trigger",
+          "hysteresis",
+          "trip point"
+        ],
+        "cluster:3": [
+          "slew rate",
+          "gain-bandwidth product",
+          "input offset voltage",
+          "output voltage swing"
+        ]
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "circleOverlaps": 0,
+        "headingOverlaps": 0,
+        "bridgeCircleOverlaps": 0,
+        "bridgeHeadingOverlaps": 0,
+        "bridgeBridgeOverlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "lineHeadingIntersections": 0,
+        "lineCircleIntersections": 0,
+        "totalLength": 173.38526896665104
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T01:34:54.374Z"
+    },
+    "star": {
+      "schemaVersion": 1,
+      "puzzleId": "operational-amplifiers",
+      "puzzleRevision": "fnv1a32:ab431552",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:differential input": {
+          "x": 790.13,
+          "y": 596.68
+        },
+        "term:open-loop gain": {
+          "x": 455.52,
+          "y": 516.93
+        },
+        "term:infinite input impedance": {
+          "x": 605.81,
+          "y": 598
+        },
+        "term:inverting amplifier": {
+          "x": 159.31,
+          "y": 456.9
+        },
+        "term:non-inverting amplifier": {
+          "x": 92.45,
+          "y": 285.86
+        },
+        "term:closed-loop gain": {
+          "x": 321.51,
+          "y": 457.86
+        },
+        "term:virtual short": {
+          "x": 185.37,
+          "y": 150.05
+        },
+        "term:comparator": {
+          "x": 365.59,
+          "y": 142.63
+        },
+        "term:Schmitt trigger": {
+          "x": 297.71,
+          "y": 24.72
+        },
+        "term:hysteresis": {
+          "x": 428.27,
+          "y": 22
+        },
+        "term:trip point": {
+          "x": 676.91,
+          "y": 22
+        },
+        "term:slew rate": {
+          "x": 707.39,
+          "y": 134.44
+        },
+        "term:gain-bandwidth product": {
+          "x": 840.98,
+          "y": 200.79
+        },
+        "term:input offset voltage": {
+          "x": 877,
+          "y": 380.88
+        },
+        "term:output voltage swing": {
+          "x": 713.58,
+          "y": 443.03
+        },
+        "term:negative feedback": {
+          "x": 448.43,
+          "y": 367.38
+        },
+        "term:saturation": {
+          "x": 439.04,
+          "y": 231.19
+        },
+        "cluster:0": {
+          "x": 565.04,
+          "y": 443.99
+        },
+        "cluster:1": {
+          "x": 289.14,
+          "y": 282.38
+        },
+        "cluster:2": {
+          "x": 552.41,
+          "y": 120.16
+        },
+        "cluster:3": {
+          "x": 673.19,
+          "y": 276.03
+        }
+      },
+      "metrics": {
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "overlaps": 0
+      },
+      "source": "auto",
+      "savedAt": "2026-10-08T01:34:56.609Z"
+    }
+  },
+  "board": {
+    "sizeFactor": 1,
+    "source": "auto",
+    "savedAt": "2026-10-08T01:34:49.500Z"
+  }
+};
+puzzle.starLayout = puzzle.layout?.modes?.star || null;
+export default puzzle;

@@ -833,13 +833,158 @@ puzzle.layout = {
       },
       "source": "author",
       "savedAt": "2026-10-15T22:24:29.453Z"
+    },
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "virus-build-and-takeover",
+      "puzzleRevision": "fnv1a32:5fac4004",
+      "board": {
+        "width": 1060,
+        "height": 680
+      },
+      "nodes": {
+        "term:virion": {
+          "x": 372.77,
+          "y": 73,
+          "pinned": false
+        },
+        "term:capsid": {
+          "x": 451.13,
+          "y": 124.48,
+          "pinned": false
+        },
+        "term:capsomere": {
+          "x": 462.45,
+          "y": 22,
+          "pinned": false
+        },
+        "term:nucleocapsid": {
+          "x": 561.66,
+          "y": 93.07,
+          "pinned": false
+        },
+        "term:envelope": {
+          "x": 514.21,
+          "y": 202.15,
+          "pinned": false
+        },
+        "term:positive-sense": {
+          "x": 669.55,
+          "y": 178.87,
+          "pinned": false
+        },
+        "term:negative-sense": {
+          "x": 807.8,
+          "y": 138.04,
+          "pinned": false
+        },
+        "term:segmented genome": {
+          "x": 776.2,
+          "y": 285.13,
+          "pinned": false
+        },
+        "term:helical": {
+          "x": 694.98,
+          "y": 501.22,
+          "pinned": true
+        },
+        "term:icosahedral": {
+          "x": 802.57,
+          "y": 445.41,
+          "pinned": true
+        },
+        "term:complex symmetry": {
+          "x": 807.76,
+          "y": 580.12,
+          "pinned": true
+        },
+        "term:attachment": {
+          "x": 210,
+          "y": 485.13,
+          "pinned": true
+        },
+        "term:penetration": {
+          "x": 370.16,
+          "y": 563.11,
+          "pinned": true
+        },
+        "term:biosynthesis": {
+          "x": 540.98,
+          "y": 497.25,
+          "pinned": true
+        },
+        "term:maturation": {
+          "x": 210.72,
+          "y": 582.2,
+          "pinned": true
+        },
+        "term:lysis": {
+          "x": 407.85,
+          "y": 422.93,
+          "pinned": false
+        },
+        "term:prophage": {
+          "x": 224.24,
+          "y": 257.89,
+          "pinned": false
+        },
+        "term:provirus": {
+          "x": 153.95,
+          "y": 178.13,
+          "pinned": false
+        },
+        "term:lysogen": {
+          "x": 255.46,
+          "y": 159.49,
+          "pinned": false
+        },
+        "term:induction": {
+          "x": 331.2,
+          "y": 234.14,
+          "pinned": false
+        },
+        "term:budding release": {
+          "x": 443.33,
+          "y": 309.28,
+          "pinned": false
+        },
+        "term:immediate translation": {
+          "x": 610.85,
+          "y": 334.34,
+          "pinned": false
+        },
+        "term:the injection apparatus": {
+          "x": 592.36,
+          "y": 634.37,
+          "pinned": true
+        },
+        "term:the lytic switch": {
+          "x": 274.15,
+          "y": 358.26,
+          "pinned": true
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 3991.35,
+        "score": 3991.3528127239842
+      },
+      "solutionLayout": null,
+      "capturedSolved": true,
+      "fixed": false,
+      "source": "author",
+      "savedAt": "2026-12-02T06:45:17.535Z"
     }
   },
   "board": {
     "lensFlowTrace": true,
     "source": "author",
-    "savedAt": "2026-10-15T22:23:21.195Z",
-    "sizeFactor": 1.05
+    "savedAt": "2026-12-02T06:44:52.155Z",
+    "sizeFactor": 1.1
   }
 };
 puzzle.starLayout = puzzle.layout?.modes?.star || null;

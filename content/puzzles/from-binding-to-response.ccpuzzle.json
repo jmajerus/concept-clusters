@@ -1,0 +1,324 @@
+{
+  "id": "from-binding-to-response",
+  "title": "From Binding to Response",
+  "category": "biology",
+  "subcategories": {
+    "biology": "cell-biology"
+  },
+  "info": {
+    "text": "What the receiving cell does with a chemical message: the three surface receptor architectures, the second-messenger relay they recruit, the amplification-and-eraser pairs that give signaling its gain and its shutoff, and the response — fast enzyme changes or slower gene expression — including what happens when growth signaling locks on.",
+    "citations": [
+      {
+        "title": "Biology 2e, §9.2 Propagation of the Signal",
+        "author": "OpenStax",
+        "year": "2018",
+        "url": "https://openstax.org/books/biology-2e/pages/9-2-propagation-of-the-signal"
+      },
+      {
+        "title": "Biology 2e, §9.3 Response to the Signal",
+        "author": "OpenStax",
+        "year": "2018",
+        "url": "https://openstax.org/books/biology-2e/pages/9-3-response-to-the-signal"
+      }
+    ]
+  },
+  "clusters": [
+    {
+      "id": "cluster-architecture",
+      "name": "The three architectures",
+      "color": "teal",
+      "fact": "Water-soluble ligands cannot enter, so surface receptors transduce for them: GPCRs hand the message to a G protein that swaps GDP for GTP, receptor tyrosine kinases dimerize and autophosphorylate, and ligand-gated channels simply open a pore for ions.",
+      "termInfo": {
+        "G protein–coupled receptor": "Seven-transmembrane-helix receptor that activates a G protein by having it swap GDP for GTP; the largest receptor family — rhodopsin and the β-adrenergic receptor are GPCRs.",
+        "ligand-gated ion channel": "A receptor that is also a pore: binding opens the gate and ions flow through — the nicotinic acetylcholine receptor works this way.",
+        "receptor tyrosine kinase": "Enzyme-linked receptor whose two halves dimerize on ligand binding and phosphorylate each other's tyrosines; the insulin and EGF receptors are RTKs."
+      },
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Cell surface receptor"
+          }
+        ]
+      },
+      "seeds": [
+        "G protein–coupled receptor",
+        "receptor tyrosine kinase"
+      ],
+      "floatingTerms": [
+        "ligand-gated ion channel"
+      ],
+      "terms": [
+        "G protein–coupled receptor",
+        "receptor tyrosine kinase",
+        "ligand-gated ion channel"
+      ]
+    },
+    {
+      "id": "cluster-relay",
+      "name": "The cytoplasmic relay",
+      "color": "blue",
+      "fact": "Inside the cell, small messengers and kinases carry the signal on: G proteins activate adenylyl cyclase to make cAMP, phospholipase C cleaves PIP₂ into IP₃ and DAG, IP₃ opens the ER's calcium stores, and PKA and PKC phosphorylate downstream targets.",
+      "termInfo": {
+        "adenylyl cyclase": "The membrane enzyme a stimulatory G protein turns on, converting ATP into cAMP and multiplying one receptor event into many messengers.",
+        "cAMP": "The classic second messenger, made from ATP by adenylyl cyclase; its main job is activating protein kinase A.",
+        "calcium ions": "The universal intracellular messenger: kept scarce in the cytoplasm, stockpiled in the ER, released to trigger secretion, contraction, and more.",
+        "diacylglycerol": "The membrane-bound half of cleaved PIP₂; it stays in the bilayer and activates protein kinase C.",
+        "inositol trisphosphate": "The water-soluble half of cleaved PIP₂; it diffuses to the ER and opens calcium channels, releasing stored Ca²⁺.",
+        "phospholipase C": "The enzyme that cleaves PIP₂ into IP₃ and DAG, launched by its own kind of G protein.",
+        "protein kinase A": "The cAMP-dependent kinase; it phosphorylates serine and threonine on targets that differ by cell type, so the same cAMP does different jobs.",
+        "protein kinase C": "The DAG-activated kinase; it phosphorylates serine and threonine and can free the transcription factor NF-κB by inactivating its inhibitor."
+      },
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Second messenger system"
+          }
+        ]
+      },
+      "seeds": [
+        "cAMP",
+        "calcium ions"
+      ],
+      "floatingTerms": [
+        "adenylyl cyclase",
+        "protein kinase A",
+        "inositol trisphosphate",
+        "diacylglycerol",
+        "phospholipase C",
+        "protein kinase C"
+      ],
+      "terms": [
+        "cAMP",
+        "calcium ions",
+        "adenylyl cyclase",
+        "protein kinase A",
+        "inositol trisphosphate",
+        "diacylglycerol",
+        "phospholipase C",
+        "protein kinase C"
+      ]
+    },
+    {
+      "id": "cluster-gain-reset",
+      "name": "Gain and reset",
+      "color": "amber",
+      "fact": "Every activation step is enzymatic, so a few ligand molecules multiply into a cellular response — and each gain step has a matching eraser: phosphodiesterase destroys cAMP, phosphatases strip phosphates, GTP hydrolysis re-caps the G protein, and receptors can be silenced or removed.",
+      "termInfo": {
+        "GTP hydrolysis": "The G protein's built-in self-timer: it hydrolyzes its bound GTP back to GDP and switches itself off.",
+        "phosphatases": "The counter-enzymes to kinases, stripping phosphates back off and reversing the cascade.",
+        "phosphodiesterase": "The enzyme that destroys cAMP, converting it to AMP — the reason a cAMP signal lasts milliseconds, and the target of drugs like sildenafil.",
+        "receptor down-regulation": "Damping a persistent signal: receptors can be phosphorylated into silence or swallowed into the cell by endocytosis.",
+        "signal amplification": "Enzymatic cascades multiply the signal: one receptor event activates many G proteins, each making many second messengers."
+      },
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Signal transduction"
+          }
+        ]
+      },
+      "seeds": [
+        "signal amplification",
+        "phosphodiesterase"
+      ],
+      "floatingTerms": [
+        "GTP hydrolysis",
+        "phosphatases",
+        "receptor down-regulation"
+      ],
+      "terms": [
+        "signal amplification",
+        "phosphodiesterase",
+        "GTP hydrolysis",
+        "phosphatases",
+        "receptor down-regulation"
+      ]
+    },
+    {
+      "id": "cluster-response",
+      "name": "The response, and when it breaks",
+      "color": "magenta",
+      "fact": "The same messenger does different things in different cells — epinephrine triggers glycogen breakdown in muscle — through fast changes in protein activity or slower changes in gene expression, and when a growth signal locks on, as mutated RAS does, the result can be cancer.",
+      "termInfo": {
+        "RAS oncogene": "Ras locked in its GTP-bound, signal-on state — mutated in roughly 30% of human cancers; the cost of a relay that cannot shut off.",
+        "gene-expression response": "The slow path: signals reach the nucleus and change transcription or translation — ERK through the translation machinery, NF-κB through transcription.",
+        "glycogen breakdown cascade": "Epinephrine in muscle: GPCR → cAMP → PKA → phosphorylase kinase → glycogen phosphorylase frees glucose, while glycogen synthase is shut off.",
+        "tissue-specific response": "The same messenger, different outcomes: cAMP mobilizes glucose in muscle but triggers hormone secretion in endocrine cells, because PKA's targets differ."
+      },
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Signal transduction"
+          }
+        ]
+      },
+      "seeds": [
+        "RAS oncogene",
+        "glycogen breakdown cascade"
+      ],
+      "floatingTerms": [
+        "gene-expression response",
+        "tissue-specific response"
+      ],
+      "terms": [
+        "RAS oncogene",
+        "glycogen breakdown cascade",
+        "gene-expression response",
+        "tissue-specific response"
+      ]
+    }
+  ],
+  "bridges": [
+    {
+      "id": "bridge-receptor-picks-messenger",
+      "term": "the receptor picks its messenger",
+      "clusters": [
+        "cluster-architecture",
+        "cluster-relay"
+      ],
+      "fact": "Architecture routes the relay: GPCRs activate G proteins that run second-messenger systems — adenylyl cyclase making cAMP, or phospholipase C making IP₃ and DAG — while receptor tyrosine kinases launch phosphorylation cascades such as Ras–MAPK.",
+      "info": {
+        "text": "Architecture is destiny: which receptor a ligand meets decides which cytoplasmic relay runs.",
+        "links": [
+          {
+            "href": "wiki:Signal transduction"
+          }
+        ]
+      },
+      "relationKind": "foundation",
+      "idealTerms": {
+        "cluster-architecture": "G protein–coupled receptor",
+        "cluster-relay": "adenylyl cyclase"
+      }
+    },
+    {
+      "id": "bridge-activation-eraser",
+      "term": "every activation has an eraser",
+      "clusters": [
+        "cluster-relay",
+        "cluster-gain-reset"
+      ],
+      "fact": "Each gain step in the relay is paired with a terminator: phosphodiesterase against cAMP, phosphatases against kinases, GTP hydrolysis against the G-protein swap, calcium pumps against ER release — amplification and reset are designed as a pair.",
+      "info": {
+        "text": "Signaling's gain and its shutoff are designed as matched pairs.",
+        "links": [
+          {
+            "href": "wiki:Signal transduction"
+          }
+        ]
+      },
+      "relationKind": "contrast",
+      "idealTerms": {
+        "cluster-relay": "cAMP",
+        "cluster-gain-reset": "phosphodiesterase"
+      }
+    },
+    {
+      "id": "bridge-drug-targets",
+      "term": "receptors as drug targets",
+      "clusters": [
+        "cluster-architecture",
+        "cluster-response"
+      ],
+      "fact": "Because the surface architectures receive the signal, they are where medicine intervenes: roughly a third of FDA-approved drugs act on GPCRs, and Herceptin treats HER2-overexpressing tumors at the receptor tyrosine kinase — the machinery whose failure drives cancer is the therapeutic doorway.",
+      "info": {
+        "text": "Reception is the doorway medicine uses.",
+        "links": [
+          {
+            "href": "wiki:Receptor tyrosine kinase"
+          }
+        ]
+      },
+      "relationKind": "cross-cutting",
+      "idealTerms": {
+        "cluster-architecture": "receptor tyrosine kinase",
+        "cluster-response": "RAS oncogene"
+      }
+    }
+  ],
+  "lenses": [
+    {
+      "id": "lens-no-phosphorylation",
+      "prompt": "Which of these receptors never phosphorylate anything themselves?",
+      "explanation": "GPCRs hand the work to a G protein and ligand-gated channels just open a pore; the receptor tyrosine kinase is the family that phosphorylates — dimerizing and autophosphorylating its own tyrosines.",
+      "targets": [
+        "G protein–coupled receptor",
+        "ligand-gated ion channel"
+      ]
+    },
+    {
+      "id": "lens-pip2-products",
+      "prompt": "Which relay members are produced by cleaving a single membrane lipid?",
+      "explanation": "Phospholipase C cleaves PIP₂ once, yielding the water-soluble IP₃ and the membrane-bound DAG. Phospholipase C does the cleaving rather than resulting from it, and calcium is released afterward by IP₃.",
+      "targets": [
+        "inositol trisphosphate",
+        "diacylglycerol"
+      ]
+    },
+    {
+      "id": "lens-shutoff",
+      "prompt": "Which terms describe actively shutting a signal off?",
+      "explanation": "Each is an eraser: the G protein re-caps its GTP, phosphodiesterase destroys cAMP, phosphatases strip phosphates back off, and receptors are silenced or removed. Signal amplification is the opposing motion — gain, not shutoff.",
+      "targets": [
+        "GTP hydrolysis",
+        "phosphodiesterase",
+        "phosphatases",
+        "receptor down-regulation"
+      ]
+    },
+    {
+      "id": "lens-ras-locked-on",
+      "prompt": "Which single mutated molecule locks growth signaling on, in roughly 30% of human cancers?",
+      "explanation": "Mutated Ras cannot hydrolyze its GTP, so the MAPK cascade stays lit and cells divide on command — the failure mode that makes termination matter.",
+      "targets": [
+        "RAS oncogene"
+      ]
+    },
+    {
+      "id": "lens-camp-pair",
+      "prompt": "Which two terms team a second messenger with its dedicated eraser?",
+      "explanation": "cAMP is made by adenylyl cyclase and destroyed by phosphodiesterase — the canonical activation–termination pair. Phosphatases erase phosphorylations in general rather than one messenger, and GTP hydrolysis resets the G protein itself.",
+      "targets": [
+        "cAMP",
+        "phosphodiesterase"
+      ]
+    }
+  ],
+  "relatedPuzzles": {
+    "entries": [
+      {
+        "id": "signals-and-the-membrane",
+        "reason": "Start at the membrane: how signals are addressed and how ligand chemistry decides who needs a surface receptor at all — the admission decision this board picks up from."
+      }
+    ]
+  },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "From binding to response: the machinery inside",
+    "summary": "How a surface receptor turns binding into action: three architectures, the cytoplasmic relay, the pairing of amplification with shutoff, and the response — and what cancer looks like when shutoff fails.",
+    "estimatedMinutes": 8,
+    "content": {
+      "text": "A message has arrived at the surface — a water-soluble ligand that cannot enter has bound a receptor. Everything interesting now happens in the machinery that converts binding into behavior, and it runs in four moves: transduce, relay, amplify and erase, respond.\r\n\r\n**Transduce: three ways across.** Surface receptors come in three architectures, and each solves the same problem differently. A G protein–coupled receptor — a seven-transmembrane-helix receptor and the largest receptor family, including rhodopsin and the β-adrenergic receptor — does not act alone: it hands the message to a G protein just inside the membrane, which swaps its GDP for GTP and switches on. A receptor tyrosine kinase instead is its own enzyme: on binding, its two halves dimerize and phosphorylate each other's tyrosines, creating docking sites for the cascade to come — this is how the insulin and EGF receptors work. A ligand-gated ion channel is the most direct: binding opens a pore, ions flow, done — the nicotinic acetylcholine receptor at the neuromuscular junction.\r\n\r\n**Relay: the cytoplasmic broadcast.** Which architecture a receptor uses decides which second messengers carry the signal inward. GPCRs activate G proteins that turn on adenylyl cyclase, the membrane enzyme that makes cAMP from ATP; cAMP's main job is activating protein kinase A, which phosphorylates targets that differ by cell type. Other G proteins launch phospholipase C, which cleaves the membrane lipid PIP₂ into two messengers at once: water-soluble inositol trisphosphate, which diffuses to the ER and opens its calcium stores, and membrane-bound diacylglycerol, which activates protein kinase C. Calcium ions themselves are the universal intracellular messenger — kept scarce in the cytoplasm, stockpiled in the ER, and released to trigger secretion, contraction, or more signaling. Receptor tyrosine kinases skip second messengers and build phosphorylation cascades, the best known running through Ras to MAPK.\r\n\r\n**Amplify and erase.** Every step of the relay is enzymatic, which is why a handful of hormone molecules can mobilize a whole cell: one receptor activates many G proteins, each making many second messengers — signal amplification. But every activation has a matching eraser. The G protein hydrolyzes its own GTP and switches off. Phosphodiesterase destroys cAMP. Phosphatases strip phosphates back off. Receptors can be silenced or swallowed into the cell. Gain and shutoff are designed as a pair.\r\n\r\n**Respond — and break.** The response is fast or slow. Fast responses change protein activity: in muscle, epinephrine's cascade ends with glycogen phosphorylase releasing glucose while glycogen synthase stands down. Slow responses reach the nucleus and change gene expression — ERK through the translation machinery, NF-κB through transcription. The same messenger does different things in different cells — the tissue-specific response — because the targets it meets differ. And when shutoff fails, the machinery becomes the disease: mutated RAS cannot hydrolyze its GTP, stays locked signal-on, and drives uncontrolled division in roughly 30% of human cancers — which is also why the receptors themselves are medicine's favorite doorway, from GPCR-targeting drugs to Herceptin at the HER2 receptor.\r\n\r\n::: {.note .insight}\r\nSignaling is a chain of paired moves — binding and transduction, activation and erasure, response and termination. Once each name marks one link in that chain, the vocabulary reads itself.\r\n:::"
+    }
+  },
+  "provenance": {
+    "collaboration": "ai",
+    "contributors": [
+      {
+        "name": "ZCode (GLM 5.3 Flash)",
+        "reasoning": "high"
+      }
+    ]
+  },
+  "boardLimitWaivers": [
+    {
+      "waiverType": "cluster-term-count",
+      "puzzleId": "from-binding-to-response",
+      "targetId": "cluster-relay",
+      "approvedCount": 8,
+      "reason": "All 8 relay terms are distinct sourced jobs (OpenStax Biology 2e §9.2): the message (cAMP), its maker (adenylyl cyclase), the cAMP-dependent kinase (PKA), the two PIP₂ cleavage products (IP₃, DAG) and the enzyme that cleaves them (phospholipase C), the DAG-dependent kinase (PKC), and the ion messenger (calcium ions). Each appears in a cluster or bridge fact, so dropping any orphans a real concept; the approved ceiling of 8 exactly fits the honest board.",
+      "grantedBy": "f7f08663-aecc-5415-8e02-383a6bb9b480",
+      "grantedAt": "2026-11-20T22:13:44.225Z"
+    }
+  ]
+}

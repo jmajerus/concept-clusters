@@ -3,14 +3,13 @@
 
 import { definePuzzle } from "../../modules/puzzleManifest.js";
 
-export default definePuzzle(import.meta.url, {
+const puzzle = definePuzzle(import.meta.url, {
   "id": "circuit-theory-basics",
   "title": "Circuit Theory Basics",
   "category": "engineering",
   "subcategories": {
     "engineering": "electronics"
   },
-  "large": true,
   "tags": [
     "electronics",
     "circuits"
@@ -298,12 +297,357 @@ export default definePuzzle(import.meta.url, {
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "Follow charge and energy through a divider",
+    "estimatedMinutes": 2,
+    "content": {
+      "mediaType": "text/markdown",
+      "text": "Connect two equal resistors in series across an ideal 6 V source. The current has one path, so the same current passes through both resistors. Ohm's law relates a resistor's voltage drop to that current and its resistance. Equal resistances therefore have equal drops. Kirchhoff's voltage law requires the drops around the loop to balance the source, giving 3 V across each resistor.\n\nA node joins circuit elements at a common potential. Attach another resistor across the lower resistor and the two parallel branches share a voltage. Kirchhoff's current law balances the currents entering and leaving their junction. The parallel pair has a lower equivalent resistance than the original lower resistor, so the midpoint voltage falls. A voltage divider is sensitive to its load.\n\nCurrent measures charge per unit time and voltage measures energy per unit charge. Their product is power. Under the passive sign convention, current entering the positive terminal gives positive absorbed power. A resistor dissipates energy as heat. Capacitors and inductors can store energy in electric and magnetic fields, respectively, and return it later."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Codex (GPT-5.6 Sol)"
+        "name": "Codex (GPT-6.2 Astra)",
+        "reasoning": "medium"
       }
     ]
   }
 });
+puzzle.layout = {
+  "schemaVersion": 1,
+  "modes": {
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "circuit-theory-basics",
+      "puzzleRevision": "fnv1a32:a445fde9",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:voltage": {
+          "x": 201.9,
+          "y": 315.82,
+          "pinned": false
+        },
+        "term:current": {
+          "x": 110.04,
+          "y": 309.26,
+          "pinned": false
+        },
+        "term:resistance": {
+          "x": 162.4,
+          "y": 222.26,
+          "pinned": false
+        },
+        "term:electric power": {
+          "x": 285.04,
+          "y": 237.61,
+          "pinned": false
+        },
+        "term:resistor": {
+          "x": 355.56,
+          "y": 491.19,
+          "pinned": false
+        },
+        "term:capacitor": {
+          "x": 388.44,
+          "y": 587.26,
+          "pinned": false
+        },
+        "term:inductor": {
+          "x": 289.56,
+          "y": 564.18,
+          "pinned": false
+        },
+        "term:voltage source": {
+          "x": 243.59,
+          "y": 456.26,
+          "pinned": false
+        },
+        "term:Ohm's law": {
+          "x": 620.43,
+          "y": 23,
+          "pinned": false
+        },
+        "term:Kirchhoff's current law": {
+          "x": 636.69,
+          "y": 170.8,
+          "pinned": false
+        },
+        "term:Kirchhoff's voltage law": {
+          "x": 477.04,
+          "y": 62.55,
+          "pinned": false
+        },
+        "term:passive sign convention": {
+          "x": 769.02,
+          "y": 30.45,
+          "pinned": false
+        },
+        "term:series connection": {
+          "x": 653.58,
+          "y": 546.79,
+          "pinned": false
+        },
+        "term:parallel connection": {
+          "x": 633.01,
+          "y": 386.71,
+          "pinned": false
+        },
+        "term:voltage divider": {
+          "x": 793.64,
+          "y": 597,
+          "pinned": false
+        },
+        "term:current divider": {
+          "x": 771.66,
+          "y": 456.22,
+          "pinned": false
+        },
+        "term:power dissipation": {
+          "x": 356.65,
+          "y": 364.45,
+          "pinned": false
+        },
+        "term:node": {
+          "x": 700.99,
+          "y": 287.28,
+          "pinned": false
+        },
+        "term:equivalent resistance": {
+          "x": 494.9,
+          "y": 492.54,
+          "pinned": false
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 2866.91,
+        "score": 2866.9110027110105
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T00:40:31.721Z"
+    },
+    "sets": {
+      "schemaVersion": 1,
+      "puzzleId": "circuit-theory-basics",
+      "puzzleRevision": "fnv1a32:a445fde9",
+      "board": {
+        "width": 1050,
+        "height": 780
+      },
+      "stripHeight": 16,
+      "circles": {
+        "cluster:0": {
+          "x": 810.19,
+          "y": 398,
+          "pinned": false
+        },
+        "cluster:1": {
+          "x": 525,
+          "y": 572.09,
+          "pinned": false
+        },
+        "cluster:2": {
+          "x": 239.81,
+          "y": 398,
+          "pinned": false
+        },
+        "cluster:3": {
+          "x": 525,
+          "y": 223.91,
+          "pinned": false
+        }
+      },
+      "bridges": {
+        "term:power dissipation": {
+          "x": 722.75,
+          "y": 540.2,
+          "pinned": false
+        },
+        "term:node": {
+          "x": 362.51,
+          "y": 262.91,
+          "pinned": false
+        },
+        "term:equivalent resistance": {
+          "x": 525,
+          "y": 398,
+          "pinned": false
+        }
+      },
+      "clusterTerms": {
+        "cluster:0": [
+          "voltage",
+          "current",
+          "resistance",
+          "electric power"
+        ],
+        "cluster:1": [
+          "resistor",
+          "capacitor",
+          "inductor",
+          "voltage source"
+        ],
+        "cluster:2": [
+          "Ohm's law",
+          "Kirchhoff's current law",
+          "Kirchhoff's voltage law",
+          "passive sign convention"
+        ],
+        "cluster:3": [
+          "series connection",
+          "parallel connection",
+          "voltage divider",
+          "current divider"
+        ]
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "circleOverlaps": 0,
+        "headingOverlaps": 0,
+        "bridgeCircleOverlaps": 0,
+        "bridgeHeadingOverlaps": 0,
+        "bridgeBridgeOverlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "lineHeadingIntersections": 0,
+        "lineCircleIntersections": 0,
+        "totalLength": 315.72997509665095
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T00:40:33.823Z"
+    },
+    "star": {
+      "schemaVersion": 1,
+      "puzzleId": "circuit-theory-basics",
+      "puzzleRevision": "fnv1a32:a445fde9",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:voltage": {
+          "x": 115.8,
+          "y": 476.04
+        },
+        "term:current": {
+          "x": 62.87,
+          "y": 352.24
+        },
+        "term:resistance": {
+          "x": 83.95,
+          "y": 249.06
+        },
+        "term:electric power": {
+          "x": 325.51,
+          "y": 261.77
+        },
+        "term:resistor": {
+          "x": 496.06,
+          "y": 160.16
+        },
+        "term:capacitor": {
+          "x": 227.17,
+          "y": 22
+        },
+        "term:inductor": {
+          "x": 480.83,
+          "y": 22
+        },
+        "term:voltage source": {
+          "x": 599.01,
+          "y": 22
+        },
+        "term:Ohm's law": {
+          "x": 721.95,
+          "y": 22
+        },
+        "term:Kirchhoff's current law": {
+          "x": 742.37,
+          "y": 404.87
+        },
+        "term:Kirchhoff's voltage law": {
+          "x": 867.55,
+          "y": 58.46
+        },
+        "term:passive sign convention": {
+          "x": 867.55,
+          "y": 255.39
+        },
+        "term:series connection": {
+          "x": 656.42,
+          "y": 598
+        },
+        "term:parallel connection": {
+          "x": 566.51,
+          "y": 459.35
+        },
+        "term:voltage divider": {
+          "x": 497.06,
+          "y": 598
+        },
+        "term:current divider": {
+          "x": 245.33,
+          "y": 598
+        },
+        "term:power dissipation": {
+          "x": 201.03,
+          "y": 178.31
+        },
+        "term:node": {
+          "x": 607.64,
+          "y": 342.57
+        },
+        "term:equivalent resistance": {
+          "x": 481.87,
+          "y": 302.66
+        },
+        "cluster:0": {
+          "x": 202.22,
+          "y": 365.93
+        },
+        "cluster:1": {
+          "x": 359.57,
+          "y": 97.38
+        },
+        "cluster:2": {
+          "x": 662.36,
+          "y": 196.41
+        },
+        "cluster:3": {
+          "x": 372.95,
+          "y": 470.2
+        }
+      },
+      "metrics": {
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "overlaps": 0
+      },
+      "source": "auto",
+      "savedAt": "2026-10-08T00:40:35.753Z"
+    }
+  },
+  "board": {
+    "sizeFactor": 1,
+    "source": "auto",
+    "savedAt": "2026-10-08T00:40:29.547Z"
+  }
+};
+puzzle.starLayout = puzzle.layout?.modes?.star || null;
+export default puzzle;
