@@ -193,6 +193,55 @@ export async function run() {
     const cuedRow = await contentDocuments.getPublished({ kind: "puzzle", id: "bulk-lesson" });
     assert.equal(cuedRow.revision, 3);
     assert.ok(cuedRow.cuedForFreezeAt);
+
+    // A working copy that drops its lesson keeps the Lesson link: the
+    // published lesson is still there to compare against.
+    const dropped = await draftStore.getDraft("bulk-lesson");
+    const { learningIntroduction: _dropped, ...withoutLesson } = dropped.document;
+    await draftStore.replaceDraft({
+      draftId: "bulk-lesson",
+      document: withoutLesson,
+      expectedRevision: dropped.revision
+    });
+    const listAfterDrop = await get("/admin/drafts");
+    assert.match(rowFor(listAfterDrop.body, "bulk-lesson"), /data-lesson-href="\/admin\/drafts\/bulk-lesson\/lesson"/);
+    const droppedLesson = await get("/admin/drafts/bulk-lesson/lesson");
+    assert.match(droppedLesson.body, /The working copy has no lesson\./);
+    assert.match(droppedLesson.body, /lesson differs from the published one/);
+
+    // Fails closed: when open proposals cannot be read, the puzzle is
+    // skipped, never treated as having none.
+    const withFailures = ({ proposals = false, cue = false } = {}) => createLocalDraftReviewHandler({
+      draftStore,
+      contentService,
+      contentDocuments: new Proxy(contentDocuments, {
+        get(target, key) {
+          if (proposals && key === "listOpenReviewProposals") {
+            return async () => { throw new Error("proposal store unreachable"); };
+          }
+          if (cue && key === "setFreezeCue") {
+            return async () => { throw new Error("cue write failed"); };
+          }
+          const value = target[key];
+          return typeof value === "function" ? value.bind(target) : value;
+        }
+      }),
+      repositoryRoot,
+      publicationActor: { subject: "local" },
+      checkWikiLinks: null
+    });
+    const unreadable = createResponse();
+    await withFailures({ proposals: true })(postRequest("/admin/drafts", "confirm=bulk-publish&draft_id=bulk-lesson"), unreadable);
+    assert.match(unreadable.body, /<h1>Published 0 of 1<\/h1>/);
+    assert.match(unreadable.body, /proposal store unreachable/);
+    assert.equal((await contentDocuments.getPublished({ kind: "puzzle", id: "bulk-lesson" })).revision, 3);
+
+    // A failure after the snapshot is written still reports it as published.
+    const cueFails = createResponse();
+    await withFailures({ cue: true })(postRequest("/admin/drafts", "confirm=bulk-publish-and-cue&draft_id=bulk-lesson"), cueFails);
+    assert.match(cueFails.body, /<h1>Published and cued 1 of 1<\/h1>/);
+    assert.match(cueFails.body, /D1 revision 4[\s\S]*Published, but cueing or recording the review decision failed: cue write failed/);
+    assert.doesNotMatch(cueFails.body, /Skipped/);
   } finally {
     await rm(directory, { recursive: true, force: true });
   }

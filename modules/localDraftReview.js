@@ -750,23 +750,32 @@ export function createLocalDraftReviewHandler({
       layout: publishLayout,
       markRevised
     });
-    if (reviewSessionOpen(record)) {
-      await recordReviewDecision(contentDocuments, {
-        puzzleId,
-        eventType: "accepted",
-        draftRevision: record.revision,
-        publishedRevision: published.revision
-      });
-      if (typeof draftStore.releaseReviewSession === "function") {
-        await draftStore.releaseReviewSession(draftId);
+    // The snapshot is live from here on. A failure in what follows is
+    // tagged with the revision so a caller never reports it as unpublished.
+    try {
+      if (reviewSessionOpen(record)) {
+        await recordReviewDecision(contentDocuments, {
+          puzzleId,
+          eventType: "accepted",
+          draftRevision: record.revision,
+          publishedRevision: published.revision
+        });
+        if (typeof draftStore.releaseReviewSession === "function") {
+          await draftStore.releaseReviewSession(draftId);
+        }
       }
-    }
-    if (cue) {
-      await contentDocuments.setFreezeCue({
-        kind: "puzzle",
-        id: puzzleId,
-        actor: publicationActor,
-        cued: true
+      if (cue) {
+        await contentDocuments.setFreezeCue({
+          kind: "puzzle",
+          id: puzzleId,
+          actor: publicationActor,
+          cued: true
+        });
+      }
+    } catch (error) {
+      throw Object.assign(error instanceof Error ? error : new Error(String(error)), {
+        publishedPuzzleId: puzzleId,
+        publishedRevision: published.revision
       });
     }
     return { ok: true, puzzleId, published, keptPublished, layoutValidation };
@@ -776,14 +785,14 @@ export function createLocalDraftReviewHandler({
   // it may go. The same rules the list uses to offer its checkbox, asked
   // again here against the current rows: anything may have changed since
   // the list loaded.
-  async function bulkPublishRefusal(record, publishedRow, categoryRegistry, withOpenProposals) {
+  async function bulkPublishRefusal(record, publishedRow, categoryRegistry) {
     if (!publishedRow || publishedRow.withdrawnAt || !publishedRow.document) {
       return "Not published yet. A first publication is made from the puzzle's own page.";
     }
-    const puzzleId = puzzleIdOf(record);
-    const openProposals = withOpenProposals.has(puzzleId)
-      ? await currentChoiceProposals(contentDocuments, record)
-      : [];
+    // Asked per puzzle, just before its publish, rather than from an index
+    // read at the start of the batch. A failed read throws, and the caller
+    // skips the puzzle: unknown proposal state never counts as none.
+    const openProposals = await currentChoiceProposals(contentDocuments, record);
     if (openProposals.length) {
       return `${openProposals.length} review${openProposals.length === 1 ? "" : "s"} pending.`;
     }
@@ -811,13 +820,11 @@ export function createLocalDraftReviewHandler({
     }
     const draftIds = [...new Set(params.getAll("draft_id").map(id => id.trim()).filter(Boolean))];
     const markRevised = params.get("show_as_revised") === "1";
-    const [categoryRegistry, proposalPuzzleIds] = await Promise.all([
-      loadMergedCategoryRegistry({ contentDocuments, contentService, actor: publicationActor }),
-      typeof contentDocuments.listPuzzleIdsWithOpenReviewProposals === "function"
-        ? contentDocuments.listPuzzleIdsWithOpenReviewProposals().catch(() => [])
-        : []
-    ]);
-    const withOpenProposals = new Set(proposalPuzzleIds);
+    const categoryRegistry = await loadMergedCategoryRegistry({
+      contentDocuments,
+      contentService,
+      actor: publicationActor
+    });
     const published = [];
     const skipped = [];
     for (const draftId of draftIds) {
@@ -827,7 +834,7 @@ export function createLocalDraftReviewHandler({
         title = record.document?.title || record.title || draftId;
         const puzzleId = puzzleIdOf(record);
         const publishedRow = await publishedRowOrNull(contentDocuments, "puzzle", puzzleId);
-        const refusal = await bulkPublishRefusal(record, publishedRow, categoryRegistry, withOpenProposals);
+        const refusal = await bulkPublishRefusal(record, publishedRow, categoryRegistry);
         if (refusal) {
           skipped.push({ draftId, title, reason: refusal });
           continue;
@@ -850,6 +857,16 @@ export function createLocalDraftReviewHandler({
           layoutFallback: outcome.layoutValidation.fallbackModes || []
         });
       } catch (error) {
+        if (Number.isInteger(error?.publishedRevision)) {
+          published.push({
+            draftId,
+            puzzleId: error.publishedPuzzleId,
+            title,
+            revision: error.publishedRevision,
+            warning: `Published, but ${cue ? "cueing or " : ""}recording the review decision failed: ${formatActionError(error)}`
+          });
+          continue;
+        }
         skipped.push({
           draftId,
           title,
@@ -2437,10 +2454,10 @@ export function createLocalDraftReviewHandler({
             : {};
         return withGithubProduction({
           ...row,
-          // The working copy's lesson when there is one, else the published.
-          hasLesson: row.hasWorkingCopy
-            ? row.hasLesson === true
-            : Boolean(publishedRow?.document?.learningIntroduction),
+              // Either version: a working copy that drops its lesson is a
+          // change worth reading against the published one.
+          hasLesson: (row.hasWorkingCopy && row.hasLesson === true)
+            || Boolean(publishedRow?.document?.learningIntroduction),
           savedLayout,
           layoutAttention: layoutAttentionByMode,
           ...fromPublished,

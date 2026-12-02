@@ -1592,7 +1592,7 @@ function renderBulkPublishBar() {
  * @param {{
  *   cue?: boolean,
  *   markRevised?: boolean,
- *   published?: { draftId: string, puzzleId: string, title: string, revision: number, layoutKept?: string[], layoutFallback?: string[] }[],
+ *   published?: { draftId: string, puzzleId: string, title: string, revision: number, layoutKept?: string[], layoutFallback?: string[], warning?: string }[],
  *   skipped?: { draftId: string, title: string, reason: string }[]
  * }} result
  */
@@ -1611,7 +1611,8 @@ export function renderBulkPublishResultPage({
   const publishedList = published.length
     ? `<ul>${published.map(item => {
       const note = layoutNote(item);
-      return `<li>${editLink(item.draftId, item.title)} · <code>${escapeHtml(item.puzzleId)}</code> · D1 revision ${escapeHtml(String(item.revision))}${note ? ` <span class="meta">(${escapeHtml(note)})</span>` : ""}</li>`;
+      const warning = item.warning ? ` <span class="badge badge-warn">${escapeHtml(item.warning)}</span>` : "";
+      return `<li>${editLink(item.draftId, item.title)} · <code>${escapeHtml(item.puzzleId)}</code> · D1 revision ${escapeHtml(String(item.revision))}${note ? ` <span class="meta">(${escapeHtml(note)})</span>` : ""}${warning}</li>`;
     }).join("")}</ul>`
     : "<p class=\"meta\">None.</p>";
   const skippedSection = skipped.length
