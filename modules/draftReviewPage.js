@@ -36,6 +36,7 @@ import {
 } from "./reviewPatch.js";
 import { revisedLessonLabel, revisedMarkChangesLessonLine } from "./playerFacingRevision.js";
 import { draftBoardQuery, draftPlayQuery, draftProposalPlayQuery, layoutQuery, playQuery } from "./stagingPlayLinks.js";
+import { lessonReviewHref, LESSON_QUEUE_STORAGE_KEY } from "./lessonReviewPage.js";
 import {
   RECENCY_ORDER,
   hasUnpublishedChanges,
@@ -840,6 +841,18 @@ const PAGE_STYLE = `
   .corpus-scopes { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 14px; }
   .corpus-scopes label { display: inline; color: #1a1a1a; }
   .corpus-scope-label { color: #666; font-size: 13px; margin-right: 2px; }
+  .corpus-recency select { font: inherit; padding: 2px 4px; margin-left: 4px; }
+  .select-col { width: 1.6em; text-align: center; }
+  .bulk-publish {
+    position: sticky; top: 0; z-index: 2; margin: 0 0 12px;
+    display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center;
+    padding: 8px 10px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 14px;
+  }
+  .bulk-publish label { display: inline; color: #1a1a1a; font-size: 13px; }
+  .bulk-publish button { font: inherit; padding: 4px 10px; border-radius: 4px; border: 1px solid #2563eb; background: #2563eb; color: #fff; cursor: pointer; }
+  .bulk-publish button.secondary { background: #fff; color: #2563eb; }
+  .bulk-publish button:disabled { background: #f1f5f9; color: #94a3b8; border-color: #cbd5e1; cursor: default; }
+  .bulk-publish [data-bulk-count] { font-weight: 600; }
   .corpus-group { margin: 20px 0 8px; }
   .corpus-group h2 { margin: 0 0 6px; font-size: 1.05rem; }
   .corpus-group .meta { margin: 0 0 8px; }
@@ -1200,8 +1213,22 @@ function normalizeCorpusItem(item, categoryRegistry = CATEGORIES) {
     hasWorkingCopy,
     published: item.published === true || item.d1Published === true,
     withdrawn: item.withdrawn === true || item.d1Withdrawn === true,
-    inGit: item.inGit === true
+    inGit: item.inGit === true,
+    hasLesson: item.hasLesson === true
   };
+}
+
+// Offered a Publish selected checkbox: an update to a published puzzle with
+// nothing waiting on a person. A first publication, a pending review, and a
+// shadow are each published from the puzzle's own page. The server asks the
+// same again before publishing.
+function isBulkPublishable(item) {
+  return item.hasWorkingCopy === true
+    && Boolean(item.draftId)
+    && isPublishedLive(item)
+    && hasUnpublishedChanges(item)
+    && !(item.pendingReviewCount > 0)
+    && item.shadowsPublished !== true;
 }
 
 const RECENCY_LABELS = {
@@ -1240,7 +1267,10 @@ function corpusTableHead(variant, { includeCategory = false } = {}) {
     ? `<th title="Saved layout per mode. Green: author. Blue: automatic pass. Grey –: none (live search). Red outline and !: needs repair (see the chip's tooltip).">Layouts</th>`
     : "";
   const categoryColumn = includeCategory ? "<th>Category</th>" : "";
-  return `<thead><tr><th>Title</th><th>Id</th>${categoryColumn}<th>Secondary categories</th><th>Subcategories</th><th>Status</th><th>Unpublished Changes</th>${layoutsColumn}<th>GitHub snapshot</th>${playColumn}<th>Updated</th></tr></thead>`;
+  const selectColumn = variant === "local"
+    ? `<th class="select-col" title="Select for Publish selected. Offered on published puzzles with unpublished changes and no pending review.">✓</th>`
+    : "";
+  return `<thead><tr>${selectColumn}<th>Title</th><th>Id</th>${categoryColumn}<th>Secondary categories</th><th>Subcategories</th><th>Status</th><th>Unpublished Changes</th>${layoutsColumn}<th>GitHub snapshot</th>${playColumn}<th>Updated</th></tr></thead>`;
 }
 
 function renderCorpusRow(item, variant, { includeCategory = false } = {}) {
@@ -1271,7 +1301,15 @@ function renderCorpusRow(item, variant, { includeCategory = false } = {}) {
   const layoutsCell = local ? `<td>${renderSavedLayouts(layoutModes)}${renderAutoLayoutBadge(item.autoLayout)}</td>` : "";
   const layoutToFix = layoutModes.some(entry => !entry.saved || entry.repair) ? "1" : "0";
   const layoutWork = layoutToFix === "1" || autoLayoutNeedsLook(item) ? "1" : "0";
-  return `<tr data-puzzle-id="${escapeHtml(item.id)}" data-draft-id="${escapeHtml(item.draftId || "")}" data-has-draft="${item.hasWorkingCopy ? "1" : "0"}" data-working-copy="${isWorkingCopyStatus(item) ? "1" : "0"}" data-published-live="${isPublishedLive(item) ? "1" : "0"}" data-modified="${isModifiedStatus(item) ? "1" : "0"}" data-unpublished-changes="${hasUnpublishedChanges(item) ? "1" : "0"}" data-cued="${isCuedStatus(item) ? "1" : "0"}" data-layout-fix="${layoutToFix}" data-layout-work="${layoutWork}" data-auto-pending="${["pending", "running"].includes(item.autoLayout?.state) ? "1" : "0"}" data-review-pending="${item.pendingReviewCount > 0 ? "1" : "0"}" data-github="${githubProductionAttr(item.inGithubProduction)}" data-updated-at="${escapeHtml(item.updatedAt || "")}" data-filter="${escapeHtml(filter)}">
+  const publishable = local && isBulkPublishable(item);
+  const selectCell = local
+    ? `<td class="select-col">${publishable
+      ? `<input type="checkbox" data-bulk-select value="${escapeHtml(item.draftId)}" aria-label="Select ${escapeHtml(item.title || item.id)} for publishing">`
+      : ""}</td>`
+    : "";
+  const lessonHref = local && item.hasLesson ? lessonReviewHref(hrefId) : "";
+  return `<tr data-puzzle-id="${escapeHtml(item.id)}" data-draft-id="${escapeHtml(item.draftId || "")}" data-has-draft="${item.hasWorkingCopy ? "1" : "0"}" data-working-copy="${isWorkingCopyStatus(item) ? "1" : "0"}" data-published-live="${isPublishedLive(item) ? "1" : "0"}" data-modified="${isModifiedStatus(item) ? "1" : "0"}" data-unpublished-changes="${hasUnpublishedChanges(item) ? "1" : "0"}" data-cued="${isCuedStatus(item) ? "1" : "0"}" data-layout-fix="${layoutToFix}" data-layout-work="${layoutWork}" data-auto-pending="${["pending", "running"].includes(item.autoLayout?.state) ? "1" : "0"}" data-review-pending="${item.pendingReviewCount > 0 ? "1" : "0"}" data-github="${githubProductionAttr(item.inGithubProduction)}" data-updated-at="${escapeHtml(item.updatedAt || "")}" data-recency="${recencyKey(item.updatedAt)}" data-publishable="${publishable ? "1" : "0"}"${lessonHref ? ` data-lesson-href="${escapeHtml(lessonHref)}"` : ""} data-title="${escapeHtml(item.title || item.id)}" data-filter="${escapeHtml(filter)}">
+    ${selectCell}
     <td><a href="/admin/drafts/${encodeURIComponent(hrefId)}">${escapeHtml(item.title || item.id)}</a></td>
     <td><code>${escapeHtml(item.id)}</code></td>
     ${categoryCell}
@@ -1338,14 +1376,17 @@ function groupPuzzleCorpusRows(items) {
 
 function renderCorpusPlayCell(item, variant) {
   if (variant !== "local") return "";
+  const lesson = id => item.hasLesson
+    ? ` · <a href="${escapeHtml(lessonReviewHref(id))}" data-lesson-link title="The lesson as players see it, without the board. Previous / Next follow this list's filter.">Lesson</a>`
+    : "";
   try {
     if (item.hasWorkingCopy && item.draftId) {
       return `<td><a href="${escapeHtml(draftPlayQuery(item.draftId))}">Play</a>
-        · <a href="${escapeHtml(layoutQuery(item.draftId))}">Layout</a></td>`;
+        · <a href="${escapeHtml(layoutQuery(item.draftId))}">Layout</a>${lesson(item.draftId)}</td>`;
     }
     if (item.published && item.id) {
       return `<td><a href="${escapeHtml(playQuery(item.id))}">Play</a>
-        · <a href="${escapeHtml(layoutQuery(item.id))}">Layout</a></td>`;
+        · <a href="${escapeHtml(layoutQuery(item.id))}">Layout</a>${lesson(item.id)}</td>`;
     }
   } catch {
     return "<td></td>";
@@ -1362,6 +1403,9 @@ const CORPUS_FILTER_SCRIPT = `
   var arrangeRadios = root.querySelectorAll("input[name=puzzle-corpus-arrange]");
   var byCategory = root.querySelector("#corpus-by-category");
   var byRecent = root.querySelector("#corpus-by-recent");
+  var recencySelect = root.querySelector("#puzzle-corpus-recency");
+  var RECENCY = ["today", "week", "month", "older", "undated"];
+  var bulkForm = root.querySelector("[data-bulk-publish]");
   function selectedValue(name, fallback) {
     var checked = root.querySelector("input[name=" + name + "]:checked");
     return checked ? checked.value : fallback;
@@ -1402,6 +1446,8 @@ const CORPUS_FILTER_SCRIPT = `
     var query = ((search && search.value) || "").trim().toLowerCase();
     var scope = selectedValue("puzzle-corpus-scope", "all");
     var arrange = selectedValue("puzzle-corpus-arrange", "recent");
+    var recency = (recencySelect && recencySelect.value) || "any";
+    var recencyLimit = recency === "any" ? RECENCY.length : RECENCY.indexOf(recency);
     if (byCategory) byCategory.hidden = arrange !== "category";
     if (byRecent) byRecent.hidden = arrange !== "recent";
     syncHash(arrange);
@@ -1417,7 +1463,9 @@ const CORPUS_FILTER_SCRIPT = `
       var layoutWork = row.getAttribute("data-layout-work") === "1";
       var reviewPending = row.getAttribute("data-review-pending") === "1";
       var github = row.getAttribute("data-github");
+      var publishable = row.getAttribute("data-publishable") === "1";
       var matchQuery = !query || hay.indexOf(query) !== -1;
+      var matchRecency = RECENCY.indexOf(row.getAttribute("data-recency") || "undated") <= recencyLimit;
       var matchScope = scope === "all"
         || (scope === "working" && working)
         || (scope === "drafts" && github === "0")
@@ -1426,9 +1474,11 @@ const CORPUS_FILTER_SCRIPT = `
         || (scope === "cued" && cued)
         || (scope === "layouts" && layoutWork)
         || (scope === "review" && reviewPending)
+        || (scope === "ready" && publishable)
         || (scope === "published" && publishedLive && !hasDraft);
-      row.hidden = !(matchQuery && matchScope);
+      row.hidden = !(matchQuery && matchScope && matchRecency);
     });
+    syncBulk();
     root.querySelectorAll(".corpus-group").forEach(function (group) {
       var shown = group.querySelectorAll("tr[data-puzzle-id]:not([hidden])").length;
       group.hidden = shown === 0;
@@ -1437,7 +1487,83 @@ const CORPUS_FILTER_SCRIPT = `
       if (count) count.textContent = shown + (shown === 1 ? " puzzle" : " puzzles");
     });
   }
+  // Publish selected. A row appears under both arrangements, so the
+  // selection is kept by draft id and mirrored onto every copy; a row the
+  // filter hides leaves the selection, so only what is shown is published.
+  var selected = {};
+  function shownRows() {
+    return Array.prototype.slice.call(root.querySelectorAll(".corpus-arrangement:not([hidden]) tr[data-puzzle-id]:not([hidden])"))
+      .filter(function (row) { return !row.closest(".corpus-group[hidden]"); });
+  }
+  function syncBulk() {
+    if (!bulkForm) return;
+    var shownIds = {};
+    shownRows().forEach(function (row) {
+      var box = row.querySelector("[data-bulk-select]");
+      if (box) shownIds[box.value] = true;
+    });
+    Object.keys(selected).forEach(function (id) { if (!shownIds[id]) delete selected[id]; });
+    root.querySelectorAll("[data-bulk-select]").forEach(function (box) {
+      box.checked = !!selected[box.value];
+    });
+    var count = Object.keys(selected).length;
+    bulkForm.querySelector("[data-bulk-count]").textContent = count + " selected";
+    bulkForm.querySelectorAll("button[type=submit]").forEach(function (button) { button.disabled = count === 0; });
+    var ids = bulkForm.querySelector("[data-bulk-ids]");
+    ids.replaceChildren();
+    Object.keys(selected).forEach(function (id) {
+      var input = document.createElement("input");
+      input.type = "hidden";
+      input.name = "draft_id";
+      input.value = id;
+      ids.appendChild(input);
+    });
+  }
+  root.addEventListener("change", function (event) {
+    var box = event.target.closest && event.target.closest("[data-bulk-select]");
+    if (!box) return;
+    if (box.checked) selected[box.value] = true;
+    else delete selected[box.value];
+    syncBulk();
+  });
+  if (bulkForm) {
+    bulkForm.querySelector("[data-bulk-select-shown]").addEventListener("click", function () {
+      shownRows().forEach(function (row) {
+        var box = row.querySelector("[data-bulk-select]");
+        if (box) selected[box.value] = true;
+      });
+      syncBulk();
+    });
+    bulkForm.querySelector("[data-bulk-clear]").addEventListener("click", function () {
+      selected = {};
+      syncBulk();
+    });
+    bulkForm.addEventListener("submit", function (event) {
+      var count = Object.keys(selected).length;
+      var cue = event.submitter && event.submitter.value === "bulk-publish-and-cue";
+      if (!count || !window.confirm("Publish " + count + " puzzle" + (count === 1 ? "" : "s") + (cue ? " and cue them for the next freeze" : "") + "?")) {
+        event.preventDefault();
+      }
+    });
+  }
+  // Lesson links: remember the lessons this filter shows, in order, for the
+  // lesson page's Previous / Next.
+  root.addEventListener("click", function (event) {
+    var link = event.target.closest && event.target.closest("[data-lesson-link]");
+    if (!link) return;
+    var queue = shownRows()
+      .filter(function (row) { return row.hasAttribute("data-lesson-href"); })
+      .map(function (row) {
+        return { href: row.getAttribute("data-lesson-href"), title: row.getAttribute("data-title") || "" };
+      });
+    try {
+      sessionStorage.setItem(${JSON.stringify(LESSON_QUEUE_STORAGE_KEY)}, JSON.stringify(queue));
+    } catch (error) {
+      // Private mode or a full store: the page still opens, without Previous / Next.
+    }
+  });
   if (location.hash === "#category") setArrange("category");
+  if (recencySelect) recencySelect.addEventListener("change", apply);
   if (search) search.addEventListener("input", apply);
   scopeRadios.forEach(function (radio) { radio.addEventListener("change", apply); });
   arrangeRadios.forEach(function (radio) { radio.addEventListener("change", apply); });
@@ -1448,6 +1574,63 @@ const CORPUS_FILTER_SCRIPT = `
   apply();
 })();
 `;
+
+function renderBulkPublishBar() {
+  return `<form class="bulk-publish" method="post" action="/admin/drafts" data-bulk-publish>
+    <span data-bulk-count>0 selected</span>
+    <button type="button" class="secondary" data-bulk-select-shown title="Tick every row with a checkbox under the current filter">Select all shown</button>
+    <button type="button" class="secondary" data-bulk-clear>Clear</button>
+    <label title="Only lessons whose player-facing text changed get the mark, and only when it falls in a later month than first publication"><input type="checkbox" name="show_as_revised" value="1"> Show “${escapeHtml(revisedLessonLabel())}” where it applies</label>
+    <button type="submit" name="confirm" value="bulk-publish" disabled>Publish selected</button>
+    <button type="submit" name="confirm" value="bulk-publish-and-cue" class="secondary" disabled
+      title="Publish for public play and cue each snapshot for the next freeze into git.">Publish &amp; Cue selected</button>
+    <span data-bulk-ids hidden></span>
+  </form>`;
+}
+
+/**
+ * @param {{
+ *   cue?: boolean,
+ *   markRevised?: boolean,
+ *   published?: { draftId: string, puzzleId: string, title: string, revision: number, layoutKept?: string[], layoutFallback?: string[], warning?: string }[],
+ *   skipped?: { draftId: string, title: string, reason: string }[]
+ * }} result
+ */
+export function renderBulkPublishResultPage({
+  cue = false,
+  markRevised = false,
+  published = [],
+  skipped = []
+} = {}) {
+  const editLink = (draftId, title) =>
+    `<a href="/admin/drafts/${encodeURIComponent(draftId)}">${escapeHtml(title || draftId)}</a>`;
+  const layoutNote = item => [
+    item.layoutKept?.length ? `kept the published ${item.layoutKept.join(", ")} layout` : "",
+    item.layoutFallback?.length ? `no saved ${item.layoutFallback.join(", ")} layout; live search` : ""
+  ].filter(Boolean).join("; ");
+  const publishedList = published.length
+    ? `<ul>${published.map(item => {
+      const note = layoutNote(item);
+      const warning = item.warning ? ` <span class="badge badge-warn">${escapeHtml(item.warning)}</span>` : "";
+      return `<li>${editLink(item.draftId, item.title)} · <code>${escapeHtml(item.puzzleId)}</code> · D1 revision ${escapeHtml(String(item.revision))}${note ? ` <span class="meta">(${escapeHtml(note)})</span>` : ""}${warning}</li>`;
+    }).join("")}</ul>`
+    : "<p class=\"meta\">None.</p>";
+  const skippedSection = skipped.length
+    ? `<h2>Skipped (${skipped.length})</h2>
+      <ul>${skipped.map(item =>
+        `<li>${editLink(item.draftId, item.title)}: <span class="review-note">${escapeHtml(item.reason)}</span></li>`
+      ).join("")}</ul>`
+    : "";
+  const verb = cue ? "Published and cued" : "Published";
+  const body = `<h1>${verb} ${published.length} of ${published.length + skipped.length}</h1>
+    <p class="meta">${authoringAdminNav()}</p>
+    <p class="meta">Each puzzle went through the same checks as its own Publish button.${markRevised ? ` “${escapeHtml(revisedLessonLabel())}” was requested; it is shown only where the player-facing text changed.` : ""}</p>
+    <h2>${verb} (${published.length})</h2>
+    ${publishedList}
+    ${skippedSection}
+    <p><a href="/admin/drafts">Back to Puzzles</a></p>`;
+  return pageShell(`${verb} ${published.length} puzzles`, body);
+}
 
 /**
  * @param {object[]} rows
@@ -1519,14 +1702,23 @@ export function renderDraftListPage(rows, {
            <label title="Published D1 snapshot explicitly cued for the next Freeze into git"><input type="radio" name="puzzle-corpus-scope" value="cued"> Cued</label>
            <label title="Agent review proposals waiting for a person to publish one or keep the published puzzle"><input type="radio" name="puzzle-corpus-scope" value="review"> Review pending</label>
            <label title="Published in D1 with no private working copy (the Published only group under Recent)"><input type="radio" name="puzzle-corpus-scope" value="published"> Published only</label>
+           ${variant === "local" ? `<label title="Published puzzles whose working copy has unpublished changes and nothing waiting on a person: no pending review proposals and not a shadow. These rows have a Publish selected checkbox."><input type="radio" name="puzzle-corpus-scope" value="ready"> Ready to publish</label>` : ""}
            ${variant === "local" ? `<label title="Layouts that need a person: a mode with no saved layout or one that needs repair (! on its chip), an automatic layout pass still to come or failed (auto … ▶ ✗), or one finished on layouts not yet published (auto ✓). Newest first under Recent."><input type="radio" name="puzzle-corpus-scope" value="layouts"> Layout work</label>` : ""}
          </p>
          <p class="corpus-scopes">
            <span class="corpus-scope-label">Arrange</span>
            <label><input type="radio" name="puzzle-corpus-arrange" value="category"> By category</label>
            <label><input type="radio" name="puzzle-corpus-arrange" value="recent" checked> Recent</label>
+           <label class="corpus-recency" title="Last change to the working copy, or to the published puzzle when there is none">Updated
+             <select id="puzzle-corpus-recency">
+               <option value="any">Any time</option>
+               <option value="today">Today</option>
+               <option value="week">Past week</option>
+               <option value="month">Past month</option>
+             </select></label>
          </p>
        </div>
+       ${variant === "local" ? renderBulkPublishBar() : ""}
        <div id="corpus-by-category" class="corpus-arrangement" hidden>${renderPendingSection(variant)}${categoryGroups}</div>
        <div id="corpus-by-recent" class="corpus-arrangement">${renderPendingSection(variant, { includeCategory: true })}${recentWorking}${recentPublished}${recentInactive}</div>
        ${empty}
@@ -1566,10 +1758,14 @@ function renderPlayAction(draft, { valid }) {
   // Layout view for this working copy, in a new tab like Open board: the
   // author comes back here to save the working copy and publish.
   const layout = `<a class="play-button secondary" href="${escapeHtml(layoutQuery(draftId))}" target="_blank" rel="noopener"${gate} aria-disabled="true">Layout</a>`;
+  // Read-only and works on an incomplete board too, so never gated.
+  const lesson = draft.document?.learningIntroduction
+    ? `<a class="play-button secondary" href="${escapeHtml(lessonReviewHref(draftId))}" target="_blank" rel="noopener" title="The saved working copy's lesson as players see it">Lesson</a>`
+    : "";
   if (!valid) {
-    return `${board}<button type="button" class="play-button" disabled>Play</button><button type="button" class="play-button secondary" disabled>Layout</button>`;
+    return `${board}<button type="button" class="play-button" disabled>Play</button><button type="button" class="play-button secondary" disabled>Layout</button>${lesson}`;
   }
-  return `${board}<a class="play-button" href="${escapeHtml(playHref)}"${gate} aria-disabled="true">Play</a>${layout}`;
+  return `${board}<a class="play-button" href="${escapeHtml(playHref)}"${gate} aria-disabled="true">Play</a>${layout}${lesson}`;
 }
 
 function renderDraftFreshness(draft, variant) {
@@ -2834,7 +3030,10 @@ function renderCreditsSection({ edit, intro, document, diff, provenanceSettings 
   });
   const hasDerivedProvenance = Boolean(renderProvenanceL1(document?.provenance, provenanceSettings));
   if (intro) {
-    return `<h2>Learning introduction</h2>
+    const lessonLink = edit?.draftId
+      ? ` <a class="meta" href="${escapeHtml(lessonReviewHref(edit.draftId))}" target="_blank" rel="noopener" title="Opens the saved working copy; save first to see unsaved edits">Read as players see it ↗</a>`
+      : "";
+    return `<h2>Learning introduction${lessonLink}</h2>
       <p class="meta">
         ${badge(intro.requirement, "accent")}
         ${intro.estimatedMinutes ? badge(`${intro.estimatedMinutes} min`) : ""}
