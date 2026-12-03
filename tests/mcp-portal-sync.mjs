@@ -13,8 +13,9 @@ export const name = "mcp portal sync: choose the LAN server, list it, and accept
 const lan = {
   id: "srv-lan",
   name: "Authoring",
-  hostname: "https://cc-authoring.majerus.us/mcp"
+  hostname: "https://cc-authoring.example.org/mcp"
 };
+const HOST = "cc-authoring.example.org";
 const other = {
   id: "srv-other",
   name: "Elsewhere",
@@ -22,29 +23,31 @@ const other = {
 };
 
 export async function run() {
-  assert.equal(portalServerForOrigin([other, lan]).id, "srv-lan");
+  assert.equal(portalServerForOrigin([other, lan], HOST).id, "srv-lan");
   assert.equal(
     portalServerForOrigin([
-      { id: "root", hostname: "https://cc-authoring.majerus.us/" },
+      { id: "root", hostname: "https://cc-authoring.example.org/" },
       lan
-    ]).id,
+    ], HOST).id,
     "srv-lan"
   );
   assert.throws(
-    () => portalServerForOrigin([other]),
-    /No MCP server for cc-authoring\.majerus\.us/
+    () => portalServerForOrigin([other], HOST),
+    /No MCP server for cc-authoring\.example\.org/
   );
   assert.throws(
-    () => portalServerForOrigin([{ id: "root", hostname: "https://cc-authoring.majerus.us/" }]),
-    /No \/mcp server for cc-authoring\.majerus\.us/
+    () => portalServerForOrigin([{ id: "root", hostname: "https://cc-authoring.example.org/" }], HOST),
+    /No \/mcp server for cc-authoring\.example\.org/
   );
   assert.throws(
     () => portalServerForOrigin([
-      { id: "a", hostname: "https://cc-authoring.majerus.us/mcp" },
-      { id: "b", hostname: "https://cc-authoring.majerus.us/other/mcp" }
-    ]),
-    /Several MCP servers use cc-authoring\.majerus\.us/
+      { id: "a", hostname: "https://cc-authoring.example.org/mcp" },
+      { id: "b", hostname: "https://cc-authoring.example.org/other/mcp" }
+    ], HOST),
+    /Several MCP servers use cc-authoring\.example\.org/
   );
+  // The host is a deployment setting; nothing is assumed without it.
+  assert.throws(() => portalServerForOrigin([lan]), /MCP_PORTAL_ORIGIN_HOST is required/);
 
   const ready = { success: true, result: { status: "ready" } };
   assert.equal(portalSyncReady(ready), true);
@@ -98,6 +101,7 @@ export async function run() {
   const result = await syncMcpPortalCatalog({
     accountId: "account",
     token: "portal-token",
+    originHost: HOST,
     fetchImpl,
     sleep: async (ms) => { slept.push(ms); },
     pollIntervalMs: 5,
@@ -117,6 +121,7 @@ export async function run() {
     () => syncMcpPortalCatalog({
       accountId: "account",
       token: "portal-token",
+      originHost: HOST,
       fetchImpl: async () => jsonResponse({
         success: false,
         errors: [{ message: "Authentication error" }]
@@ -130,6 +135,7 @@ export async function run() {
     () => syncMcpPortalCatalog({
       accountId: "account",
       token: "portal-token",
+      originHost: HOST,
       fetchImpl: async (url) => {
         if (new URL(url).searchParams.get("page")) {
           return jsonResponse({ success: true, result: [lan], result_info: { total_pages: 1 } });
@@ -146,6 +152,7 @@ export async function run() {
     () => syncMcpPortalCatalog({
       accountId: "account",
       token: "portal-token",
+      originHost: HOST,
       fetchImpl: async (url) => {
         if (new URL(url).searchParams.get("page")) {
           return jsonResponse({ success: true, result: [lan], result_info: { total_pages: 1 } });

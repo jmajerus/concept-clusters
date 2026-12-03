@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+  authoringAdminNav,
+  corpusBooksTaggedHref,
   handleAuthoringAdminIndex,
   renderLinkHealthPage,
   isAuthoringAdminIndexPath,
@@ -30,7 +32,30 @@ function createResponse() {
   };
 }
 
+// Sibling admin links come from this deployment's settings; unset, they are
+// left out rather than pointing at a host baked into the code.
+function checkSiblingAdminLinks() {
+  const saved = { corpus: process.env.CORPUS_MCP_ADMIN_URL, quote: process.env.QUOTE_MCP_ADMIN_URL };
+  try {
+    delete process.env.CORPUS_MCP_ADMIN_URL;
+    delete process.env.QUOTE_MCP_ADMIN_URL;
+    assert.doesNotMatch(authoringAdminNav(), /Corpus|Quotes|\|/);
+    assert.equal(corpusBooksTaggedHref("urn:x"), "");
+    process.env.CORPUS_MCP_ADMIN_URL = "https://corpus.example.org/admin/";
+    process.env.QUOTE_MCP_ADMIN_URL = "https://quote.example.org/admin";
+    const nav = authoringAdminNav();
+    assert.match(nav, /\| <a href="https:\/\/corpus\.example\.org\/admin">Corpus<\/a> · <a href="https:\/\/quote\.example\.org\/admin">Quotes<\/a>/);
+    assert.equal(corpusBooksTaggedHref("cc:a b"), "https://corpus.example.org/admin/books?tag=cc%3Aa%20b");
+  } finally {
+    for (const [name, value] of [["CORPUS_MCP_ADMIN_URL", saved.corpus], ["QUOTE_MCP_ADMIN_URL", saved.quote]]) {
+      if (value === undefined) delete process.env[name];
+      else process.env[name] = value;
+    }
+  }
+}
+
 export async function run(page) {
+  checkSiblingAdminLinks();
   assert.equal(isAuthoringAdminIndexPath("/admin"), true);
   assert.equal(isAuthoringAdminIndexPath("/admin/"), true);
   assert.equal(isAuthoringAdminIndexPath("/admin/drafts"), false);

@@ -646,7 +646,9 @@ export function renderCategoryListPage(categories, {
 // Published categories are corpus-mcp's tag vocabulary; its filter takes in
 // the subcategories too.
 function renderCorpusBooksLink(termId) {
-  return `<p class="meta"><a href="${escapeHtml(corpusBooksTaggedHref(termId))}">Corpus books tagged
+  const href = corpusBooksTaggedHref(termId);
+  if (!href) return "";
+  return `<p class="meta"><a href="${escapeHtml(href)}">Corpus books tagged
     <code>${escapeHtml(termId)}</code></a> or a subcategory of it.</p>`;
 }
 

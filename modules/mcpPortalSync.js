@@ -1,7 +1,8 @@
 // Choose the LAN authoring server in a Cloudflare MCP portal catalog and
 // decide whether a capability sync replaced that catalog.
 
-export const MCP_PORTAL_ORIGIN_HOST = "cc-authoring.majerus.us";
+// The LAN authoring server's public host (e.g. cc-authoring.example.org) is a
+// deployment setting, MCP_PORTAL_ORIGIN_HOST, passed in by the caller.
 
 export function mcpServerHost(hostname) {
   if (typeof hostname !== "string" || !hostname) return "";
@@ -22,7 +23,10 @@ function isMcpEndpoint(hostname) {
 }
 
 /** The one portal server whose hostname is the LAN authoring /mcp endpoint. */
-export function portalServerForOrigin(servers, originHost = MCP_PORTAL_ORIGIN_HOST) {
+export function portalServerForOrigin(servers, originHost) {
+  if (typeof originHost !== "string" || !originHost.trim()) {
+    throw new Error("MCP_PORTAL_ORIGIN_HOST is required: the LAN authoring server's public host.");
+  }
   const all = Array.isArray(servers) ? servers : [];
   const matches = all.filter(server => mcpServerHost(server?.hostname) === originHost);
   const endpoints = matches.filter(server => isMcpEndpoint(server.hostname));

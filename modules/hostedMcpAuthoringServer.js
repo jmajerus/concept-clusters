@@ -305,7 +305,7 @@ const catalogueEntrySchema = z.object({
 // place of it. Omit to keep the current essay; null removes it.
 const catalogueArticleSchema = LearningArticleSchema.nullable().optional().describe(
   "Optional companion essay for the whole catalogue: { url, title?, summary?, estimatedMinutes? }, " +
-  "for example a lesson essay on lesson.majerus.us. It is shown as an essay card on the catalogue overview, " +
+  "usually a longer essay on the project's Ghost site. It is shown as an essay card on the catalogue overview, " +
   "in addition to info.text, which stays the short blurb. Omit to keep the current essay; null removes it."
 );
 

@@ -5,7 +5,6 @@ import { basename } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 
 import {
-  MCP_PORTAL_ORIGIN_HOST,
   portalServerForOrigin,
   portalSyncFailure,
   portalSyncReady
@@ -75,7 +74,7 @@ export async function listMcpServers(accountId, token, { fetchImpl = fetch } = {
 export async function syncMcpPortalCatalog({
   accountId = process.env.CLOUDFLARE_ACCOUNT_ID,
   token = process.env.CLOUDFLARE_MCP_PORTAL_TOKEN,
-  originHost = MCP_PORTAL_ORIGIN_HOST,
+  originHost = process.env.MCP_PORTAL_ORIGIN_HOST,
   fetchImpl = fetch,
   sleep = delay,
   pollIntervalMs = POLL_INTERVAL_MS,
@@ -83,6 +82,7 @@ export async function syncMcpPortalCatalog({
 } = {}) {
   if (!accountId) throw new Error("CLOUDFLARE_ACCOUNT_ID is required.");
   if (!token) throw new Error("CLOUDFLARE_MCP_PORTAL_TOKEN is required.");
+  if (!originHost) throw new Error("MCP_PORTAL_ORIGIN_HOST is required.");
   const servers = await listMcpServers(accountId, token, { fetchImpl });
   const server = portalServerForOrigin(servers, originHost);
   const serverPath = `/accounts/${accountId}/access/ai-controls/mcp/servers/${server.id}`;

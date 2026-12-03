@@ -73,22 +73,39 @@ export function isAuthoringAdminIndexPath(pathname) {
 }
 
 // Sibling servers' admin roots, set apart from this server's own pages.
-export const CORPUS_MCP_ADMIN_URL = "https://corpus-mcp.majerus.us/admin";
-export const QUOTE_MCP_ADMIN_URL = "https://quote-mcp.majerus.us/admin";
+// They come from this deployment's settings (CORPUS_MCP_ADMIN_URL,
+// QUOTE_MCP_ADMIN_URL), read when a page renders; unset, the link is left out.
+function siblingAdminUrl(name) {
+  const value = globalThis.process?.env?.[name];
+  return typeof value === "string" ? value.trim().replace(/\/+$/, "") : "";
+}
 
-// corpus-mcp's book list filtered to a vocabulary term and the terms under it.
+export function corpusMcpAdminUrl() {
+  return siblingAdminUrl("CORPUS_MCP_ADMIN_URL");
+}
+
+export function quoteMcpAdminUrl() {
+  return siblingAdminUrl("QUOTE_MCP_ADMIN_URL");
+}
+
+// corpus-mcp's book list filtered to a vocabulary term and the terms under
+// it, or "" when no corpus-mcp admin is configured.
 export function corpusBooksTaggedHref(termId) {
-  return `${CORPUS_MCP_ADMIN_URL}/books?tag=${encodeURIComponent(termId)}`;
+  const base = corpusMcpAdminUrl();
+  return base ? `${base}/books?tag=${encodeURIComponent(termId)}` : "";
 }
 
 export function authoringAdminNav() {
+  const siblings = [
+    [corpusMcpAdminUrl(), "Corpus"],
+    [quoteMcpAdminUrl(), "Quotes"]
+  ].filter(([url]) => url).map(([url, label]) => `<a href="${url}">${label}</a>`);
   return `<a href="/admin">Admin</a>
     · <a href="/admin/drafts">Puzzles</a>
     · <a href="/admin/catalogues">Catalogues</a>
     · <a href="/admin/categories">Categories</a>
-    · <a href="/admin/link-health">Link health</a>
-    | <a href="${CORPUS_MCP_ADMIN_URL}">Corpus</a>
-    · <a href="${QUOTE_MCP_ADMIN_URL}">Quotes</a>`;
+    · <a href="/admin/link-health">Link health</a>${siblings.length ? `
+    | ${siblings.join(" · ")}` : ""}`;
 }
 
 // ---- Wikipedia link health (wikiLinkCheck.js loadWikiLinkHealth) ----

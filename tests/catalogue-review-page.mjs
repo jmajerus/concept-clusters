@@ -201,6 +201,9 @@ export async function run() {
     "expected domains alphabetical by title, with Other subjects last");
   assert.match(domainGrouped, />—</, "a category with no domain shows an em dash, not a blank cell");
 
+  // The corpus-mcp admin is a deployment setting (unset, there is no link).
+  const savedCorpusAdmin = process.env.CORPUS_MCP_ADMIN_URL;
+  process.env.CORPUS_MCP_ADMIN_URL = "https://corpus.example.org/admin";
   const biology = renderCategoryEditPage({
     id: "biology",
     revision: 1,
@@ -215,10 +218,12 @@ export async function run() {
       }
     }
   });
+  if (savedCorpusAdmin === undefined) delete process.env.CORPUS_MCP_ADMIN_URL;
+  else process.env.CORPUS_MCP_ADMIN_URL = savedCorpusAdmin;
   assert.match(biology, /name="subcategory.foundations.title"/);
   assert.match(
     biology,
-    /href="https:\/\/corpus-mcp\.majerus\.us\/admin\/books\?tag=sciences-mathematics\.biology"/,
+    /href="https:\/\/corpus\.example\.org\/admin\/books\?tag=sciences-mathematics\.biology"/,
     "a published category links to corpus books under its vocabulary term"
   );
   assert.match(biology, /Foundations/);

@@ -19,7 +19,7 @@ import { catalogueFromDocument } from "../modules/playCorpus.js";
 export const name = "catalogue article: companion essay beside the info blurb";
 
 const ARTICLE = Object.freeze({
-  url: "https://lesson.majerus.us/reading-images/",
+  url: "https://essay.example.org/reading-images/",
   title: "Reading images",
   summary: "Why a real photograph can still say something false.",
   estimatedMinutes: 12
@@ -39,7 +39,7 @@ export async function run() {
   // Shape: a valid article passes; bad URL, unknown key, and bad minutes fail.
   assert.deepEqual(validateCatalogueContent(leaf({ article: { ...ARTICLE } })), []);
   assert.match(
-    validateCatalogueContent(leaf({ article: { url: "lesson.majerus.us/x" } })).join("\n"),
+    validateCatalogueContent(leaf({ article: { url: "essay.example.org/x" } })).join("\n"),
     /article\.url must be a full http\(s\) URL/
   );
   assert.match(

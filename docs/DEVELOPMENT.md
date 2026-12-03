@@ -181,6 +181,12 @@ for `/admin`. During a deploy the item shows `…` while the server restarts,
 then the new status. The script needs `AUTHORING_DRAFT_REVIEW_URL` and the
 server's `ADMIN_KEY` in the ignored `.env`.
 
+The admin header links to the sibling servers' admin pages when
+`CORPUS_MCP_ADMIN_URL` and `QUOTE_MCP_ADMIN_URL` are set in `.env` (for
+example `https://corpus-mcp.example.org/admin`); a category page's "Corpus
+books tagged" link uses the first. Unset, those links are left out. They
+reach the LAN server with the rest of `.env` (`npm run authoring:deploy -- --env`).
+
 ## Files
 
 | File | Purpose |

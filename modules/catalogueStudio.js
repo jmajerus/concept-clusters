@@ -99,7 +99,7 @@ export function createCatalogueStudio({
         <label>blurb <textarea data-field="info">${escapeHtml(infoText)}</textarea></label>
         <fieldset class="authoring-article">
           <legend>Companion essay (optional)</legend>
-          <label>URL <input type="url" data-article-field="url" placeholder="https://lesson.majerus.us/…" value="${escapeHtml(article.url || "")}"></label>
+          <label>URL <input type="url" data-article-field="url" placeholder="https://…" value="${escapeHtml(article.url || "")}"></label>
           <label>title <input data-article-field="title" value="${escapeHtml(article.title || "")}"></label>
           <label>summary <textarea data-article-field="summary">${escapeHtml(article.summary || "")}</textarea></label>
           <label>minutes <input type="number" min="1" max="120" step="1" data-article-field="estimatedMinutes" value="${escapeHtml(article.estimatedMinutes ?? "")}"></label>

@@ -603,3 +603,6 @@ and needs its own token:
 
 - `CLOUDFLARE_MCP_PORTAL_TOKEN` — **MCP Portals Read** and **MCP Portals Write**
   on this account. Do not add that permission to `CLOUDFLARE_API_TOKEN`.
+- `MCP_PORTAL_ORIGIN_HOST` (an Actions **variable**, not a secret) — the LAN
+  authoring server's public host, such as `cc-authoring.example.org`. The job
+  syncs the one portal server whose `/mcp` endpoint is on that host.
