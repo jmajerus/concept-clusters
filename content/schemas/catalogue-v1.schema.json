@@ -15,7 +15,7 @@
     "article": {
       "type": "object", "required": ["url"], "additionalProperties": false,
       "properties": {
-        "url": { "type": "string", "pattern": "^https?://" },
+        "url": { "type": "string", "format": "uri", "pattern": "^https?://[^\\s/?#]+" },
         "title": { "type": "string", "minLength": 1 },
         "summary": { "type": "string", "minLength": 1 },
         "estimatedMinutes": { "type": "integer", "minimum": 1, "maximum": 120 }

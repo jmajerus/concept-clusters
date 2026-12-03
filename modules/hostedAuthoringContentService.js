@@ -127,6 +127,7 @@ export function createHostedAuthoringContentService({
       ...(catalogue.kind === "meta" ? { kind: "meta" } : {}),
       ...(catalogue.showInLibrary === true ? { showInLibrary: true } : {}),
       ...(catalogue.info ? { info: JSON.parse(JSON.stringify(catalogue.info)) } : {}),
+      ...(catalogue.article ? { article: JSON.parse(JSON.stringify(catalogue.article)) } : {}),
       ...(catalogue.kind === "meta" ? { ordered: catalogue.ordered !== false } : {}),
       entries: catalogue.entries.map(entry => ({
         id: entry.id,

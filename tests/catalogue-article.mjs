@@ -11,6 +11,8 @@ import {
   validateMetaCatalogueUpdate
 } from "../modules/catalogueValidation.js";
 import { catalogueDocumentFromRegistry } from "../modules/contentDocumentSeed.js";
+import { createContentInterchangeService } from "../modules/contentInterchangeService.js";
+import { createHostedAuthoringContentService } from "../modules/hostedAuthoringContentService.js";
 import { validateCatalogueContent } from "../modules/contentValidation.js";
 import { catalogueFromDocument } from "../modules/playCorpus.js";
 
@@ -89,6 +91,15 @@ export async function run() {
   assert.deepEqual(catalogueDocumentFromRegistry(document).article, ARTICLE);
   assert.deepEqual(catalogueFromDocument(document).article, ARTICLE);
   assert.deepEqual(catalogueInputDocument(document).article, ARTICLE);
+  // Git/content-service reads (the MCP fallback when D1 has no row).
+  for (const service of [
+    createContentInterchangeService({ puzzles: [], catalogues: [document] }),
+    createHostedAuthoringContentService({ puzzles: [], catalogues: [document] })
+  ]) {
+    const read = await service.getCatalogueDocument(document.id);
+    assert.deepEqual(read.article, ARTICLE);
+    assert.equal(read.info.text, "Short blurb that stays on cards.");
+  }
   const roundTrip = catalogueFromJsonLd(catalogueToJsonLd(document)).catalogue;
   assert.deepEqual(roundTrip.article, ARTICLE);
   assert.deepEqual(roundTrip.info, document.info);
