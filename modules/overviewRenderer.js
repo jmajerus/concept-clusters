@@ -13,7 +13,11 @@ import {
 } from "../puzzles/categories.js";
 import { DOMAINS } from "../puzzles/domains.js";
 import { loadPlayerSession } from "./playerSessionStore.js";
-import { normalizedArticle, normalizedLearningArticle } from "./learningIntroduction.js";
+import {
+  hasEmbeddedLearningContent,
+  normalizedArticle,
+  normalizedLearningArticle
+} from "./learningIntroduction.js";
 import { computePuzzleStats } from "./puzzleStats.js";
 import { formatCitation, linkLabel, normalizeInfo, searchLink } from "./termInfo.js";
 import {
@@ -1680,7 +1684,11 @@ export function createOverviewRenderer({
   // The external companion-essay card: a puzzle's learningIntroduction
   // article in its related list, or a catalogue's article at the top of its
   // overview.
-  function companionArticleCard(article, { fallbackTitle, fallbackDetail }) {
+  // `kind` names the card: "Extended lesson" for an essay that continues a
+  // puzzle's embedded lesson, otherwise "Essay" (a puzzle whose essay is its
+  // only lesson, or a catalogue's framing essay).
+  function companionArticleCard(article, { fallbackTitle, fallbackDetail, extendsLesson = false }) {
+    const kind = extendsLesson ? "Extended lesson" : "Essay";
     const card = document.createElement("a");
     card.className = "related-card companion-article-card";
     card.href = article.url;
@@ -1697,8 +1705,8 @@ export function createOverviewRenderer({
     const badge = document.createElement("span");
     badge.className = "puzzle-badge badge-learning";
     badge.textContent = article.estimatedMinutes
-      ? `Essay · ${article.estimatedMinutes} min`
-      : "Essay";
+      ? `${kind} · ${article.estimatedMinutes} min`
+      : kind;
     titleLine.appendChild(badge);
     main.appendChild(titleLine);
 
@@ -1712,7 +1720,7 @@ export function createOverviewRenderer({
 
     const action = document.createElement("span");
     action.className = "card-play";
-    action.textContent = "Read essay ↗";
+    action.textContent = extendsLesson ? "Read extended lesson ↗" : "Read essay ↗";
     card.append(main, action);
     return card;
   }
@@ -1730,10 +1738,13 @@ export function createOverviewRenderer({
     relatedPuzzlesEl.innerHTML = "";
     const article = normalizedLearningArticle(puzzle?.learningIntroduction);
     if (article) {
+      const extendsLesson = hasEmbeddedLearningContent(puzzle.learningIntroduction);
       relatedPuzzlesEl.appendChild(companionArticleCard(article, {
         fallbackTitle: puzzle.learningIntroduction?.title,
-        fallbackDetail: puzzle.learningIntroduction?.summary ||
-          "Read the full companion essay for this puzzle."
+        fallbackDetail: puzzle.learningIntroduction?.summary || (extendsLesson
+          ? "Continue this puzzle's lesson in more depth."
+          : "Read the full companion essay for this puzzle."),
+        extendsLesson
       }));
     }
 

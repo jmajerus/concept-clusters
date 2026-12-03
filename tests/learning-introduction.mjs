@@ -240,7 +240,7 @@ export async function run(page, baseURL) {
 
   // Standalone Ghost article lesson: offer card links straight out without a
   // lesson fetch, Lesson modal shows the summary + Full essay card, and
-  // paired lessons show both embedded Markdown and Expanded lesson + post-solve card.
+  // paired lessons show both embedded Markdown and an Extended lesson callout.
   const standaloneUi = await page.evaluate(async () => {
     const { normalizedLearningIntroduction, learningIntroductionGate } = await import("./modules/learningIntroduction.js");
     const host = document.getElementById("learning-introduction");
@@ -314,6 +314,42 @@ export async function run(page, baseURL) {
   assert.deepEqual(standaloneUi.sourceLinks, ["https://example.org/extra"]);
   assert.equal(standaloneUi.citationsVisible, true);
   assert.equal(lessonRequests.length, lessonFetches, "Standalone article mode must not fetch Markdown");
+
+  // Paired: an embedded lesson plus an essay calls the essay an Extended lesson.
+  const pairedUi = await page.evaluate(async () => {
+    const { normalizedLearningIntroduction, learningIntroductionGate } = await import("./modules/learningIntroduction.js");
+    const host = document.getElementById("learning-introduction");
+    const puzzle = {
+      ...CC.state.puzzle,
+      id: "ghost-paired-ui",
+      learningIntroduction: {
+        requirement: "optional",
+        content: { text: "A short embedded lesson." },
+        article: {
+          url: "https://essays.example.org/extended/",
+          estimatedMinutes: 20
+        }
+      }
+    };
+    const introduction = normalizedLearningIntroduction(puzzle);
+    host.model = {
+      puzzle,
+      introduction,
+      about: { category: "Science", catalogues: [], termCount: 8 },
+      gate: learningIntroductionGate(introduction, null),
+      status: null
+    };
+    await host.openLesson();
+    const root = host.shadowRoot;
+    const result = {
+      calloutMeta: root.getElementById("article-callout-meta").textContent,
+      calloutText: root.getElementById("article-callout-link").textContent
+    };
+    host.closeLesson();
+    return result;
+  });
+  assert.equal(pairedUi.calloutMeta, "Extended lesson · About 20 min");
+  assert.equal(pairedUi.calloutText, "Read the extended lesson ↗");
 
   assert.deepEqual(errors, [], `page errors: ${errors.join("\n")}`);
 }

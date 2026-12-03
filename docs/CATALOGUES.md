@@ -226,6 +226,11 @@ catalogues. It sits beside `info`, never in place of it: `info.text` stays
 the short blurb shown on Library cards, in search, and as the overview
 subtitle. Leaf and meta catalogues both accept it.
 
+The card is labelled "Essay". A puzzle's essay is labelled "Extended lesson"
+instead when it continues an embedded lesson; a catalogue has no embedded
+lesson to extend, so its essay frames the collection rather than continuing
+a lesson.
+
 `url` must be a full http(s) URL. Essays are typically published on the
 lesson Ghost site. Edit the fields in the leaf catalogue studio
 ("Companion essay") or send `article` to `create_catalogue`,
