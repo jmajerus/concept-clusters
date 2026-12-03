@@ -34,6 +34,7 @@ export function catalogueFromDocument(document) {
     ...(document.kind === "meta" ? { kind: "meta" } : {}),
     ...(document.showInLibrary === true ? { showInLibrary: true } : {}),
     ...(document.info ? { info: clone(document.info) } : {}),
+    ...(document.article ? { article: clone(document.article) } : {}),
     ordered: document.ordered !== false,
     entries: Array.isArray(document.entries)
       ? document.entries.map(entry => ({ ...entry }))

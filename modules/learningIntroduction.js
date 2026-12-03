@@ -32,23 +32,62 @@ export function hasEmbeddedLearningContent(introduction) {
     (typeof content.src === "string" && !!content.src.trim());
 }
 
-export function normalizedLearningArticle(introduction) {
-  const article = introduction?.article;
+// A companion essay link: { url, title?, summary?, estimatedMinutes? }.
+// Puzzles carry one on learningIntroduction.article; catalogues carry one at
+// the top level (catalogue.article), next to their info blurb.
+export const ARTICLE_KEYS = Object.freeze(["url", "title", "summary", "estimatedMinutes"]);
+const ARTICLE_KEY_SET = new Set(ARTICLE_KEYS);
+
+function nonEmptyText(value) {
+  return typeof value === "string" && !!value.trim();
+}
+
+// Shape problems with one article object, each prefixed with `path`.
+export function articleIssues(article, path = "article") {
+  if (!article || typeof article !== "object" || Array.isArray(article)) {
+    return [`${path} must be an object`];
+  }
+  const issues = [];
+  for (const key of Object.keys(article)) {
+    if (!ARTICLE_KEY_SET.has(key)) issues.push(`${path}.${key} is not a supported field`);
+  }
+  if (!nonEmptyText(article.url)) {
+    issues.push(`${path}.url must be a non-empty http(s) URL`);
+  } else if (!isHttpArticleUrl(article.url)) {
+    issues.push(`${path}.url must be a full http(s) URL`);
+  }
+  for (const field of ["title", "summary"]) {
+    if (article[field] !== undefined && !nonEmptyText(article[field])) {
+      issues.push(`${path}.${field} must be a non-empty string when present`);
+    }
+  }
+  if (article.estimatedMinutes !== undefined &&
+      (!Number.isInteger(article.estimatedMinutes) ||
+        article.estimatedMinutes < 1 ||
+        article.estimatedMinutes > MAX_LEARNING_ARTICLE_MINUTES)) {
+    issues.push(
+      `${path}.estimatedMinutes must be an integer from 1 to ${MAX_LEARNING_ARTICLE_MINUTES}`
+    );
+  }
+  return issues;
+}
+
+export function normalizedArticle(article) {
   if (!article || typeof article !== "object" || Array.isArray(article)) return null;
   if (!isHttpArticleUrl(article.url)) return null;
   const normalized = { url: article.url.trim() };
-  if (typeof article.title === "string" && article.title.trim()) {
-    normalized.title = article.title.trim();
-  }
-  if (typeof article.summary === "string" && article.summary.trim()) {
-    normalized.summary = article.summary.trim();
-  }
+  if (nonEmptyText(article.title)) normalized.title = article.title.trim();
+  if (nonEmptyText(article.summary)) normalized.summary = article.summary.trim();
   if (Number.isInteger(article.estimatedMinutes) &&
       article.estimatedMinutes >= 1 &&
       article.estimatedMinutes <= MAX_LEARNING_ARTICLE_MINUTES) {
     normalized.estimatedMinutes = article.estimatedMinutes;
   }
   return normalized;
+}
+
+export function normalizedLearningArticle(introduction) {
+  return normalizedArticle(introduction?.article);
 }
 
 // Chatbots often put the two-character sequence \n into tool-argument

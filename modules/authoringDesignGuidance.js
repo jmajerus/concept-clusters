@@ -1149,7 +1149,13 @@ is live on the player. Cue and Freeze only snapshot git. To edit an existing met
 get_catalogue and send its complete \`kind: "meta"\` document
 to update_meta_catalogue. Meta entries are existing non-meta catalogue ids;
 relatedCatalogues may point at any existing catalogue (send \`null\` to clear
-it). MCP does not create or delete meta catalogues.`
+it). MCP does not create or delete meta catalogues.
+
+A catalogue may carry \`article\` ({ url, title?, summary?, estimatedMinutes? }):
+a companion essay that frames the whole collection, shown as an essay card on
+its overview. It is in addition to info.text, which stays the short blurb.
+Omitting article on an update keeps the current essay; null removes it. Add
+one only when the essay already exists at that URL.`
 });
 
 export function authoringWorkflowGuidanceResult(topic) {

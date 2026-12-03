@@ -6,6 +6,20 @@ function clone(value) {
   return value === undefined ? undefined : JSON.parse(JSON.stringify(value));
 }
 
+// `article: null` asks to remove the companion essay; validation sees the
+// document without it.
+function withoutClearedArticle(raw) {
+  if (!raw || typeof raw !== "object" || raw.article !== null) return raw;
+  const { article: _cleared, ...rest } = raw;
+  return rest;
+}
+
+function updatedCatalogue(existing, candidate, id, clearsArticle) {
+  const next = { ...existing, ...clone(candidate), id };
+  if (clearsArticle) delete next.article;
+  return next;
+}
+
 // Registry-aware rules live outside contentValidation because a portable
 // catalogue document can be checked before a repository's catalogue
 // registry is available -- the same split categoryValidation.js uses for
@@ -34,7 +48,8 @@ export function validateCatalogueCreation(
   const metaCatalogueIds = new Set(
     catalogues.filter(catalogue => catalogue.kind === "meta").map(catalogue => catalogue.id)
   );
-  const errors = validateCatalogueContent(raw, {
+  const candidate = withoutClearedArticle(raw);
+  const errors = validateCatalogueContent(candidate, {
     puzzleIds: resolvedPuzzleIds,
     catalogueIds,
     metaCatalogueIds
@@ -64,7 +79,7 @@ export function validateCatalogueCreation(
   return {
     valid: errors.length === 0,
     errors,
-    catalogue: errors.length ? null : clone(raw)
+    catalogue: errors.length ? null : clone(candidate)
   };
 }
 
@@ -91,7 +106,9 @@ export function validateCatalogueUpdate(
   const metaCatalogueIds = new Set(
     catalogues.filter(catalogue => catalogue.kind === "meta").map(catalogue => catalogue.id)
   );
-  const errors = validateCatalogueContent(raw, {
+  const clearsArticle = raw?.article === null;
+  const candidate = withoutClearedArticle(raw);
+  const errors = validateCatalogueContent(candidate, {
     puzzleIds: resolvedPuzzleIds,
     catalogueIds,
     metaCatalogueIds
@@ -120,7 +137,9 @@ export function validateCatalogueUpdate(
     // carry over from the existing catalogue untouched, rather than
     // silently dropping out of the regenerated file just because this
     // narrower update schema has no way to ask for them.
-    catalogue: errors.length ? null : { ...existing, ...clone(raw), id }
+    // article follows the same rule: omitting it keeps the existing
+    // essay link, and null removes it.
+    catalogue: errors.length ? null : updatedCatalogue(existing, candidate, id, clearsArticle)
   };
 }
 
@@ -132,6 +151,8 @@ export function validateMetaCatalogueUpdate(raw, { catalogues = [] } = {}) {
   const candidate = clone(raw);
   const clearsRelatedCatalogues = candidate?.relatedCatalogues === null;
   if (clearsRelatedCatalogues) delete candidate.relatedCatalogues;
+  const clearsArticle = candidate?.article === null;
+  if (clearsArticle) delete candidate.article;
   const catalogueIds = new Set(catalogues.map(catalogue => catalogue.id));
   const metaCatalogueIds = new Set(
     catalogues.filter(catalogue => catalogue.kind === "meta").map(catalogue => catalogue.id)
@@ -163,5 +184,6 @@ export function validateMetaCatalogueUpdate(raw, { catalogues = [] } = {}) {
     ? null
     : { ...existing, ...candidate, id, kind: "meta" };
   if (catalogue && clearsRelatedCatalogues) delete catalogue.relatedCatalogues;
+  if (catalogue && clearsArticle) delete catalogue.article;
   return { valid: errors.length === 0, errors, catalogue };
 }

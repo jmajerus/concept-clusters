@@ -77,6 +77,7 @@ import * as domainCatalogues from "./domain-catalogues.mjs";
 import * as contentServices from "./content-services.mjs";
 import * as authoringBoard from "./authoring-board.mjs";
 import * as catalogueAuthorEngine from "./catalogue-author-engine.mjs";
+import * as catalogueArticle from "./catalogue-article.mjs";
 import * as catalogueReviewPage from "./catalogue-review-page.mjs";
 import * as authoringAdminIndex from "./authoring-admin-index.mjs";
 import * as localCatalogueReview from "./local-catalogue-review.mjs";
@@ -191,7 +192,7 @@ const allTests = [
   circlePrettyPrint, graphPrettyPrint, disconnectedLayoutQuality,
   conceptLenses, lensEngine, lensFlowTrace, lensRevealCue, lensAssignment, lensQuiz, catalogues, catalogueNavigation, metaCatalogues,
   learningIntroductionEngine, learningIntroduction, learningLessonSection,
-  jsonLdEngine, jsonLdCli, simplifiedPuzzleSchema, puzzleSymmetryFlags, nodeCaseAudit, learningLevel, contentServices, authoringBoard, authorEngine, catalogueAuthorEngine, catalogueReviewPage, authoringAdminIndex, draftReviewPage, provenanceLastUsed, layoutWorkPending, draftReviewDiff, reviewPatch, draftReviewEdit, localDraftReview, draftIdRename, adminLessonBulkPublish, localCatalogueReview, contentDocuments, playerFacingRevision, contentDocumentCitations, categoryRenamePreviousTitles, categoryRenamePropagation, contentFreezePlan, contentFreezeApply, freezePublication, githubProductionManifest, authoringDeployGuards,   mcpAuthoring, mcpAuthoringContract, mcpAuthoringAnalytics, mcpTaxonomy, mcpClientIdentity, mcpCallInvocation, authoringProvenance, authoringPuzzleSearch, authoringInventoryCompleteness, authoringFitCompleteness, authoringIntegratedCompleteness, authoringPlanBoards, puzzleBoardSize, authoringSplitBoardPlanner, authoringRecordSplitPlan, authoringAssistanceLog, authoringChangeScore, authoringDomains, authoringFieldOwnership, draftDomainColumns, localGitHubConfig, localD1Workspace, loadProjectEnv, authoringWorkspace, saveWorkingDraft, stagingPlayLinks, localDevHttp, localDevHousekeep, boot, puzzleManifest, playCorpus, boardAdministration, publicPlay, publicPlayBrowser,
+  jsonLdEngine, jsonLdCli, simplifiedPuzzleSchema, puzzleSymmetryFlags, nodeCaseAudit, learningLevel, contentServices, authoringBoard, authorEngine, catalogueAuthorEngine, catalogueArticle, catalogueReviewPage, authoringAdminIndex, draftReviewPage, provenanceLastUsed, layoutWorkPending, draftReviewDiff, reviewPatch, draftReviewEdit, localDraftReview, draftIdRename, adminLessonBulkPublish, localCatalogueReview, contentDocuments, playerFacingRevision, contentDocumentCitations, categoryRenamePreviousTitles, categoryRenamePropagation, contentFreezePlan, contentFreezeApply, freezePublication, githubProductionManifest, authoringDeployGuards,   mcpAuthoring, mcpAuthoringContract, mcpAuthoringAnalytics, mcpTaxonomy, mcpClientIdentity, mcpCallInvocation, authoringProvenance, authoringPuzzleSearch, authoringInventoryCompleteness, authoringFitCompleteness, authoringIntegratedCompleteness, authoringPlanBoards, puzzleBoardSize, authoringSplitBoardPlanner, authoringRecordSplitPlan, authoringAssistanceLog, authoringChangeScore, authoringDomains, authoringFieldOwnership, draftDomainColumns, localGitHubConfig, localD1Workspace, loadProjectEnv, authoringWorkspace, saveWorkingDraft, stagingPlayLinks, localDevHttp, localDevHousekeep, boot, puzzleManifest, playCorpus, boardAdministration, publicPlay, publicPlayBrowser,
   multiCategory, subcategories, domains, infoLinks, librarySearch, librarySearchEngine,
   categoryReferenceMigration,
   contentCanonicalization,
@@ -210,7 +211,7 @@ const allTests = [
 const quickTests = [
   mcpAuthoringDomains, boardLimitWaivers, mcpWaiverChatApproval, lensEngine, lensFlowTrace, lensRevealCue, learningIntroductionEngine, simplifiedPuzzleSchema,
   puzzleSymmetryFlags, nodeCaseAudit, learningLevel, domainCatalogues, contentServices, authoringBoard, authorEngine,
-  catalogueAuthorEngine, catalogueReviewPage, draftReviewPage, draftReviewDiff, reviewPatch, draftReviewEdit, localDraftReview, draftIdRename, adminLessonBulkPublish,
+  catalogueAuthorEngine, catalogueArticle, catalogueReviewPage, draftReviewPage, draftReviewDiff, reviewPatch, draftReviewEdit, localDraftReview, draftIdRename, adminLessonBulkPublish,
   contentDocuments, playerFacingRevision, contentDocumentCitations, categoryRenamePreviousTitles, categoryRenamePropagation, contentFreezePlan, contentFreezeApply,
   freezePublication, githubProductionManifest, authoringDeployGuards, mcpAuthoring, mcpAuthoringContract, mcpAuthoringAnalytics, mcpTaxonomy,
   mcpClientIdentity, mcpCallInvocation, authoringProvenance, authoringPuzzleSearch, authoringInventoryCompleteness,
@@ -275,7 +276,7 @@ const sideTests = {
     mcpPortalSync, mcpToolCatalog
   ]),
   shared: new Set([
-    contentValidation,
+    contentValidation, catalogueArticle,
     jsonLdEngine, jsonLdCli, simplifiedPuzzleSchema,
     categoryReferenceMigration, contentCanonicalization,
     nonCryptographicHash, skillRevisionStamp,

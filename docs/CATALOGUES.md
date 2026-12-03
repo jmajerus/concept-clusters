@@ -151,6 +151,9 @@ Required:
 Optional:
 
 - `info`: the usual `{ text, link, extraLink }` information shape;
+- `article`: a companion essay for the whole catalogue, the same
+  `{ url, title?, summary?, estimatedMinutes? }` shape as a puzzle's
+  `learningIntroduction.article`. See "Companion essay" below;
 - `entries[].reason`: a short explanation of the editorial choice;
 - `ordered`: a boolean, default `true`. Set `ordered: false` when a
   catalogue is a themed grouping without a deliberate sequence -- the
@@ -212,6 +215,23 @@ in parentheses), not cards. Every puzzle is already listed once, above,
 with a direct link -- a card that would just lead back to a subset of
 the same puzzles has no navigation left to offer, only a categorization
 to communicate. See renderSubjectSummary in overviewRenderer.js.
+
+### Companion essay
+
+`article` links an external essay that frames the collection: why these
+puzzles belong together and in what order, which no single puzzle's lesson
+can say. It renders as an essay card ("Read essay ↗", with the reading time
+when set) at the top of the catalogue's overview, above its puzzles or child
+catalogues. It sits beside `info`, never in place of it: `info.text` stays
+the short blurb shown on Library cards, in search, and as the overview
+subtitle. Leaf and meta catalogues both accept it.
+
+`url` must be a full http(s) URL. Essays are typically published on the
+lesson Ghost site. Edit the fields in the leaf catalogue studio
+("Companion essay") or send `article` to `create_catalogue`,
+`update_catalogue`, or `update_meta_catalogue`; an update that omits
+`article` keeps the current one, and `null` removes it. A working copy may
+hold a half-filled essay, but publishing refuses one without a valid URL.
 
 Register a new file at the end of `catalogues/index.js`'s `CATALOGUES`
 array -- see "New Puzzles" above for why append order matters, now that

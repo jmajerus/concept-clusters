@@ -118,6 +118,7 @@ import {
   sortByRecent
 } from "./authoringPuzzleSearch.js";
 import { matchedWords, queryWords } from "./referenceQueryWords.js";
+import { LearningArticleSchema } from "./simplifiedPuzzleSchema.js";
 import { PUZZLE_KINDS } from "./authoringProfiles.js";
 import { AGENT_CORPUS_STATUSES, RECENCY_WINDOWS } from "./puzzleCorpusStatus.js";
 import {
@@ -299,10 +300,20 @@ const catalogueEntrySchema = z.object({
   reason: z.string().min(1).max(1000).optional()
 });
 
+// A companion essay that frames the whole catalogue, shown as an essay card
+// on the catalogue overview. It sits beside info (the short blurb), never in
+// place of it. Omit to keep the current essay; null removes it.
+const catalogueArticleSchema = LearningArticleSchema.nullable().optional().describe(
+  "Optional companion essay for the whole catalogue: { url, title?, summary?, estimatedMinutes? }, " +
+  "for example a lesson essay on lesson.majerus.us. It is shown as an essay card on the catalogue overview, " +
+  "in addition to info.text, which stays the short blurb. Omit to keep the current essay; null removes it."
+);
+
 const catalogueDocumentSchema = z.object({
   id: draftIdSchema,
   title: z.string().min(1).max(200),
   info: infoSchema.optional(),
+  article: catalogueArticleSchema,
   entries: z.array(catalogueEntrySchema.extend({
     id: z.string().min(1).describe("A puzzle id that already exists in the authoring corpus."),
     reason: z.string().min(1).max(1000).optional()
@@ -315,6 +326,7 @@ const metaCatalogueDocumentSchema = z.object({
   title: z.string().min(1).max(200),
   kind: z.literal("meta"),
   info: infoSchema.optional(),
+  article: catalogueArticleSchema,
   showInLibrary: z.boolean().optional(),
   ordered: z.boolean().optional(),
   entries: z.array(catalogueEntrySchema.extend({

@@ -1,3 +1,5 @@
+import { ARTICLE_KEYS, normalizedArticle } from "./learningIntroduction.js";
+
 function clone(value) {
   return JSON.parse(JSON.stringify(value));
 }
@@ -31,6 +33,30 @@ export function setCatalogueInfoText(document, text) {
   const next = clone(document);
   const value = typeof text === "string" ? text : "";
   next.info = { ...(next.info && typeof next.info === "object" ? next.info : {}), text: value };
+  return next;
+}
+
+// One companion-essay field from the studio form. An empty value removes
+// that field, and an article with nothing left is removed entirely. A
+// half-filled article (say, a title before its URL) is kept so the editor
+// can finish it; publishing refuses one without a valid URL.
+export function setCatalogueArticleField(document, field, value) {
+  if (!ARTICLE_KEYS.includes(field)) throw new Error(`Unknown article field: ${field}`);
+  const next = clone(document);
+  const article = next.article && typeof next.article === "object" && !Array.isArray(next.article)
+    ? { ...next.article }
+    : {};
+  const text = typeof value === "string" ? value.trim() : (value == null ? "" : String(value));
+  if (!text) {
+    delete article[field];
+  } else if (field === "estimatedMinutes") {
+    const minutes = Number(text);
+    article.estimatedMinutes = Number.isInteger(minutes) ? minutes : text;
+  } else {
+    article[field] = text;
+  }
+  if (Object.keys(article).length) next.article = article;
+  else delete next.article;
   return next;
 }
 
@@ -103,6 +129,8 @@ export function prepareCatalogueDocumentForPublication(document) {
     ? document.info.trim()
     : (typeof document?.info?.text === "string" ? document.info.text.trim() : "");
   if (infoText) next.info = { text: infoText };
+  const article = normalizedArticle(document?.article);
+  if (article) next.article = article;
   if (document?.ordered === false) next.ordered = false;
   if (document?.kind === "meta" && document.relatedCatalogues) {
     const relatedEntries = (document.relatedCatalogues.entries || [])
@@ -129,6 +157,7 @@ export function createCatalogueAuthorEngine() {
     createCatalogueSkeleton,
     setCatalogueTitle,
     setCatalogueInfoText,
+    setCatalogueArticleField,
     setCatalogueOrdered,
     addCatalogueEntry,
     removeCatalogueEntry,

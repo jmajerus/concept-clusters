@@ -237,7 +237,7 @@ const RelatedPuzzlesSchema = z.object({
 // `content`, link a full external essay via `article` (for example a Ghost
 // article rendered through the full IASP pipeline), or provide both (short
 // embedded orientation plus the expanded essay).
-const LearningArticleSchema = z.object({
+export const LearningArticleSchema = z.object({
   url: z.string().trim().min(1).refine(isHttpArticleUrl, {
     message: "must be a full http(s) URL"
   }).describe(

@@ -1,48 +1,20 @@
 import { validateCitations, validateLinkList } from "./contentValidation.js";
 import { MAX_LESSON_CREDIT_LENGTH } from "./generativeAssistance.js";
 import {
-  isHttpArticleUrl,
+  articleIssues,
   LEARNING_MEDIA_TYPE,
-  LEARNING_REQUIREMENTS,
-  MAX_LEARNING_ARTICLE_MINUTES
+  LEARNING_REQUIREMENTS
 } from "./learningIntroduction.js";
 import { lessonBlockIssues } from "./lessonBlocks.js";
 
 export const MAX_LEARNING_MARKDOWN_BYTES = 128 * 1024;
-const ALLOWED_ARTICLE_KEYS = new Set(["url", "title", "summary", "estimatedMinutes"]);
 
 function nonEmptyString(value) {
   return typeof value === "string" && !!value.trim();
 }
 
 function validateLearningArticle(article, fail) {
-  if (!article || typeof article !== "object" || Array.isArray(article)) {
-    fail("learningIntroduction.article must be an object");
-    return;
-  }
-  for (const key of Object.keys(article)) {
-    if (!ALLOWED_ARTICLE_KEYS.has(key)) {
-      fail(`learningIntroduction.article.${key} is not a supported field`);
-    }
-  }
-  if (!nonEmptyString(article.url)) {
-    fail("learningIntroduction.article.url must be a non-empty http(s) URL");
-  } else if (!isHttpArticleUrl(article.url)) {
-    fail("learningIntroduction.article.url must be a full http(s) URL");
-  }
-  for (const field of ["title", "summary"]) {
-    if (article[field] !== undefined && !nonEmptyString(article[field])) {
-      fail(`learningIntroduction.article.${field} must be a non-empty string when present`);
-    }
-  }
-  if (article.estimatedMinutes !== undefined &&
-      (!Number.isInteger(article.estimatedMinutes) ||
-        article.estimatedMinutes < 1 ||
-        article.estimatedMinutes > MAX_LEARNING_ARTICLE_MINUTES)) {
-    fail(
-      `learningIntroduction.article.estimatedMinutes must be an integer from 1 to ${MAX_LEARNING_ARTICLE_MINUTES}`
-    );
-  }
+  for (const issue of articleIssues(article, "learningIntroduction.article")) fail(issue);
 }
 
 export function validateLearningIntroductionStructure(

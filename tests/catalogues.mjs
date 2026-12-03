@@ -733,6 +733,40 @@ export async function run(page, baseURL) {
     /Science/
   );
 
+  // A catalogue's companion essay is a card at the top of its overview; the
+  // short info blurb stays in the subtitle.
+  await page.goto(`${baseURL}/index.html?library`);
+  await waitForOverview(page, "Library");
+  await page.evaluate(() => {
+    const vectors = CC.CATALOGUES.find(catalogue => catalogue.id === "vectors");
+    vectors.article = {
+      url: "https://lesson.example.org/vectors/",
+      title: "Vectors, the essay",
+      summary: "How the three puzzles fit together.",
+      estimatedMinutes: 15
+    };
+    history.pushState(null, "", "?catalogue=vectors");
+    dispatchEvent(new PopStateEvent("popstate"));
+  });
+  await waitForOverview(page, "Vectors");
+  const essay = await page.evaluate(() => {
+    const list = document.getElementById("overview-list");
+    const card = list.querySelector(".companion-article-card");
+    return {
+      first: !!card && list.firstElementChild === card,
+      href: card?.getAttribute("href"),
+      text: card?.textContent || "",
+      subtitle: document.getElementById("overview-subtitle").textContent
+    };
+  });
+  assert.ok(essay.first, "catalogue essay card should lead the overview list");
+  assert.equal(essay.href, "https://lesson.example.org/vectors/");
+  assert.match(essay.text, /Vectors, the essay/);
+  assert.match(essay.text, /Essay · 15 min/);
+  assert.match(essay.text, /How the three puzzles fit together\./);
+  assert.match(essay.subtitle, /How a claim survives being false/,
+    "the info blurb should remain beside the essay card");
+
   // Catalogue navigation remains inside a narrow viewport.
   await page.setViewportSize({ width: 360, height: 700 });
   await page.goto(`${baseURL}/index.html?library`);
