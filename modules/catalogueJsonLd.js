@@ -23,6 +23,7 @@ function catalogueNode(catalogue) {
     id: catalogue.id,
     title: catalogue.title,
     ...(catalogue.info ? { info: clone(catalogue.info) } : {}),
+    ...(catalogue.article ? { article: clone(catalogue.article) } : {}),
     entries: catalogue.entries.map((entry, index) => ({
       "@id": `${catalogueUrn(catalogue.id)}#entry-${index + 1}`,
       "@type": JSON_LD_TYPES.catalogueEntry,
@@ -37,6 +38,7 @@ function catalogueFromNode(node) {
     id: node.id,
     title: node.title,
     ...(node.info ? { info: clone(node.info) } : {}),
+    ...(node.article ? { article: clone(node.article) } : {}),
     entries: (node.entries || []).map(entry => ({
       id: (referenceId(entry.puzzle) || "").replace("urn:concept-clusters:puzzle:", ""),
       ...(entry.reason ? { reason: entry.reason } : {})

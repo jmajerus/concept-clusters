@@ -45,6 +45,7 @@ import { sameStoredDocument } from "./authoringDomains.js";
 import { HttpD1Error } from "./httpD1Database.js";
 import { resolveLocalAuthoringWorkspace } from "./localAuthoringWorkspace.js";
 import { refreshDomainsRegistry, validateDomainDocument } from "./domainRegistry.js";
+import { articleIssues } from "./learningIntroduction.js";
 import {
   applyCopy,
   copyDiffers,
@@ -143,6 +144,16 @@ function assertPublishableTitle(document, kind) {
   const title = typeof document?.title === "string" ? document.title.trim() : "";
   if (!title) {
     throw Object.assign(new Error(`${kind} needs a title before publish.`), { status: 400 });
+  }
+}
+
+// Working copies keep a half-filled companion essay so the editor can finish
+// it; publication requires a complete one.
+function assertPublishableArticle(document) {
+  if (document?.article === undefined) return;
+  const issues = articleIssues(document.article, "article");
+  if (issues.length) {
+    throw Object.assign(new Error(`Companion essay: ${issues.join("; ")}`), { status: 400 });
   }
 }
 
@@ -1308,6 +1319,7 @@ export function createLocalCatalogueReviewHandler({
           const publishAndCue = confirm === PUBLISH_AND_CUE_CONFIRM;
           const record = await loadOrSeedCatalogue(catalogueId);
           assertPublishableTitle(record.document, "Catalogue");
+          assertPublishableArticle(record.document);
           const currentPublished = await publishedCatalogue(catalogueId);
           const publication = cataloguePublicationState(record, currentPublished);
           if (publication.published && !publication.differsFromPublished) {

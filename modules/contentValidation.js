@@ -4,6 +4,7 @@ import { validateAuthoringProvenance } from "./authoringProvenance.js";
 import { validatePuzzleLenses } from "./lensValidation.js";
 import { PUZZLE_LEVELS } from "../puzzles/categories.js";
 import { boardLimitWaiverErrors } from "./boardLimitWaivers.js";
+import { articleIssues } from "./learningIntroduction.js";
 
 export const VALID_RELATION_KINDS = new Set([
   "dynamic", "foundation", "cross-cutting", "contrast", "continuity", "evaluation"
@@ -487,6 +488,12 @@ export function validateCatalogueContent(catalogue, {
     errors.push("ordered must be a boolean when present");
   }
   errors.push(...validateInfo(catalogue.info, "info", { requireObject: true }));
+  // A companion essay that frames the whole collection. It sits beside the
+  // info blurb, never in place of it: info.text stays the short description
+  // shown on cards and the overview.
+  if (catalogue.article !== undefined) {
+    errors.push(...articleIssues(catalogue.article, "article"));
+  }
   if (!Array.isArray(catalogue.entries) || catalogue.entries.length === 0) {
     errors.push("entries must be a non-empty array");
     return errors;

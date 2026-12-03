@@ -2,6 +2,7 @@ import {
   addCatalogueEntry,
   moveCatalogueEntry,
   removeCatalogueEntry,
+  setCatalogueArticleField,
   setCatalogueEntryReason,
   setCatalogueInfoText,
   setCatalogueOrdered,
@@ -79,6 +80,9 @@ export function createCatalogueStudio({
     const infoText = typeof document.info === "string"
       ? document.info
       : (document.info?.text || "");
+    const article = document.article && typeof document.article === "object"
+      ? document.article
+      : {};
     const activePublished = published && !withdrawn;
     const canPublish = !activePublished || differsFromPublished;
     const lifecycleHint = withdrawn
@@ -93,6 +97,13 @@ export function createCatalogueStudio({
         <h3>Catalogue</h3>
         <label>title <input data-field="title" value="${escapeHtml(document.title || "")}"></label>
         <label>blurb <textarea data-field="info">${escapeHtml(infoText)}</textarea></label>
+        <fieldset class="authoring-article">
+          <legend>Companion essay (optional)</legend>
+          <label>URL <input type="url" data-article-field="url" placeholder="https://lesson.majerus.us/…" value="${escapeHtml(article.url || "")}"></label>
+          <label>title <input data-article-field="title" value="${escapeHtml(article.title || "")}"></label>
+          <label>summary <textarea data-article-field="summary">${escapeHtml(article.summary || "")}</textarea></label>
+          <label>minutes <input type="number" min="1" max="120" step="1" data-article-field="estimatedMinutes" value="${escapeHtml(article.estimatedMinutes ?? "")}"></label>
+        </fieldset>
         <label class="authoring-check"><input type="checkbox" data-field="ordered"${
           document.ordered === false ? "" : " checked"
         }> Ordered sequence</label>
@@ -269,6 +280,11 @@ export function createCatalogueStudio({
   });
 
   root?.addEventListener("change", event => {
+    const articleField = event.target.getAttribute?.("data-article-field");
+    if (articleField && document) {
+      mutate(current => setCatalogueArticleField(current, articleField, event.target.value));
+      return;
+    }
     const field = event.target.getAttribute?.("data-field");
     if (!field || !document) return;
     if (field === "title") {

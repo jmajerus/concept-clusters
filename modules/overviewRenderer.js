@@ -13,7 +13,11 @@ import {
 } from "../puzzles/categories.js";
 import { DOMAINS } from "../puzzles/domains.js";
 import { loadPlayerSession } from "./playerSessionStore.js";
-import { normalizedLearningArticle } from "./learningIntroduction.js";
+import {
+  hasEmbeddedLearningContent,
+  normalizedArticle,
+  normalizedLearningArticle
+} from "./learningIntroduction.js";
 import { computePuzzleStats } from "./puzzleStats.js";
 import { formatCitation, linkLabel, normalizeInfo, searchLink } from "./termInfo.js";
 import {
@@ -1430,6 +1434,7 @@ export function createOverviewRenderer({
       showSearch: false,
       renderList(container) {
         container.innerHTML = "";
+        prependCatalogueArticle(container, document);
         if (!entries.length) {
           const empty = globalThis.document.createElement("p");
           empty.className = "meta";
@@ -1485,7 +1490,10 @@ export function createOverviewRenderer({
       title: catalogue.title,
       info: catalogue.info,
       progress: progressLabel(progress),
-      renderList: container => renderCatalogueOverviewList(container, catalogue),
+      renderList: container => {
+        renderCatalogueOverviewList(container, catalogue);
+        prependCatalogueArticle(container, catalogue);
+      },
       allowInfoFallback: false,
       shareRoute: catalogueRoute(catalogue),
       breadcrumb: { kind: "catalogue", catalogue },
@@ -1673,46 +1681,71 @@ export function createOverviewRenderer({
     });
   }
 
+  // The external companion-essay card: a puzzle's learningIntroduction
+  // article in its related list, or a catalogue's article at the top of its
+  // overview.
+  // `kind` names the card: "Extended lesson" for an essay that continues a
+  // puzzle's embedded lesson, otherwise "Essay" (a puzzle whose essay is its
+  // only lesson, or a catalogue's framing essay).
+  function companionArticleCard(article, { fallbackTitle, fallbackDetail, extendsLesson = false }) {
+    const kind = extendsLesson ? "Extended lesson" : "Essay";
+    const card = document.createElement("a");
+    card.className = "related-card companion-article-card";
+    card.href = article.url;
+    card.target = "_blank";
+    card.rel = "noopener noreferrer";
+
+    const main = document.createElement("span");
+    main.className = "card-main";
+    const titleLine = document.createElement("span");
+    titleLine.className = "card-title-line";
+    const strong = document.createElement("strong");
+    strong.textContent = article.title || fallbackTitle || "Companion essay";
+    titleLine.appendChild(strong);
+    const badge = document.createElement("span");
+    badge.className = "puzzle-badge badge-learning";
+    badge.textContent = article.estimatedMinutes
+      ? `${kind} · ${article.estimatedMinutes} min`
+      : kind;
+    titleLine.appendChild(badge);
+    main.appendChild(titleLine);
+
+    const detailText = article.summary || fallbackDetail;
+    if (detailText) {
+      const detail = document.createElement("span");
+      detail.className = "card-detail";
+      detail.textContent = detailText;
+      main.appendChild(detail);
+    }
+
+    const action = document.createElement("span");
+    action.className = "card-play";
+    action.textContent = extendsLesson ? "Read extended lesson ↗" : "Read essay ↗";
+    card.append(main, action);
+    return card;
+  }
+
+  function prependCatalogueArticle(container, catalogue) {
+    const article = normalizedArticle(catalogue?.article);
+    if (!article) return;
+    container.prepend(companionArticleCard(article, {
+      fallbackTitle: catalogue.title,
+      fallbackDetail: "Read the companion essay for this catalogue."
+    }));
+  }
+
   function showRelatedPuzzles(puzzle) {
     relatedPuzzlesEl.innerHTML = "";
     const article = normalizedLearningArticle(puzzle?.learningIntroduction);
     if (article) {
-      const card = document.createElement("a");
-      card.className = "related-card companion-article-card";
-      card.href = article.url;
-      card.target = "_blank";
-      card.rel = "noopener noreferrer";
-
-      const main = document.createElement("span");
-      main.className = "card-main";
-      const titleLine = document.createElement("span");
-      titleLine.className = "card-title-line";
-      const strong = document.createElement("strong");
-      strong.textContent = article.title || puzzle.learningIntroduction?.title || "Companion essay";
-      titleLine.appendChild(strong);
-      const badge = document.createElement("span");
-      badge.className = "puzzle-badge badge-learning";
-      badge.textContent = article.estimatedMinutes
-        ? `Essay · ${article.estimatedMinutes} min`
-        : "Essay";
-      titleLine.appendChild(badge);
-      main.appendChild(titleLine);
-
-      const detailText = article.summary ||
-        puzzle.learningIntroduction?.summary ||
-        "Read the full companion essay for this puzzle.";
-      if (detailText) {
-        const detail = document.createElement("span");
-        detail.className = "card-detail";
-        detail.textContent = detailText;
-        main.appendChild(detail);
-      }
-
-      const action = document.createElement("span");
-      action.className = "card-play";
-      action.textContent = "Read essay ↗";
-      card.append(main, action);
-      relatedPuzzlesEl.appendChild(card);
+      const extendsLesson = hasEmbeddedLearningContent(puzzle.learningIntroduction);
+      relatedPuzzlesEl.appendChild(companionArticleCard(article, {
+        fallbackTitle: puzzle.learningIntroduction?.title,
+        fallbackDetail: puzzle.learningIntroduction?.summary || (extendsLesson
+          ? "Continue this puzzle's lesson in more depth."
+          : "Read the full companion essay for this puzzle."),
+        extendsLesson
+      }));
     }
 
     const related = puzzle.relatedPuzzles?.entries || [];

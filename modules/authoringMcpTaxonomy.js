@@ -65,6 +65,7 @@ export function catalogueInputDocument(document) {
     id: document.id,
     title: document.title,
     ...(document.info ? { info: clone(document.info) } : {}),
+    ...(document.article ? { article: clone(document.article) } : {}),
     entries
   };
   if (document.kind !== "meta") return input;

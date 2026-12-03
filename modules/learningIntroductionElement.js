@@ -479,12 +479,14 @@ class LearningIntroductionElement extends HTMLElement {
     const metaEl = root.getElementById("article-callout-meta");
     const linkEl = root.getElementById("article-callout-link");
     const summaryEl = root.getElementById("article-callout-summary");
-    const labelParts = [hasEmbedded ? "Expanded lesson" : "Full essay"];
+    // "Extended lesson" when the essay continues an embedded lesson; when the
+    // essay is the whole lesson there is nothing to extend, so it stays an essay.
+    const labelParts = [hasEmbedded ? "Extended lesson" : "Full essay"];
     if (article.estimatedMinutes) labelParts.push(`About ${article.estimatedMinutes} min`);
     metaEl.textContent = labelParts.join(" · ");
 
     const title = article.title ||
-      (hasEmbedded ? "Read the full essay" : (introduction.title || linkLabel(articleHref)));
+      (hasEmbedded ? "Read the extended lesson" : (introduction.title || linkLabel(articleHref)));
     linkEl.href = articleHref;
     linkEl.textContent = `${title} ↗`;
 
