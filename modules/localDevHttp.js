@@ -192,6 +192,10 @@ export function createLocalDevDraftHandler(repositoryRoot = DEFAULT_ROOT) {
         const what = r.error ? `failed: ${r.error}` : `published ${r.published}, working copy ${r.workingCopy}`;
         console.log(`[ghost essay] ${r.action} ${slug} → ${r.kind} ${r.id}: ${what}`);
       }
+    },
+    onError: (error, payload) => {
+      const slug = payload?.post?.current?.slug || payload?.post?.previous?.slug || "?";
+      console.error(`[ghost essay] ${slug}: not applied: ${error?.stack || error}`);
     }
   });
   return async function handleLocalDevRequest(req, res) {

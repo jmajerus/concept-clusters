@@ -221,6 +221,30 @@ export async function run() {
     );
   }
 
+  // Unlinking clears only a copy that still points at this essay: a working
+  // copy already moved to a different essay keeps it.
+  {
+    const { contentDocuments, actor, deps } = await fixture();
+    await applyEssayLinks(deps, { post: { current: post({ tags: [{ name: "#cc-catalogue-verification" }] }), previous: {} } });
+    const draft = await contentDocuments.getDraft({ kind: "catalogue", id: "verification", actor });
+    const essayB = { url: `${SITE}/essay-b/`, title: "Essay B" };
+    await contentDocuments.saveDraft({
+      kind: "catalogue", id: "verification", actor, expectedRevision: draft.revision,
+      document: { ...draft.document, article: essayB }
+    });
+    const results = await applyEssayLinks(deps, {
+      post: { current: post({ status: "draft", url: `${SITE}/p/0f1e-22/` }), previous: {} }
+    });
+    assert.deepEqual(results.map(r => [r.action, r.id, r.published, r.workingCopy]), [
+      ["unlink", "verification", true, false]
+    ]);
+    assert.equal((await contentDocuments.getPublished({ kind: "catalogue", id: "verification" })).document.article, undefined);
+    assert.deepEqual(
+      (await contentDocuments.getDraft({ kind: "catalogue", id: "verification", actor })).document.article,
+      essayB
+    );
+  }
+
   // The route: absent without a secret; 401 on a bad signature; 202, then the payload runs.
   {
     const seen = [];
@@ -245,5 +269,23 @@ export async function run() {
     await new Promise(resolve => setImmediate(resolve));
     assert.equal(seen.length, 1);
     assert.equal(seen[0].post.current.slug, "reading-images");
+
+    // A failure after the 202 reaches onError with the payload, and later deliveries still run.
+    const errors = [];
+    let calls = 0;
+    const failing = createGhostWebhookHandler({
+      secret: "s3cret",
+      onPayload: () => {
+        calls += 1;
+        if (calls === 1) throw new Error("database down");
+      },
+      onError: (error, payload) => errors.push([error.message, payload.post.current.slug]),
+      now: () => now
+    });
+    await failing(request({ "x-ghost-signature": header }), response());
+    await failing(request({ "x-ghost-signature": header }), response());
+    await new Promise(resolve => setTimeout(resolve, 0));
+    assert.deepEqual(errors, [["database down", "reading-images"]]);
+    assert.equal(calls, 2);
   }
 }

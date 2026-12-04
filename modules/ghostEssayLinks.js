@@ -170,16 +170,28 @@ async function puzzleDraftOrNull(puzzleDrafts, id, actor) {
 
 /**
  * Set (article) or clear (null) one target's article on its published
- * document and its working copy. Returns what changed.
+ * document and its working copy. Returns what changed. When clearing,
+ * `clearUrls` limits it to a copy whose article still points at one of
+ * those URLs, so a different essay on either copy is left alone.
  */
-export async function writeEssayLink({ contentDocuments, puzzleDrafts, actor }, { kind, id }, article) {
+export async function writeEssayLink(
+  { contentDocuments, puzzleDrafts, actor },
+  { kind, id },
+  article,
+  { clearUrls = null } = {}
+) {
+  const wanted = document => {
+    if (sameArticle(readArticle(kind, document), article)) return false;
+    if (article || !clearUrls) return true;
+    return clearUrls.includes(readArticle(kind, document)?.url);
+  };
   const found = await publishedOrNull(contentDocuments, kind, id);
   // Not yet published: the link goes on the working copy only, and goes live
   // when a person publishes that working copy.
   const row = found && !found.withdrawnAt ? found : null;
   const changed = { kind, id, published: false, workingCopy: false };
   let draftFound = false;
-  if (row && !sameArticle(readArticle(kind, row.document), article)) {
+  if (row && wanted(row.document)) {
     await contentDocuments.publish({
       kind,
       id,
@@ -194,7 +206,7 @@ export async function writeEssayLink({ contentDocuments, puzzleDrafts, actor }, 
   if (kind === "catalogue") {
     const draft = await catalogueDraftOrNull(contentDocuments, id, actor);
     draftFound = Boolean(draft);
-    if (draft && !sameArticle(readArticle(kind, draft.document), article)) {
+    if (draft && wanted(draft.document)) {
       await contentDocuments.saveDraft({
         kind,
         id,
@@ -209,7 +221,7 @@ export async function writeEssayLink({ contentDocuments, puzzleDrafts, actor }, 
     draftFound = Boolean(draft);
     const editor = draft ? documentForEditor(draft.document) : null;
     // A working copy that has dropped its lesson is an editorial choice; leave it.
-    if (editor?.learningIntroduction && !sameArticle(readArticle(kind, editor), article)) {
+    if (editor?.learningIntroduction && wanted(editor)) {
       const lesson = projectAuthoredDocument(withArticle(kind, editor, article), "lesson").document;
       await puzzleDrafts.saveDomain({
         draftId: draft.draftId || id,
@@ -267,7 +279,7 @@ export async function applyEssayLinks(deps, payload) {
   for (const target of await linkedTo(deps, plan.urls)) {
     if (keep.has(`${target.kind}:${target.id}`)) continue;
     try {
-      results.push({ ...(await writeEssayLink(deps, target, null)), action: "unlink" });
+      results.push({ ...(await writeEssayLink(deps, target, null, { clearUrls: plan.urls })), action: "unlink" });
     } catch (error) {
       results.push({ ...target, action: "unlink", error: error?.message || String(error) });
     }
@@ -293,9 +305,10 @@ async function readBody(req) {
 
 /**
  * Returns true when it answered the request. `onPayload` runs after the
- * reply (Ghost gives a delivery 2 s), one payload at a time.
+ * reply (Ghost gives a delivery 2 s), one payload at a time; a failure goes
+ * to `onError` with the payload, since Ghost has already been told 202.
  */
-export function createGhostWebhookHandler({ secret, onPayload, now = () => Date.now() }) {
+export function createGhostWebhookHandler({ secret, onPayload, onError = () => {}, now = () => Date.now() }) {
   let queue = Promise.resolve();
   return async function handleGhostWebhook(req, res) {
     if ((req.url || "").split("?")[0] !== GHOST_WEBHOOK_PATH || !secret) return false;
@@ -325,7 +338,15 @@ export function createGhostWebhookHandler({ secret, onPayload, now = () => Date.
       return true;
     }
     reply(res, 202, "Accepted");
-    queue = queue.then(() => onPayload(payload)).catch(() => {});
+    queue = queue
+      .then(() => onPayload(payload))
+      .catch(error => {
+        try {
+          onError(error, payload);
+        } catch {
+          // A failing logger must not stop later deliveries.
+        }
+      });
     return true;
   };
 }
