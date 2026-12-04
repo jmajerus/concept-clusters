@@ -173,12 +173,13 @@ async function puzzleDraftOrNull(puzzleDrafts, id, actor) {
  * document and its working copy. Returns what changed.
  */
 export async function writeEssayLink({ contentDocuments, puzzleDrafts, actor }, { kind, id }, article) {
-  const row = await publishedOrNull(contentDocuments, kind, id);
-  if (!row || row.withdrawnAt) {
-    throw new Error(`No published ${kind} "${id}" to link the essay to.`);
-  }
+  const found = await publishedOrNull(contentDocuments, kind, id);
+  // Not yet published: the link goes on the working copy only, and goes live
+  // when a person publishes that working copy.
+  const row = found && !found.withdrawnAt ? found : null;
   const changed = { kind, id, published: false, workingCopy: false };
-  if (!sameArticle(readArticle(kind, row.document), article)) {
+  let draftFound = false;
+  if (row && !sameArticle(readArticle(kind, row.document), article)) {
     await contentDocuments.publish({
       kind,
       id,
@@ -192,6 +193,7 @@ export async function writeEssayLink({ contentDocuments, puzzleDrafts, actor }, 
   }
   if (kind === "catalogue") {
     const draft = await catalogueDraftOrNull(contentDocuments, id, actor);
+    draftFound = Boolean(draft);
     if (draft && !sameArticle(readArticle(kind, draft.document), article)) {
       await contentDocuments.saveDraft({
         kind,
@@ -204,6 +206,7 @@ export async function writeEssayLink({ contentDocuments, puzzleDrafts, actor }, 
     }
   } else if (puzzleDrafts) {
     const draft = await puzzleDraftOrNull(puzzleDrafts, id, actor);
+    draftFound = Boolean(draft);
     const editor = draft ? documentForEditor(draft.document) : null;
     // A working copy that has dropped its lesson is an editorial choice; leave it.
     if (editor?.learningIntroduction && !sameArticle(readArticle(kind, editor), article)) {
@@ -218,20 +221,35 @@ export async function writeEssayLink({ contentDocuments, puzzleDrafts, actor }, 
       changed.workingCopy = true;
     }
   }
+  if (!row && !draftFound) {
+    throw new Error(`No ${kind} "${id}" (published or working copy) to link the essay to.`);
+  }
   return changed;
 }
 
-/** Published catalogues and puzzles whose article points at one of these URLs. */
-async function linkedTo(contentDocuments, urls) {
+/**
+ * Catalogues and puzzles whose article points at one of these URLs, on the
+ * published document or on the owner's working copy.
+ */
+async function linkedTo({ contentDocuments, puzzleDrafts, actor }, urls) {
   const wanted = new Set(urls);
-  const found = [];
+  const found = new Map();
+  const note = (kind, id, document) => {
+    const url = readArticle(kind, document)?.url;
+    if (url && wanted.has(url)) found.set(`${kind}:${id}`, { kind, id });
+  };
   for (const kind of ["catalogue", "puzzle"]) {
-    for (const row of await contentDocuments.listPublished({ kind })) {
-      const url = readArticle(kind, row.document)?.url;
-      if (url && wanted.has(url)) found.push({ kind, id: row.id });
+    for (const row of await contentDocuments.listPublished({ kind })) note(kind, row.id, row.document);
+  }
+  for (const draft of await contentDocuments.listDrafts({ kind: "catalogue", actor, includeDocument: true })) {
+    note("catalogue", draft.id, draft.document);
+  }
+  if (typeof puzzleDrafts?.list === "function") {
+    for (const draft of await puzzleDrafts.list({ actor, includeDocument: true })) {
+      note("puzzle", draft.draftId || draft.id, draft.document);
     }
   }
-  return found;
+  return [...found.values()];
 }
 
 /** Apply one webhook payload. Returns one result per target touched. */
@@ -246,7 +264,7 @@ export async function applyEssayLinks(deps, payload) {
       results.push({ ...target, action: "link", error: error?.message || String(error) });
     }
   }
-  for (const target of await linkedTo(deps.contentDocuments, plan.urls)) {
+  for (const target of await linkedTo(deps, plan.urls)) {
     if (keep.has(`${target.kind}:${target.id}`)) continue;
     try {
       results.push({ ...(await writeEssayLink(deps, target, null)), action: "unlink" });

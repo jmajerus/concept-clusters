@@ -206,6 +206,8 @@ the published post (URL, title, custom excerpt, reading time).
   that its tags no longer name is removed. Unpublishing, removing a tag, or
   changing the slug all remove the stale link. Deleting a published post may
   not: unpublish it first.
+- **Not yet published.** A catalogue or puzzle that has only a working copy
+  gets the link there; it goes live when a person publishes that working copy.
 - **A puzzle needs a lesson.** An extended lesson continues a puzzle's
   `learningIntroduction`; a puzzle without one is not linked.
 - **Ghost setup.** In Ghost, add a custom integration webhook for

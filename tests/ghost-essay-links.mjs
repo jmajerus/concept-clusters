@@ -32,6 +32,9 @@ function post(extra = {}) {
 function puzzleDrafts(drafts) {
   return {
     saved: [],
+    async list() {
+      return Object.values(drafts);
+    },
     async get({ draftId }) {
       if (!drafts[draftId]) throw new DraftNotFoundError(draftId);
       return drafts[draftId];
@@ -183,9 +186,39 @@ export async function run() {
       }
     });
     assert.match(results.find(r => r.id === "no-lesson").error, /has no learningIntroduction/);
-    assert.match(results.find(r => r.id === "missing").error, /No published catalogue "missing"/);
+    assert.match(results.find(r => r.id === "missing").error, /No catalogue "missing" \(published or working copy\)/);
     const untouched = await contentDocuments.getPublished({ kind: "catalogue", id: "verification" });
     assert.deepEqual(untouched.document.article, other);
+  }
+
+  // A catalogue that isn't published yet: linked on its working copy only,
+  // which goes live when a person publishes it; unpublishing the essay
+  // unlinks the working copy too.
+  {
+    const { contentDocuments, actor, deps } = await fixture();
+    await contentDocuments.createDraft({
+      kind: "catalogue",
+      id: "new-catalogue",
+      document: { id: "new-catalogue", title: "New", info: { text: "Blurb." }, entries: [] },
+      actor
+    });
+    const linked = await applyEssayLinks(deps, {
+      post: { current: post({ tags: [{ name: "#cc-catalogue-new-catalogue" }] }), previous: {} }
+    });
+    assert.deepEqual(linked.map(r => [r.action, r.id, r.published, r.workingCopy, r.error]), [
+      ["link", "new-catalogue", false, true, undefined]
+    ]);
+    await assert.rejects(() => contentDocuments.getPublished({ kind: "catalogue", id: "new-catalogue" }));
+    const draft = await contentDocuments.getDraft({ kind: "catalogue", id: "new-catalogue", actor });
+    assert.equal(draft.document.article.url, `${SITE}/reading-images/`);
+    const unlinked = await applyEssayLinks(deps, {
+      post: { current: post({ status: "draft", url: `${SITE}/p/0f1e-22/` }), previous: {} }
+    });
+    assert.deepEqual(unlinked.map(r => [r.action, r.id, r.workingCopy]), [["unlink", "new-catalogue", true]]);
+    assert.equal(
+      (await contentDocuments.getDraft({ kind: "catalogue", id: "new-catalogue", actor })).document.article,
+      undefined
+    );
   }
 
   // The route: absent without a secret; 401 on a bad signature; 202, then the payload runs.
