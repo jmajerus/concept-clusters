@@ -9,6 +9,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { handleAuthoringAdminIndex, SERVER_SHUTDOWN_EVENT } from "./authoringAdminIndex.js";
 import { handleGithubPushWebhook } from "./githubPushWebhook.js";
+import { applyEssayLinks, createGhostWebhookHandler } from "./ghostEssayLinks.js";
 import { loadWikiLinkHealth } from "./wikiLinkCheck.js";
 import { createServerRevisionMonitor, readGitRevision } from "./authoringServerRevision.js";
 import {
@@ -174,12 +175,36 @@ export function createLocalDevDraftHandler(repositoryRoot = DEFAULT_ROOT) {
     repositoryRoot,
     running: readGitRevision({ repositoryRoot })
   });
+  // Ghost publishing an essay tagged #cc-catalogue-<id> or #cc-puzzle-<id>
+  // links it as that document's article (modules/ghostEssayLinks.js).
+  const ghostEssays = createGhostWebhookHandler({
+    secret: process.env.AUTHORING_GHOST_WEBHOOK_SECRET,
+    onPayload: async payload => {
+      const workspace = await resolveLocalAuthoringWorkspace({ repositoryRoot });
+      if (!workspace.contentDocuments) return;
+      const results = await applyEssayLinks({
+        contentDocuments: workspace.contentDocuments,
+        puzzleDrafts: workspace.draftRepository,
+        actor: workspace.actor
+      }, payload);
+      const slug = payload.post?.current?.slug || payload.post?.previous?.slug || "?";
+      for (const r of results) {
+        const what = r.error ? `failed: ${r.error}` : `published ${r.published}, working copy ${r.workingCopy}`;
+        console.log(`[ghost essay] ${r.action} ${slug} → ${r.kind} ${r.id}: ${what}`);
+      }
+    },
+    onError: (error, payload) => {
+      const slug = payload?.post?.current?.slug || payload?.post?.previous?.slug || "?";
+      console.error(`[ghost essay] ${slug}: not applied: ${error?.stack || error}`);
+    }
+  });
   return async function handleLocalDevRequest(req, res) {
     if (await handleLocalMcpRequest(req, res, { repositoryRoot })) return true;
     if (await handleGithubPushWebhook(req, res, {
       secret: process.env.AUTHORING_GITHUB_WEBHOOK_SECRET,
       onPush: revisions.notifyPush
     })) return true;
+    if (await ghostEssays(req, res)) return true;
     const admin = await handleAuthoringAdminIndex(req, res, {
       canApplyFreeze: true,
       loadServerRevision: () => revisions.refresh({ fetchRemote: true }),

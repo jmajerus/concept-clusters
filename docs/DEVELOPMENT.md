@@ -187,6 +187,34 @@ example `https://corpus-mcp.example.org/admin`); a category page's "Corpus
 books tagged" link uses the first. Unset, those links are left out. They
 reach the LAN server with the rest of `.env` (`npm run authoring:deploy -- --env`).
 
+### Essays linked from Ghost
+
+An essay for a catalogue or a puzzle's extended lesson is written as a Ghost
+draft (iasp-mcp's `publish_to_ghost`, which never publishes). The draft carries
+a Ghost internal tag naming what it is for: `#cc-catalogue-<id>` or
+`#cc-puzzle-<id>`. Publishing the post in Ghost is the review step, and the
+link follows from it: with `AUTHORING_GHOST_WEBHOOK_SECRET` set,
+`POST /hooks/ghost` accepts Ghost's post webhooks (`X-Ghost-Signature`) and
+sets `catalogue.article`, or the puzzle's `learningIntroduction.article`, from
+the published post (URL, title, custom excerpt, reading time).
+
+- **Narrow write.** Only the article field changes, on the published document
+  and on the owner's working copy. Nothing else in a working copy goes live,
+  and a later publish of the working copy keeps the link.
+- **State, not events.** Ghost's payload names no event, so a published post
+  is linked to the targets its tags name, and every link to the essay's URL
+  that its tags no longer name is removed. Unpublishing, removing a tag, or
+  changing the slug all remove the stale link. Deleting a published post may
+  not: unpublish it first.
+- **Not yet published.** A catalogue or puzzle that has only a working copy
+  gets the link there; it goes live when a person publishes that working copy.
+- **A puzzle needs a lesson.** An extended lesson continues a puzzle's
+  `learningIntroduction`; a puzzle without one is not linked.
+- **Ghost setup.** In Ghost, add a custom integration webhook for
+  `post.published`, `post.published.edited` and `post.unpublished`, with
+  target `https://<authoring host>/hooks/ghost` and the same secret. Results
+  are logged on the server as `[ghost essay] link|unlink <slug> → <kind> <id>`.
+
 ## Files
 
 | File | Purpose |
@@ -279,6 +307,7 @@ anything ever imports from it directly):
 | `githubProductionManifest.js` | Parse and snapshot production puzzle ids from origin `puzzles/index.js` or the GitHub API; Freeze joins that set with the freeze patch; Refresh from GitHub prefers the API and falls back to last origin refs if `git fetch` cannot write `.git` | `authoringWorkspacePaths.js` |
 | `authoringServerRevision.js` | The branch and commit the LAN server started on, compared with the current checkout, `origin/main`, and the branch's origin ref; `createServerRevisionMonitor` turns `.git` changes, push webhooks, and the fallback `ls-remote` poller into change events for `/admin/server-revision/events` | — |
 | `githubPushWebhook.js` | `POST /hooks/github`: verifies GitHub's `X-Hub-Signature-256` against `AUTHORING_GITHUB_WEBHOOK_SECRET` and triggers a fetch and status refresh on push | — |
+| `ghostEssayLinks.js` | `POST /hooks/ghost`: verifies Ghost's `X-Ghost-Signature` against `AUTHORING_GHOST_WEBHOOK_SECRET` and links a published essay as the article of the catalogue or puzzle its `#cc-…` tag names | — |
 | `authoringDeployPlan.js` | `npm run authoring:deploy` argument parsing, PR-to-branch resolution, and the remote script that redeploys or switches, fast-forwards, and refuses to restart on a branch that does not include `origin/main` | — |
 | `authoringEnvSync.js` | `npm run authoring:deploy -- --env`: the `.env` sent to the LAN authoring server (all but `AUTHORING_DEPLOY_PASSWORD`), the names-only comparison with the server's copy, and the remote scripts that read its digests and overwrite it in place | — |
 | `authoringStatusProbe.js` | Turns `/admin/server-revision.json` into the one-line `{ text, tooltip, level, open }` JSON that `tools/authoring-status.mjs` prints for the status-bar extension | — |
