@@ -19,12 +19,15 @@ import {
 } from "./layoutDocument.js";
 import { contentRevisedStamp } from "./playerFacingRevision.js";
 
-export const CONTENT_DRAFT_KINDS = Object.freeze(["catalogue", "category"]);
+// Essays (modules/essays.js) live only in Postgres: the D1 authoring tables
+// don't accept them, and they are never replicated to the play database.
+export const CONTENT_DRAFT_KINDS = Object.freeze(["catalogue", "category", "essay"]);
 export const PUBLISHED_DOCUMENT_KINDS = Object.freeze([
   "puzzle",
   "catalogue",
   "category",
-  "domain"
+  "domain",
+  "essay"
 ]);
 
 function assertKind(kind, allowed) {

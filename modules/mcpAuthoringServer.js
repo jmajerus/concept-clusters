@@ -1,4 +1,6 @@
 import { join } from "node:path";
+import { createEssayService } from "./essays.js";
+import { iaspClientFromEnv } from "./iaspClient.js";
 import {
   createContentInterchangeService,
   DEFAULT_REPOSITORY_ROOT
@@ -203,7 +205,15 @@ export function createConceptClustersMcpServer({
     // d1Database is usually null here even though content documents are
     // available. A file-backed draft remnant without an explicit D1 content
     // repository is intentionally unavailable for live MCP content reads.
-    contentDocumentsConfigured: Boolean(contentDocuments) || !remnantDraftStore
+    contentDocumentsConfigured: Boolean(contentDocuments) || !remnantDraftStore,
+    // Essays live in Postgres; a file-backed remnant has none.
+    essays: authoringDatabaseUrl(env) && !remnantDraftStore
+      ? createEssayService({
+        contentDocuments: sharedContentDocuments,
+        puzzleDrafts: sharedDraftRepository,
+        iasp: iaspClientFromEnv(env)
+      })
+      : null
   });
 
   return server;

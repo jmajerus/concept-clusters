@@ -1,0 +1,211 @@
+import assert from "node:assert/strict";
+import { createMemoryContentDocumentRepository } from "../modules/contentDocumentRepository.js";
+import { DraftNotFoundError } from "../modules/draftRepository.js";
+import { EssaysUnavailableError, createEssayService, essayIdFor, ghostRendering } from "../modules/essays.js";
+import { applyEssayLinks } from "../modules/ghostEssayLinks.js";
+import { enqueueDocumentReplica } from "../modules/publishedReplica.js";
+
+export const name = "essays: Concept Clusters keeps an essay's IASP source; Ghost holds a rendering";
+
+const SITE = "https://essay.example.org";
+const SHA = n => String(n).repeat(64).slice(0, 64);
+const SOURCE = "---\ntitle: Whoever Must Play\n---\n\n# Whoever Must Play\n\nBody.\n";
+
+/** iasp-mcp's Ghost tools, as a fake: one Ghost post per target, revised in place. */
+function fakeIasp() {
+  const calls = [];
+  let bodySha = SHA(1);
+  return {
+    calls,
+    setBody(sha) {
+      bodySha = sha;
+    },
+    async publishToGhost(args) {
+      calls.push(["publish_to_ghost", args]);
+      if (args.post_id === "gone") throw new Error("iasp-mcp publish_to_ghost failed: Ghost has no post with id 'gone'");
+      if (args.refuse) throw new Error("published");
+      bodySha = args.markdown.includes("Revised") ? SHA(2) : SHA(1);
+      return {
+        id: "post-1",
+        title: "Whoever Must Play",
+        status: "draft",
+        preview_url: `${SITE}/p/uuid/`,
+        url_when_published: `${SITE}/whoever-must-play/`,
+        rendered_sha256: bodySha
+      };
+    },
+    async rerenderGhostPost(args) {
+      calls.push(["rerender_ghost_post", args]);
+      if (args.rendered_sha256 !== bodySha) return { post_id: args.post_id, outcome: "edited in Ghost", rendered_sha256: bodySha };
+      if (!args.apply) return { post_id: args.post_id, outcome: "would update", rendered_sha256: bodySha };
+      bodySha = SHA(3);
+      return { post_id: args.post_id, outcome: "updated", rendered_sha256: bodySha };
+    }
+  };
+}
+
+async function fixture() {
+  const contentDocuments = createMemoryContentDocumentRepository();
+  const actor = { subject: "owner" };
+  await contentDocuments.publish({
+    kind: "catalogue",
+    id: "the-uses-of-attention",
+    document: { id: "the-uses-of-attention", title: "The Uses of Attention", info: { text: "Blurb." }, entries: [] },
+    actor
+  });
+  await contentDocuments.publish({
+    kind: "puzzle",
+    id: "no-lesson",
+    document: { id: "no-lesson", title: "No lesson", category: "Science", clusters: [], bridges: [] },
+    actor
+  });
+  const iasp = fakeIasp();
+  const puzzleDrafts = { async get({ draftId }) { throw new DraftNotFoundError(draftId); } };
+  const essays = createEssayService({ contentDocuments, puzzleDrafts, iasp });
+  return { contentDocuments, actor, iasp, essays, puzzleDrafts };
+}
+
+const FOR = { kind: "catalogue", id: "the-uses-of-attention" };
+const ID = "catalogue-the-uses-of-attention";
+
+function published(extra = {}) {
+  return {
+    id: "post-1",
+    slug: "whoever-must-play",
+    title: "Whoever Must Play",
+    status: "published",
+    url: `${SITE}/whoever-must-play/`,
+    reading_time: 9,
+    tags: [{ name: "#cc-catalogue-the-uses-of-attention" }],
+    ...extra
+  };
+}
+
+export async function run() {
+  assert.equal(essayIdFor(FOR), ID);
+  assert.throws(() => essayIdFor({ kind: "category", id: "x" }));
+
+  // Without iasp-mcp the tools say why.
+  {
+    const { contentDocuments, actor } = await fixture();
+    const off = createEssayService({ contentDocuments, iasp: null });
+    await assert.rejects(off.save({ for: FOR, markdown: SOURCE, actor }), EssaysUnavailableError);
+  }
+
+  // save: Ghost draft first, then the working copy with the source and its Ghost rendering.
+  {
+    const { contentDocuments, actor, iasp, essays } = await fixture();
+    const result = await essays.save({ for: FOR, markdown: SOURCE, renderOptions: { stage: "final" }, actor });
+    assert.equal(result.essay.id, ID);
+    assert.equal(result.ghost.preview_url, `${SITE}/p/uuid/`);
+    assert.deepEqual(iasp.calls[0], ["publish_to_ghost", { markdown: SOURCE, for: FOR, stage: "final" }]);
+    const copy = await contentDocuments.getDraft({ kind: "essay", id: ID, actor });
+    assert.equal(copy.document.source, SOURCE);
+    assert.deepEqual(copy.document.for, FOR);
+    assert.deepEqual(copy.document.renderOptions, { stage: "final" });
+    assert.deepEqual(
+      { ...ghostRendering(copy.document), savedAt: "t" },
+      { target: "ghost", postId: "post-1", url: `${SITE}/whoever-must-play/`, renderedSha256: SHA(1), savedAt: "t" }
+    );
+    await assert.rejects(contentDocuments.getPublished({ kind: "essay", id: ID }));
+
+    // A revision goes to the same post.
+    await essays.save({ for: FOR, markdown: SOURCE.replace("Body.", "Revised."), actor });
+    assert.equal(iasp.calls[1][1].post_id, "post-1");
+    const revised = await contentDocuments.getDraft({ kind: "essay", id: ID, actor });
+    assert.equal(revised.revision, copy.revision + 1);
+    assert.equal(ghostRendering(revised.document).renderedSha256, SHA(2));
+  }
+
+  // A post deleted in Ghost: the tag finds or makes another.
+  {
+    const { contentDocuments, actor, iasp, essays } = await fixture();
+    await essays.save({ for: FOR, markdown: SOURCE, actor });
+    const copy = await contentDocuments.getDraft({ kind: "essay", id: ID, actor });
+    const stale = { ...copy.document, renderings: [{ ...ghostRendering(copy.document), postId: "gone" }] };
+    await contentDocuments.saveDraft({ kind: "essay", id: ID, document: stale, actor, expectedRevision: copy.revision });
+    await essays.save({ for: FOR, markdown: SOURCE, actor });
+    assert.deepEqual(iasp.calls.slice(1).map(([, args]) => args.post_id ?? null), ["gone", null]);
+  }
+
+  // Targets must exist, and a puzzle needs its lesson.
+  {
+    const { actor, essays, iasp } = await fixture();
+    await assert.rejects(essays.save({ for: { kind: "catalogue", id: "missing" }, markdown: SOURCE, actor }), /no catalogue 'missing'/);
+    await assert.rejects(essays.save({ for: { kind: "puzzle", id: "no-lesson" }, markdown: SOURCE, actor }), /no learningIntroduction/);
+    assert.equal(iasp.calls.length, 0);
+  }
+
+  // Publishing in Ghost: the webhook links the article and publishes the source.
+  {
+    const { contentDocuments, actor, essays } = await fixture();
+    await essays.save({ for: FOR, markdown: SOURCE, actor });
+    const results = await applyEssayLinks({ contentDocuments, actor, essays }, { post: { current: published(), previous: { status: "draft" } } });
+    assert.deepEqual(results.map(r => [r.action, r.essay ?? null, r.error ?? null]), [
+      ["link", null, null],
+      ["essay", "published", null]
+    ]);
+    const live = await contentDocuments.getPublished({ kind: "essay", id: ID });
+    assert.equal(live.document.source, SOURCE);
+    assert.equal(ghostRendering(live.document).editedInGhost, undefined);
+    const catalogue = await contentDocuments.getPublished({ kind: "catalogue", id: "the-uses-of-attention" });
+    assert.equal(catalogue.document.article.url, `${SITE}/whoever-must-play/`);
+
+    // A repeat delivery changes nothing.
+    const before = live.revision;
+    await applyEssayLinks({ contentDocuments, actor, essays }, { post: { current: published(), previous: {} } });
+    assert.equal((await contentDocuments.getPublished({ kind: "essay", id: ID })).revision, before);
+  }
+
+  // A body a person edited in Ghost before publishing: published, and marked.
+  {
+    const { contentDocuments, actor, iasp, essays } = await fixture();
+    await essays.save({ for: FOR, markdown: SOURCE, actor });
+    iasp.setBody(SHA(9));
+    const done = await essays.publishFromGhost({ target: FOR, post: published(), actor });
+    assert.deepEqual(done, { essay: "published", editedInGhost: true, checked: true });
+    const live = await contentDocuments.getPublished({ kind: "essay", id: ID });
+    assert.equal(ghostRendering(live.document).editedInGhost, true);
+  }
+
+  // An essay saved straight to Ghost (no source here), or a different post: nothing to publish.
+  {
+    const { actor, essays } = await fixture();
+    assert.deepEqual(await essays.publishFromGhost({ target: FOR, post: published(), actor }), { essay: "no source" });
+    await essays.save({ for: FOR, markdown: SOURCE, actor });
+    assert.deepEqual(await essays.publishFromGhost({ target: FOR, post: published({ id: "other" }), actor }), { essay: "a different post" });
+  }
+
+  // Re-render: preview, then apply, recording the new fingerprint on both copies.
+  {
+    const { contentDocuments, actor, essays } = await fixture();
+    await essays.save({ for: FOR, markdown: SOURCE, actor });
+    await essays.publishFromGhost({ target: FOR, post: published(), actor });
+    const preview = await essays.rerender({ actor });
+    assert.deepEqual(preview.map(r => [r.id, r.outcome]), [[ID, "would update"]]);
+    const applied = await essays.rerender({ actor, apply: true });
+    assert.deepEqual(applied.map(r => [r.id, r.outcome]), [[ID, "updated"]]);
+    const live = await contentDocuments.getPublished({ kind: "essay", id: ID });
+    const copy = await contentDocuments.getDraft({ kind: "essay", id: ID, actor });
+    assert.equal(ghostRendering(live.document).renderedSha256, SHA(3));
+    assert.equal(ghostRendering(copy.document).renderedSha256, SHA(3));
+    assert.equal(live.document.source, SOURCE);
+  }
+
+  // Re-render leaves an essay mid-review alone.
+  {
+    const { actor, essays } = await fixture();
+    await essays.save({ for: FOR, markdown: SOURCE, actor });
+    await essays.publishFromGhost({ target: FOR, post: published(), actor });
+    await essays.save({ for: FOR, markdown: SOURCE.replace("Body.", "Revised."), actor });
+    assert.deepEqual((await essays.rerender({ actor })).map(r => [r.id, r.outcome]), [[ID, "revision pending"]]);
+  }
+
+  // Essays are never queued for the public play database.
+  {
+    const queries = [];
+    const client = { async query(sql) { queries.push(sql); return { rows: [] }; } };
+    await enqueueDocumentReplica(client, { kind: "essay", id: ID });
+    assert.deepEqual(queries.filter(sql => /INSERT|UPDATE/i.test(sql)), []);
+  }
+}

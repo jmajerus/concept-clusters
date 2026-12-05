@@ -102,6 +102,7 @@ import {
 } from "./ontologyAuthoringQueries.js";
 import { CC, ONTOLOGY_PUZZLE_GRAPH_PREFIX, ONTOLOGY_TAXONOMY_GRAPH } from "./ontologyGraph.js";
 import { OntologyStoreError } from "./ontologyStore.js";
+import { EssaysUnavailableError } from "./essays.js";
 import { openPuzzleWorkingCopy, upsertCatalogueDraft, upsertCategoryDraft } from "./contentDocumentSeed.js";
 import { matchReviewIssue, nextReviewIssueId, publishedRowOrNull } from "./contentDocumentRepository.js";
 import {
@@ -752,7 +753,10 @@ export function createAuthoringMcpServer({
   // provenance-mcp's stamping client (provenanceStampService.js). Null defers
   // every stamp: provenance is left as it was and the call is logged for
   // replay.
-  stampService = null
+  stampService = null,
+  // LAN-only essay service (essays.js). The essay tools register either way
+  // and explain themselves when null.
+  essays = null
 }) {
   if (!draftRepository) throw new Error("draftRepository is required");
   if (!contentService) throw new Error("contentService is required");
@@ -2674,6 +2678,82 @@ export function createAuthoringMcpServer({
         ? `Saved and published catalogue ${record.id} onto the player. Cue and Freeze only snapshot git.`
         : `Saved catalogue working copy ${record.id}.`,
       { valid: true, errors: [], catalogue: record, published }
+    );
+  })));
+
+  const essayTargetSchema = z.object({
+    kind: z.enum(["catalogue", "puzzle"]).describe("'catalogue' for a catalogue's companion essay, 'puzzle' for a puzzle's extended lesson"),
+    id: z.string().min(1).describe("The catalogue or puzzle id")
+  }).describe("What the essay is for");
+
+  server.registerTool("save_essay", {
+    title: "Save an essay (catalogue essay or extended lesson)",
+    description:
+      "Save the IASP Markdown source of a catalogue's companion essay or a puzzle's extended lesson. Concept Clusters keeps the source as " +
+      "the master copy and renders it, through iasp-mcp, into a Ghost draft for a person to review (the result has preview_url). " +
+      "Publishing it in Ghost is the review step: it links the essay as the catalogue's article or the puzzle's " +
+      "learningIntroduction.article, and publishes the source here. Don't set that article field yourself, and use this instead of " +
+      "iasp-mcp's publish_to_ghost for essays that belong to a catalogue or puzzle. To revise, call again with the same 'for': the same " +
+      "Ghost post is revised. A published essay must first be unpublished in Ghost by a person; then call again, and they publish it again. " +
+      "A puzzle needs a learningIntroduction before it can have an extended lesson. Validate the Markdown with iasp-mcp's validate_markdown first.",
+    inputSchema: z.object({
+      for: essayTargetSchema,
+      markdown: z.string().min(1).describe("The essay's complete IASP Markdown source, front matter included"),
+      title: z.string().min(1).max(300).optional().describe("Post title (default: front-matter title, then the leading H1)"),
+      excerpt: z.string().max(300).optional().describe("Custom excerpt (default: front-matter summary or description)"),
+      tags: z.array(z.string()).optional().describe("Ghost tag names (default: front-matter tags); the #cc-… tag is added anyway"),
+      stage: z.enum(["final", "draft"]).optional().describe("IASP build stage (default 'final')"),
+      csl: z.string().optional().describe("A .csl citation style, if not the default"),
+      bibtex_content: z.string().optional().describe("Inline BibTeX for a source the library doesn't hold")
+    }),
+    annotations: WRITE
+  }, tracked("save_essay", safe(async ({ for: target, markdown, title, excerpt, tags, stage, csl, bibtex_content }) => {
+    if (!essays) throw new EssaysUnavailableError();
+    const { essay, ghost } = await essays.save({
+      for: target,
+      markdown,
+      title,
+      excerpt,
+      tags,
+      renderOptions: {
+        ...(stage ? { stage } : {}),
+        ...(csl ? { csl } : {}),
+        ...(bibtex_content ? { bibtexContent: bibtex_content } : {})
+      },
+      actor
+    });
+    return success(
+      `Saved essay ${essay.id} (revision ${essay.revision}) and its Ghost draft. A person reviews it at ${ghost.preview_url} and publishes it in Ghost.`,
+      {
+        essay,
+        ghost: {
+          post_id: ghost.id,
+          status: ghost.status,
+          preview_url: ghost.preview_url,
+          editor_url: ghost.editor_url,
+          url_when_published: ghost.url_when_published,
+          ...(ghost.warnings?.length ? { warnings: ghost.warnings } : {}),
+          ...(ghost.provenance ? { provenance: ghost.provenance } : {})
+        },
+        next: "Publishing the post in Ghost links it and publishes this source. Don't set the article field yourself."
+      }
+    );
+  })));
+
+  server.registerTool("get_essay", {
+    title: "Get an essay's source",
+    description:
+      "Read the IASP Markdown source Concept Clusters keeps for a catalogue's companion essay or a puzzle's extended lesson: the working copy " +
+      "(the latest save) and the published copy (what readers see), each with its Ghost rendering. Use it before revising an essay with save_essay.",
+    inputSchema: z.object({ for: essayTargetSchema }),
+    annotations: READ_ONLY
+  }, tracked("get_essay", safe(async ({ for: target }) => {
+    if (!essays) throw new EssaysUnavailableError();
+    const { id, workingCopy, published } = await essays.get({ for: target, actor });
+    const view = row => row ? { revision: row.revision, document: row.document } : null;
+    return success(
+      workingCopy || published ? `Essay ${id}.` : `No essay source is kept for ${target.kind} '${target.id}'.`,
+      { id, workingCopy: view(workingCopy), published: view(published) }
     );
   })));
 

@@ -189,10 +189,26 @@ reach the LAN server with the rest of `.env` (`npm run authoring:deploy -- --env
 
 ### Essays linked from Ghost
 
-An essay for a catalogue or a puzzle's extended lesson is written as a Ghost
-draft (iasp-mcp's `publish_to_ghost`, which never publishes). The draft carries
-a Ghost internal tag naming what it is for: `#cc-catalogue-<id>` or
-`#cc-puzzle-<id>`. Publishing the post in Ghost is the review step, and the
+An essay for a catalogue or a puzzle's extended lesson is IASP Markdown that
+Concept Clusters keeps as the master copy: an `essay` document (id
+`catalogue-<id>` or `puzzle-<id>`, in Postgres only) with the `source`, its
+`renderOptions`, and its `renderings`. Ghost holds one rendering; a PDF or
+EPUB could be made from the same source.
+
+An agent saves it with the MCP tool `save_essay` (`for`, `markdown`). The LAN
+server asks iasp-mcp (`IASP_MCP_URL`, its `/mcp` endpoint) to render it into a
+Ghost draft with `publish_to_ghost`, which never publishes, then saves the
+essay's working copy with that rendering: the Ghost post id, its URL, and
+`renderedSha256`, the fingerprint of the body sent. Ghost first: when Ghost
+refuses (a published post must be unpublished before it is revised), nothing
+is saved. A revision is another `save_essay` with the same `for`, which revises
+the same post. `get_essay` reads the working and published copies. Without
+`IASP_MCP_URL`, or on the hosted Worker, the tools say essays aren't available.
+
+The draft carries a Ghost internal tag naming what it is for:
+`#cc-catalogue-<id>` or `#cc-puzzle-<id>`. An essay saved straight to Ghost
+with iasp-mcp's `publish_to_ghost` is linked the same way, but no source is
+kept for it. Publishing the post in Ghost is the review step, and the
 link follows from it: with `AUTHORING_GHOST_WEBHOOK_SECRET` set,
 `POST /hooks/ghost` accepts Ghost's post webhooks (`X-Ghost-Signature`) and
 sets `catalogue.article`, or the puzzle's `learningIntroduction.article`, from
@@ -209,11 +225,28 @@ the published post (URL, title, custom excerpt, reading time).
 - **Not yet published.** A catalogue or puzzle that has only a working copy
   gets the link there; it goes live when a person publishes that working copy.
 - **A puzzle needs a lesson.** An extended lesson continues a puzzle's
-  `learningIntroduction`; a puzzle without one is not linked.
+  `learningIntroduction`; a puzzle without one is not linked, and `save_essay`
+  refuses it.
+- **The source goes live with the link.** When the published post is the one
+  the essay's working copy was rendered to, the same webhook publishes that
+  working copy: one review in Ghost covers the link and the source. It asks
+  iasp-mcp (`rerender_ghost_post`, report only) whether the published body is
+  the one sent; if a person edited it in Ghost, the rendering is marked
+  `editedInGhost`. Such a fix belongs in the source, since the next
+  `save_essay` replaces the body. Unpublishing removes the link and leaves the
+  essay's published copy.
+- **Re-rendering.** After an iasp-mcp renderer change that the site stylesheet
+  can't carry, `npm run essays:rerender` reports what would change for each
+  published essay and `-- --apply` saves it (iasp-mcp's `rerender_ghost_post`).
+  A post edited in Ghost is left alone, a published post whose words or links
+  would change is refused, and an essay with a newer save awaiting review is
+  skipped. The new fingerprint is recorded on both copies.
+- **Not replicated.** Essays never reach the public play database and are not
+  part of Freeze.
 - **Ghost setup.** In Ghost, add a custom integration webhook for
   `post.published`, `post.published.edited` and `post.unpublished`, with
   target `https://<authoring host>/hooks/ghost` and the same secret. Results
-  are logged on the server as `[ghost essay] link|unlink <slug> → <kind> <id>`.
+  are logged on the server as `[ghost essay] link|unlink|essay <slug> → <kind> <id>`.
 
 ## Files
 
@@ -307,7 +340,9 @@ anything ever imports from it directly):
 | `githubProductionManifest.js` | Parse and snapshot production puzzle ids from origin `puzzles/index.js` or the GitHub API; Freeze joins that set with the freeze patch; Refresh from GitHub prefers the API and falls back to last origin refs if `git fetch` cannot write `.git` | `authoringWorkspacePaths.js` |
 | `authoringServerRevision.js` | The branch and commit the LAN server started on, compared with the current checkout, `origin/main`, and the branch's origin ref; `createServerRevisionMonitor` turns `.git` changes, push webhooks, and the fallback `ls-remote` poller into change events for `/admin/server-revision/events` | — |
 | `githubPushWebhook.js` | `POST /hooks/github`: verifies GitHub's `X-Hub-Signature-256` against `AUTHORING_GITHUB_WEBHOOK_SECRET` and triggers a fetch and status refresh on push | — |
-| `ghostEssayLinks.js` | `POST /hooks/ghost`: verifies Ghost's `X-Ghost-Signature` against `AUTHORING_GHOST_WEBHOOK_SECRET` and links a published essay as the article of the catalogue or puzzle its `#cc-…` tag names | — |
+| `ghostEssayLinks.js` | `POST /hooks/ghost`: verifies Ghost's `X-Ghost-Signature` against `AUTHORING_GHOST_WEBHOOK_SECRET` and links a published essay as the article of the catalogue or puzzle its `#cc-…` tag names, publishing its kept source | — |
+| `essays.js` | Essay documents (an essay's IASP source, kept as the master copy) and the service behind `save_essay`, `get_essay`, the webhook's publish, and `npm run essays:rerender` | — |
+| `iaspClient.js` | iasp-mcp's Ghost tools over MCP (`IASP_MCP_URL`), and the LAN workspace's essay service | — |
 | `authoringDeployPlan.js` | `npm run authoring:deploy` argument parsing, PR-to-branch resolution, and the remote script that redeploys or switches, fast-forwards, and refuses to restart on a branch that does not include `origin/main` | — |
 | `authoringEnvSync.js` | `npm run authoring:deploy -- --env`: the `.env` sent to the LAN authoring server (all but `AUTHORING_DEPLOY_PASSWORD`), the names-only comparison with the server's copy, and the remote scripts that read its digests and overwrite it in place | — |
 | `authoringStatusProbe.js` | Turns `/admin/server-revision.json` into the one-line `{ text, tooltip, level, open }` JSON that `tools/authoring-status.mjs` prints for the status-bar extension | — |

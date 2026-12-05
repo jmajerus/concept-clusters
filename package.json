@@ -46,6 +46,7 @@
     "authoring:d1:migrate:local": "wrangler d1 migrations apply concept-clusters-authoring --local -c wrangler.authoring.jsonc",
     "authoring:d1:migrate:remote": "wrangler d1 migrations apply concept-clusters-authoring --remote -c wrangler.authoring.jsonc",
     "authoring:postgres:migrate": "node tools/postgres-migrate.mjs",
+    "essays:rerender": "node tools/essays-rerender.mjs",
     "authoring:citations:refresh-usage": "node tools/sync-citation-usage.mjs",
     "authoring:citations:sync-zotero": "node tools/sync-zotero-citations.mjs",
     "authoring:citations:backfill": "node tools/citation-backfill.mjs",
