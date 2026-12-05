@@ -29,12 +29,20 @@ export function essayWordCount(source) {
   return (text.match(/[\p{L}\p{N}]+(?:['’][\p{L}]+)*/gu) || []).length;
 }
 
-function ghostEditorUrl(rendering) {
+// Only http(s) links reach an href: a stored URL comes from Ghost through
+// iasp-mcp, and a javascript: one would run in the admin page.
+function httpUrl(value) {
   try {
-    return `${new URL(rendering.url).origin}/ghost/#/editor/post/${encodeURIComponent(rendering.postId)}`;
+    const url = new URL(value);
+    return url.protocol === "http:" || url.protocol === "https:" ? url.href : null;
   } catch {
     return null;
   }
+}
+
+function ghostEditorUrl(rendering) {
+  const site = httpUrl(rendering.url);
+  return site ? `${new URL(site).origin}/ghost/#/editor/post/${encodeURIComponent(rendering.postId)}` : null;
 }
 
 export function essaySourcePath(target) {
@@ -64,8 +72,8 @@ export function essayPanelSummary({ target, workingCopy = null, published = null
     words: essayWordCount(latest.source),
     savedAt: rendering?.savedAt || null,
     editedInGhost: Boolean(live?.editedInGhost),
-    publicUrl: published ? live?.url || null : null,
-    previewUrl: rendering?.previewUrl || null,
+    publicUrl: published ? httpUrl(live?.url) : null,
+    previewUrl: httpUrl(rendering?.previewUrl),
     editorUrl: rendering ? ghostEditorUrl(rendering) : null,
     sourceUrl: essaySourcePath(target)
   };
@@ -99,10 +107,11 @@ export function renderEssayPanel(summary, { hasArticle = false } = {}) {
     </div>`;
   }
   const [label, explanation] = STATE_TEXT[summary.state] || [summary.state, ""];
+  // Checked again here: a summary can come from the network (catalogueStudio.js).
   const links = [
-    summary.previewUrl && `<a href="${escapeHtml(summary.previewUrl)}" target="_blank" rel="noopener">Preview in Ghost ↗</a>`,
-    summary.editorUrl && `<a href="${escapeHtml(summary.editorUrl)}" target="_blank" rel="noopener">Open in Ghost editor ↗</a>`,
-    summary.publicUrl && `<a href="${escapeHtml(summary.publicUrl)}" target="_blank" rel="noopener">Read published ↗</a>`,
+    httpUrl(summary.previewUrl) && `<a href="${escapeHtml(summary.previewUrl)}" target="_blank" rel="noopener">Preview in Ghost ↗</a>`,
+    httpUrl(summary.editorUrl) && `<a href="${escapeHtml(summary.editorUrl)}" target="_blank" rel="noopener">Open in Ghost editor ↗</a>`,
+    httpUrl(summary.publicUrl) && `<a href="${escapeHtml(summary.publicUrl)}" target="_blank" rel="noopener">Read published ↗</a>`,
     `<a href="${escapeHtml(summary.sourceUrl)}" target="_blank" rel="noopener">IASP source</a>`
   ].filter(Boolean).join(" · ");
   return `<div class="essay-panel" data-essay-panel data-essay-state="${escapeHtml(summary.state)}">

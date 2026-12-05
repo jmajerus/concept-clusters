@@ -70,6 +70,14 @@ export async function run() {
   }
   assert.doesNotMatch(html, /<textarea/);
   assert.match(renderEssayPanel({ ...draft, title: "<b>x</b>" }), /&lt;b&gt;x&lt;\/b&gt;/);
+  // Only http(s) links render, whether stored or fetched.
+  const hostile = essayPanelSummary({ target: TARGET, workingCopy: { document: {
+    ...essay("t1"), renderings: [{ ...essay("t1").renderings[0], url: "javascript:alert(1)", previewUrl: "javascript:alert(2)" }]
+  } } });
+  assert.equal(hostile.previewUrl, null);
+  assert.equal(hostile.editorUrl, null);
+  assert.doesNotMatch(renderEssayPanel(hostile), /javascript:/);
+  assert.doesNotMatch(renderEssayPanel({ ...live, publicUrl: "javascript:alert(3)", editorUrl: "data:text/html,x" }), /javascript:|data:/);
   assert.equal(renderEssayPanel({ available: false }), "");
   assert.equal(renderEssayPanel(null), "");
   assert.match(renderEssayPanel({ target: TARGET, state: "none" }), /save_essay/);
