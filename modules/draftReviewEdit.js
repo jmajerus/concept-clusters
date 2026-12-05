@@ -378,7 +378,7 @@ function nonEmptyIdentify(value) {
   return typeof value === "string" && value.trim() !== "";
 }
 
-function applyProvenanceEditor(document, form, settings = AUTHORING_SETTINGS) {
+export function applyProvenanceEditor(document, form, settings = AUTHORING_SETTINGS) {
   let next = document;
   try {
     // Naming the unnamed placeholder runs before anything keyed on a host, so

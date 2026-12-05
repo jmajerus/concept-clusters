@@ -281,7 +281,9 @@ export function createCatalogueStudio({
   }
 
   // After a sync, show the essay's new state (the link fields come with the next load).
-  if (root) bindEssaySync(root, { onSynced: () => catalogueId && load(catalogueId, { message: "Synced from Ghost." }) });
+  if (root) bindEssaySync(root, {
+    onSynced: body => catalogueId && load(catalogueId, { message: body?.credit === "saved" ? "Essay credits saved." : "Synced from Ghost." })
+  });
 
   root?.addEventListener("click", event => {
     const action = event.target.closest?.("[data-action]")?.getAttribute("data-action");

@@ -102,7 +102,7 @@ import {
 } from "./ontologyAuthoringQueries.js";
 import { CC, ONTOLOGY_PUZZLE_GRAPH_PREFIX, ONTOLOGY_TAXONOMY_GRAPH } from "./ontologyGraph.js";
 import { OntologyStoreError } from "./ontologyStore.js";
-import { ESSAY_SOURCE_MAX_LENGTH, EssaysUnavailableError } from "./essays.js";
+import { ESSAY_SOURCE_MAX_LENGTH, EssaysUnavailableError, essayIdFor } from "./essays.js";
 import { openPuzzleWorkingCopy, upsertCatalogueDraft, upsertCategoryDraft } from "./contentDocumentSeed.js";
 import { matchReviewIssue, nextReviewIssueId, publishedRowOrNull } from "./contentDocumentRepository.js";
 import {
@@ -2695,7 +2695,9 @@ export function createAuthoringMcpServer({
       "learningIntroduction.article, and publishes the source here. Don't set that article field yourself, and use this instead of " +
       "iasp-mcp's publish_to_ghost for essays that belong to a catalogue or puzzle. To revise, call again with the same 'for': the same " +
       "Ghost post is revised. A published essay must first be unpublished in Ghost by a person; then call again, and they publish it again. " +
-      "A puzzle needs a learningIntroduction before it can have an extended lesson. Validate the Markdown with iasp-mcp's validate_markdown first.",
+      "A puzzle needs a learningIntroduction before it can have an extended lesson. Validate the Markdown with iasp-mcp's validate_markdown first. " +
+      "Credit is Concept Clusters' job: this call credits you from your MCP client, the editor adds people, and the byline is printed after " +
+      "the title. Leave provenance and ai-disclosure out of the front matter.",
     inputSchema: z.object({
       for: essayTargetSchema,
       markdown: z.string().min(1).max(ESSAY_SOURCE_MAX_LENGTH).describe("The essay's complete IASP Markdown source, front matter included"),
@@ -2707,9 +2709,31 @@ export function createAuthoringMcpServer({
       bibtex_content: z.string().optional().describe("Inline BibTeX for a source the library doesn't hold")
     }),
     annotations: WRITE
-  }, tracked("save_essay", safe(async ({ for: target, markdown, title, excerpt, tags, stage, csl, bibtex_content }) => {
+  }, tracked("save_essay", safe(async ({ for: target, markdown, title, excerpt, tags, stage, csl, bibtex_content }, ctx) => {
     if (!essays) throw new EssaysUnavailableError();
+    const essayId = essayIdFor(target);
+    // The agent is credited here, from the MCP frame, as on a puzzle save:
+    // never from the source or an argument, so it can't be skipped or forged.
+    // The audit rows land only once the save does.
+    let stampRecords = [];
+    const stamp = async (provenance, { drafted }) => {
+      const stamped = await stampDocumentAssistanceFromMcp({ id: essayId, ...(provenance ? { provenance } : {}) }, {
+        ctx,
+        server,
+        actor,
+        role: drafted ? "drafted" : "edited",
+        substantial: true,
+        domain: "content",
+        settings: await provenanceSettings(),
+        stampService,
+        log: stampLog("save_essay", essayId, { id: essayId }),
+        pendingStamps: await pendingStampsFor(essayId)
+      });
+      stampRecords = stamped.stampRecords;
+      return stamped.document.provenance || null;
+    };
     const { essay, ghost } = await essays.save({
+      stamp,
       for: target,
       markdown,
       title,
@@ -2722,6 +2746,7 @@ export function createAuthoringMcpServer({
       },
       actor
     });
+    await persistStampRecords(stampRecords, essayId);
     return success(
       `Saved essay ${essay.id} (revision ${essay.revision}) and its Ghost draft. A person reviews it at ${ghost.preview_url} and publishes it in Ghost.`,
       {
