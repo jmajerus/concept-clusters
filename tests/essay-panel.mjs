@@ -1,12 +1,16 @@
 import assert from "node:assert/strict";
 import { createMemoryContentDocumentRepository } from "../modules/contentDocumentRepository.js";
 import { bindEssaySync, essayPanelSummary, essayWordCount, renderEssayPanel } from "../modules/essayPanel.js";
-import { renderProvenanceClientRows } from "../modules/provenanceFields.js";
+import { bindProvenancePreview, renderProvenanceClientRows, renderProvenanceFacts } from "../modules/provenanceFields.js";
+import { previewProvenance } from "../modules/provenancePreview.js";
+import { AUTHORING_SETTINGS, defaultAuthorName } from "../modules/authoringSettings.js";
+import { creditedAuthorName } from "../modules/provenanceFieldsSummary.js";
 import { applyEssayCreditForm, essayCreditSummary, handleEssayAdminRequest, loadEssayPanelSummary } from "../modules/iaspClient.js";
 import { createEssayService } from "../modules/essays.js";
 import { syncEssayFromGhost } from "../modules/ghostEssayLinks.js";
 import { renderDraftPage } from "../modules/draftReviewPage.js";
 import { CATEGORIES } from "../puzzles/categories.js";
+import { applyDraftFieldEdit, parseFieldEditForm } from "../modules/draftReviewEdit.js";
 
 export const name = "essay panel: the edit screens show an essay's state and link out to Ghost and its source";
 
@@ -232,11 +236,16 @@ export async function run() {
     assert.match(html, /data-essay-credit="\/admin\/essays\/catalogue\/the-uses-of-attention\/credit"/);
     assert.match(html, /<provenance-clients class="provenance-clients" data-form="essay-credit-catalogue-the-uses-of-attention">/);
     assert.match(html, /name="modelHost" value="Claude"/);
-    assert.match(html, /id="essay-provenance-collaboration"/, "ids don't collide with the puzzle page's own editor");
+    assert.match(html, /id="essay-provenance-part"/, "ids don't collide with the puzzle page's own editor");
     assert.doesNotMatch(renderEssayPanel(draft), /data-essay-credit=/, "no credits form without a summary's credit");
     const unsetMode = essayCreditSummary({ provenance: { contributors: [{ name: "Claude" }] } });
-    assert.match(renderEssayPanel({ ...draft, credit: unsetMode }), /\(not set\)<\/option><option value="human"/);
-    assert.doesNotMatch(html, /collaboration[\s\S]*?\(not set\)<\/option><option value="human"/, "a chosen mode can't be picked back to unset");
+    assert.match(renderEssayPanel({ ...draft, credit: unsetMode }), /<option value="" selected>\(not set\)<\/option><option value="human"/);
+    assert.doesNotMatch(html, /\(not set\)<\/option><option value="human"/, "a chosen part can't be picked back to unset");
+
+    // A puzzle with no mode posts none: Save working copy never picks a part for you.
+    const bare = renderDraftPage({ draftId: "p", puzzleId: "p", title: "P", revision: 1, status: "draft",
+      document: { id: "p", title: "P", category: "Science", clusters: [], bridges: [] } }, { variant: "local", categoryRegistry: CATEGORIES });
+    assert.match(bare, /name="c\d+\.part" data-provenance-part><option value="" selected>\(not set\)/);
 
     // The same rows as the puzzle page's, but for where they post.
     const puzzleRows = renderProvenanceClientRows(credit.fields, { prefix: "c2.", form: "draft-working-copy" })
@@ -247,20 +256,90 @@ export async function run() {
     const posted = formValues(html);
     assert.deepEqual(applyEssayCreditForm(stamped, posted, { authorName: "Jane Editor" }), stamped);
     posted.set("modelValue", "Opus 5.5");
-    posted.set("collaboration", "humanPrimary");
+    posted.set("part", "humanPrimary");
     posted.set("reviewedBy", "Sam Reviewer");
     const edited = applyEssayCreditForm(stamped, posted, { authorName: "Jane Editor" });
     assert.equal(essayCreditSummary({ provenance: edited }).byline,
       "By Claude (Opus 5.5), with editorial direction by Jane Editor; reviewed by Sam Reviewer");
-    assert.throws(() => applyEssayCreditForm(stamped, new URLSearchParams("collaboration=nonsense"), { authorName: "Jane Editor" }));
-    const forged = applyEssayCreditForm(stamped, new URLSearchParams("collaboration=humanPrimary&authorName=Someone+Else"), { authorName: "Jane Editor" });
+    assert.throws(() => applyEssayCreditForm(stamped, new URLSearchParams("part=nonsense"), { authorName: "Jane Editor" }));
+    const forged = applyEssayCreditForm(stamped, new URLSearchParams("part=humanPrimary&authorName=Someone+Else"), { authorName: "Jane Editor" });
     assert.match(essayCreditSummary({ provenance: forged }).byline, /Jane Editor/, "the editor named is the signed-in one");
+
+    // "Reviewed it": mode ai with you as the reviewer, read back as that part,
+    // and the reviewer box (someone else) hidden and empty.
+    const reviewed = applyEssayCreditForm(stamped, new URLSearchParams("part=reviewed&reviewedBy=Someone+Else"), { authorName: "Jane Editor" });
+    assert.deepEqual([reviewed.collaboration, reviewed.reviewedBy], ["ai", "Jane Editor"]);
+    const reviewedFields = essayCreditSummary({ provenance: reviewed }, { actor: { name: "Jane Editor" } }).fields;
+    assert.deepEqual([reviewedFields.part, reviewedFields.reviewedBy], ["reviewed", ""]);
+    assert.match(renderEssayPanel({ ...draft, credit: { byline: null, fields: reviewedFields } }), /data-provenance-reviewer hidden/);
+    assert.match(renderEssayPanel({ ...draft, credit: { byline: null, fields: reviewedFields } }), /credited as:<\/span> Jane Editor/);
+
+    // The name you are credited by: sign-in's, else AUTHORING_AUTHOR_NAME (read when used).
+    assert.equal(defaultAuthorName(AUTHORING_SETTINGS, { AUTHORING_AUTHOR_NAME: " Env Editor " }), "Env Editor");
+    assert.equal(defaultAuthorName({ credit: { defaultAuthorName: null } }, { AUTHORING_AUTHOR_NAME: "Env Editor" }), null);
+    assert.equal(creditedAuthorName({ name: "Signed In" }), "Signed In");
+
+    // No name to credit you by: a part that names you is refused, and the form says why,
+    // even when the document already credits a human (that human isn't you).
+    assert.throws(() => applyEssayCreditForm(stamped, new URLSearchParams("part=humanPrimary"), { authorName: "" }), /AUTHORING_AUTHOR_NAME/);
+    const otherHuman = { contributors: [{ name: "Claude" }, { name: "Pat Other" }], collaboration: "humanPrimary" };
+    assert.throws(() => applyEssayCreditForm(otherHuman, new URLSearchParams("part=aiPrimary"), { authorName: "" }), /AUTHORING_AUTHOR_NAME/);
+
+    // A saved part that credits someone else isn't read back as yours: unset,
+    // so saving the form unchanged keeps their credit and doesn't add you.
+    const othersFields = essayCreditSummary({ provenance: otherHuman }, { actor: { name: "Jane Editor" } }).fields;
+    assert.equal(othersFields.part, "");
+    assert.match(renderEssayPanel({ ...draft, credit: { byline: null, fields: othersFields } }), /<option value="" selected>\(unchanged: credits someone else\)/);
+    const othersPosted = formValues(renderEssayPanel({ ...draft, credit: { byline: null, fields: othersFields } }));
+    assert.deepEqual(applyEssayCreditForm(otherHuman, othersPosted, { authorName: "Jane Editor" }), otherHuman);
+    assert.equal(essayCreditSummary({ provenance: otherHuman }, { actor: { name: "pat  other" } }).fields.part, "humanPrimary");
+
+    // The puzzle page: who "you" are comes from the server, never a posted name.
+    const puzzleDoc = { id: "p", title: "P", provenance: stamped };
+    const puzzleForm = parseFieldEditForm(new URLSearchParams("confirm=save-field&expected_revision=1&section=provenance&field=editor&part=humanPrimary&authorName=Mallory"));
+    const puzzleSaved = applyDraftFieldEdit(puzzleDoc, puzzleForm, { authorName: "Jane Editor" });
+    assert.ok(puzzleSaved.provenance.contributors.some(c => c.name === "Jane Editor"));
+    assert.ok(!JSON.stringify(puzzleSaved).includes("Mallory"));
+    assert.throws(() => applyDraftFieldEdit(puzzleDoc, puzzleForm, { authorName: "" }), /AUTHORING_AUTHOR_NAME/);
+    assert.doesNotMatch(bare, /name="c\d+\.authorName"/, "the page posts no name");
+
+    // Live preview: Save's parser and apply, nothing saved; marked unsaved when it differs.
+    const preview = fields => previewProvenance(new URLSearchParams({ provenance: JSON.stringify(stamped), ...fields }), { actor: { name: "Jane Editor" } });
+    assert.deepEqual(preview({ part: "ai" }), { current: "ai: Claude (generative)", byline: "Drafted with Claude", saved: true });
+    assert.deepEqual(preview({ part: "humanPrimary" }).byline, "By Claude, with editorial direction by Jane Editor");
+    assert.equal(preview({ part: "humanPrimary" }).saved, false);
+    assert.match(preview({ part: "human" }).error, /credits one/);
+    assert.match(renderProvenanceFacts({ byline: "B" }, { preview: true }), /byline \(derived; preview, unsaved\)/);
+    assert.match(renderProvenanceFacts({ error: "No." }), /<div data-provenance-facts>.*No\./s);
+
+    // "use last" fills its row without a change event: its click refreshes the preview.
+    {
+      const listeners = {};
+      const root = { addEventListener: (type, fn) => { listeners[type] = fn; } };
+      const editor = {
+        getAttribute: name => (name === "data-provenance" ? JSON.stringify(stamped) : ""),
+        querySelectorAll: () => [{ name: "part", value: "humanPrimary", type: "select-one" }],
+        querySelector: () => null
+      };
+      const button = { closest: sel => (sel === "[data-provenance-use-last]" || sel === "[data-provenance-editor]" ? (sel === "[data-provenance-editor]" ? editor : button) : null) };
+      const realFetch = globalThis.fetch;
+      let posted = null;
+      globalThis.fetch = async (_url, { body }) => { posted = body; return new Response("{}"); };
+      try {
+        bindProvenancePreview(root);
+        listeners.click({ target: button });
+        await new Promise(resolve => setTimeout(resolve, 150));
+        assert.equal(posted?.get("part"), "humanPrimary");
+      } finally {
+        globalThis.fetch = realFetch;
+      }
+    }
 
     // An essay saved before stamping has no agent: the editor adds one, with a mode, in one save.
     const unstamped = essayCreditSummary({});
     assert.ok(unstamped.fields.addableHosts.some(h => h.host === "Claude"));
     assert.match(renderEssayPanel({ ...draft, credit: unstamped }), /id="essay-provenance-add-host" name="modelHost"/);
-    const added = applyEssayCreditForm(null, new URLSearchParams("modelHost=Claude&modelValue=&collaboration=humanPrimary"), { authorName: "Jane Editor" });
+    const added = applyEssayCreditForm(null, new URLSearchParams("modelHost=Claude&modelValue=&part=humanPrimary"), { authorName: "Jane Editor" });
     assert.equal(essayCreditSummary({ provenance: added }).byline, "By Claude, with editorial direction by Jane Editor");
     assert.ok(!essayCreditSummary({ provenance: added }).fields.addableHosts.some(h => h.host === "Claude Code"),
       "Claude is added once, then tuned on its row");
@@ -274,10 +353,10 @@ export async function run() {
     await docs.createDraft({ kind: "essay", id: "catalogue-the-uses-of-attention", document: { ...essay("t1"), provenance: stamped }, actor });
     const summary = await loadEssayPanelSummary({ contentDocuments: docs, target: TARGET, actor, env });
     assert.equal(summary.credit.byline, "Drafted with Claude");
-    const post = async headers => {
+    const post = async (headers, body = "part=ai") => {
       const res = fakeResponse();
       const req = { method: "POST", url: "/admin/essays/catalogue/the-uses-of-attention/credit", headers,
-        async *[Symbol.asyncIterator]() { yield Buffer.from("collaboration=humanPrimary"); } };
+        async *[Symbol.asyncIterator]() { yield Buffer.from(body); } };
       await handleEssayAdminRequest(req, res, { loadWorkspace: async () => ({ contentDocuments: docs, actor }), env });
       return res;
     };
@@ -285,6 +364,17 @@ export async function run() {
     const off = await post({ origin: "http://authoring.example.org", host: "authoring.example.org" });
     assert.equal(off.status, 503);
     assert.equal(JSON.parse(off.body).credit, "unavailable");
+    // A part naming you, with no name to credit you by: the form's error (400), saying why.
+    const envName = process.env.AUTHORING_AUTHOR_NAME;
+    delete process.env.AUTHORING_AUTHOR_NAME;
+    let nameless;
+    try {
+      nameless = await post({ origin: "http://authoring.example.org", host: "authoring.example.org" }, "part=humanPrimary");
+    } finally {
+      if (envName !== undefined) process.env.AUTHORING_AUTHOR_NAME = envName;
+    }
+    assert.equal(nameless.status, 400);
+    assert.match(JSON.parse(nameless.body).note, /AUTHORING_AUTHOR_NAME/);
   }
 }
 

@@ -19,6 +19,7 @@
 // remove, assuming the freeze merges.
 
 import { loadEssayPanelSummary } from "./iaspClient.js";
+import { creditedAuthorName } from "./provenanceFieldsSummary.js";
 import { layoutAttention } from "./layoutAttention.js";
 import { createDerivedRowMemo, registryFingerprint, rowMarkers } from "./derivedRowMemo.js";
 import { autoLayoutSettleMs, readAutoLayoutStatuses } from "./autoLayoutWatcher.js";
@@ -570,23 +571,23 @@ async function legacyAnchorForEvent(contentDocuments, puzzleId, event, published
   return publishedDocumentAtRevision(contentDocuments, puzzleId, revision, published);
 }
 
-function nextFieldDocument(record, params, { categoryRegistry, settings, publishedDocument }) {
+function nextFieldDocument(record, params, { categoryRegistry, settings, publishedDocument, authorName }) {
   const form = parseFieldEditForm(params);
   const edited = documentForEditor(record.document, { categoryRegistry });
   return documentForStorage(
-    applyDraftFieldEdit(edited, form, { publishedDocument, settings }),
+    applyDraftFieldEdit(edited, form, { publishedDocument, settings, authorName }),
     { categoryRegistry }
   );
 }
 
-function nextWorkingCopyDocument(record, params, { categoryRegistry, settings }) {
+function nextWorkingCopyDocument(record, params, { categoryRegistry, settings, authorName }) {
   let document = documentForEditor(record.document, { categoryRegistry });
   for (const form of parseWorkingCopyEdits(params)) {
     document = applyDraftFieldEdit(document, {
       ...form,
       isSaveField: true,
       isRevertField: false
-    }, { settings });
+    }, { settings, authorName });
   }
   return documentForStorage(document, { categoryRegistry });
 }
@@ -1558,7 +1559,9 @@ export function createLocalDraftReviewHandler({
             contentService,
             actor: publicationActor
           });
-          const nextDocument = nextWorkingCopyDocument(record, params, { categoryRegistry, settings });
+          // "You" in the provenance editor: the signed-in editor, never a posted name.
+          const authorName = creditedAuthorName(publicationActor, settings);
+          const nextDocument = nextWorkingCopyDocument(record, params, { categoryRegistry, settings, authorName });
           if (await interruptForReviewOverlap(res, {
             draftId,
             record,
@@ -1571,6 +1574,7 @@ export function createLocalDraftReviewHandler({
             params,
             expectedRevision,
             settings,
+            authorName,
             categoryRegistry,
             saveDraft: ({ document, expectedRevision: revision }) =>
               draftStore.replaceDraft({ draftId, document, expectedRevision: revision })
@@ -1617,10 +1621,12 @@ export function createLocalDraftReviewHandler({
             actor: publicationActor
           });
           const publishedDocument = publishedDocumentFromService(contentService, puzzleId);
+          const authorName = creditedAuthorName(publicationActor, settings);
           const nextDocument = nextFieldDocument(record, params, {
             categoryRegistry,
             settings,
-            publishedDocument
+            publishedDocument,
+            authorName
           });
           if (await interruptForReviewOverlap(res, {
             draftId,
@@ -1633,6 +1639,7 @@ export function createLocalDraftReviewHandler({
             draft: record,
             publishedDocument,
             settings,
+            authorName,
             categoryRegistry,
             form: parseFieldEditForm(params),
             saveDraft: ({ document, expectedRevision }) =>

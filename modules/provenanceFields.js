@@ -47,14 +47,94 @@ export const PROVENANCE_FIELDS_STYLE = `
 /**
  * The read-only lines above the fields: the provenance as recorded
  * (`current`, e.g. "aiPrimary: Claude (generative)") and the byline derived
- * from it.
+ * from it. `preview: true` marks them as the form's unsaved values. Wrapped
+ * in [data-provenance-facts], which the live preview replaces.
  */
-export function renderProvenanceFacts(fields) {
+export function renderProvenanceFacts(fields, { preview = false } = {}) {
   if (!fields) return "";
-  return [
-    fields.current ? `<p class="fact"><span class="field-label">current:</span> ${escapeHtml(fields.current)}</p>` : "",
-    fields.byline ? `<p class="fact"><span class="field-label">byline (derived):</span> ${escapeHtml(fields.byline)}</p>` : ""
+  const unsaved = preview ? " (preview, unsaved)" : "";
+  const lines = [
+    fields.current ? `<p class="fact"><span class="field-label">current${unsaved}:</span> ${escapeHtml(fields.current)}</p>` : "",
+    fields.byline ? `<p class="fact"><span class="field-label">byline (derived${preview ? "; preview, unsaved" : ""}):</span> ${escapeHtml(fields.byline)}</p>` : "",
+    fields.error ? `<p class="fact"><span class="field-label">byline (preview):</span> ${escapeHtml(fields.error)}</p>` : ""
   ].filter(Boolean).join("\n    ");
+  return `<div data-provenance-facts>${lines}</div>`;
+}
+
+/**
+ * Attributes for the element holding one editor (its facts and fields), so
+ * the live preview (bindProvenancePreview) can find them: the provenance as
+ * saved, and the name prefix its fields post with.
+ */
+export function provenanceEditorAttributes(fields, { prefix = "" } = {}) {
+  if (!fields) return "";
+  return ` data-provenance-editor data-provenance="${escapeHtml(JSON.stringify(fields.provenance || null))}"${
+    prefix ? ` data-prefix="${escapeHtml(prefix)}"` : ""}`;
+}
+
+export const PROVENANCE_PREVIEW_PATH = "/admin/provenance/preview";
+
+const boundRoots = new WeakSet();
+
+/**
+ * Live preview (in the browser): when a field of an editor under `root`
+ * changes, ask the server what its byline would be (the same parser and
+ * applyProvenanceEditor as Save, nothing saved), and show it marked unsaved.
+ * Delegated, so editors drawn later under the same root work too.
+ */
+export function bindProvenancePreview(root) {
+  if (!root?.addEventListener || boundRoots.has(root)) return;
+  boundRoots.add(root);
+  const timers = new WeakMap();
+  const sequence = new WeakMap();
+  const refresh = async editor => {
+    const mine = (sequence.get(editor) || 0) + 1;
+    sequence.set(editor, mine);
+    const prefix = editor.getAttribute("data-prefix") || "";
+    const params = new URLSearchParams();
+    for (const control of editor.querySelectorAll("[name]")) {
+      if (control.disabled || (control.type === "checkbox" && !control.checked)) continue;
+      if (prefix && !control.name.startsWith(prefix)) continue;
+      params.append(control.name.slice(prefix.length), control.value);
+    }
+    params.set("provenance", editor.getAttribute("data-provenance") || "null");
+    const facts = editor.querySelector("[data-provenance-facts]");
+    try {
+      const response = await fetch(PROVENANCE_PREVIEW_PATH, { method: "POST", body: params });
+      const body = await response.json();
+      if (sequence.get(editor) !== mine || !facts) return;
+      facts.outerHTML = renderProvenanceFacts(
+        body.error ? { error: body.error } : body,
+        { preview: !body.saved });
+    } catch {
+      // No preview: the saved lines stay.
+    }
+  };
+  const schedule = (editor, ms) => {
+    clearTimeout(timers.get(editor));
+    timers.set(editor, setTimeout(() => refresh(editor), ms));
+  };
+  root.addEventListener("change", event => {
+    const editor = event.target.closest?.("[data-provenance-editor]");
+    if (!editor) return;
+    if (event.target.matches?.("[data-provenance-part]")) {
+      const reviewer = editor.querySelector("[data-provenance-reviewer]");
+      if (reviewer) reviewer.hidden = event.target.value === "reviewed";
+    }
+    schedule(editor, 100);
+  });
+  // "use last" fills its row's controls without firing change; it fills
+  // them before the click bubbles here.
+  root.addEventListener("click", event => {
+    if (!event.target.closest?.("[data-provenance-use-last]")) return;
+    const editor = event.target.closest("[data-provenance-editor]");
+    if (editor) schedule(editor, 100);
+  });
+  root.addEventListener("input", event => {
+    if (event.target.type !== "text") return;
+    const editor = event.target.closest?.("[data-provenance-editor]");
+    if (editor) schedule(editor, 400);
+  });
 }
 
 /**
@@ -201,24 +281,42 @@ export function renderProvenanceClientRows(fields, options = {}) {
 }
 
 /**
- * The collaboration select. `unset: true` offers "(not set)" while no mode
+ * "Your part": how the signed-in editor contributed, each choice named by
+ * the byline it gives. It stands for a collaboration mode, or for "reviewed"
+ * (mode ai, you as reviewer). `unset: true` offers "(not set)" while no part
  * is chosen (an empty choice changes nothing, so it can't clear one).
  */
-export function renderProvenanceCollaborationField(fields, options = {}) {
+export function renderProvenancePartField(fields, options = {}) {
   if (!fields) return "";
   const t = target(options);
-  const modes = [...(options.unset && !fields.collaboration ? [""] : []), ...(fields.collaborationOptions || [])];
+  const parts = [
+    // Unset: no mode yet, or a saved mode that credits someone other than you.
+    ...(options.unset && !fields.part
+      ? [{ value: "", label: fields.provenance?.collaboration ? "(unchanged: credits someone else)" : "(not set)" }]
+      : []),
+    ...(fields.partOptions || [])
+  ];
   return `<div class="provenance-field">
-        <label class="field-label" for="${t.id("collaboration")}">collaboration</label>
-        <select${t.form} id="${t.id("collaboration")}" name="${t.name("collaboration")}">${modes.map(mode =>
-          `<option value="${escapeHtml(mode)}"${mode === fields.collaboration ? " selected" : ""}>${escapeHtml(mode || "(not set)")}</option>`).join("")}</select>
+        <span class="provenance-pair"><label class="field-label" for="${t.id("part")}">your part</label>
+        <select${t.form} id="${t.id("part")}" name="${t.name("part")}" data-provenance-part>${parts.map(({ value, label }) =>
+          `<option value="${escapeHtml(value)}"${value === fields.part ? " selected" : ""}>${escapeHtml(label)}</option>`).join("")}</select></span>
+        ${renderProvenanceCreditedAs(fields)}
       </div>`;
+}
+
+/** Who "you" is in the bylines: the signed-in editor, or AUTHORING_AUTHOR_NAME. Read-only. */
+export function renderProvenanceCreditedAs(fields) {
+  return fields?.authorName
+    ? `<span class="provenance-pair"><span class="field-label">credited as:</span> ${escapeHtml(fields.authorName)}</span>`
+    : `<span class="meta">No name to credit you by: sign in with a display name, or set AUTHORING_AUTHOR_NAME on the server.</span>`;
 }
 
 export function renderProvenanceReviewedByField(fields, options = {}) {
   if (!fields) return "";
   const t = target(options);
-  return `<div class="provenance-field">
+  // Someone other than you: with "Reviewed it" as your part, you are the
+  // reviewer, and the box hides (data-provenance-reviewer).
+  return `<div class="provenance-field" data-provenance-reviewer${fields.part === "reviewed" ? " hidden" : ""}>
         <label class="field-label" for="${t.id("reviewedBy")}">Reviewed by</label>
         <input${t.form} type="text" id="${t.id("reviewedBy")}" name="${t.name("reviewedBy")}" value="${escapeHtml(fields.reviewedBy || "")}" placeholder="optional"${
           fields.reviewedByMax ? ` maxlength="${escapeHtml(fields.reviewedByMax)}"` : ""} autocomplete="name" size="32">

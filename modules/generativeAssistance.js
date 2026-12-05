@@ -4,6 +4,7 @@
 // current provenance rather than being stored in a separate credit array.
 import {
   AUTHORING_SETTINGS,
+  defaultAuthorName,
   fillAuthoringTemplate,
   isKnownGenerativeSystemName,
   preferredCreditTemplateId
@@ -156,8 +157,7 @@ export function formatDirectedCredit(systems, authorName, settings = AUTHORING_S
 function resolveAuthorName(authorName, parsed, settings = AUTHORING_SETTINGS) {
   if (typeof authorName === "string" && authorName.trim()) return authorName.trim();
   if (parsed?.author) return parsed.author;
-  const fallback = creditSettings(settings).defaultAuthorName;
-  return typeof fallback === "string" && fallback.trim() ? fallback.trim() : null;
+  return defaultAuthorName(settings);
 }
 
 /**

@@ -8,10 +8,12 @@
 // (catalogueStudio.js). It is loaded by the browser, so it imports only
 // browser-safe modules.
 import {
+  bindProvenancePreview,
+  provenanceEditorAttributes,
   renderProvenanceClientRows,
   renderProvenanceClientsIntro,
-  renderProvenanceCollaborationField,
   renderProvenanceFacts,
+  renderProvenancePartField,
   renderProvenanceReviewedByField
 } from "./provenanceFields.js";
 
@@ -77,7 +79,7 @@ function renderCreditForm(target, credit) {
   const formId = `essay-credit-${target.kind}-${target.id}`;
   return `<details class="essay-credit">
       <summary><strong>Credit:</strong> ${credit.byline ? escapeHtml(credit.byline) : "none recorded"}</summary>
-      <form id="${escapeHtml(formId)}" class="provenance-form" data-essay-credit="${escapeHtml(path)}">
+      <form id="${escapeHtml(formId)}" class="provenance-form" data-essay-credit="${escapeHtml(path)}"${provenanceEditorAttributes(credit.fields)}>
         <p class="meta">${credit.fields.current
           ? "The agent is credited when it saves the essay; set what only you know here."
           : "No provenance has been recorded for this essay (it was saved before agents were credited). Add a drafting client only when you know one actually wrote it."} The byline is derived from provenance and printed after the essay's title, so saving renders the Ghost draft again; a published essay is unpublished in Ghost first, like any change readers would see.</p>
@@ -86,9 +88,9 @@ function renderCreditForm(target, credit) {
           ${renderProvenanceClientsIntro(credit.fields, { noun: "essay" })}
           ${renderProvenanceClientRows(credit.fields, CREDIT_FIELDS)}
         </provenance-clients>
-        ${renderProvenanceCollaborationField(credit.fields, { ...CREDIT_FIELDS, unset: true })}
+        ${renderProvenancePartField(credit.fields, { ...CREDIT_FIELDS, unset: true })}
         ${renderProvenanceReviewedByField(credit.fields, CREDIT_FIELDS)}
-        <p class="meta">Collaboration other than "ai" credits you by name. A reviewer is your attribution, not a sign-off they have to click.</p>
+        <p class="meta">Each part is named by the byline it gives; the byline above previews your changes before you save. "Reviewed by" is for someone other than you: your attribution, not a sign-off they have to click.</p>
         <p><button type="submit">Save credits</button>
           <span class="meta" data-essay-credit-status role="status">${escapeHtml(storedSyncNote(path))}</span></p>
       </form>
@@ -250,6 +252,8 @@ export function bindEssaySync(root, { onSynced = () => {} } = {}) {
     const note = storedSyncNote(form.getAttribute("data-essay-credit"));
     if (status && note) status.textContent = note;
   }
+  // The credits form's byline follows its fields before they are saved.
+  bindProvenancePreview(root);
   root.addEventListener("submit", async event => {
     const form = event.target.closest?.("[data-essay-credit]");
     if (!form) return;
