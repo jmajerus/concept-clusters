@@ -5,7 +5,7 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { EssaysUnavailableError, createEssayService, essayIdFor } from "./essays.js";
 import { pendingDeferredStamps } from "./mcpClientIdentity.js";
-import { summarizePendingStamps } from "./provenancePending.js";
+import { stampsOfKind, summarizePendingStamps } from "./provenancePending.js";
 import { isSameOriginRequest } from "./draftReviewSubmit.js";
 import { syncEssayFromGhost } from "./ghostEssayLinks.js";
 import { essayPanelSummary } from "./essayPanel.js";
@@ -74,7 +74,7 @@ export async function loadEssayPanelSummary({ contentDocuments, target, actor, e
   ]);
   const summary = {
     ...essayPanelSummary({ target, workingCopy, published }),
-    pendingCredit: summarizePendingStamps(pendingDeferredStamps(stamps))
+    pendingCredit: summarizePendingStamps(pendingDeferredStamps(stampsOfKind(stamps, { essay: true })))
   };
   const latest = workingCopy?.document || published?.document;
   if (!latest) return summary;

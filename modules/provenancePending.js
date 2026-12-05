@@ -24,6 +24,17 @@ export function isEssayStamp(stamp) {
 }
 
 /**
+ * One document's rows from a stamp log read by id: an essay's (save_essay)
+ * or a puzzle draft's (every other tool). The log is keyed by id alone, and
+ * an essay id ("puzzle-foo", essays.js essayIdFor) can also be a draft id, so
+ * every reader keeps only its own kind. A replay row carries the tool of the
+ * row it replays, so it stays with it.
+ */
+export function stampsOfKind(rows, { essay = false } = {}) {
+  return (Array.isArray(rows) ? rows : []).filter(row => isEssayStamp(row) === essay);
+}
+
+/**
  * Group listPendingDeferredStamps rows by what they belong to. Puzzle draft
  * stamps are keyed by draft id; essay stamps by essay id (essays.js
  * essayIdFor), in their own map, since an essay id can look like a draft id.

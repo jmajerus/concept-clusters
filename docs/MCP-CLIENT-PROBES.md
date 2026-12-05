@@ -175,9 +175,13 @@ A pending stamp is flagged, never blocking (`modules/provenancePending.js`):
 - **Publish selected** notes the pending credit beside the row.
 
 Essays work the same way. A `save_essay` stamp is kept under the essay id, and
-the save replays it on the essay's next `save_essay`. The sweep also replays it
+the save replays it on the essay's next `save_essay`. An essay id
+(`puzzle-foo`) can also be a draft id, so every reader keeps rows of its own
+kind only, by `tool`. The sweep also replays it
 through the essay service, which renders the Ghost draft again because the
-credit line is part of the body. Ghost refuses that render while the post is
+credit line is part of the body. The write applies only if the essay hasn't
+changed since the sweep read it; otherwise an editor's credits stand and the
+stamp waits for the next pass. Ghost refuses that render while the post is
 published, so the stamp stays pending until a person unpublishes the post. The
 sweep needs iasp-mcp to replay essays.
 

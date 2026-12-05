@@ -15,7 +15,7 @@
 // essays aren't available there.
 import { z } from "zod";
 import { sameStoredDocument } from "./authoringDomains.js";
-import { DraftNotFoundError } from "./draftRepository.js";
+import { DraftConflictError, DraftNotFoundError } from "./draftRepository.js";
 import { ContentDocumentNotFoundError } from "./contentDocumentRepository.js";
 
 export const ESSAY_KIND = "essay";
@@ -261,12 +261,19 @@ export function createEssayService({ contentDocuments, puzzleDrafts = null, iasp
    * what readers see, a published post is refused: a person unpublishes it in
    * Ghost first, then publishes it again. Nothing is stamped: the editor's
    * credits are the editor's.
+   *
+   * `expectedRevision` (the working copy's revision, or null for none) makes
+   * the write conditional on what the caller read: a sweep's replay computed
+   * from an older read must not overwrite credits an editor saved since.
    */
-  async function setProvenance({ for: rawTarget, provenance, actor }) {
+  async function setProvenance({ for: rawTarget, provenance, actor, expectedRevision }) {
     requireAvailable();
     const target = EssayTargetSchema.parse(rawTarget);
     const id = essayIdFor(target);
     const [copy, live] = await Promise.all([workingCopy(id, actor), published(ESSAY_KIND, id)]);
+    if (expectedRevision !== undefined && (copy?.revision ?? null) !== expectedRevision) {
+      throw new DraftConflictError(`Essay '${id}' changed since it was read.`, copy?.revision ?? null);
+    }
     const latest = copy?.document || live?.document;
     if (!latest) throw new Error(`There is no essay for ${target.kind} '${target.id}'.`);
     return renderAndKeep({

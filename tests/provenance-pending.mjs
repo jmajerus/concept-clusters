@@ -56,6 +56,11 @@ export async function run() {
       owed: [{
         stampId: "s1", clientName: "codex", capturedAt: "2026-12-05T00:00:00.000Z",
         tool: "save_puzzle_draft", deferred: { reason: "unreachable", creditWorthy: true, frame: {} }
+      }],
+      // "lesson-owed"'s extended lesson, under its essay id.
+      "puzzle-lesson-owed": [{
+        stampId: "e1", clientName: "odd", capturedAt: "2026-12-05T00:00:00.000Z",
+        tool: "save_essay", deferred: { reason: "unidentified", creditWorthy: true, frame: {} }
       }]
     };
     const draftStore = {
@@ -115,8 +120,11 @@ export async function run() {
     const published = await call(postRequest("/admin/drafts/owed", "confirm=publish&acknowledge_pending_credit=1"));
     assert.equal(published.status, 303, published.body);
     assert.equal((await contentDocuments.getPublished({ kind: "puzzle", id: "owed" })).revision, 1);
-    // A draft with nothing pending publishes without the question.
+    // A draft with nothing pending publishes without the question; so does
+    // one whose only pending credit is its essay's, which publishing the
+    // puzzle doesn't change.
     assert.equal((await call(postRequest("/admin/drafts/clear", "confirm=publish"))).status, 303);
+    assert.equal((await call(postRequest("/admin/drafts/lesson-owed", "confirm=publish"))).status, 303);
 
     // Replay now: says what happened, on the draft page.
     const replay = await call(postRequest("/admin/drafts/owed", "confirm=replay-deferred-stamps"));
@@ -131,7 +139,7 @@ export async function run() {
     assert.match(page.body, /Replay now/);
 
     // Bulk publish never refuses over credit; it says so beside the row.
-    for (const id of ["owed", "clear"]) {
+    for (const id of ["owed", "clear", "lesson-owed"]) {
       const record = await draftStore.getDraft(id);
       await draftStore.replaceDraft({
         draftId: id,
@@ -140,10 +148,11 @@ export async function run() {
       });
     }
     const bulk = await call(postRequest("/admin/drafts", new URLSearchParams([
-      ["confirm", "bulk-publish"], ["draft_id", "owed"], ["draft_id", "clear"]
+      ["confirm", "bulk-publish"], ["draft_id", "owed"], ["draft_id", "clear"], ["draft_id", "lesson-owed"]
     ]).toString()));
     assert.equal(bulk.status, 200, bulk.body);
-    assert.match(bulk.body, /<h1>Published 2 of 2<\/h1>/);
+    assert.match(bulk.body, /<h1>Published 3 of 3<\/h1>/);
+    assert.match(bulk.body, /lesson-owed<\/code>[^<]*<span class="badge badge-warn">Its extended lesson&#39;s credit is still pending; it is updated on the essay, not by publishing the puzzle/);
     assert.match(bulk.body, /owed<\/code>[^<]*<span class="badge badge-warn">Published with its credit still pending/);
     assert.doesNotMatch(bulk.body, /clear<\/code>[^<]*<span class="badge badge-warn">/);
 

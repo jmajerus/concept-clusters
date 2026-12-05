@@ -35,7 +35,7 @@ import { buildStdioProbeRecord, forwardStdioProbe } from "../modules/mcpClientPr
 import { UNIDENTIFIED_GENERATIVE_SYSTEM } from "../modules/authoringProvenance.js";
 import { replayDraftDeferredStamps, sweepDeferredStamps } from "../modules/deferredStampSweep.js";
 import { createRepositoryDraftStore } from "../modules/repositoryDraftStore.js";
-import { groupPendingStamps, pendingProvenanceSentence } from "../modules/provenancePending.js";
+import { groupPendingStamps, pendingProvenanceSentence, stampsOfKind } from "../modules/provenancePending.js";
 import { EssaysUnavailableError } from "../modules/essays.js";
 import { mcpReviewClientStamp } from "../modules/hostedMcpAuthoringServer.js";
 import { D1DraftRepository } from "../modules/d1DraftRepository.js";
@@ -634,6 +634,29 @@ export async function run() {
     draftRepository: swept, stampService: offline, draftId: "orphan-board", ownerSubject: "sweep-owner"
   }), { pending: 0, replayed: 0, updated: false, reachable: true });
 
+  // An essay id can also be a puzzle draft id ("puzzle-collide"): each
+  // replay takes only its own kind's rows, so neither credits the other.
+  await swept.create({ draftId: "puzzle-collide", document: { id: "puzzle-collide", title: "Collide" }, actor: owner });
+  await swept.recordAssistanceStamp({
+    record: { ...orphan.stampRecord, stampId: "collide-essay", tool: "save_essay", draftId: "puzzle-collide" },
+    actor: owner
+  });
+  assert.deepEqual(await replayDraftDeferredStamps({
+    draftRepository: swept, stampService: offline, draftId: "puzzle-collide", ownerSubject: "sweep-owner"
+  }), { pending: 0, replayed: 0, updated: false, reachable: true });
+  assert.equal((await swept.get({ draftId: "puzzle-collide", actor: owner })).document.provenance, undefined);
+  const collide = groupPendingStamps(await ownerStore.listPendingDeferredStamps());
+  assert.equal(collide.drafts.has("puzzle-collide"), false);
+  assert.equal(collide.essays.get("puzzle-collide").count, 1);
+  assert.deepEqual(stampsOfKind(await swept.listAssistanceStamps({ draftId: "puzzle-collide", actor: owner }))
+    .map(row => row.stampId), []);
+  // Closed (as its essay's own replay would), so the essay sweep below
+  // sees only its essay.
+  await swept.recordAssistanceStamp({
+    record: { stampId: "collide-replay", replayOf: "collide-essay", tool: "save_essay", draftId: "puzzle-collide" },
+    actor: owner
+  });
+
   // Essays: save_essay's deferred rows are kept under the essay id and
   // replayed through the essay service, which renders the Ghost draft again.
   const essayStamp = await stampDocumentAssistanceFromMcp({ id: "catalogue-vectors" }, {
@@ -651,7 +674,7 @@ export async function run() {
     async getDraft({ kind, id }) {
       assert.equal(kind, "essay");
       if (id !== "catalogue-vectors") throw new Error("not found");
-      return { document: { id, for: { kind: "catalogue", id: "vectors" } } };
+      return { document: { id, for: { kind: "catalogue", id: "vectors" } }, revision: 3 };
     },
     async getPublished() { throw new Error("not found"); }
   };
@@ -676,7 +699,8 @@ export async function run() {
   assert.deepEqual(rendered, [{
     for: { kind: "catalogue", id: "vectors" },
     provenance: { collaboration: "ai", contributors: [{ name: "codex" }] },
-    actor: owner
+    actor: owner,
+    expectedRevision: 3
   }]);
   assert.equal(groupPendingStamps(await ownerStore.listPendingDeferredStamps()).essays.size, 0);
   // Without iasp-mcp the essay pass stops at once instead of failing each.

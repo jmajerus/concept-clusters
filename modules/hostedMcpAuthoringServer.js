@@ -103,6 +103,7 @@ import {
 import { CC, ONTOLOGY_PUZZLE_GRAPH_PREFIX, ONTOLOGY_TAXONOMY_GRAPH } from "./ontologyGraph.js";
 import { OntologyStoreError } from "./ontologyStore.js";
 import { ESSAY_SOURCE_MAX_LENGTH, EssaysUnavailableError, essayIdFor } from "./essays.js";
+import { stampsOfKind } from "./provenancePending.js";
 import { openPuzzleWorkingCopy, upsertCatalogueDraft, upsertCategoryDraft } from "./contentDocumentSeed.js";
 import { matchReviewIssue, nextReviewIssueId, publishedRowOrNull } from "./contentDocumentRepository.js";
 import {
@@ -937,13 +938,15 @@ export function createAuthoringMcpServer({
   const recordStamp = typeof draftRepository.recordAssistanceStamp === "function"
     ? record => draftRepository.recordAssistanceStamp({ record, actor })
     : null;
-  // This draft's deferred stamps, for replay on its next write. A draft with
-  // none (or a repository with no stamp log) replays nothing.
-  async function pendingStampsFor(draftId) {
+  // This draft's (or essay's) deferred stamps, for replay on its next write.
+  // A draft with none (or a repository with no stamp log) replays nothing.
+  async function pendingStampsFor(draftId, { essay = false } = {}) {
     if (!stampService || !draftId ||
         typeof draftRepository.listAssistanceStamps !== "function") return [];
     try {
-      return pendingDeferredStamps(await draftRepository.listAssistanceStamps({ draftId, actor }));
+      return pendingDeferredStamps(stampsOfKind(
+        await draftRepository.listAssistanceStamps({ draftId, actor }), { essay }
+      ));
     } catch {
       return [];
     }
@@ -2727,7 +2730,7 @@ export function createAuthoringMcpServer({
         settings: await provenanceSettings(),
         stampService,
         log: stampLog("save_essay", essayId, { id: essayId }),
-        pendingStamps: await pendingStampsFor(essayId)
+        pendingStamps: await pendingStampsFor(essayId, { essay: true })
       });
       stampRecords = stamped.stampRecords;
       return stamped.document.provenance || null;

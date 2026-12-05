@@ -18,7 +18,7 @@ import { resolveLocalAuthoringWorkspace } from "./localAuthoringWorkspace.js";
 import { provenanceStampServiceFromEnv } from "./provenanceStampService.js";
 import { ESSAY_KIND, EssaysUnavailableError } from "./essays.js";
 import { essayServiceFor } from "./iaspClient.js";
-import { isEssayStamp } from "./provenancePending.js";
+import { isEssayStamp, stampsOfKind } from "./provenancePending.js";
 
 const HOUR_MS = 60 * 60 * 1000;
 
@@ -41,9 +41,9 @@ export async function replayDraftDeferredStamps({
   settings = AUTHORING_SETTINGS
 }) {
   const actor = { subject: ownerSubject };
-  const pending = pendingDeferredStamps(
+  const pending = pendingDeferredStamps(stampsOfKind(
     await draftRepository.listAssistanceStamps({ draftId, actor })
-  );
+  ));
   if (!pending.length || !stampService) {
     return { pending: pending.length, replayed: 0, updated: false, reachable: Boolean(stampService) };
   }
@@ -100,13 +100,14 @@ export async function replayEssayDeferredStamps({
   settings = AUTHORING_SETTINGS
 }) {
   const actor = { subject: ownerSubject };
-  const pending = pendingDeferredStamps(
-    await draftRepository.listAssistanceStamps({ draftId: essayId, actor })
-  );
+  const pending = pendingDeferredStamps(stampsOfKind(
+    await draftRepository.listAssistanceStamps({ draftId: essayId, actor }), { essay: true }
+  ));
   if (!pending.length || !stampService) {
     return { pending: pending.length, replayed: 0, updated: false, reachable: Boolean(stampService) };
   }
-  const latest = await essayDocument(contentDocuments, essayId, actor);
+  const read = await essayDocument(contentDocuments, essayId, actor);
+  const latest = read?.document;
   if (!latest?.for) return { pending: pending.length, replayed: 0, updated: false, reachable: true, missing: true };
   const base = canonicalizeDocumentProvenance(
     { id: essayId, ...(latest.provenance ? { provenance: latest.provenance } : {}) },
@@ -125,7 +126,11 @@ export async function replayEssayDeferredStamps({
   });
   let updated = false;
   if (JSON.stringify(replayed.provenance ?? null) !== JSON.stringify(base.provenance ?? null)) {
-    await essays.setProvenance({ for: latest.for, provenance: replayed.provenance, actor });
+    // Only onto what was read: an editor's save since then wins, and the
+    // stamps stay pending for the next pass.
+    await essays.setProvenance({
+      for: latest.for, provenance: replayed.provenance, actor, expectedRevision: read.revision
+    });
     updated = true;
   }
   for (const record of replayed.stampRecords) {
@@ -139,13 +144,15 @@ export async function replayEssayDeferredStamps({
   };
 }
 
-// The essay's working copy, else its published document; null if neither.
+// The essay's working copy and its revision, else its published document
+// (revision null: no working copy); null if neither.
 async function essayDocument(contentDocuments, id, actor) {
   try {
-    return (await contentDocuments.getDraft({ kind: ESSAY_KIND, id, actor })).document;
+    const copy = await contentDocuments.getDraft({ kind: ESSAY_KIND, id, actor });
+    return { document: copy.document, revision: copy.revision };
   } catch {
     try {
-      return (await contentDocuments.getPublished({ kind: ESSAY_KIND, id })).document;
+      return { document: (await contentDocuments.getPublished({ kind: ESSAY_KIND, id })).document, revision: null };
     } catch {
       return null;
     }

@@ -149,7 +149,7 @@ import {
   withGithubProduction
 } from "./githubProductionManifest.js";
 import { essayIdFor } from "./essays.js";
-import { groupPendingStamps, mergePendingSummaries, summarizePendingStamps } from "./provenancePending.js";
+import { groupPendingStamps, mergePendingSummaries, stampsOfKind, summarizePendingStamps } from "./provenancePending.js";
 import { pendingDeferredStamps } from "./mcpClientIdentity.js";
 import { replayDraftDeferredStamps } from "./deferredStampSweep.js";
 import { provenanceStampServiceFromEnv } from "./provenanceStampService.js";
@@ -721,6 +721,18 @@ export function createLocalDraftReviewHandler({
   }
   if (!repositoryRoot) throw new Error("repositoryRoot is required");
 
+  // The stamp log's rows for one puzzle draft or essay, its own kind only
+  // (provenancePending.js stampsOfKind); none when there is no log.
+  async function stampRowsFor(id, { essay = false } = {}) {
+    if (typeof draftStore.listAssistanceStamps !== "function") return [];
+    return stampsOfKind(await draftStore.listAssistanceStamps({ draftId: id }), { essay });
+  }
+
+  // Its pending-credit summary, or null. A flag: a failed read shows none.
+  async function pendingCreditFor(id, options) {
+    return summarizePendingStamps(pendingDeferredStamps(await stampRowsFor(id, options).catch(() => [])));
+  }
+
   // Publish one working copy: validate, merge and check the layout, write
   // the D1 snapshot, settle an open review session, and cue when asked.
   // The puzzle page's Publish and the list's Publish selected both come
@@ -874,12 +886,13 @@ export function createLocalDraftReviewHandler({
           skipped.push({ draftId, title, reason: outcome.error });
           continue;
         }
-        // Not a refusal: the editor chose these rows. Said beside the row.
-        const pendingCredit = summarizePendingStamps(pendingDeferredStamps(
-          typeof draftStore.listAssistanceStamps === "function"
-            ? await draftStore.listAssistanceStamps({ draftId }).catch(() => [])
-            : []
-        ));
+        // Not a refusal: the editor chose these rows. Said beside the row:
+        // the puzzle's own credit, or else its extended lesson's, which no
+        // puzzle publish changes.
+        const pendingCredit = await pendingCreditFor(draftId);
+        const lessonCredit = pendingCredit ? null : await pendingCreditFor(
+          essayIdFor({ kind: "puzzle", id: outcome.puzzleId }), { essay: true }
+        );
         published.push({
           draftId,
           puzzleId: outcome.puzzleId,
@@ -887,7 +900,9 @@ export function createLocalDraftReviewHandler({
           revision: outcome.published.revision,
           layoutKept: outcome.keptPublished,
           layoutFallback: outcome.layoutValidation.fallbackModes || [],
-          ...(pendingCredit ? { warning: "Published with its credit still pending; publish again once it replays." } : {})
+          ...(pendingCredit ? { warning: "Published with its credit still pending; publish again once it replays." }
+            : lessonCredit ? { warning: "Its extended lesson's credit is still pending; it is updated on the essay, not by publishing the puzzle." }
+            : {})
         });
       } catch (error) {
         if (Number.isInteger(error?.publishedRevision)) {
@@ -1828,11 +1843,7 @@ export function createLocalDraftReviewHandler({
               return true;
             }
             // A warning, not a block: a stamp the service owes this draft.
-            const pendingCredit = summarizePendingStamps(pendingDeferredStamps(
-              typeof draftStore.listAssistanceStamps === "function"
-                ? await draftStore.listAssistanceStamps({ draftId }).catch(() => [])
-                : []
-            ));
+            const pendingCredit = await pendingCreditFor(draftId);
             if (pendingCredit && params.get("acknowledge_pending_credit") !== "1") {
               html(res, renderPendingCreditPublishPage({ draftId, pending: pendingCredit, params }));
               return true;
@@ -2672,9 +2683,7 @@ export function createLocalDraftReviewHandler({
         draftId && typeof draftStore.listBoardLimitWaiverRequests === "function"
           ? draftStore.listBoardLimitWaiverRequests({ draftId })
           : [],
-        draftId && typeof draftStore.listAssistanceStamps === "function"
-          ? draftStore.listAssistanceStamps({ draftId })
-          : [],
+        draftId ? stampRowsFor(draftId) : [],
         currentChoiceProposals(contentDocuments, record),
         puzzleId && record.document?.learningIntroduction
           ? loadEssayPanelSummary({ contentDocuments, target: { kind: "puzzle", id: puzzleId }, actor: publicationActor, env, draftStore })
