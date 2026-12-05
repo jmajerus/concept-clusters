@@ -17,6 +17,7 @@ function essay(savedAt, { source = SOURCE, editedInGhost = false } = {}) {
     title: "Whoever Must Play",
     for: TARGET,
     source,
+    iasp: { vocabulary: { log: "log-1", through: 879 }, renderer: "abc123" },
     renderings: [{
       target: "ghost",
       postId: "post-1",
@@ -65,7 +66,7 @@ export async function run() {
   const html = renderEssayPanel(essayPanelSummary({
     target: TARGET, workingCopy: { document: essay("t1", { editedInGhost: true }) }, published: { document: essay("t1", { editedInGhost: true }) }
   }));
-  for (const text of ["Preview in Ghost", "Open in Ghost editor", "Read published", "IASP source", "Edited in Ghost", "about 8 words"]) {
+  for (const text of ["Preview in Ghost", "Open in Ghost editor", "Read published", "IASP source", "Edited in Ghost", "about 8 words", "IASP vocabulary @879"]) {
     assert.match(html, new RegExp(text), text);
   }
   assert.doesNotMatch(html, /<textarea/);

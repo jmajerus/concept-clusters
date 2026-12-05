@@ -75,7 +75,8 @@ export function essayPanelSummary({ target, workingCopy = null, published = null
     publicUrl: published ? httpUrl(live?.url) : null,
     previewUrl: httpUrl(rendering?.previewUrl),
     editorUrl: rendering ? ghostEditorUrl(rendering) : null,
-    sourceUrl: essaySourcePath(target)
+    sourceUrl: essaySourcePath(target),
+    iaspVocabulary: Number.isInteger(latest.iasp?.vocabulary?.through) ? latest.iasp.vocabulary.through : null
   };
 }
 
@@ -118,7 +119,8 @@ export function renderEssayPanel(summary, { hasArticle = false } = {}) {
       <p><strong>Essay:</strong> ${escapeHtml(summary.title)}
         <span class="badge">${escapeHtml(label)}</span>
         <span class="meta">about ${escapeHtml(summary.words.toLocaleString("en-US"))} words${
-          summary.savedAt ? ` · saved ${escapeHtml(formatDate(summary.savedAt))}` : ""}</span></p>
+          summary.savedAt ? ` · saved ${escapeHtml(formatDate(summary.savedAt))}` : ""}${
+          Number.isInteger(summary.iaspVocabulary) ? ` · IASP vocabulary @${summary.iaspVocabulary}` : ""}</span></p>
       <p class="meta">${escapeHtml(explanation)} To revise it, an agent calls <code>${escapeHtml(call)}</code> again.</p>
       ${summary.editedInGhost
         ? `<p class="meta"><strong>Edited in Ghost:</strong> the published body isn't the one rendered from the source. Make the same fix in the source, or the next save replaces it.</p>`
