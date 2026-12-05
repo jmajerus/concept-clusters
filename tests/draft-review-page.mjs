@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import {
   renderDraftListPage,
   renderDraftPage as renderDraftPageRaw,
+  renderPendingCreditPublishPage,
   renderPuzzleReviewIssuesPage
 } from "../modules/draftReviewPage.js";
 import { listMergedCategoryRegistry } from "../modules/authoringMcpTaxonomy.js";
@@ -93,6 +94,37 @@ export async function run() {
   );
   assert.doesNotMatch(withProvenanceEdit, /name="show_as_revised"/);
 
+  // The draft page says which saves still owe credit and offers Replay now;
+  // a replayed row is not pending, and the outcome is shown after a replay.
+  const deferred = (stampId, reason) => ({
+    stampId, clientName: "codex", capturedAt: "2026-12-05T00:00:00.000Z", deferred: { reason, creditWorthy: true, frame: {} }
+  });
+  const pendingPage = renderDraftPage({
+    ...provenanceOnlyDraft,
+    assistanceStamps: [deferred("s1", "unreachable"), deferred("s2", "unreachable"), { stampId: "r1", replayOf: "s2" }],
+    replayedNotice: "The provenance service still can't be reached; nothing changed. It is retried hourly."
+  });
+  assert.match(pendingPage, /Provenance pending: 1 save to this draft \(from codex\) not credited yet/);
+  assert.match(pendingPage, /name="confirm" value="replay-deferred-stamps"[\s\S]*?Replay now/);
+  assert.match(pendingPage, /role="status">The provenance service still can&#39;t be reached/);
+  const settledPage = renderDraftPage({
+    ...provenanceOnlyDraft,
+    assistanceStamps: [deferred("s1", "unreachable"), { stampId: "r1", replayOf: "s1" }]
+  });
+  assert.doesNotMatch(settledPage, /Provenance pending|Replay now/);
+
+  // Publishing while credit is pending asks once, carrying the form (and an
+  // earlier acknowledgement) forward; it never refuses.
+  const warning = renderPendingCreditPublishPage({
+    draftId: "review-fixture",
+    pending: { count: 1, reasons: ["unidentified"], clients: ["codex"], since: null },
+    params: new URLSearchParams([["confirm", "publish"], ["acknowledge_open_proposals", "1"], ["acknowledge_pending_credit", "0"]])
+  });
+  assert.match(warning, /didn&#39;t recognize the client/);
+  assert.match(warning, /name="acknowledge_open_proposals" value="1"/);
+  assert.equal(warning.match(/name="acknowledge_pending_credit"/g).length, 1);
+  assert.match(warning, /name="acknowledge_pending_credit" value="1"[\s\S]*Publish anyway/);
+
   // The rename form is gated on the server's own liveness answer, not on the
   // page's publication flags: a withdrawn row or a git-only id is live to the
   // rename POST, so offering the form for one would guarantee a 409.
@@ -138,6 +170,24 @@ export async function run() {
   assert.match(pendingReviewList, /data-puzzle-id="no-review"[^>]*data-review-pending="0"/);
   assert.match(pendingReviewList, /data-puzzle-id="two-reviews"[^>]*data-review-pending="1"/);
   assert.match(pendingReviewList, /value="review"> Review pending/);
+
+  // Credit pending: a save whose stamp still waits on provenance-mcp is
+  // flagged and filterable, never hidden or blocked.
+  const creditList = renderDraftListPage([
+    { id: "down", title: "Down", category: "Science", hasWorkingCopy: true,
+      provenancePending: { count: 2, reasons: ["unreachable"], clients: ["codex"], since: null } },
+    { id: "unknown", title: "Unknown", category: "Science", hasWorkingCopy: true,
+      provenancePending: { count: 1, reasons: ["unidentified"], clients: ["<odd>"], since: null } },
+    { id: "fine", title: "Fine", category: "Science", hasWorkingCopy: true }
+  ], { variant: "local" });
+  assert.match(creditList, /data-puzzle-id="down"[^>]*data-credit-pending="1"/);
+  assert.match(creditList, /data-puzzle-id="fine"[^>]*data-credit-pending="0"/);
+  assert.match(creditList, /title="Provenance pending: 2 saves to this puzzle or its extended lesson \(from codex\)[^"]*">credit pending</);
+  assert.match(creditList, />credit: name client</);
+  assert.match(creditList, /&lt;odd&gt;/);
+  assert.doesNotMatch(creditList, /<odd>/);
+  assert.match(creditList, /value="credit"> Credit pending/);
+  assert.match(creditList, /scope === "credit" && creditPending/);
 
   // A shadow reads the same diff marks as an edit, so the summary has to say
   // what they mean here, and the list badges the row that is otherwise

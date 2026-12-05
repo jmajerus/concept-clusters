@@ -86,6 +86,11 @@ export async function run() {
   assert.equal(hostile.editorUrl, null);
   assert.doesNotMatch(renderEssayPanel(hostile), /javascript:/);
   assert.doesNotMatch(renderEssayPanel({ ...live, publicUrl: "javascript:alert(3)", editorUrl: "data:text/html,x" }), /javascript:|data:/);
+  // A save_essay whose credit is still owed is said in the panel, escaped
+  // (a summary can come from the network), and absent otherwise.
+  const owed = renderEssayPanel({ ...draft, pendingCredit: { count: 1, reasons: ["unreachable"], clients: ["<c>"], since: null } });
+  assert.match(owed, /data-essay-credit-pending>Provenance pending: 1 save to this essay \(from &lt;c&gt;\)/);
+  assert.doesNotMatch(renderEssayPanel({ ...draft, pendingCredit: null }), /Provenance pending/);
   assert.equal(renderEssayPanel({ available: false }), "");
   assert.equal(renderEssayPanel(null), "");
   assert.match(renderEssayPanel({ target: TARGET, state: "none" }), /save_essay/);

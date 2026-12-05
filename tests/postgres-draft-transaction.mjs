@@ -236,11 +236,18 @@ export async function run() {
   });
   assert.deepEqual(await repository.listDraftsWithDeferredStamps(),
     [{ draftId: "pg-conflict", ownerSubject: "author-1" }]);
+  // The list flag sees every unreplayed row, with a default reason.
+  assert.deepEqual((await repository.listPendingDeferredStamps()).map(stamp =>
+    [stamp.draftId, stamp.stampId, stamp.reason, stamp.clientName]).sort(), [
+    ["pg-conflict", "pg-deferred", "unreachable", "codex"],
+    ["pg-deleted", "pg-orphan", "unreachable", "codex"]
+  ]);
   await repository.recordAssistanceStamp({
     record: deferredRow("pg-replay", { replayOf: "pg-deferred", client: { system: "codex" } }),
     actor
   });
   assert.deepEqual(await repository.listDraftsWithDeferredStamps(), []);
+  assert.deepEqual((await repository.listPendingDeferredStamps()).map(stamp => stamp.stampId), ["pg-orphan"]);
 
   const saved = await repository.save({
     draftId: "pg-conflict",

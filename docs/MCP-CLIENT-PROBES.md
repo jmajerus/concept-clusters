@@ -165,6 +165,27 @@ sweeps every draft with unreplayed deferred rows at startup and hourly
 its provenance. "Generative assistance" is never written as a fallback, and a
 stamp never fails the authoring call.
 
+A pending stamp is flagged, never blocking (`modules/provenancePending.js`):
+
+- The drafts list shows a **credit pending** badge, or **credit: name client**
+  for an unidentified one, and the **Credit pending** filter selects them.
+- The draft page says which saves wait and why. Its **Replay now** button runs
+  the sweep's replay for that one draft.
+- **Publish** asks once, then publishes the provenance the working copy has.
+- **Publish selected** notes the pending credit beside the row.
+
+Essays work the same way. A `save_essay` stamp is kept under the essay id, and
+the save replays it on the essay's next `save_essay`. The sweep also replays it
+through the essay service, which renders the Ghost draft again because the
+credit line is part of the body. Ghost refuses that render while the post is
+published, so the stamp stays pending until a person unpublishes the post. The
+sweep needs iasp-mcp to replay essays.
+
+Pending essay credit is shown in two places:
+
+- the essay panel;
+- a puzzle's list row, when the essay is the puzzle's extended lesson.
+
 An unrecognized client is pending the same way. The service answered, so its
 provenance is stored, which may include the unnamed `generative assistance`
 placeholder the service adds when no AI contributor is on record. The row is

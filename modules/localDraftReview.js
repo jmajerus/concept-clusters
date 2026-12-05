@@ -39,6 +39,8 @@ import {
   renderDraftPage,
   renderPuzzleReviewIssuesPage,
   renderReviewOverlapPage,
+  renderPendingCreditPublishPage,
+  REPLAY_STAMPS_CONFIRM,
   renderStaleReviewPage,
   renderUndecidedProposalsPage
 } from "./draftReviewPage.js";
@@ -146,6 +148,11 @@ import {
   loadOrHydrateGithubProductionManifest,
   withGithubProduction
 } from "./githubProductionManifest.js";
+import { essayIdFor } from "./essays.js";
+import { groupPendingStamps, mergePendingSummaries, summarizePendingStamps } from "./provenancePending.js";
+import { pendingDeferredStamps } from "./mcpClientIdentity.js";
+import { replayDraftDeferredStamps } from "./deferredStampSweep.js";
+import { provenanceStampServiceFromEnv } from "./provenanceStampService.js";
 
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -659,6 +666,20 @@ export function isDraftReviewRequest(req) {
   return (method === "PUT" || method === "DELETE") && PUBLISHED_LAYOUT_ROUTE.test(urlPath);
 }
 
+// What the draft page says after Replay now (?replayed=…).
+const REPLAYED_NOTICES = Object.freeze({
+  done: "Replayed: the provenance service answered and the credit is updated.",
+  partial: "Replayed what the service could credit; the rest is still pending.",
+  none: "Nothing was pending: the credit had already been replayed.",
+  unreachable: "The provenance service still can't be reached; nothing changed. It is retried hourly.",
+  failed: "The replay couldn't be saved (the draft may have changed meanwhile); the credit is still pending. Try again.",
+  unavailable: "This server has no stamp log to replay from."
+});
+
+function replayedNotice(code) {
+  return Object.hasOwn(REPLAYED_NOTICES, code || "") ? REPLAYED_NOTICES[code] : null;
+}
+
 export function createLocalDraftReviewHandler({
   draftStore,
   contentService = null,
@@ -680,7 +701,10 @@ export function createLocalDraftReviewHandler({
   rowMemo = createDerivedRowMemo(),
   // Zotero pilot status per puzzle citation (citationSourceStatus.js); null
   // off the Postgres workspace, where the page shows citations as before.
-  citationSourceStatus = null
+  citationSourceStatus = null,
+  // The draft page's Replay now: draftId => replayDraftDeferredStamps
+  // outcome (deferredStampSweep.js); null where there is no stamp log.
+  replayDeferredStamps = null
 }) {
   if (!draftStore) throw new Error("draftStore is required");
 
@@ -850,13 +874,20 @@ export function createLocalDraftReviewHandler({
           skipped.push({ draftId, title, reason: outcome.error });
           continue;
         }
+        // Not a refusal: the editor chose these rows. Said beside the row.
+        const pendingCredit = summarizePendingStamps(pendingDeferredStamps(
+          typeof draftStore.listAssistanceStamps === "function"
+            ? await draftStore.listAssistanceStamps({ draftId }).catch(() => [])
+            : []
+        ));
         published.push({
           draftId,
           puzzleId: outcome.puzzleId,
           title,
           revision: outcome.published.revision,
           layoutKept: outcome.keptPublished,
-          layoutFallback: outcome.layoutValidation.fallbackModes || []
+          layoutFallback: outcome.layoutValidation.fallbackModes || [],
+          ...(pendingCredit ? { warning: "Published with its credit still pending; publish again once it replays." } : {})
         });
       } catch (error) {
         if (Number.isInteger(error?.publishedRevision)) {
@@ -1501,6 +1532,32 @@ export function createLocalDraftReviewHandler({
       const params = await readNodeUrlEncoded(req);
       const form = parseSubmitForm(params);
       const draftId = decodeURIComponent(match[1]);
+      if (form.confirm === REPLAY_STAMPS_CONFIRM) {
+        let outcome = "unavailable";
+        if (replayDeferredStamps) {
+          try {
+            const result = await replayDeferredStamps(draftId);
+            outcome = !result.pending ? "none"
+              : !result.reachable ? "unreachable"
+              : result.replayed < result.pending ? "partial"
+              : "done";
+          } catch (error) {
+            if (isMissingDraft(error)) {
+              html(res, `<p>Draft not found: ${escapeHtml(formatActionError(error))}</p>`, 404);
+              return true;
+            }
+            // A conflict (the draft moved underneath) or a refused write:
+            // the stamps stay pending, and the page says so.
+            outcome = "failed";
+          }
+        }
+        res.writeHead(303, {
+          Location: `/admin/drafts/${encodeURIComponent(draftId)}?replayed=${outcome}`,
+          "Cache-Control": "no-store"
+        });
+        res.end();
+        return true;
+      }
       if (["grant-board-limit-waiver", "decline-board-limit-waiver", "revoke-board-limit-waiver"].includes(form.confirm)) {
         if (typeof publicationActor?.subject !== "string" || !publicationActor.subject.trim()) {
           html(res, "<p>An authenticated human reviewer is required for board limit waiver decisions.</p>", 403);
@@ -1768,6 +1825,16 @@ export function createLocalDraftReviewHandler({
                 proposals: openProposals,
                 params
               }));
+              return true;
+            }
+            // A warning, not a block: a stamp the service owes this draft.
+            const pendingCredit = summarizePendingStamps(pendingDeferredStamps(
+              typeof draftStore.listAssistanceStamps === "function"
+                ? await draftStore.listAssistanceStamps({ draftId }).catch(() => [])
+                : []
+            ));
+            if (pendingCredit && params.get("acknowledge_pending_credit") !== "1") {
+              html(res, renderPendingCreditPublishPage({ draftId, pending: pendingCredit, params }));
               return true;
             }
           }
@@ -2326,7 +2393,7 @@ export function createLocalDraftReviewHandler({
         return rows;
       })();
       // The three lists are independent D1 reads; read them together.
-      const [publishedRows, listed, categoryRegistry, proposalPuzzleIds] = await Promise.all([
+      const [publishedRows, listed, categoryRegistry, proposalPuzzleIds, pendingStamps] = await Promise.all([
         publishedLoad,
         draftStore.listDrafts({ includeDocument: true }),
         loadMergedCategoryRegistry({
@@ -2336,10 +2403,16 @@ export function createLocalDraftReviewHandler({
         }),
         typeof contentDocuments?.listPuzzleIdsWithOpenReviewProposals === "function"
           ? contentDocuments.listPuzzleIdsWithOpenReviewProposals().catch(() => [])
+          : [],
+        // Saves whose credit is still waiting on provenance-mcp; a flag, so a
+        // failed read just shows none.
+        typeof draftStore.listPendingDeferredStamps === "function"
+          ? draftStore.listPendingDeferredStamps().catch(() => [])
           : []
       ]);
       timing.phase("lists");
       const withOpenProposals = new Set(proposalPuzzleIds);
+      const pendingProvenance = groupPendingStamps(pendingStamps);
       const notice = draftPublicationNoticeFromSearch(
         requestUrl.searchParams,
         publishedRows
@@ -2417,6 +2490,7 @@ export function createLocalDraftReviewHandler({
           unpublishedChangeDomains: unpublishedDomains,
           shadowsPublished,
           pendingReviewCount,
+          draftProvenancePending: pendingProvenance.drafts.get(metadata.draftId) || null,
           hasLesson: Boolean(metadata.document?.learningIntroduction),
           freezeAdd: Boolean(puzzleId && freezeAdds.has(puzzleId)),
           ...freezeFlagsFromPublished(publishedRow, gitPuzzleIds)
@@ -2462,6 +2536,11 @@ export function createLocalDraftReviewHandler({
             : {};
         return withGithubProduction({
           ...row,
+          // The working copy's own saves and the extended lesson's.
+          provenancePending: mergePendingSummaries(
+            row.draftProvenancePending,
+            pendingProvenance.essays.get(essayIdFor({ kind: "puzzle", id: row.id }))
+          ),
               // Either version: a working copy that drops its lesson is a
           // change worth reading against the published one.
           hasLesson: (row.hasWorkingCopy && row.hasLesson === true)
@@ -2598,7 +2677,7 @@ export function createLocalDraftReviewHandler({
           : [],
         currentChoiceProposals(contentDocuments, record),
         puzzleId && record.document?.learningIntroduction
-          ? loadEssayPanelSummary({ contentDocuments, target: { kind: "puzzle", id: puzzleId }, actor: publicationActor, env })
+          ? loadEssayPanelSummary({ contentDocuments, target: { kind: "puzzle", id: puzzleId }, actor: publicationActor, env, draftStore })
             .catch(error => {
               console.warn(`Essay panel unavailable: ${error?.message || error}`);
               return null;
@@ -2644,6 +2723,7 @@ export function createLocalDraftReviewHandler({
         reviewIssues,
         boardLimitWaiverRequests,
         assistanceStamps,
+        replayedNotice: replayedNotice(requestUrl.searchParams.get("replayed")),
         inGithubProduction: inGithubProduction(githubSnapshot, puzzleId)
       }, {
         variant: "local",
@@ -2717,6 +2797,14 @@ export function createDefaultLocalDraftReviewHandler({
         wikiLinkStore: resolved.wikiLinkStore || null,
         citationSourceStatus: resolved.citationSourceStatus || null,
         rowMemo,
+        replayDeferredStamps: resolved.draftRepository && resolved.actor?.subject
+          ? draftId => replayDraftDeferredStamps({
+            draftRepository: resolved.draftRepository,
+            stampService: provenanceStampServiceFromEnv(env),
+            draftId,
+            ownerSubject: resolved.actor.subject
+          })
+          : null,
         readAutoLayoutStatuses: env.AUTO_LAYOUT_PASS === "1"
           ? () => readAutoLayoutStatuses({
             statePath: authoringWorkspacePaths({ repositoryRoot, env }).autoLayoutPass,

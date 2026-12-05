@@ -9,6 +9,7 @@ import {
   MAX_WORKING_COPY_HISTORY,
   boundedListLimit,
   normalizeDraftActor,
+  pendingStampSummary,
   serializeDraftDocument
 } from "./draftRepository.js";
 import {
@@ -1543,6 +1544,24 @@ export class D1DraftRepository extends DraftRepository {
       draftId: row.draft_id,
       ownerSubject: row.owner_subject
     }));
+  }
+
+  // Every deferred stamp no later row has replayed, puzzle drafts and essays
+  // alike, oldest first (postgresDraftRepository.js has the same query).
+  async listPendingDeferredStamps() {
+    const result = await this.database.prepare(`
+      SELECT d.draft_id AS draft_id, d.owner_subject AS owner_subject,
+        d.captured_at AS captured_at, d.record_json AS record_json
+      FROM draft_assistance_stamps d
+      WHERE json_extract(d.record_json, '$.deferred') IS NOT NULL
+        AND NOT EXISTS (
+          SELECT 1 FROM draft_assistance_stamps r
+          WHERE r.draft_id = d.draft_id AND r.owner_subject = d.owner_subject
+            AND json_extract(r.record_json, '$.replayOf') = json_extract(d.record_json, '$.stampId')
+        )
+      ORDER BY d.captured_at ASC, d.id ASC
+    `).all();
+    return (result.results || []).flatMap(row => pendingStampSummary(row));
   }
 
   async listAssistanceStamps({ draftId, actor }) {
