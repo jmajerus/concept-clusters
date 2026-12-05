@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 import { handleAuthoringAdminIndex, SERVER_SHUTDOWN_EVENT } from "./authoringAdminIndex.js";
 import { handleGithubPushWebhook } from "./githubPushWebhook.js";
 import { applyEssayLinks, createGhostWebhookHandler } from "./ghostEssayLinks.js";
-import { essayServiceFor } from "./iaspClient.js";
+import { essayServiceFor, handleEssayAdminRequest } from "./iaspClient.js";
 import { loadWikiLinkHealth } from "./wikiLinkCheck.js";
 import { createServerRevisionMonitor, readGitRevision } from "./authoringServerRevision.js";
 import {
@@ -209,6 +209,9 @@ export function createLocalDevDraftHandler(repositoryRoot = DEFAULT_ROOT) {
       onPush: revisions.notifyPush
     })) return true;
     if (await ghostEssays(req, res)) return true;
+    if (await handleEssayAdminRequest(req, res, {
+      loadWorkspace: () => resolveLocalAuthoringWorkspace({ repositoryRoot })
+    })) return true;
     const admin = await handleAuthoringAdminIndex(req, res, {
       canApplyFreeze: true,
       loadServerRevision: () => revisions.refresh({ fetchRemote: true }),

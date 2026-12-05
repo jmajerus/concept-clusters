@@ -26,6 +26,7 @@ import {
 } from "./draftReviewEdit.js";
 import { SAVE_TO_CANONICALIZE_FLAG_ID } from "./authoredPuzzleDocument.js";
 import { isHttpArticleUrl } from "./learningIntroduction.js";
+import { renderEssayPanel } from "./essayPanel.js";
 import { diffPublishedDraft } from "./draftReviewDiff.js";
 import {
   formatReviewValue,
@@ -685,6 +686,10 @@ const PAGE_STYLE = `
   .badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 12px; background: #eee; margin-right: 4px; }
   .badge-accent { background: #dbeafe; }
   .badge-ok { background: #dcfce7; }
+  .essay-panel { margin: 8px 0 12px; padding: 8px 12px; border-left: 3px solid #dbeafe; background: #f8fafc; }
+  .essay-panel p { margin: 4px 0; }
+  .essay-panel[data-essay-state="published"] .badge { background: #dcfce7; }
+  .essay-panel[data-essay-state="draft"] .badge, .essay-panel[data-essay-state="revision pending"] .badge { background: #fef3c7; }
   .badge-warn { background: #fef9c3; }
   .badge-new { background: #dbeafe; color: #1e3a8a; }
   .layout-chips { white-space: nowrap; }
@@ -3101,7 +3106,7 @@ function authorDisplayName(actor) {
   return null;
 }
 
-function renderCreditsSection({ edit, intro, document, diff, provenanceSettings = AUTHORING_SETTINGS }) {
+function renderCreditsSection({ edit, intro, document, diff, provenanceSettings = AUTHORING_SETTINGS, essayPanel = null }) {
   const derived = resolveLessonByline({
     introduction: intro,
     provenance: document?.provenance,
@@ -3135,6 +3140,7 @@ function renderCreditsSection({ edit, intro, document, diff, provenanceSettings 
         value: intro.content?.text || "", change: diff?.fields?.learningIntroduction, label: "introduction"
       })}
       ${renderLearningArticlePreview(intro.article)}
+      ${renderEssayPanel(essayPanel, { hasArticle: Boolean(intro.article?.url) })}
       ${renderCopyField({
         edit, section: "learning", field: "article.url",
         value: intro.article?.url || "", change: diff?.fields?.learningIntroduction, multiline: false, label: "article URL"
@@ -3303,7 +3309,9 @@ export function renderDraftPage(draft, {
   categoryRegistry,
   notice = null,
   // Per-citation Zotero status for document.info.citations, by position.
-  citationSources = null
+  citationSources = null,
+  // The extended-lesson essay (essayPanel.js summary), local admin only.
+  essayPanel = null
 } = {}) {
   // No git-only default: in the authoring environment D1 is the upstream
   // source of truth and the first, overriding choice, never a fallback.
@@ -3421,7 +3429,7 @@ export function renderDraftPage(draft, {
       ).join("")}</ul>
       ${renderWas(diff?.fields?.relatedPuzzles)}` : ""}
 
-    ${renderCreditsSection({ edit, intro, document, diff, provenanceSettings })}
+    ${renderCreditsSection({ edit, intro, document, diff, provenanceSettings, essayPanel })}
 
     ${edit.draftId ? `<p class="working-copy-save-foot">
       <button type="submit" form="${WORKING_COPY_FORM_ID}">Save working copy</button>

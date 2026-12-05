@@ -6,7 +6,7 @@ import {
   createMemoryContentDocumentRepository
 } from "../modules/contentDocumentRepository.js";
 import { DraftNotFoundError } from "../modules/draftRepository.js";
-import { ESSAY_SOURCE_MAX_LENGTH, EssaysUnavailableError, createEssayService, essayIdFor, ghostRendering } from "../modules/essays.js";
+import { ESSAY_SOURCE_MAX_LENGTH, EssayDocumentSchema, EssaysUnavailableError, createEssayService, essayIdFor, ghostRendering } from "../modules/essays.js";
 import { essayServiceFor } from "../modules/iaspClient.js";
 import { applyEssayLinks } from "../modules/ghostEssayLinks.js";
 import { enqueueDocumentReplica } from "../modules/publishedReplica.js";
@@ -89,6 +89,10 @@ function published(extra = {}) {
 
 export async function run() {
   assert.equal(essayIdFor(FOR), ID);
+  assert.throws(() => EssayDocumentSchema.parse({
+    id: ID, title: "T", for: FOR, source: "x",
+    renderings: [{ target: "ghost", postId: "p", url: "javascript:alert(1)", renderedSha256: SHA(1), savedAt: "t" }]
+  }));
   assert.throws(() => essayIdFor({ kind: "category", id: "x" }));
 
   // Without iasp-mcp the tools say why.
@@ -111,7 +115,7 @@ export async function run() {
     assert.deepEqual(copy.document.renderOptions, { stage: "final" });
     assert.deepEqual(
       { ...ghostRendering(copy.document), savedAt: "t" },
-      { target: "ghost", postId: "post-1", url: `${SITE}/whoever-must-play/`, renderedSha256: SHA(1), savedAt: "t" }
+      { target: "ghost", postId: "post-1", url: `${SITE}/whoever-must-play/`, previewUrl: `${SITE}/p/uuid/`, renderedSha256: SHA(1), savedAt: "t" }
     );
     await assert.rejects(contentDocuments.getPublished({ kind: "essay", id: ID }));
 

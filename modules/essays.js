@@ -35,11 +35,14 @@ export const EssayRenderOptionsSchema = z.object({
   bibtexContent: z.string().min(1).optional()
 }).strict();
 
+const HttpUrl = z.string().url().refine(value => /^https?:$/.test(new URL(value).protocol), "an http(s) URL");
+
 const GhostRenderingSchema = z.object({
   target: z.literal("ghost"),
   postId: z.string().min(1),
-  // Where it is (or will be) public.
-  url: z.string().url().optional(),
+  // Where it is (or will be) public, and the draft preview for review.
+  url: HttpUrl.optional(),
+  previewUrl: HttpUrl.optional(),
   // The body as last sent from this source; a different body in Ghost is a
   // person's edit there.
   renderedSha256: z.string().regex(SHA256),
@@ -140,8 +143,9 @@ export function createEssayService({ contentDocuments, puzzleDrafts = null, iasp
     }
   }
 
+  // Reading needs only the store, not iasp-mcp.
   async function get({ for: target, actor }) {
-    requireAvailable();
+    if (!contentDocuments) throw new EssaysUnavailableError();
     const id = essayIdFor(target);
     const [copy, live] = await Promise.all([workingCopy(id, actor), published(ESSAY_KIND, id)]);
     return { id, workingCopy: copy, published: live };
@@ -194,6 +198,7 @@ export function createEssayService({ contentDocuments, puzzleDrafts = null, iasp
       target: "ghost",
       postId: ghost.id,
       url: ghost.url_when_published,
+      ...(HttpUrl.safeParse(ghost.preview_url).success ? { previewUrl: ghost.preview_url } : {}),
       renderedSha256: ghost.rendered_sha256,
       savedAt: new Date().toISOString()
     }));
