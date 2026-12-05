@@ -123,6 +123,13 @@ export function bindProvenancePreview(root) {
     }
     schedule(editor, 100);
   });
+  // "use last" fills its row's controls without firing change; it fills
+  // them before the click bubbles here.
+  root.addEventListener("click", event => {
+    if (!event.target.closest?.("[data-provenance-use-last]")) return;
+    const editor = event.target.closest("[data-provenance-editor]");
+    if (editor) schedule(editor, 100);
+  });
   root.addEventListener("input", event => {
     if (event.target.type !== "text") return;
     const editor = event.target.closest?.("[data-provenance-editor]");
@@ -283,7 +290,10 @@ export function renderProvenancePartField(fields, options = {}) {
   if (!fields) return "";
   const t = target(options);
   const parts = [
-    ...(options.unset && !fields.part ? [{ value: "", label: "(not set)" }] : []),
+    // Unset: no mode yet, or a saved mode that credits someone other than you.
+    ...(options.unset && !fields.part
+      ? [{ value: "", label: fields.provenance?.collaboration ? "(unchanged: credits someone else)" : "(not set)" }]
+      : []),
     ...(fields.partOptions || [])
   ];
   return `<div class="provenance-field">

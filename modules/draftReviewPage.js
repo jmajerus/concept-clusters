@@ -2889,7 +2889,6 @@ function renderProvenanceOverride({
   const form = slot.form;
   const prefix = slot.prefix;
   const fields = provenanceFieldsSummary(document, { settings: provenanceSettings, modelOffers: provenanceModelOffers, actor });
-  const author = fields.authorName;
   const target = { prefix, form: WORKING_COPY_FORM_ID };
   const hasUnnamed = fields.hasUnnamed;
   // The MCP frame credits every Claude surface as "Claude"; only the editor
@@ -2904,7 +2903,6 @@ function renderProvenanceOverride({
     ${renderProvenanceFacts(fields)}
     <div class="inline-edit provenance-form">
       ${slot.hidden}
-      <input${form} type="hidden" name="${prefix}authorName" value="${escapeHtml(author)}">
       <${PROVENANCE_CLIENTS_TAG} class="provenance-clients" data-form="${WORKING_COPY_FORM_ID}">
         ${renderProvenanceClientsIntro(fields, { noun: "puzzle" })}${unidentifiedReviewNote(reviewEvents, assistanceStamps, hasUnnamed)}${uncheckedReviewNote(reviewEvents, assistanceStamps)}
         ${renderProvenanceClientRows(fields, { ...target, reportedBy: claudeReportedBy })}

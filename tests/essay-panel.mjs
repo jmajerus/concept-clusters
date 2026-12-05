@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { createMemoryContentDocumentRepository } from "../modules/contentDocumentRepository.js";
 import { bindEssaySync, essayPanelSummary, essayWordCount, renderEssayPanel } from "../modules/essayPanel.js";
-import { renderProvenanceClientRows, renderProvenanceFacts } from "../modules/provenanceFields.js";
+import { bindProvenancePreview, renderProvenanceClientRows, renderProvenanceFacts } from "../modules/provenanceFields.js";
 import { previewProvenance } from "../modules/provenancePreview.js";
 import { AUTHORING_SETTINGS, defaultAuthorName } from "../modules/authoringSettings.js";
 import { creditedAuthorName } from "../modules/provenanceFieldsSummary.js";
@@ -10,6 +10,7 @@ import { createEssayService } from "../modules/essays.js";
 import { syncEssayFromGhost } from "../modules/ghostEssayLinks.js";
 import { renderDraftPage } from "../modules/draftReviewPage.js";
 import { CATEGORIES } from "../puzzles/categories.js";
+import { applyDraftFieldEdit, parseFieldEditForm } from "../modules/draftReviewEdit.js";
 
 export const name = "essay panel: the edit screens show an essay's state and link out to Ghost and its source";
 
@@ -278,8 +279,29 @@ export async function run() {
     assert.equal(defaultAuthorName({ credit: { defaultAuthorName: null } }, { AUTHORING_AUTHOR_NAME: "Env Editor" }), null);
     assert.equal(creditedAuthorName({ name: "Signed In" }), "Signed In");
 
-    // No name to credit you by: a part that names you is refused, and the form says why.
+    // No name to credit you by: a part that names you is refused, and the form says why,
+    // even when the document already credits a human (that human isn't you).
     assert.throws(() => applyEssayCreditForm(stamped, new URLSearchParams("part=humanPrimary"), { authorName: "" }), /AUTHORING_AUTHOR_NAME/);
+    const otherHuman = { contributors: [{ name: "Claude" }, { name: "Pat Other" }], collaboration: "humanPrimary" };
+    assert.throws(() => applyEssayCreditForm(otherHuman, new URLSearchParams("part=aiPrimary"), { authorName: "" }), /AUTHORING_AUTHOR_NAME/);
+
+    // A saved part that credits someone else isn't read back as yours: unset,
+    // so saving the form unchanged keeps their credit and doesn't add you.
+    const othersFields = essayCreditSummary({ provenance: otherHuman }, { actor: { name: "Jane Editor" } }).fields;
+    assert.equal(othersFields.part, "");
+    assert.match(renderEssayPanel({ ...draft, credit: { byline: null, fields: othersFields } }), /<option value="" selected>\(unchanged: credits someone else\)/);
+    const othersPosted = formValues(renderEssayPanel({ ...draft, credit: { byline: null, fields: othersFields } }));
+    assert.deepEqual(applyEssayCreditForm(otherHuman, othersPosted, { authorName: "Jane Editor" }), otherHuman);
+    assert.equal(essayCreditSummary({ provenance: otherHuman }, { actor: { name: "pat  other" } }).fields.part, "humanPrimary");
+
+    // The puzzle page: who "you" are comes from the server, never a posted name.
+    const puzzleDoc = { id: "p", title: "P", provenance: stamped };
+    const puzzleForm = parseFieldEditForm(new URLSearchParams("confirm=save-field&expected_revision=1&section=provenance&field=editor&part=humanPrimary&authorName=Mallory"));
+    const puzzleSaved = applyDraftFieldEdit(puzzleDoc, puzzleForm, { authorName: "Jane Editor" });
+    assert.ok(puzzleSaved.provenance.contributors.some(c => c.name === "Jane Editor"));
+    assert.ok(!JSON.stringify(puzzleSaved).includes("Mallory"));
+    assert.throws(() => applyDraftFieldEdit(puzzleDoc, puzzleForm, { authorName: "" }), /AUTHORING_AUTHOR_NAME/);
+    assert.doesNotMatch(bare, /name="c\d+\.authorName"/, "the page posts no name");
 
     // Live preview: Save's parser and apply, nothing saved; marked unsaved when it differs.
     const preview = fields => previewProvenance(new URLSearchParams({ provenance: JSON.stringify(stamped), ...fields }), { actor: { name: "Jane Editor" } });
@@ -289,6 +311,29 @@ export async function run() {
     assert.match(preview({ part: "human" }).error, /credits one/);
     assert.match(renderProvenanceFacts({ byline: "B" }, { preview: true }), /byline \(derived; preview, unsaved\)/);
     assert.match(renderProvenanceFacts({ error: "No." }), /<div data-provenance-facts>.*No\./s);
+
+    // "use last" fills its row without a change event: its click refreshes the preview.
+    {
+      const listeners = {};
+      const root = { addEventListener: (type, fn) => { listeners[type] = fn; } };
+      const editor = {
+        getAttribute: name => (name === "data-provenance" ? JSON.stringify(stamped) : ""),
+        querySelectorAll: () => [{ name: "part", value: "humanPrimary", type: "select-one" }],
+        querySelector: () => null
+      };
+      const button = { closest: sel => (sel === "[data-provenance-use-last]" || sel === "[data-provenance-editor]" ? (sel === "[data-provenance-editor]" ? editor : button) : null) };
+      const realFetch = globalThis.fetch;
+      let posted = null;
+      globalThis.fetch = async (_url, { body }) => { posted = body; return new Response("{}"); };
+      try {
+        bindProvenancePreview(root);
+        listeners.click({ target: button });
+        await new Promise(resolve => setTimeout(resolve, 150));
+        assert.equal(posted?.get("part"), "humanPrimary");
+      } finally {
+        globalThis.fetch = realFetch;
+      }
+    }
 
     // An essay saved before stamping has no agent: the editor adds one, with a mode, in one save.
     const unstamped = essayCreditSummary({});

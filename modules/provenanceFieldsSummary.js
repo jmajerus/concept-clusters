@@ -11,6 +11,7 @@ import {
   AUTHORING_PROVENANCE_SWITCH_LABELS,
   AUTHORING_PROVENANCE_SWITCHES,
   UNIDENTIFIED_GENERATIVE_SYSTEM,
+  expandProvenanceContributor,
   generativeHostKey,
   isClaudeFamilyContributor,
   listGenerativeContributorsForEdit,
@@ -45,10 +46,23 @@ function sameName(left, right) {
   return Boolean(norm(left)) && norm(left) === norm(right);
 }
 
-/** The part a provenance gives its editor: its mode, or "reviewed" when you are an ai mode's reviewer. */
-export function provenancePart(provenance, authorName) {
+const EDITOR_MODES = new Set(["human", "humanPrimary", "aiPrimary"]);
+
+/**
+ * The part a provenance gives its editor: its mode, or "reviewed" when you
+ * are an ai mode's reviewer. A mode that names a human is your part only
+ * when that human is you; otherwise "" (unset), so saving the form unchanged
+ * keeps the saved credit rather than adding you beside someone else.
+ */
+export function provenancePart(provenance, authorName, settings = AUTHORING_SETTINGS) {
   const mode = provenance?.collaboration || "";
-  return mode === "ai" && sameName(provenance?.reviewedBy, authorName) ? "reviewed" : mode;
+  if (mode === "ai") return sameName(provenance?.reviewedBy, authorName) ? "reviewed" : mode;
+  if (!EDITOR_MODES.has(mode)) return mode;
+  const you = (provenance?.contributors || []).some(entry => {
+    const contributor = expandProvenanceContributor(entry, settings);
+    return contributor?.kind === "human" && sameName(contributor.name, authorName);
+  });
+  return you ? mode : "";
 }
 
 /** Every drafting client the settings name, sorted. */
@@ -97,7 +111,7 @@ export function provenanceFieldsSummary(document, { settings = AUTHORING_SETTING
   const available = Boolean(modelOffers?.available);
 
   const authorName = creditedAuthorName(actor, settings);
-  const part = provenancePart(provenance, authorName);
+  const part = provenancePart(provenance, authorName, settings);
   return {
     // As saved, for the live preview to apply the form's fields to.
     provenance,

@@ -19,7 +19,6 @@ import {
   soleUnidentifiedGenerativeContributor,
   unidentifiedGenerativeContributor,
   generativeHostKey,
-  expandProvenanceContributor
 } from "./authoringProvenance.js";
 import { authoredLinks, authoredLearningLinks } from "./termInfo.js";
 
@@ -375,11 +374,6 @@ function parseAddedClaudeRow(params) {
   return model ? { model, claudeCode: params.has("addClaudeCode") } : null;
 }
 
-function hasHumanContributor(provenance, settings) {
-  return (provenance?.contributors || []).some(entry =>
-    expandProvenanceContributor(entry, settings)?.kind === "human");
-}
-
 function nonEmptyIdentify(value) {
   return typeof value === "string" && value.trim() !== "";
 }
@@ -468,13 +462,13 @@ export function applyProvenanceEditor(document, form, settings = AUTHORING_SETTI
     const authorName = typeof form.authorName === "string" ? form.authorName.trim() : "";
     const needsEditor = form.reviewedBySelf ||
       ["human", "humanPrimary", "aiPrimary"].includes(form.collaboration);
-    if (needsEditor && !authorName && !hasHumanContributor(next.provenance, settings)) {
+    if (needsEditor && !authorName) {
       throw new Error("There is no name to credit you by: sign in with a display name, or set AUTHORING_AUTHOR_NAME on the server.");
     }
     if (form.collaboration !== undefined && form.collaboration !== "") {
       next = applyProvenanceCollaboration(next, {
         collaboration: form.collaboration,
-        authorName: typeof form.authorName === "string" ? form.authorName : null,
+        authorName: authorName || null,
         settings
       });
     }
@@ -564,7 +558,9 @@ function publishedAddressValue(published, address) {
   throw new DraftFieldError("There is no published wording for this field");
 }
 
-export function applyDraftFieldValue(document, form, value, { settings = AUTHORING_SETTINGS } = {}) {
+export function applyDraftFieldValue(document, form, value, { settings = AUTHORING_SETTINGS, authorName } = {}) {
+  // Who "you" is comes from the server (creditedAuthorName), never the post.
+  if (authorName !== undefined) form = { ...form, authorName };
   if (!document || typeof document !== "object" || Array.isArray(document)) {
     throw new DraftFieldError("Draft document must be a JSON object");
   }
@@ -740,7 +736,8 @@ export function applyDraftFieldValue(document, form, value, { settings = AUTHORI
 
 export function applyDraftFieldEdit(document, form, {
   publishedDocument = null,
-  settings = AUTHORING_SETTINGS
+  settings = AUTHORING_SETTINGS,
+  authorName
 } = {}) {
   const address = parseAddress(form);
   if (form.isRevertField || form.isRevert || form.confirm === REVERT_FIELD_CONFIRM) {
@@ -772,16 +769,16 @@ export function applyDraftFieldEdit(document, form, {
       return next;
     }
     const value = publishedAddressValue(publishedDocument, address);
-    return applyDraftFieldValue(document, form, value, { settings });
+    return applyDraftFieldValue(document, form, value, { settings, authorName });
   }
   if (isListField(form.field) && Array.isArray(form.items)) {
-    return applyDraftFieldValue(document, form, form.items, { settings });
+    return applyDraftFieldValue(document, form, form.items, { settings, authorName });
   }
   return applyDraftFieldValue(
     document,
     form,
     typeof form.value === "string" ? form.value : "",
-    { settings }
+    { settings, authorName }
   );
 }
 
@@ -795,7 +792,6 @@ export function parseProvenanceEditorParams(params) {
   // mode ai with the editor as reviewer.
   const part = params.has("part") ? (params.get("part") || "") : undefined;
   return {
-    authorName: params.get("authorName") || "",
     collaboration: part !== undefined
       ? (part === "reviewed" ? "ai" : part)
       : params.has("collaboration") ? (params.get("collaboration") || "") : undefined,
@@ -869,6 +865,7 @@ export async function persistDraftFieldEdit({
   publishedDocument = null,
   categoryRegistry = null,
   settings = AUTHORING_SETTINGS,
+  authorName,
   form,
   saveDraft
 }) {
@@ -882,7 +879,7 @@ export async function persistDraftFieldEdit({
   const document = applyDraftFieldEdit(
     documentForEditor(draft.document, { categoryRegistry }),
     form,
-    { publishedDocument, settings }
+    { publishedDocument, settings, authorName }
   );
   return saveDraft({
     document: documentForStorage(document, { categoryRegistry }),
@@ -906,6 +903,7 @@ export async function persistDraftWorkingCopy({
   expectedRevision,
   categoryRegistry = null,
   settings = AUTHORING_SETTINGS,
+  authorName,
   saveDraft
 }) {
   if (!Number.isInteger(expectedRevision) || expectedRevision < 1) {
@@ -918,7 +916,7 @@ export async function persistDraftWorkingCopy({
       ...form,
       isSaveField: true,
       isRevertField: false
-    }, { settings });
+    }, { settings, authorName });
   }
   return saveDraft({
     document: documentForStorage(document, { categoryRegistry }),

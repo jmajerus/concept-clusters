@@ -13,6 +13,7 @@ import { readdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { AUTHORING_SETTINGS, defaultAuthorName } from "../modules/authoringSettings.js";
+import { loadProjectEnv } from "../modules/loadProjectEnv.js";
 import {
   normalizeLessonCredit,
   systemsForLessonCredit
@@ -20,6 +21,8 @@ import {
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const contentDir = join(root, "content", "puzzles");
+// AUTHORING_AUTHOR_NAME (defaultAuthorName) may live only in .env.
+loadProjectEnv({ repositoryRoot: root });
 
 function parseArgs(argv) {
   const write = argv.includes("--write");
