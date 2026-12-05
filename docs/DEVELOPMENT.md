@@ -243,6 +243,14 @@ the published post (URL, title, custom excerpt, reading time).
   skipped. The new fingerprint is recorded on both copies.
 - **Not replicated.** Essays never reach the public play database and are not
   part of Freeze.
+- **On the edit screens.** The puzzle page (in its learning introduction) and
+  the catalogue editor (under Companion essay) show an essay panel: the
+  essay's title, state (draft in Ghost, published, revision awaiting
+  review), word count, an edited-in-Ghost warning, and links to the Ghost
+  preview and editor, the published essay, and the source. It edits nothing:
+  an essay is revised with `save_essay` and reviewed in Ghost. The catalogue
+  editor reads `GET /admin/essays/<kind>/<id>/summary.json`; the source is
+  `GET /admin/essays/<kind>/<id>/source.md`.
 - **Ghost setup.** In Ghost, add a custom integration webhook for
   `post.published`, `post.published.edited` and `post.unpublished`, with
   target `https://<authoring host>/hooks/ghost` and the same secret. Results
@@ -342,7 +350,8 @@ anything ever imports from it directly):
 | `githubPushWebhook.js` | `POST /hooks/github`: verifies GitHub's `X-Hub-Signature-256` against `AUTHORING_GITHUB_WEBHOOK_SECRET` and triggers a fetch and status refresh on push | — |
 | `ghostEssayLinks.js` | `POST /hooks/ghost`: verifies Ghost's `X-Ghost-Signature` against `AUTHORING_GHOST_WEBHOOK_SECRET` and links a published essay as the article of the catalogue or puzzle its `#cc-…` tag names, publishing its kept source | — |
 | `essays.js` | Essay documents (an essay's IASP source, kept as the master copy) and the service behind `save_essay`, `get_essay`, the webhook's publish, and `npm run essays:rerender` | — |
-| `iaspClient.js` | iasp-mcp's Ghost tools over MCP (`IASP_MCP_URL`), and the LAN workspace's essay service | — |
+| `iaspClient.js` | iasp-mcp's Ghost tools over MCP (`IASP_MCP_URL`), the LAN workspace's essay service, and the essay admin routes | — |
+| `essayPanel.js` | The essay panel on the puzzle and catalogue edit screens (state and links, no editing); loaded by the browser too | — |
 | `authoringDeployPlan.js` | `npm run authoring:deploy` argument parsing, PR-to-branch resolution, and the remote script that redeploys or switches, fast-forwards, and refuses to restart on a branch that does not include `origin/main` | — |
 | `authoringEnvSync.js` | `npm run authoring:deploy -- --env`: the `.env` sent to the LAN authoring server (all but `AUTHORING_DEPLOY_PASSWORD`), the names-only comparison with the server's copy, and the remote scripts that read its digests and overwrite it in place | — |
 | `authoringStatusProbe.js` | Turns `/admin/server-revision.json` into the one-line `{ text, tooltip, level, open }` JSON that `tools/authoring-status.mjs` prints for the status-bar extension | — |

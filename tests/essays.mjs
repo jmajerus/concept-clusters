@@ -111,7 +111,7 @@ export async function run() {
     assert.deepEqual(copy.document.renderOptions, { stage: "final" });
     assert.deepEqual(
       { ...ghostRendering(copy.document), savedAt: "t" },
-      { target: "ghost", postId: "post-1", url: `${SITE}/whoever-must-play/`, renderedSha256: SHA(1), savedAt: "t" }
+      { target: "ghost", postId: "post-1", url: `${SITE}/whoever-must-play/`, previewUrl: `${SITE}/p/uuid/`, renderedSha256: SHA(1), savedAt: "t" }
     );
     await assert.rejects(contentDocuments.getPublished({ kind: "essay", id: ID }));
 

@@ -8,6 +8,7 @@ import {
   setCatalogueOrdered,
   setCatalogueTitle
 } from "./catalogueAuthorEngine.js";
+import { renderEssayPanel } from "./essayPanel.js";
 
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -31,6 +32,8 @@ export function createCatalogueStudio({
   let cuedForFreeze = false;
   let publishedPuzzleTitles = {};
   let selectedId = null;
+  // The companion essay's summary (essayPanel.js), fetched beside the document.
+  let essaySummary = null;
   let statusText = "";
   let saving = false;
 
@@ -44,6 +47,7 @@ export function createCatalogueStudio({
     selectedId = null;
     differsFromPublished = false;
     publishedPuzzleTitles = {};
+    essaySummary = null;
     withdrawn = false;
     cuedForFreeze = false;
     if (root) root.hidden = true;
@@ -103,6 +107,7 @@ export function createCatalogueStudio({
           <label>title <input data-article-field="title" value="${escapeHtml(article.title || "")}"></label>
           <label>summary <textarea data-article-field="summary">${escapeHtml(article.summary || "")}</textarea></label>
           <label>minutes <input type="number" min="1" max="120" step="1" data-article-field="estimatedMinutes" value="${escapeHtml(article.estimatedMinutes ?? "")}"></label>
+          ${renderEssayPanel(essaySummary, { hasArticle: Boolean(article.url) })}
         </fieldset>
         <label class="authoring-check"><input type="checkbox" data-field="ordered"${
           document.ordered === false ? "" : " checked"
@@ -234,9 +239,27 @@ export function createCatalogueStudio({
     render();
   }
 
+  // Not awaited: the editor opens without it, and a failure only hides the panel.
+  async function loadEssaySummary(id) {
+    try {
+      const response = await fetch(
+        `/admin/essays/catalogue/${encodeURIComponent(id)}/summary.json`,
+        { cache: "no-store" }
+      );
+      const summary = response.ok ? await response.json() : null;
+      if (catalogueId !== id) return;
+      essaySummary = summary;
+      render();
+    } catch {
+      // No panel.
+    }
+  }
+
   async function load(nextId, { message = "" } = {}) {
+    if (nextId !== catalogueId) essaySummary = null;
     catalogueId = nextId;
     selectedId = null;
+    loadEssaySummary(nextId);
     const response = await fetch(
       `/admin/catalogues/${encodeURIComponent(nextId)}/document.json`,
       { cache: "no-store" }

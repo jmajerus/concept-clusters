@@ -935,6 +935,14 @@ body.authoring-construct #share-status {
 .authoring-check { display: flex; align-items: center; gap: 8px; }
 .authoring-check input { width: auto; }
 #authoring-studio .meta { font-size: 12px; color: var(--ink-soft); }
+/* The essay panel (modules/essayPanel.js): links out, never edits. */
+.essay-panel { margin-top: 8px; font-size: 13px; }
+.essay-panel p { margin: 4px 0; }
+#catalogue-studio .essay-panel .meta { font-size: 12px; color: var(--ink-soft); }
+.essay-panel .badge { display: inline-block; padding: 1px 7px; border-radius: 10px; font-size: 11px; background: var(--paper-soft, #eee); margin-left: 4px; }
+.essay-panel[data-essay-state="published"] .badge { background: #dcfce7; }
+.essay-panel[data-essay-state="draft"] .badge,
+.essay-panel[data-essay-state="revision pending"] .badge { background: #fef3c7; }
 
 /* The per-mode layout card and the whole-puzzle board settings card sit
    side by side on a wide page and stack on a narrow one. */

@@ -1,0 +1,119 @@
+// The essay panel on the puzzle and catalogue edit screens: what an essay
+// (modules/essays.js) is and where to read or edit it, never the essay itself.
+// An essay is edited as IASP source by an agent (save_essay) and reviewed in
+// Ghost, so the panel links out to both instead of offering a text box.
+//
+// essayPanelSummary runs on the server (it reads the source to count words);
+// renderEssayPanel only formats a summary, so the browser can use it too
+// (catalogueStudio.js). No imports: this module is loaded by the browser.
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+  })[char]);
+}
+
+function ghostRendering(document) {
+  return document?.renderings?.find(r => r.target === "ghost") || null;
+}
+
+/** About how many words a reader reads: front matter, markup, and comments left out. */
+export function essayWordCount(source) {
+  const text = String(source || "")
+    .replace(/^---\n[\s\S]*?\n---\n/, " ")
+    .replace(/<!--[\s\S]*?-->/g, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\[\^[^\]]*\]/g, " ")
+    .replace(/\]\([^)]*\)/g, "] ")
+    .replace(/https?:\/\/\S+/g, " ");
+  return (text.match(/[\p{L}\p{N}]+(?:['’][\p{L}]+)*/gu) || []).length;
+}
+
+function ghostEditorUrl(rendering) {
+  try {
+    return `${new URL(rendering.url).origin}/ghost/#/editor/post/${encodeURIComponent(rendering.postId)}`;
+  } catch {
+    return null;
+  }
+}
+
+export function essaySourcePath(target) {
+  return `/admin/essays/${encodeURIComponent(target.kind)}/${encodeURIComponent(target.id)}/source.md`;
+}
+
+/**
+ * @param {{ target: { kind: string, id: string }, workingCopy?: object|null, published?: object|null }} essay
+ *   as essays.get returns it
+ */
+export function essayPanelSummary({ target, workingCopy = null, published = null }) {
+  const latest = workingCopy?.document || published?.document;
+  if (!latest) return { target, state: "none" };
+  const working = ghostRendering(workingCopy?.document);
+  const live = ghostRendering(published?.document);
+  // Publishing from Ghost and re-rendering leave the two copies the same;
+  // any other save is a revision awaiting review in Ghost.
+  const pending = Boolean(published && workingCopy) && (
+    workingCopy.document.source !== published.document.source
+    || working?.savedAt !== live?.savedAt
+  );
+  const rendering = working || live;
+  return {
+    target,
+    state: !published ? "draft" : pending ? "revision pending" : "published",
+    title: latest.title,
+    words: essayWordCount(latest.source),
+    savedAt: rendering?.savedAt || null,
+    editedInGhost: Boolean(live?.editedInGhost),
+    publicUrl: published ? live?.url || null : null,
+    previewUrl: rendering?.previewUrl || null,
+    editorUrl: rendering ? ghostEditorUrl(rendering) : null,
+    sourceUrl: essaySourcePath(target)
+  };
+}
+
+const STATE_TEXT = {
+  draft: ["draft in Ghost", "Saved and rendered to a Ghost draft. Publishing it in Ghost is the review: it links the essay here and publishes its source."],
+  "revision pending": ["revision awaiting review", "A newer save is a Ghost draft; readers still see the published essay until it is published in Ghost."],
+  published: ["published", "The source kept here is the one readers see."]
+};
+
+function formatDate(iso) {
+  const date = new Date(iso);
+  return Number.isNaN(date.getTime()) ? "" : date.toISOString().slice(0, 16).replace("T", " ") + " UTC";
+}
+
+/**
+ * The panel's HTML. `available: false` (no Postgres store) shows nothing;
+ * hasArticle says the document already links an essay, for an essay that
+ * predates kept sources.
+ */
+export function renderEssayPanel(summary, { hasArticle = false } = {}) {
+  if (!summary || summary.available === false) return "";
+  const { target } = summary;
+  const call = `save_essay (for: { kind: "${target.kind}", id: "${target.id}" })`;
+  if (summary.state === "none") {
+    return `<div class="essay-panel" data-essay-panel>
+      <p class="meta"><strong>Essay source:</strong> none kept. ${hasArticle
+        ? "The essay linked here was written before sources were kept, so it can't be rendered again."
+        : `An agent writes one with <code>${escapeHtml(call)}</code>; publishing it in Ghost links it here.`}</p>
+    </div>`;
+  }
+  const [label, explanation] = STATE_TEXT[summary.state] || [summary.state, ""];
+  const links = [
+    summary.previewUrl && `<a href="${escapeHtml(summary.previewUrl)}" target="_blank" rel="noopener">Preview in Ghost ↗</a>`,
+    summary.editorUrl && `<a href="${escapeHtml(summary.editorUrl)}" target="_blank" rel="noopener">Open in Ghost editor ↗</a>`,
+    summary.publicUrl && `<a href="${escapeHtml(summary.publicUrl)}" target="_blank" rel="noopener">Read published ↗</a>`,
+    `<a href="${escapeHtml(summary.sourceUrl)}" target="_blank" rel="noopener">IASP source</a>`
+  ].filter(Boolean).join(" · ");
+  return `<div class="essay-panel" data-essay-panel data-essay-state="${escapeHtml(summary.state)}">
+      <p><strong>Essay:</strong> ${escapeHtml(summary.title)}
+        <span class="badge">${escapeHtml(label)}</span>
+        <span class="meta">about ${escapeHtml(summary.words.toLocaleString("en-US"))} words${
+          summary.savedAt ? ` · saved ${escapeHtml(formatDate(summary.savedAt))}` : ""}</span></p>
+      <p class="meta">${escapeHtml(explanation)} To revise it, an agent calls <code>${escapeHtml(call)}</code> again.</p>
+      ${summary.editedInGhost
+        ? `<p class="meta"><strong>Edited in Ghost:</strong> the published body isn't the one rendered from the source. Make the same fix in the source, or the next save replaces it.</p>`
+        : ""}
+      <p>${links}</p>
+    </div>`;
+}

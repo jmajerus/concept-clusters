@@ -18,6 +18,7 @@
 // puzzles/index.js joined with that freeze’s puzzle add/update, minus
 // remove, assuming the freeze merges.
 
+import { loadEssayPanelSummary } from "./iaspClient.js";
 import { layoutAttention } from "./layoutAttention.js";
 import { createDerivedRowMemo, registryFingerprint, rowMarkers } from "./derivedRowMemo.js";
 import { autoLayoutSettleMs, readAutoLayoutStatuses } from "./autoLayoutWatcher.js";
@@ -2566,7 +2567,8 @@ export function createLocalDraftReviewHandler({
         reviewIssues,
         boardLimitWaiverRequests,
         assistanceStamps,
-        reviewCandidates
+        reviewCandidates,
+        essayPanel
       ] = await Promise.all([
         publishedRowLoad,
         draftLoad,
@@ -2587,7 +2589,14 @@ export function createLocalDraftReviewHandler({
         draftId && typeof draftStore.listAssistanceStamps === "function"
           ? draftStore.listAssistanceStamps({ draftId })
           : [],
-        currentChoiceProposals(contentDocuments, record)
+        currentChoiceProposals(contentDocuments, record),
+        puzzleId && record.document?.learningIntroduction
+          ? loadEssayPanelSummary({ contentDocuments, target: { kind: "puzzle", id: puzzleId }, actor: publicationActor, env })
+            .catch(error => {
+              console.warn(`Essay panel unavailable: ${error?.message || error}`);
+              return null;
+            })
+          : null
       ]);
       // freezeAdd for this one puzzle is already fully determined by its own
       // publishedRow (see freezeFlagsFromPublished below) -- no need for a
@@ -2633,6 +2642,7 @@ export function createLocalDraftReviewHandler({
         variant: "local",
         actor: publicationActor || null,
         provenanceModelOffers,
+        essayPanel,
         relatedPuzzleOptions: [...(contentService.knownPuzzleIds || [])],
         categoryRegistry,
         notice: draftPublicationNoticeFromSearch(

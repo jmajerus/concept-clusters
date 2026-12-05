@@ -4,6 +4,7 @@
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { createEssayService } from "./essays.js";
+import { essayPanelSummary } from "./essayPanel.js";
 import { authoringDatabaseUrl } from "./postgresPool.js";
 
 function toolJson(result, name) {
@@ -44,6 +45,57 @@ export function iaspClientFromEnv(env = process.env) {
  * content store. Without IASP_MCP_URL it still publishes a kept source when
  * Ghost publishes its post, but can't save or render essays.
  */
+/**
+ * The essay panel's summary for a catalogue or puzzle (modules/essayPanel.js),
+ * or `{ available: false }` without the Postgres store. Reading needs no
+ * iasp-mcp.
+ */
+export async function loadEssayPanelSummary({ contentDocuments, target, actor, env = process.env }) {
+  if (!contentDocuments || !authoringDatabaseUrl(env)) return { available: false };
+  const essays = createEssayService({ contentDocuments, iasp: null });
+  const { workingCopy, published } = await essays.get({ for: target, actor });
+  return essayPanelSummary({ target, workingCopy, published });
+}
+
+const ESSAY_ADMIN_PATH = /^\/admin\/essays\/(catalogue|puzzle)\/([a-z0-9]+(?:-[a-z0-9]+)*)\/(summary\.json|source\.md)$/;
+
+/**
+ * GET /admin/essays/<kind>/<id>/summary.json: the essay panel's summary
+ * (catalogueStudio.js fetches it). GET …/source.md: the IASP source, the
+ * working copy's (else the published one's), for reading. Read-only.
+ */
+export async function handleEssayAdminRequest(req, res, { loadWorkspace, env = process.env }) {
+  const match = ESSAY_ADMIN_PATH.exec(new URL(req.url, "http://local").pathname);
+  if (!match) return false;
+  if (req.method !== "GET") {
+    res.writeHead(405, { Allow: "GET" }).end();
+    return true;
+  }
+  const target = { kind: match[1], id: match[2] };
+  const send = (status, type, body) => {
+    res.writeHead(status, { "Content-Type": type, "Cache-Control": "no-store" });
+    res.end(body);
+  };
+  try {
+    const workspace = await loadWorkspace();
+    if (match[3] === "summary.json") {
+      const summary = await loadEssayPanelSummary({
+        contentDocuments: workspace.contentDocuments, target, actor: workspace.actor, env
+      });
+      send(200, "application/json; charset=utf-8", JSON.stringify(summary));
+      return true;
+    }
+    const essays = essayServiceFor(workspace, env);
+    const essay = essays && await essays.get({ for: target, actor: workspace.actor });
+    const source = essay?.workingCopy?.document.source ?? essay?.published?.document.source;
+    if (source === undefined) send(404, "text/plain; charset=utf-8", `No essay source is kept for ${target.kind} '${target.id}'.\n`);
+    else send(200, "text/markdown; charset=utf-8", source);
+  } catch (error) {
+    send(500, "text/plain; charset=utf-8", `${error.message}\n`);
+  }
+  return true;
+}
+
 export function essayServiceFor(workspace, env = process.env) {
   // Essays live only in Postgres; a D1 workspace has none.
   if (!workspace?.contentDocuments || !authoringDatabaseUrl(env)) return null;
