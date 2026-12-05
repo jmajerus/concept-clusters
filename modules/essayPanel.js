@@ -64,7 +64,9 @@ export function essayCreditPath(target) {
 function renderCreditForm(target, credit) {
   if (!credit) return "";
   const path = essayCreditPath(target);
-  const options = ["", ...credit.collaborationOptions].map(mode =>
+  // As on a puzzle's form, a mode once chosen is changed, not cleared: "(not
+  // set)" is offered only while none is (an empty choice changes nothing).
+  const options = [...(credit.collaboration ? [] : [""]), ...credit.collaborationOptions].map(mode =>
     `<option value="${escapeHtml(mode)}"${mode === credit.collaboration ? " selected" : ""}>${escapeHtml(mode || "(not set)")}</option>`
   ).join("");
   const agents = credit.agents.map((agent, index) => `<span class="essay-credit-agent" data-essay-credit-agent="${escapeHtml(agent.key)}">

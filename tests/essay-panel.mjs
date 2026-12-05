@@ -231,6 +231,8 @@ export async function run() {
     assert.match(html, /data-essay-credit="\/admin\/essays\/catalogue\/the-uses-of-attention\/credit"/);
     assert.match(html, /data-essay-credit-agent="Claude"/);
     assert.doesNotMatch(renderEssayPanel(draft), /data-essay-credit=/, "no credits form without a summary's credit");
+    assert.match(renderEssayPanel({ ...draft, credit: { ...credit, collaboration: "" } }), /\(not set\)/);
+    assert.doesNotMatch(html, /\(not set\)/, "a chosen mode can't be picked back to unset");
 
     const edited = applyEssayCreditForm(stamped, {
       collaboration: "humanPrimary", reviewedBy: "Sam Reviewer", agents: [{ key: "Claude", model: "Opus 5.5", claudeCode: false }]
