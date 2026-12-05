@@ -42,7 +42,7 @@ function fakeIasp() {
     },
     async rerenderGhostPost(args) {
       calls.push(["rerender_ghost_post", args]);
-      if (args.rendered_sha256 !== bodySha) return { post_id: args.post_id, outcome: "edited in Ghost", rendered_sha256: bodySha };
+      if (args.rendered_sha256 !== bodySha) return { post_id: args.post_id, outcome: "edited in Ghost" };
       if (!args.apply) return { post_id: args.post_id, outcome: "would update", rendered_sha256: bodySha };
       bodySha = SHA(3);
       return { post_id: args.post_id, outcome: "updated", rendered_sha256: bodySha };
