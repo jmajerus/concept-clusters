@@ -8,7 +8,7 @@ import {
   setCatalogueOrdered,
   setCatalogueTitle
 } from "./catalogueAuthorEngine.js";
-import { renderEssayPanel } from "./essayPanel.js";
+import { bindEssaySync, renderEssayPanel } from "./essayPanel.js";
 
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -279,6 +279,9 @@ export function createCatalogueStudio({
     paintOverview(overviewDocument(), { selectedId, onSelect: selectEntry });
     render();
   }
+
+  // After a sync, show the essay's new state (the link fields come with the next load).
+  if (root) bindEssaySync(root, { onSynced: () => catalogueId && load(catalogueId, { message: "Synced from Ghost." }) });
 
   root?.addEventListener("click", event => {
     const action = event.target.closest?.("[data-action]")?.getAttribute("data-action");

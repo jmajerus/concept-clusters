@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { createMemoryContentDocumentRepository } from "../modules/contentDocumentRepository.js";
 import { essayPanelSummary, essayWordCount, renderEssayPanel } from "../modules/essayPanel.js";
 import { handleEssayAdminRequest, loadEssayPanelSummary } from "../modules/iaspClient.js";
+import { createEssayService } from "../modules/essays.js";
+import { syncEssayFromGhost } from "../modules/ghostEssayLinks.js";
 import { renderDraftPage } from "../modules/draftReviewPage.js";
 import { CATEGORIES } from "../puzzles/categories.js";
 
@@ -126,4 +128,53 @@ export async function run() {
   assert.match(withLesson, /data-essay-panel[^>]*data-essay-state="draft"/);
   assert.match(withLesson, /for: \{ kind: &quot;puzzle&quot;, id: &quot;p&quot; \}/);
   assert.doesNotMatch(page({}), /data-essay-panel/);
+
+  // The panel offers Sync from Ghost once there is a Ghost post, not before.
+  assert.match(renderEssayPanel(draft), /data-essay-sync="\/admin\/essays\/catalogue\/the-uses-of-attention\/sync"/);
+  assert.doesNotMatch(renderEssayPanel({ target: TARGET, state: "none" }), /data-essay-sync/);
+
+  // Sync from Ghost: only a post Ghost has published; then what the publish delivery does.
+  {
+    const docs = createMemoryContentDocumentRepository();
+    await docs.publish({
+      kind: "catalogue", id: TARGET.id, actor,
+      document: { id: TARGET.id, title: "The Uses of Attention", info: { text: "Blurb." }, entries: [] }
+    });
+    await docs.createDraft({ kind: "essay", id: "catalogue-the-uses-of-attention", document: essay("t1"), actor });
+    let ghost = { id: "post-1", title: "Whoever Must Play", slug: "the-uses-of-attention", status: "draft",
+      url: "https://essay.example.org/p/uuid/", custom_excerpt: "Play.", reading_time: 7,
+      tags: [{ name: "#cc-catalogue-the-uses-of-attention" }], body_sha256: SHA };
+    const iasp = {
+      async getGhostPost({ post_id }) { return post_id === "post-1" ? ghost : { post_id, outcome: "not in Ghost" }; },
+      async rerenderGhostPost() { return { outcome: "would update" }; }
+    };
+    const deps = { contentDocuments: docs, actor, essays: createEssayService({ contentDocuments: docs, iasp }) };
+
+    assert.equal((await syncEssayFromGhost(deps, TARGET)).sync, "awaiting review");
+    await assert.rejects(docs.getPublished({ kind: "essay", id: "catalogue-the-uses-of-attention" }));
+    assert.equal((await docs.getPublished({ kind: "catalogue", id: TARGET.id })).document.article, undefined);
+
+    ghost = { ...ghost, status: "published", url: "https://essay.example.org/the-uses-of-attention/" };
+    const synced = await syncEssayFromGhost(deps, TARGET);
+    assert.equal(synced.sync, "synced");
+    assert.deepEqual(synced.results.map(r => [r.action, r.essay ?? null]), [["link", null], ["essay", "published"]]);
+    assert.equal((await docs.getPublished({ kind: "catalogue", id: TARGET.id })).document.article.url, "https://essay.example.org/the-uses-of-attention/");
+    assert.equal((await docs.getPublished({ kind: "essay", id: "catalogue-the-uses-of-attention" })).document.source, SOURCE);
+
+    ghost = { post_id: "post-1", outcome: "not in Ghost" };
+    assert.equal((await syncEssayFromGhost(deps, TARGET)).sync, "not in Ghost");
+
+    // The route: POST only, same origin only.
+    const call = async (method, headers) => {
+      const res = fakeResponse();
+      await handleEssayAdminRequest(
+        { method, url: "/admin/essays/catalogue/the-uses-of-attention/sync", headers },
+        res,
+        { loadWorkspace: async () => ({ contentDocuments: docs, actor }), env }
+      );
+      return res;
+    };
+    assert.equal((await call("GET", {})).status, 405);
+    assert.equal((await call("POST", { origin: "https://evil.example", host: "authoring.example.org" })).status, 403);
+  }
 }

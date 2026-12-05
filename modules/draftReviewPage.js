@@ -3430,6 +3430,9 @@ export function renderDraftPage(draft, {
       ${renderWas(diff?.fields?.relatedPuzzles)}` : ""}
 
     ${renderCreditsSection({ edit, intro, document, diff, provenanceSettings, essayPanel })}
+    ${intro && essayPanel?.state && essayPanel.state !== "none"
+      ? `<script type="module">import { bindEssaySync } from "/modules/essayPanel.js"; bindEssaySync(document, { onSynced: () => location.reload() });</script>`
+      : ""}
 
     ${edit.draftId ? `<p class="working-copy-save-foot">
       <button type="submit" form="${WORKING_COPY_FORM_ID}">Save working copy</button>

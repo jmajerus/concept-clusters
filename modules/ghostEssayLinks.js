@@ -273,6 +273,25 @@ async function linkedTo({ contentDocuments, puzzleDrafts, actor }, urls) {
   return [...found.values()];
 }
 
+/**
+ * Sync from Ghost (the essay panel's button): do what the publish delivery
+ * would have done, for when it was missed (say, the server was restarting).
+ * Only when Ghost has the post published: a draft is still awaiting its review
+ * there, and syncing must not publish around it. Returns { sync, ... }.
+ */
+export async function syncEssayFromGhost(deps, target) {
+  const post = await deps.essays.ghostPost({ for: target, actor: deps.actor });
+  if (!post) return { sync: "no Ghost post", note: "No Ghost rendering is recorded for this essay." };
+  if (post.outcome === "not in Ghost") return { sync: "not in Ghost", note: "The post was deleted in Ghost." };
+  if (post.status !== "published") {
+    return { sync: "awaiting review", status: post.status, note: "The post isn't published in Ghost yet; publishing it there links it." };
+  }
+  // The publish delivery, replayed: Ghost's payload names the status it left.
+  const results = await applyEssayLinks(deps, { post: { current: post, previous: { status: "draft" } } });
+  const failed = results.filter(r => r.error);
+  return { sync: failed.length ? "failed" : "synced", results };
+}
+
 /** Apply one webhook payload. Returns one result per target touched. */
 export async function applyEssayLinks(deps, payload) {
   const plan = planEssayLinks(payload);
