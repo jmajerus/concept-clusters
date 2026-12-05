@@ -174,6 +174,14 @@ export async function run() {
     const catalogue = await contentDocuments.getPublished({ kind: "catalogue", id: "the-uses-of-attention" });
     assert.equal(catalogue.document.article.url, `${SITE}/whoever-must-play/`);
 
+    // An edit to the live post (Ghost's `previous` holds only what changed, no
+    // status) links again but leaves the essay alone: a re-render saving a new
+    // body raced this and marked it edited in Ghost.
+    const editResults = await applyEssayLinks({ contentDocuments, actor, essays }, {
+      post: { current: published(), previous: { updated_at: "earlier", html: "<p>old</p>" } }
+    });
+    assert.deepEqual(editResults.map(r => r.action), ["link"]);
+
     // A repeat delivery changes nothing.
     const before = live.revision;
     await applyEssayLinks({ contentDocuments, actor, essays }, { post: { current: published(), previous: {} } });
