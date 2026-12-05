@@ -192,8 +192,11 @@ reach the LAN server with the rest of `.env` (`npm run authoring:deploy -- --env
 An essay for a catalogue or a puzzle's extended lesson is IASP Markdown that
 Concept Clusters keeps as the master copy: an `essay` document (id
 `catalogue-<id>` or `puzzle-<id>`, in Postgres only) with the `source`, its
-`renderOptions`, and its `renderings`. Ghost holds one rendering; a PDF or
-EPUB could be made from the same source.
+`renderOptions`, its `renderings`, and `iasp`: which IASP it was last saved
+against (the IASP vocabulary's place in terminology-mcp's change log, and
+iasp-mcp's deployed commit), so a later renderer knows the dialect the source
+was written in. Ghost holds one rendering; a PDF or EPUB could be made from
+the same source.
 
 An agent saves it with the MCP tool `save_essay` (`for`, `markdown`). The LAN
 server asks iasp-mcp (`IASP_MCP_URL`, its `/mcp` endpoint) to render it into a

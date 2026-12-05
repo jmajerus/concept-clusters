@@ -15,6 +15,7 @@ export const name = "essays: Concept Clusters keeps an essay's IASP source; Ghos
 
 const SITE = "https://essay.example.org";
 const SHA = n => String(n).repeat(64).slice(0, 64);
+const IASP = { vocabulary: { log: "log-1", through: 879 }, renderer: "abc123" };
 const SOURCE = "---\ntitle: Whoever Must Play\n---\n\n# Whoever Must Play\n\nBody.\n";
 
 /** iasp-mcp's Ghost tools, as a fake: one Ghost post per target, revised in place. */
@@ -37,7 +38,8 @@ function fakeIasp() {
         status: "draft",
         preview_url: `${SITE}/p/uuid/`,
         url_when_published: `${SITE}/whoever-must-play/`,
-        rendered_sha256: bodySha
+        rendered_sha256: bodySha,
+        ...(args.markdown.includes("Old iasp") ? {} : { iasp: IASP })
       };
     },
     async rerenderGhostPost(args) {
@@ -113,6 +115,7 @@ export async function run() {
     assert.equal(copy.document.source, SOURCE);
     assert.deepEqual(copy.document.for, FOR);
     assert.deepEqual(copy.document.renderOptions, { stage: "final" });
+    assert.deepEqual(copy.document.iasp, IASP, "the IASP it was saved against");
     assert.deepEqual(
       { ...ghostRendering(copy.document), savedAt: "t" },
       { target: "ghost", postId: "post-1", url: `${SITE}/whoever-must-play/`, previewUrl: `${SITE}/p/uuid/`, renderedSha256: SHA(1), savedAt: "t" }
@@ -125,6 +128,16 @@ export async function run() {
     const revised = await contentDocuments.getDraft({ kind: "essay", id: ID, actor });
     assert.equal(revised.revision, copy.revision + 1);
     assert.equal(ghostRendering(revised.document).renderedSha256, SHA(2));
+  }
+
+  // An iasp-mcp older than the stamp: saved without it. The stamp survives publishing.
+  {
+    const { contentDocuments, actor, essays } = await fixture();
+    await essays.save({ for: FOR, markdown: `${SOURCE}Old iasp.\n`, actor });
+    assert.equal((await contentDocuments.getDraft({ kind: "essay", id: ID, actor })).document.iasp, undefined);
+    await essays.save({ for: FOR, markdown: SOURCE, actor });
+    await essays.publishFromGhost({ target: FOR, post: published(), actor });
+    assert.deepEqual((await contentDocuments.getPublished({ kind: "essay", id: ID })).document.iasp, IASP);
   }
 
   // A post deleted in Ghost: the tag finds or makes another.

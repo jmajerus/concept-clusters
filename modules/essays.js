@@ -52,12 +52,24 @@ const GhostRenderingSchema = z.object({
   editedInGhost: z.boolean().optional()
 }).strict();
 
+// Which IASP the source was last saved against (iasp-mcp's `iasp` result):
+// the vocabulary's place in terminology-mcp's change log, the dialect a later
+// renderer reads the source in, and the renderer's deployed commit.
+export const IaspEditionSchema = z.object({
+  vocabulary: z.object({
+    log: z.string().min(1),
+    through: z.number().int().nonnegative()
+  }).strict().nullable(),
+  renderer: z.string().min(1).nullable()
+}).strict();
+
 export const EssayDocumentSchema = z.object({
   id: z.string().regex(TARGET_ID),
   title: z.string().min(1).max(300),
   for: EssayTargetSchema,
   source: z.string().min(1).max(ESSAY_SOURCE_MAX_LENGTH),
   renderOptions: EssayRenderOptionsSchema.optional(),
+  iasp: IaspEditionSchema.optional(),
   renderings: z.array(GhostRenderingSchema).optional()
 }).strict();
 
@@ -193,7 +205,9 @@ export function createEssayService({ contentDocuments, puzzleDrafts = null, iasp
       title: ghost.title,
       for: target,
       source: markdown,
-      ...(Object.keys(options).length ? { renderOptions: options } : {})
+      ...(Object.keys(options).length ? { renderOptions: options } : {}),
+      // An older iasp-mcp returns none; the essay is saved without it.
+      ...(IaspEditionSchema.safeParse(ghost.iasp).success ? { iasp: ghost.iasp } : {})
     }, {
       target: "ghost",
       postId: ghost.id,
