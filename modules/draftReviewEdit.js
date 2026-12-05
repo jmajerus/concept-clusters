@@ -771,6 +771,26 @@ export function applyDraftFieldEdit(document, form, {
   );
 }
 
+/**
+ * The provenance editor's fields (provenanceFields.js), as
+ * applyProvenanceEditor takes them. The puzzle page posts them in its
+ * working-copy slot; the essay panel posts them bare.
+ */
+export function parseProvenanceEditorParams(params) {
+  return {
+    authorName: params.get("authorName") || "",
+    collaboration: params.has("collaboration") ? (params.get("collaboration") || "") : undefined,
+    reviewedBy: params.has("reviewedBy") ? (params.get("reviewedBy") || "") : undefined,
+    models: parseProvenanceModels(params),
+    reasonings: parseHostValuePairs(params, "reasoningHost", "reasoningValue"),
+    switches: parseHostValuePairs(params, "switchHost", "switchValue"),
+    // Naming the unnamed placeholder: the row posts the client chosen for it.
+    identifyHost: params.get("identifyHost") || "",
+    claudeSurfaces: parseClaudeSurfaces(params),
+    addedClaudeRow: parseAddedClaudeRow(params)
+  };
+}
+
 export function parseFieldEditForm(params) {
   const confirm = params.get("confirm");
   const expectedRevision = Number.parseInt(params.get("expected_revision"), 10);
@@ -785,16 +805,7 @@ export function parseFieldEditForm(params) {
     term: params.get("term") || "",
     field,
     value: params.get("value") ?? "",
-    authorName: params.get("authorName") || "",
-    collaboration: params.has("collaboration") ? (params.get("collaboration") || "") : undefined,
-    reviewedBy: params.has("reviewedBy") ? (params.get("reviewedBy") || "") : undefined,
-    models: parseProvenanceModels(params),
-    reasonings: parseHostValuePairs(params, "reasoningHost", "reasoningValue"),
-    switches: parseHostValuePairs(params, "switchHost", "switchValue"),
-    // Naming the unnamed placeholder: the row posts the client chosen for it.
-    identifyHost: params.get("identifyHost") || "",
-    claudeSurfaces: parseClaudeSurfaces(params),
-    addedClaudeRow: parseAddedClaudeRow(params),
+    ...parseProvenanceEditorParams(params),
     items: isListField(field) ? parseListItems(field, params) : null
     ,classification: field === "classification" ? parseClassification(params) : null
   };

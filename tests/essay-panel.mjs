@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { createMemoryContentDocumentRepository } from "../modules/contentDocumentRepository.js";
-import { bindEssaySync, essayCreditFormBody, essayPanelSummary, essayWordCount, renderEssayPanel } from "../modules/essayPanel.js";
+import { bindEssaySync, essayPanelSummary, essayWordCount, renderEssayPanel } from "../modules/essayPanel.js";
+import { renderProvenanceClientRows } from "../modules/provenanceFields.js";
 import { applyEssayCreditForm, essayCreditSummary, handleEssayAdminRequest, loadEssayPanelSummary } from "../modules/iaspClient.js";
 import { createEssayService } from "../modules/essays.js";
 import { syncEssayFromGhost } from "../modules/ghostEssayLinks.js";
@@ -219,46 +220,54 @@ export async function run() {
     }
   }
 
-  // Credits: the summary carries the byline and the editor's fields; the form
-  // applies them as a puzzle's provenance form does.
+  // Credits: the summary carries the byline and the provenance editor's
+  // fields; the form posts them as the puzzle page does, applied the same way.
   {
     const stamped = { contributors: [{ name: "Claude" }], collaboration: "ai" };
     const credit = essayCreditSummary({ provenance: stamped });
     assert.equal(credit.byline, "Drafted with Claude");
-    assert.deepEqual(credit.agents, [{ key: "Claude", host: "Claude", model: "", claudeCode: false }]);
+    assert.deepEqual(credit.fields.rows.map(r => [r.host, r.rowKey, r.claudeCode]), [["Claude", "Claude", false]]);
     const html = renderEssayPanel({ ...draft, credit });
     assert.match(html, /<summary><strong>Credit:<\/strong> Drafted with Claude<\/summary>/);
     assert.match(html, /data-essay-credit="\/admin\/essays\/catalogue\/the-uses-of-attention\/credit"/);
-    assert.match(html, /data-essay-credit-agent="Claude"/);
+    assert.match(html, /<provenance-clients class="provenance-clients" data-form="essay-credit-catalogue-the-uses-of-attention">/);
+    assert.match(html, /name="modelHost" value="Claude"/);
+    assert.match(html, /id="essay-provenance-collaboration"/, "ids don't collide with the puzzle page's own editor");
     assert.doesNotMatch(renderEssayPanel(draft), /data-essay-credit=/, "no credits form without a summary's credit");
-    assert.match(renderEssayPanel({ ...draft, credit: { ...credit, collaboration: "" } }), /\(not set\)/);
-    assert.doesNotMatch(html, /\(not set\)/, "a chosen mode can't be picked back to unset");
+    const unsetMode = essayCreditSummary({ provenance: { contributors: [{ name: "Claude" }] } });
+    assert.match(renderEssayPanel({ ...draft, credit: unsetMode }), /\(not set\)<\/option><option value="human"/);
+    assert.doesNotMatch(html, /collaboration[\s\S]*?\(not set\)<\/option><option value="human"/, "a chosen mode can't be picked back to unset");
 
-    const edited = applyEssayCreditForm(stamped, {
-      collaboration: "humanPrimary", reviewedBy: "Sam Reviewer", agents: [{ key: "Claude", model: "Opus 5.5", claudeCode: false }]
-    }, { authorName: "Jane Editor" });
+    // The same rows as the puzzle page's, but for where they post.
+    const puzzleRows = renderProvenanceClientRows(credit.fields, { prefix: "c2.", form: "draft-working-copy" })
+      .replace(/ form="draft-working-copy"/g, "").replace(/name="c2\./g, 'name="');
+    assert.equal(puzzleRows, renderProvenanceClientRows(credit.fields, { idPrefix: "provenance" }));
+
+    // What a browser would post from the rendered form, unchanged, changes nothing.
+    const posted = formValues(html);
+    assert.deepEqual(applyEssayCreditForm(stamped, posted, { authorName: "Jane Editor" }), stamped);
+    posted.set("modelValue", "Opus 5.5");
+    posted.set("collaboration", "humanPrimary");
+    posted.set("reviewedBy", "Sam Reviewer");
+    const edited = applyEssayCreditForm(stamped, posted, { authorName: "Jane Editor" });
     assert.equal(essayCreditSummary({ provenance: edited }).byline,
       "By Claude (Opus 5.5), with editorial direction by Jane Editor; reviewed by Sam Reviewer");
-    assert.throws(() => applyEssayCreditForm(stamped, { collaboration: "nonsense" }, { authorName: "Jane Editor" }));
+    assert.throws(() => applyEssayCreditForm(stamped, new URLSearchParams("collaboration=nonsense"), { authorName: "Jane Editor" }));
+    const forged = applyEssayCreditForm(stamped, new URLSearchParams("collaboration=humanPrimary&authorName=Someone+Else"), { authorName: "Jane Editor" });
+    assert.match(essayCreditSummary({ provenance: forged }).byline, /Jane Editor/, "the editor named is the signed-in one");
 
     // An essay saved before stamping has no agent: the editor adds one, with a mode, in one save.
     const unstamped = essayCreditSummary({});
-    assert.ok(unstamped.addableAgents.includes("Claude"));
-    assert.match(renderEssayPanel({ ...draft, credit: unstamped }), /data-essay-credit-field="addHost"/);
-    const added = applyEssayCreditForm(null, { collaboration: "humanPrimary", agents: [], addAgent: { host: "Claude", model: "" } }, { authorName: "Jane Editor" });
+    assert.ok(unstamped.fields.addableHosts.some(h => h.host === "Claude"));
+    assert.match(renderEssayPanel({ ...draft, credit: unstamped }), /id="essay-provenance-add-host" name="modelHost"/);
+    const added = applyEssayCreditForm(null, new URLSearchParams("modelHost=Claude&modelValue=&collaboration=humanPrimary"), { authorName: "Jane Editor" });
     assert.equal(essayCreditSummary({ provenance: added }).byline, "By Claude, with editorial direction by Jane Editor");
-    assert.ok(!essayCreditSummary({ provenance: added }).addableAgents.includes("Claude Code"), "Claude is added once, then tuned on its row");
+    assert.ok(!essayCreditSummary({ provenance: added }).fields.addableHosts.some(h => h.host === "Claude Code"),
+      "Claude is added once, then tuned on its row");
 
-    // What the form sends, read from its fields.
-    const field = values => ({ querySelector: sel => {
-      const name = /data-essay-credit-field="(\w+)"/.exec(sel)?.[1];
-      return name in values ? values[name] : null;
-    } });
-    const row = { ...field({ model: { value: "Opus 5.5" }, claudeCode: { checked: true } }), getAttribute: () => "Claude" };
-    const form = { ...field({ collaboration: { value: "humanPrimary" }, reviewedBy: { value: "" } }), querySelectorAll: () => [row] };
-    assert.deepEqual(essayCreditFormBody(form), {
-      collaboration: "humanPrimary", reviewedBy: "", agents: [{ key: "Claude", model: "Opus 5.5", claudeCode: true }]
-    });
+    // An agent the stamp couldn't name is named here, as on a puzzle.
+    const unnamed = essayCreditSummary({ provenance: { collaboration: "ai", contributors: [{ name: "generative assistance", kind: "generative" }] } });
+    assert.match(renderEssayPanel({ ...draft, credit: unnamed }), /name="identifyHost"/);
 
     // The route: POST, same origin, and unavailable without iasp-mcp.
     const docs = createMemoryContentDocumentRepository();
@@ -268,7 +277,7 @@ export async function run() {
     const post = async headers => {
       const res = fakeResponse();
       const req = { method: "POST", url: "/admin/essays/catalogue/the-uses-of-attention/credit", headers,
-        async *[Symbol.asyncIterator]() { yield Buffer.from(JSON.stringify({ collaboration: "humanPrimary" })); } };
+        async *[Symbol.asyncIterator]() { yield Buffer.from("collaboration=humanPrimary"); } };
       await handleEssayAdminRequest(req, res, { loadWorkspace: async () => ({ contentDocuments: docs, actor }), env });
       return res;
     };
@@ -277,4 +286,27 @@ export async function run() {
     assert.equal(off.status, 503);
     assert.equal(JSON.parse(off.body).credit, "unavailable");
   }
+}
+
+// What a browser submits from a form's HTML: hidden and text inputs, each
+// select's selected (else first) option, and checked boxes.
+function formValues(html) {
+  const params = new URLSearchParams();
+  const attr = (tag, name) => new RegExp(`\\b${name}="([^"]*)"`).exec(tag)?.[1];
+  const unescape = v => v.replace(/&quot;/g, "\"").replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+  for (const match of html.matchAll(/<input\b[^>]*>|<select\b[^>]*>[\s\S]*?<\/select>/g)) {
+    const tag = match[0];
+    const name = attr(tag, "name");
+    if (!name) continue;
+    if (tag.startsWith("<select")) {
+      const options = [...tag.matchAll(/<option value="([^"]*)"([^>]*)>/g)];
+      const chosen = options.find(o => /\bselected\b/.test(o[2])) || options[0];
+      params.append(name, unescape(chosen?.[1] ?? ""));
+    } else if (/type="checkbox"/.test(tag)) {
+      if (/\bchecked\b/.test(tag)) params.append(name, unescape(attr(tag, "value") ?? "on"));
+    } else {
+      params.append(name, unescape(attr(tag, "value") ?? ""));
+    }
+  }
+  return params;
 }

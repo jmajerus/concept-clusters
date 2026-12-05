@@ -254,10 +254,13 @@ the published post (URL, title, custom excerpt, reading time).
   credit line in a `note.ai` box after the title, in place of any front-matter
   `provenance` or `ai-disclosure`. The save, the publish check, and a
   re-render all pass the same credit, so the fingerprints agree. An essay with
-  no `provenance` sends no credit. The essay panel's credits form sets what
-  only the editor knows: collaboration (which credits the editor by name),
-  each agent's model and Claude surface, and a reviewer
-  (`POST /admin/essays/<kind>/<id>/credit`, same origin only). Saving it
+  no `provenance` sends no credit. The essay panel's credits form is the
+  puzzle page's provenance editor (the same fields, from
+  `provenanceFields.js`, read by the same parser and `applyProvenanceEditor`):
+  collaboration (which credits the editor by name), naming an agent the stamp
+  couldn't, adding a drafting client, each agent's model, reasoning, switch,
+  and Claude surface, and a reviewer
+  (`POST /admin/essays/<kind>/<id>/credit`, form-encoded, same origin only). Saving it
   renders the Ghost draft again; a published post is refused, so a person
   unpublishes it in Ghost first and publishes it again after.
 - **Not replicated.** Essays never reach the public play database and are not
@@ -374,6 +377,7 @@ anything ever imports from it directly):
 | `authoringServerRevision.js` | The branch and commit the LAN server started on, compared with the current checkout, `origin/main`, and the branch's origin ref; `createServerRevisionMonitor` turns `.git` changes, push webhooks, and the fallback `ls-remote` poller into change events for `/admin/server-revision/events` | — |
 | `githubPushWebhook.js` | `POST /hooks/github`: verifies GitHub's `X-Hub-Signature-256` against `AUTHORING_GITHUB_WEBHOOK_SECRET` and triggers a fetch and status refresh on push | — |
 | `ghostEssayLinks.js` | `POST /hooks/ghost`: verifies Ghost's `X-Ghost-Signature` against `AUTHORING_GHOST_WEBHOOK_SECRET` and links a published essay as the article of the catalogue or puzzle its `#cc-…` tag names, publishing its kept source | — |
+| `provenanceFields.js` | The provenance editor's fields (drafting-client rows, collaboration, reviewer), browser-safe; shared by the puzzle page and the essay panel. `provenanceFieldsSummary.js` builds what they show on the server | — |
 | `essays.js` | Essay documents (an essay's IASP source, kept as the master copy) and the service behind `save_essay`, `get_essay`, the webhook's publish, and `npm run essays:rerender` | — |
 | `iaspClient.js` | iasp-mcp's Ghost tools over MCP (`IASP_MCP_URL`), the LAN workspace's essay service, and the essay admin routes | — |
 | `essayPanel.js` | The essay panel on the puzzle and catalogue edit screens (state and links, no editing); loaded by the browser too | — |

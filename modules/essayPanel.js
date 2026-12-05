@@ -5,7 +5,13 @@
 //
 // essayPanelSummary runs on the server (it reads the source to count words);
 // renderEssayPanel only formats a summary, so the browser can use it too
-// (catalogueStudio.js). No imports: this module is loaded by the browser.
+// (catalogueStudio.js). It is loaded by the browser, so it imports only
+// browser-safe modules.
+import {
+  renderProvenanceClientRows,
+  renderProvenanceCollaborationField,
+  renderProvenanceReviewedByField
+} from "./provenanceFields.js";
 
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -58,42 +64,25 @@ export function essayCreditPath(target) {
 }
 
 // The credits form: the agent stamped by save_essay, and what only the editor
-// knows (how they collaborated, which model and Claude surface, a reviewer).
-// Its byline is printed after the essay's title, so saving renders the Ghost
-// draft again.
+// knows. Its fields are the puzzle page's (provenanceFields.js), posted bare
+// and read by the same parser. Its byline is printed after the essay's title,
+// so saving renders the Ghost draft again.
+const CREDIT_FIELDS = { idPrefix: "essay-provenance" };
+
 function renderCreditForm(target, credit) {
-  if (!credit) return "";
+  if (!credit?.fields) return "";
   const path = essayCreditPath(target);
-  // As on a puzzle's form, a mode once chosen is changed, not cleared: "(not
-  // set)" is offered only while none is (an empty choice changes nothing).
-  const options = [...(credit.collaboration ? [] : [""]), ...credit.collaborationOptions].map(mode =>
-    `<option value="${escapeHtml(mode)}"${mode === credit.collaboration ? " selected" : ""}>${escapeHtml(mode || "(not set)")}</option>`
-  ).join("");
-  const agents = credit.agents.map((agent, index) => `<span class="essay-credit-agent" data-essay-credit-agent="${escapeHtml(agent.key)}">
-          <span class="field-label">${escapeHtml(agent.host)}</span>
-          <label class="field-label" for="essay-credit-model-${index}">model</label>
-          <input type="text" id="essay-credit-model-${index}" data-essay-credit-field="model" value="${escapeHtml(agent.model)}" placeholder="unspecified" size="14">${
-            typeof agent.claudeCode === "boolean"
-              ? ` <label class="field-label"><input type="checkbox" data-essay-credit-field="claudeCode"${agent.claudeCode ? " checked" : ""}> Claude Code</label>`
-              : ""}
-        </span>`).join("");
+  const formId = `essay-credit-${target.kind}-${target.id}`;
   return `<details class="essay-credit">
       <summary><strong>Credit:</strong> ${credit.byline ? escapeHtml(credit.byline) : "none recorded"}</summary>
-      <form data-essay-credit="${escapeHtml(path)}">
+      <form id="${escapeHtml(formId)}" class="provenance-form" data-essay-credit="${escapeHtml(path)}">
         <p class="meta">The agent is credited when it saves the essay; one saved before that is added here. Saving here renders the Ghost draft again, since the byline is printed after the title; a published essay is unpublished in Ghost first, like any change readers would see.</p>
-        ${agents ? `<p>${agents}</p>` : `<p class="meta">No agent is credited. If you know which client wrote it, add it here.</p>`}
-        ${credit.addableAgents?.length ? `<p data-essay-credit-add>
-          <label class="field-label" for="essay-credit-add-host">add drafting client</label>
-          <select id="essay-credit-add-host" data-essay-credit-field="addHost">${[
-            `<option value="">(choose)</option>`,
-            ...credit.addableAgents.map(host => `<option value="${escapeHtml(host)}">${escapeHtml(host)}</option>`)
-          ].join("")}</select>
-          <label class="field-label" for="essay-credit-add-model">model</label>
-          <input type="text" id="essay-credit-add-model" data-essay-credit-field="addModel" placeholder="unspecified" size="14"></p>` : ""}
-        <p><label class="field-label" for="essay-credit-collaboration">collaboration</label>
-          <select id="essay-credit-collaboration" data-essay-credit-field="collaboration">${options}</select>
-          <label class="field-label" for="essay-credit-reviewed-by">reviewed by</label>
-          <input type="text" id="essay-credit-reviewed-by" data-essay-credit-field="reviewedBy" value="${escapeHtml(credit.reviewedBy)}" placeholder="optional" size="20" autocomplete="name"></p>
+        <provenance-clients class="provenance-clients" data-form="${escapeHtml(formId)}">
+          ${credit.fields.rows.length ? "" : `<p class="meta">No agent is credited. If you know which client wrote it, add it here.</p>`}
+          ${renderProvenanceClientRows(credit.fields, CREDIT_FIELDS)}
+        </provenance-clients>
+        ${renderProvenanceCollaborationField(credit.fields, { ...CREDIT_FIELDS, unset: true })}
+        ${renderProvenanceReviewedByField(credit.fields, CREDIT_FIELDS)}
         <p class="meta">Collaboration other than "ai" credits you by name.</p>
         <p><button type="submit">Save credits</button>
           <span class="meta" data-essay-credit-status role="status">${escapeHtml(storedSyncNote(path))}</span></p>
@@ -225,10 +214,8 @@ function stamped(outcome) {
 }
 
 async function postJson(path, body) {
-  const response = await fetch(path, {
-    method: "POST",
-    ...(body ? { headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {})
-  });
+  // A URLSearchParams body is sent form-encoded.
+  const response = await fetch(path, { method: "POST", ...(body ? { body } : {}) });
   const raw = await response.text();
   try {
     return { response, body: JSON.parse(raw) };
@@ -237,23 +224,9 @@ async function postJson(path, body) {
   }
 }
 
-/** What the credits form sends: only what the editor sets. */
+/** What the credits form sends: its fields, form-encoded, as the puzzle page posts them. */
 export function essayCreditFormBody(form) {
-  const field = (root, name) => root.querySelector(`[data-essay-credit-field="${name}"]`);
-  const addHost = field(form, "addHost")?.value || "";
-  return {
-    ...(addHost ? { addAgent: { host: addHost, model: field(form, "addModel")?.value || "" } } : {}),
-    collaboration: field(form, "collaboration")?.value || "",
-    reviewedBy: field(form, "reviewedBy")?.value || "",
-    agents: [...form.querySelectorAll("[data-essay-credit-agent]")].map(row => {
-      const claudeCode = field(row, "claudeCode");
-      return {
-        key: row.getAttribute("data-essay-credit-agent"),
-        model: field(row, "model")?.value || "",
-        ...(claudeCode ? { claudeCode: claudeCode.checked } : {})
-      };
-    })
-  };
+  return new URLSearchParams(new FormData(form));
 }
 
 /**

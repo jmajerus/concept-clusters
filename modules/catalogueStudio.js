@@ -9,6 +9,7 @@ import {
   setCatalogueTitle
 } from "./catalogueAuthorEngine.js";
 import { bindEssaySync, renderEssayPanel } from "./essayPanel.js";
+import { PROVENANCE_CLIENTS_TAG, PROVENANCE_LAST_USED_SCRIPT } from "./provenanceLastUsedElement.js";
 
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -281,6 +282,13 @@ export function createCatalogueStudio({
   }
 
   // After a sync, show the essay's new state (the link fields come with the next load).
+  // The essay's credit rows use the puzzle page's "use last" element; the
+  // play app defines it here, once.
+  if (root && globalThis.customElements && !customElements.get(PROVENANCE_CLIENTS_TAG)) {
+    const script = globalThis.document.createElement("script");
+    script.textContent = PROVENANCE_LAST_USED_SCRIPT;
+    globalThis.document.head.append(script);
+  }
   if (root) bindEssaySync(root, {
     onSynced: body => catalogueId && load(catalogueId, { message: body?.credit === "saved" ? "Essay credits saved." : "Synced from Ghost." })
   });
