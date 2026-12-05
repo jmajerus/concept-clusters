@@ -67,8 +67,9 @@ import {
   PROVENANCE_FIELDS_STYLE,
   renderProvenanceClientRows,
   renderProvenanceClientsIntro,
-  renderProvenanceCollaborationField,
+  provenanceEditorAttributes,
   renderProvenanceFacts,
+  renderProvenancePartField,
   renderProvenanceReviewedByField
 } from "./provenanceFields.js";
 import { provenanceFieldsSummary } from "./provenanceFieldsSummary.js";
@@ -2884,18 +2885,18 @@ function renderProvenanceOverride({
   if (!edit?.draftId) return "";
 
   const provenanceSettings = AUTHORING_SETTINGS;
-  const author = authorDisplayName(actor) || AUTHORING_SETTINGS.credit?.defaultAuthorName || "";
   const slot = copyHidden(edit, { section: "provenance", id: "", term: "", field: "editor" });
   const form = slot.form;
   const prefix = slot.prefix;
-  const fields = provenanceFieldsSummary(document, { settings: provenanceSettings, modelOffers: provenanceModelOffers });
+  const fields = provenanceFieldsSummary(document, { settings: provenanceSettings, modelOffers: provenanceModelOffers, actor });
+  const author = fields.authorName;
   const target = { prefix, form: WORKING_COPY_FORM_ID };
   const hasUnnamed = fields.hasUnnamed;
   // The MCP frame credits every Claude surface as "Claude"; only the editor
   // knows when it was Claude Code.
   const claudeReportedBy = claudeReportedBySummary(assistanceStamps);
 
-  return `<aside class="provenance-override">
+  return `<aside class="provenance-override"${provenanceEditorAttributes(fields, { prefix })}>
     <h2>Provenance</h2>
     <p class="meta">${fields.current
       ? "Override collaboration when you have taken editorial lead (or restore AI-primary after agent drafting)."
@@ -2908,21 +2909,12 @@ function renderProvenanceOverride({
         ${renderProvenanceClientsIntro(fields, { noun: "puzzle" })}${unidentifiedReviewNote(reviewEvents, assistanceStamps, hasUnnamed)}${uncheckedReviewNote(reviewEvents, assistanceStamps)}
         ${renderProvenanceClientRows(fields, { ...target, reportedBy: claudeReportedBy })}
       </${PROVENANCE_CLIENTS_TAG}>
-      ${renderProvenanceCollaborationField(fields, target)}
+      ${renderProvenancePartField(fields, { ...target, unset: true })}
       ${renderProvenanceReviewedByField(fields, target)}
       <p class="meta">Optional reviewer name for the lesson byline (for example, reviewed by Jane Expertsmith). This is your attribution, not a sign-off the reviewer has to click. Leave blank when no one reviewed. Saved with Save working copy.</p>
     </div>
+    <script type="module">import { bindProvenancePreview } from "/modules/provenanceFields.js"; bindProvenancePreview(document);</script>
   </aside>`;
-}
-
-function authorDisplayName(actor) {
-  if (!actor || typeof actor !== "object") return null;
-  if (typeof actor.name === "string" && actor.name.trim()) return actor.name.trim();
-  if (typeof actor.email === "string" && actor.email.trim()) {
-    const local = actor.email.trim().split("@")[0];
-    return local || null;
-  }
-  return null;
 }
 
 function renderCreditsSection({ edit, intro, document, diff, provenanceSettings = AUTHORING_SETTINGS, essayPanel = null }) {

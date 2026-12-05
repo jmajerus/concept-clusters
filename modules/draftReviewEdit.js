@@ -18,7 +18,8 @@ import {
   identifyUnnamedGenerativeContributor,
   soleUnidentifiedGenerativeContributor,
   unidentifiedGenerativeContributor,
-  generativeHostKey
+  generativeHostKey,
+  expandProvenanceContributor
 } from "./authoringProvenance.js";
 import { authoredLinks, authoredLearningLinks } from "./termInfo.js";
 
@@ -374,6 +375,11 @@ function parseAddedClaudeRow(params) {
   return model ? { model, claudeCode: params.has("addClaudeCode") } : null;
 }
 
+function hasHumanContributor(provenance, settings) {
+  return (provenance?.contributors || []).some(entry =>
+    expandProvenanceContributor(entry, settings)?.kind === "human");
+}
+
 function nonEmptyIdentify(value) {
   return typeof value === "string" && value.trim() !== "";
 }
@@ -459,6 +465,12 @@ export function applyProvenanceEditor(document, form, settings = AUTHORING_SETTI
     for (const { host, value } of switches) {
       next = applyProvenanceClientSetting(next, { host: retarget(host), field: "switch", value, settings });
     }
+    const authorName = typeof form.authorName === "string" ? form.authorName.trim() : "";
+    const needsEditor = form.reviewedBySelf ||
+      ["human", "humanPrimary", "aiPrimary"].includes(form.collaboration);
+    if (needsEditor && !authorName && !hasHumanContributor(next.provenance, settings)) {
+      throw new Error("There is no name to credit you by: sign in with a display name, or set AUTHORING_AUTHOR_NAME on the server.");
+    }
     if (form.collaboration !== undefined && form.collaboration !== "") {
       next = applyProvenanceCollaboration(next, {
         collaboration: form.collaboration,
@@ -466,9 +478,11 @@ export function applyProvenanceEditor(document, form, settings = AUTHORING_SETTI
         settings
       });
     }
-    if (form.reviewedBy !== undefined && (form.reviewedBy.trim() || next.provenance)) {
+    // As the reviewer, you take the reviewer slot; the box is for someone else.
+    const reviewedBy = form.reviewedBySelf ? authorName : form.reviewedBy;
+    if (reviewedBy !== undefined && (reviewedBy.trim() || next.provenance)) {
       next = applyReviewedBy(next, {
-        reviewedBy: typeof form.reviewedBy === "string" ? form.reviewedBy : "",
+        reviewedBy: typeof reviewedBy === "string" ? reviewedBy : "",
         settings
       });
     }
@@ -777,9 +791,15 @@ export function applyDraftFieldEdit(document, form, {
  * working-copy slot; the essay panel posts them bare.
  */
 export function parseProvenanceEditorParams(params) {
+  // "Your part" (provenanceFields.js) is a collaboration mode, or "reviewed":
+  // mode ai with the editor as reviewer.
+  const part = params.has("part") ? (params.get("part") || "") : undefined;
   return {
     authorName: params.get("authorName") || "",
-    collaboration: params.has("collaboration") ? (params.get("collaboration") || "") : undefined,
+    collaboration: part !== undefined
+      ? (part === "reviewed" ? "ai" : part)
+      : params.has("collaboration") ? (params.get("collaboration") || "") : undefined,
+    reviewedBySelf: part === "reviewed",
     reviewedBy: params.has("reviewedBy") ? (params.get("reviewedBy") || "") : undefined,
     models: parseProvenanceModels(params),
     reasonings: parseHostValuePairs(params, "reasoningHost", "reasoningValue"),

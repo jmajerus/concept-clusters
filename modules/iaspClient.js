@@ -10,8 +10,9 @@ import { essayPanelSummary } from "./essayPanel.js";
 import { authoringDatabaseUrl } from "./postgresPool.js";
 import { AUTHORING_SETTINGS } from "./authoringSettings.js";
 import { renderProvenanceL1 } from "./authoringProvenance.js";
-import { applyProvenanceEditor, parseProvenanceEditorParams } from "./draftReviewEdit.js";
-import { provenanceFieldsSummary } from "./provenanceFieldsSummary.js";
+import { DraftFieldError, applyProvenanceEditor, parseProvenanceEditorParams } from "./draftReviewEdit.js";
+import { creditedAuthorName, provenanceFieldsSummary } from "./provenanceFieldsSummary.js";
+import { readFormBody } from "./provenancePreview.js";
 import { loadProvenanceModelOffers } from "./provenanceModelOffers.js";
 
 function toolJson(result, name) {
@@ -67,17 +68,17 @@ export async function loadEssayPanelSummary({ contentDocuments, target, actor, e
   if (!latest) return summary;
   // provenance-mcp's model suggestions; without them the model lists are empty.
   const modelOffers = await loadProvenanceModelOffers({ env }).catch(() => null);
-  return { ...summary, credit: essayCreditSummary(latest, { modelOffers }) };
+  return { ...summary, credit: essayCreditSummary(latest, { modelOffers, actor }) };
 }
 
 /**
  * The essay panel's credits: the byline as Concept Clusters derives it, and
  * the provenance editor's fields (provenanceFields.js), as on a puzzle.
  */
-export function essayCreditSummary(document, { settings = AUTHORING_SETTINGS, modelOffers = null } = {}) {
+export function essayCreditSummary(document, { settings = AUTHORING_SETTINGS, modelOffers = null, actor = null } = {}) {
   return {
     byline: renderProvenanceL1(document?.provenance || null, settings) || null,
-    fields: provenanceFieldsSummary(document, { settings, modelOffers })
+    fields: provenanceFieldsSummary(document, { settings, modelOffers, actor })
   };
 }
 
@@ -89,22 +90,6 @@ export function essayCreditSummary(document, { settings = AUTHORING_SETTINGS, mo
 export function applyEssayCreditForm(provenance, params, { authorName, settings = AUTHORING_SETTINGS } = {}) {
   const form = { ...parseProvenanceEditorParams(params), authorName };
   return applyProvenanceEditor(provenance ? { provenance } : {}, form, settings).provenance || null;
-}
-
-function actorName(actor) {
-  if (typeof actor?.name === "string" && actor.name.trim()) return actor.name.trim();
-  return AUTHORING_SETTINGS.credit?.defaultAuthorName || "";
-}
-
-async function readForm(req, limit = 64_000) {
-  const chunks = [];
-  let size = 0;
-  for await (const chunk of req) {
-    size += chunk.length;
-    if (size > limit) throw new Error("Request is too large.");
-    chunks.push(Buffer.from(chunk));
-  }
-  return new URLSearchParams(Buffer.concat(chunks).toString("utf8"));
 }
 
 const ESSAY_ADMIN_PATH = /^\/admin\/essays\/(catalogue|puzzle)\/([a-z0-9]+(?:-[a-z0-9]+)*)\/(summary\.json|source\.md|sync|credit)$/;
@@ -134,7 +119,7 @@ export async function handleEssayAdminRequest(req, res, { loadWorkspace, env = p
       return true;
     }
     if (match[3] === "credit") {
-      const params = await readForm(req);
+      const params = await readFormBody(req);
       const workspace = await loadWorkspace();
       const essays = essayServiceFor(workspace, env);
       if (!essays) throw new EssaysUnavailableError();
@@ -144,7 +129,7 @@ export async function handleEssayAdminRequest(req, res, { loadWorkspace, env = p
         send(404, "application/json; charset=utf-8", JSON.stringify({ credit: "failed", note: `No essay for ${target.kind} '${target.id}'.` }));
         return true;
       }
-      const provenance = applyEssayCreditForm(latest.provenance, params, { authorName: actorName(workspace.actor) });
+      const provenance = applyEssayCreditForm(latest.provenance, params, { authorName: creditedAuthorName(workspace.actor) });
       const { essay } = await essays.setProvenance({ for: target, provenance, actor: workspace.actor });
       console.log(`[essay] credits for ${essay.id} saved; Ghost draft rendered again`);
       send(200, "application/json; charset=utf-8", JSON.stringify({
@@ -187,8 +172,9 @@ export async function handleEssayAdminRequest(req, res, { loadWorkspace, env = p
   } catch (error) {
     if (writes) {
       // JSON, so the panel can show why; essays without iasp-mcp are unavailable, not broken.
+      // A refused credit (no name to credit you by, a part that doesn't fit) is the form's, not the server's.
       const unavailable = error instanceof EssaysUnavailableError;
-      send(unavailable ? 503 : 500, "application/json; charset=utf-8",
+      send(unavailable ? 503 : error instanceof DraftFieldError ? 400 : 500, "application/json; charset=utf-8",
         JSON.stringify({ [match[3]]: unavailable ? "unavailable" : "failed", note: error.message }));
     } else {
       send(500, "text/plain; charset=utf-8", `${error.message}\n`);
