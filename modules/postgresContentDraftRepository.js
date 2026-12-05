@@ -7,11 +7,11 @@ import {
   serializeDraftDocument
 } from "./draftRepository.js";
 import { assertCurrentAuthoredDocument } from "./authoringDomains.js";
-import { CONTENT_DRAFT_KINDS } from "./contentDocumentRepository.js";
+import { POSTGRES_CONTENT_DRAFT_KINDS } from "./contentDocumentRepository.js";
 import { affectedRows, uniqueViolation, withTransaction } from "./postgresPool.js";
 
 function assertKind(kind) {
-  if (!CONTENT_DRAFT_KINDS.includes(kind)) {
+  if (!POSTGRES_CONTENT_DRAFT_KINDS.includes(kind)) {
     throw new Error(`Unsupported content kind: ${kind}`);
   }
 }

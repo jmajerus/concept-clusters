@@ -235,6 +235,7 @@ The tools are:
 | Review | `validate_puzzle_draft`, `preview_catalogue_creation`, `preview_update_catalogue` |
 | Subject copy and catalogues | `update_subject_copy`, `create_catalogue`, `update_catalogue`, `update_meta_catalogue` |
 | LAN reference pilot | `plan_puzzle_references` (read-only), `file_zotero_reference` (explicit Zotero collection and Postgres mirror write) |
+| LAN essays | `save_essay` (keep an essay's IASP source and render it to a Ghost draft), `get_essay` (read-only); see [DEVELOPMENT.md](DEVELOPMENT.md#essays-linked-from-ghost) |
 
 Published puzzles, the authoring guidance, and the simplified-puzzle v1 schema
 are also available as MCP resources. There is deliberately no arbitrary

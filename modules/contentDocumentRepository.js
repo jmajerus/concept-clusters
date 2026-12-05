@@ -26,6 +26,11 @@ export const PUBLISHED_DOCUMENT_KINDS = Object.freeze([
   "category",
   "domain"
 ]);
+// Essays (modules/essays.js) live only in Postgres: the D1 authoring tables
+// don't accept them, and they are never replicated to the play database. The
+// in-memory repository stands in for Postgres, so it takes them too.
+export const POSTGRES_CONTENT_DRAFT_KINDS = Object.freeze([...CONTENT_DRAFT_KINDS, "essay"]);
+export const POSTGRES_PUBLISHED_DOCUMENT_KINDS = Object.freeze([...PUBLISHED_DOCUMENT_KINDS, "essay"]);
 
 function assertKind(kind, allowed) {
   if (!allowed.includes(kind)) {
@@ -1132,7 +1137,7 @@ export function createMemoryContentDocumentRepository() {
 
   const repository = {
     async getDraft({ kind, id, actor }) {
-      assertKind(kind, CONTENT_DRAFT_KINDS);
+      assertKind(kind, POSTGRES_CONTENT_DRAFT_KINDS);
       assertDraftId(id);
       const owner = normalizeDraftActor(actor).subject;
       const row = drafts.get(draftKey(kind, id, owner));
@@ -1140,7 +1145,7 @@ export function createMemoryContentDocumentRepository() {
       return draftRecord(row);
     },
     async createDraft({ kind, id, document, actor }) {
-      assertKind(kind, CONTENT_DRAFT_KINDS);
+      assertKind(kind, POSTGRES_CONTENT_DRAFT_KINDS);
       assertDraftId(id);
       const owner = normalizeDraftActor(actor);
       const key = draftKey(kind, id, owner.subject);
@@ -1161,7 +1166,7 @@ export function createMemoryContentDocumentRepository() {
       return repository.getDraft({ kind, id, actor });
     },
     async saveDraft({ kind, id, document, actor, expectedRevision }) {
-      assertKind(kind, CONTENT_DRAFT_KINDS);
+      assertKind(kind, POSTGRES_CONTENT_DRAFT_KINDS);
       assertDraftId(id);
       if (!Number.isInteger(expectedRevision) || expectedRevision < 1) {
         throw new Error("expectedRevision must be a positive integer");
@@ -1188,7 +1193,7 @@ export function createMemoryContentDocumentRepository() {
       return repository.getDraft({ kind, id, actor });
     },
     async deleteDraft({ kind, id, actor }) {
-      assertKind(kind, CONTENT_DRAFT_KINDS);
+      assertKind(kind, POSTGRES_CONTENT_DRAFT_KINDS);
       assertDraftId(id);
       const owner = normalizeDraftActor(actor).subject;
       const key = draftKey(kind, id, owner);
@@ -1196,7 +1201,7 @@ export function createMemoryContentDocumentRepository() {
       drafts.delete(key);
     },
     async listDrafts({ kind, actor, includeDocument = false } = {}) {
-      assertKind(kind, CONTENT_DRAFT_KINDS);
+      assertKind(kind, POSTGRES_CONTENT_DRAFT_KINDS);
       const owner = normalizeDraftActor(actor).subject;
       const rows = [...drafts.values()]
         .filter(row => row.kind === kind && row.owner_subject === owner)
@@ -1209,14 +1214,14 @@ export function createMemoryContentDocumentRepository() {
       });
     },
     async getPublished({ kind, id }) {
-      assertKind(kind, PUBLISHED_DOCUMENT_KINDS);
+      assertKind(kind, POSTGRES_PUBLISHED_DOCUMENT_KINDS);
       assertDraftId(id);
       const row = published.get(publishedKey(kind, id));
       if (!row) throw new ContentDocumentNotFoundError(kind, id);
       return publishedRecord(row);
     },
     async getPublishedAtRevision({ kind, id, revision }) {
-      assertKind(kind, PUBLISHED_DOCUMENT_KINDS);
+      assertKind(kind, POSTGRES_PUBLISHED_DOCUMENT_KINDS);
       assertDraftId(id);
       if (!Number.isInteger(revision) || revision < 1) {
         throw new Error("revision must be a positive integer");
@@ -1226,7 +1231,7 @@ export function createMemoryContentDocumentRepository() {
       return publishedRevisionSnapshot(kind, row);
     },
     async listPublished({ kind, includeWithdrawn = false } = {}) {
-      assertKind(kind, PUBLISHED_DOCUMENT_KINDS);
+      assertKind(kind, POSTGRES_PUBLISHED_DOCUMENT_KINDS);
       return [...published.values()]
         .filter(row => row.kind === kind)
         .map(publishedRecord)
@@ -1268,7 +1273,7 @@ export function createMemoryContentDocumentRepository() {
     },
     async seedPublishedManyIfAbsent(items = []) {
       for (const item of items) {
-        assertKind(item.kind, PUBLISHED_DOCUMENT_KINDS);
+        assertKind(item.kind, POSTGRES_PUBLISHED_DOCUMENT_KINDS);
         assertDraftId(item.id);
         const { document: sourceDocument, layoutJson } = canonicalPuzzleWrite(
           item.kind,
@@ -1305,7 +1310,7 @@ export function createMemoryContentDocumentRepository() {
       kind, id, document, actor, layout = undefined, expectedRevision = null,
       reviewDecisions = null, markRevised = false
     }) {
-      assertKind(kind, PUBLISHED_DOCUMENT_KINDS);
+      assertKind(kind, POSTGRES_PUBLISHED_DOCUMENT_KINDS);
       assertDraftId(id);
       if (expectedRevision != null && (!Number.isInteger(expectedRevision) || expectedRevision < 1)) {
         throw new Error("expectedRevision must be a positive integer");
@@ -1399,7 +1404,7 @@ export function createMemoryContentDocumentRepository() {
       return repository.getPublished({ kind, id });
     },
     async unpublish({ kind, id, actor }) {
-      assertKind(kind, PUBLISHED_DOCUMENT_KINDS);
+      assertKind(kind, POSTGRES_PUBLISHED_DOCUMENT_KINDS);
       assertDraftId(id);
       const key = publishedKey(kind, id);
       const existing = published.get(key);
@@ -1528,7 +1533,7 @@ export function createMemoryContentDocumentRepository() {
       return reviewIssueThreads(events)[0] || null;
     },
     async setFreezeCue({ kind, id, actor, cued }) {
-      assertKind(kind, PUBLISHED_DOCUMENT_KINDS);
+      assertKind(kind, POSTGRES_PUBLISHED_DOCUMENT_KINDS);
       assertDraftId(id);
       const key = publishedKey(kind, id);
       const existing = published.get(key);

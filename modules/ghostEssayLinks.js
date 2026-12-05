@@ -12,6 +12,10 @@
 // later publish of an older working copy cannot drop it). Nothing else in a
 // working copy goes live.
 //
+// When the essay was saved with save_essay, Concept Clusters keeps its IASP
+// source (modules/essays.js), and the same publish puts that source live:
+// the essay's working copy is published when its Ghost post is.
+//
 // Ghost's payload names no event and only lists the fields that changed, so
 // nothing here depends on which event fired: a published post is linked to
 // the targets its tags name, and every link to the essay's URL that those
@@ -274,6 +278,16 @@ export async function applyEssayLinks(deps, payload) {
       results.push({ ...(await writeEssayLink(deps, target, plan.article)), action: "link" });
     } catch (error) {
       results.push({ ...target, action: "link", error: error?.message || String(error) });
+    }
+    // The essay's source, when Concept Clusters keeps it (modules/essays.js),
+    // is published by the same act: one review covers the link and the source.
+    if (deps.essays) {
+      try {
+        const done = await deps.essays.publishFromGhost({ target, post: payload.post.current, actor: deps.actor });
+        results.push({ ...target, action: "essay", ...done });
+      } catch (error) {
+        results.push({ ...target, action: "essay", error: error?.message || String(error) });
+      }
     }
   }
   for (const target of await linkedTo(deps, plan.urls)) {

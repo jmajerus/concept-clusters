@@ -70,6 +70,7 @@ async function readBoundedJson(request) {
  *   referencePilot?: object | null,
  *   ontology?: object | null,
  *   stampService?: object | null,
+ *   essays?: object | null,
  *   actor: { subject: string },
  *   authInfo: { token: string, clientId: string, scopes: string[] },
  *   analytics?: object | null,
@@ -83,6 +84,7 @@ export async function handleAuthoringMcpRequest(request, {
   referencePilot = null,
   ontology = null,
   stampService = null,
+  essays = null,
   actor,
   authInfo,
   analytics = null,
@@ -102,6 +104,7 @@ export async function handleAuthoringMcpRequest(request, {
         referencePilot,
         ontology,
         stampService,
+        essays,
         ...(serverName ? { serverName } : {})
       }),
       {

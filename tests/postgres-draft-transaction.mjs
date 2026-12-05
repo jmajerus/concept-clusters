@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { PGlite } from "@electric-sql/pglite";
 import { DraftConflictError } from "../modules/draftRepository.js";
 import { PostgresDraftRepository } from "../modules/postgresDraftRepository.js";
+import { PostgresContentDraftRepository } from "../modules/postgresContentDraftRepository.js";
+import { PostgresPublishedRepository } from "../modules/postgresPublishedRepository.js";
 import { postgresConnectionDropped, withTransaction } from "../modules/postgresPool.js";
 import { createHostedAuthoringContentService } from "../modules/hostedAuthoringContentService.js";
 import { applyPostgresMigrations } from "../tools/postgres-migrate.mjs";
@@ -155,6 +157,26 @@ async function citationSchemaAndMatching(pool) {
   assert.equal((await pool.query("SELECT * FROM citation_usage_topics")).rows.length, 0);
 }
 
+// Essays (modules/essays.js): working copy and published row, never queued for the replica.
+async function essayDocuments(pool) {
+  const actor = { subject: "author-1" };
+  const document = {
+    id: "catalogue-verification",
+    title: "Whoever Must Play",
+    for: { kind: "catalogue", id: "verification" },
+    source: "# Whoever Must Play\n\nBody.\n",
+    renderings: [{ target: "ghost", postId: "p1", renderedSha256: "a".repeat(64), savedAt: "2026-12-05T00:00:00.000Z" }]
+  };
+  const drafts = new PostgresContentDraftRepository(pool);
+  const copy = await drafts.createDraft({ kind: "essay", id: document.id, document, actor });
+  assert.deepEqual((await drafts.getDraft({ kind: "essay", id: document.id, actor })).document, document);
+  const published = new PostgresPublishedRepository(pool);
+  const row = await published.publish({ kind: "essay", id: document.id, document: copy.document, actor });
+  assert.deepEqual(row.document, document);
+  const queued = await pool.query("SELECT * FROM published_replica_queue WHERE kind = 'essay'");
+  assert.equal(queued.rows.length, 0);
+}
+
 export async function run() {
   assert.equal(postgresConnectionDropped(Object.assign(new Error("Connection terminated"), { code: "57P01" })), true);
   assert.equal(postgresConnectionDropped(new Error("duplicate key value")), false);
@@ -173,10 +195,12 @@ export async function run() {
     "0008_subjects_subscription.sql",
     "0009_domain_documents.sql",
     "0010_lesson_domain.sql",
-    "0011_review_client_unchecked.sql"
+    "0011_review_client_unchecked.sql",
+    "0012_essay_documents.sql"
   ]);
   assert.deepEqual(await applyPostgresMigrations(pool), []);
   await citationSchemaAndMatching(pool);
+  await essayDocuments(pool);
 
   const repository = new PostgresDraftRepository({ pool });
   const content = createHostedAuthoringContentService();

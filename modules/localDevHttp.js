@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 import { handleAuthoringAdminIndex, SERVER_SHUTDOWN_EVENT } from "./authoringAdminIndex.js";
 import { handleGithubPushWebhook } from "./githubPushWebhook.js";
 import { applyEssayLinks, createGhostWebhookHandler } from "./ghostEssayLinks.js";
+import { essayServiceFor } from "./iaspClient.js";
 import { loadWikiLinkHealth } from "./wikiLinkCheck.js";
 import { createServerRevisionMonitor, readGitRevision } from "./authoringServerRevision.js";
 import {
@@ -185,11 +186,14 @@ export function createLocalDevDraftHandler(repositoryRoot = DEFAULT_ROOT) {
       const results = await applyEssayLinks({
         contentDocuments: workspace.contentDocuments,
         puzzleDrafts: workspace.draftRepository,
-        actor: workspace.actor
+        actor: workspace.actor,
+        essays: essayServiceFor(workspace)
       }, payload);
       const slug = payload.post?.current?.slug || payload.post?.previous?.slug || "?";
       for (const r of results) {
-        const what = r.error ? `failed: ${r.error}` : `published ${r.published}, working copy ${r.workingCopy}`;
+        const what = r.error ? `failed: ${r.error}`
+          : r.action === "essay" ? `${r.essay}${r.editedInGhost ? " (edited in Ghost)" : ""}`
+            : `published ${r.published}, working copy ${r.workingCopy}`;
         console.log(`[ghost essay] ${r.action} ${slug} → ${r.kind} ${r.id}: ${what}`);
       }
     },

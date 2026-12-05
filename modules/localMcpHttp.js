@@ -10,6 +10,7 @@ import {
 import { createReferencePilot, resolveLocalAuthoringWorkspace } from "./localAuthoringWorkspace.js";
 import { createOntologyService } from "./ontologySync.js";
 import { provenanceStampServiceFromEnv } from "./provenanceStampService.js";
+import { essayServiceFor } from "./iaspClient.js";
 
 function jsonError(status, error) {
   return Response.json({ error }, { status });
@@ -158,6 +159,7 @@ export async function handleLocalMcpRequest(req, res, {
       ? createReferencePilot(async () => workspace) : null,
     ontology: createOntologyService({ env }),
     stampService: provenanceStampServiceFromEnv(env),
+    essays: essayServiceFor(workspace, env),
     actor: authenticated.actor,
     authInfo: authenticated.authInfo
   });
