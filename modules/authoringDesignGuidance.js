@@ -710,7 +710,10 @@ const LESSON_PHASE_GUIDANCE = `## Lesson pass
   concise embedded orientation plus the expanded essay). When \`content\` is
   omitted and \`article\` stands alone, \`requirement\` must be \`optional\` or
   \`recommended\`, and you should still include \`summary\` and merge the
-  essay's primary works into \`info.citations\`.
+  essay's primary works into \`info.citations\`. Write a new extended lesson
+  with \`save_essay\` (\`for: { kind: "puzzle", id }\`): it keeps the essay's
+  IASP source here and saves a Ghost draft, and publishing it in Ghost sets
+  \`article\`.
 - \`content.text\` is Markdown with real line breaks in the string value (blank
   lines between paragraphs, \`##\` headings on their own lines). The lesson
   dialog already shows title; do not repeat it as the first line. Do not write
@@ -1155,7 +1158,9 @@ A catalogue may carry \`article\` ({ url, title?, summary?, estimatedMinutes? })
 a companion essay that frames the whole collection, shown as an essay card on
 its overview. It is in addition to info.text, which stays the short blurb.
 Omitting article on an update keeps the current essay; null removes it. Add
-one only when the essay already exists at that URL.`
+one only when the essay already exists at that URL. To write a new one, use
+save_essay (\`for: { kind: "catalogue", id }\`): it keeps the essay's IASP
+source here and saves a Ghost draft, and publishing it in Ghost sets article.`
 });
 
 export function authoringWorkflowGuidanceResult(topic) {
