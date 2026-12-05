@@ -945,7 +945,6 @@ body.authoring-construct #share-status {
 .essay-panel[data-essay-state="revision pending"] .badge { background: #fef3c7; }
 .essay-panel .essay-credit summary { cursor: pointer; }
 .essay-panel .essay-credit form { margin: 4px 0 0 14px; }
-.essay-panel .essay-credit-agent { display: inline-flex; gap: 6px; align-items: center; margin-right: 12px; }
 
 /* The per-mode layout card and the whole-puzzle board settings card sit
    side by side on a wide page and stack on a narrow one. */

@@ -9,7 +9,9 @@
 // browser-safe modules.
 import {
   renderProvenanceClientRows,
+  renderProvenanceClientsIntro,
   renderProvenanceCollaborationField,
+  renderProvenanceFacts,
   renderProvenanceReviewedByField
 } from "./provenanceFields.js";
 
@@ -76,14 +78,17 @@ function renderCreditForm(target, credit) {
   return `<details class="essay-credit">
       <summary><strong>Credit:</strong> ${credit.byline ? escapeHtml(credit.byline) : "none recorded"}</summary>
       <form id="${escapeHtml(formId)}" class="provenance-form" data-essay-credit="${escapeHtml(path)}">
-        <p class="meta">The agent is credited when it saves the essay; one saved before that is added here. Saving here renders the Ghost draft again, since the byline is printed after the title; a published essay is unpublished in Ghost first, like any change readers would see.</p>
+        <p class="meta">${credit.fields.current
+          ? "The agent is credited when it saves the essay; set what only you know here."
+          : "No provenance has been recorded for this essay (it was saved before agents were credited). Add a drafting client only when you know one actually wrote it."} The byline is derived from provenance and printed after the essay's title, so saving renders the Ghost draft again; a published essay is unpublished in Ghost first, like any change readers would see.</p>
+        ${renderProvenanceFacts(credit.fields)}
         <provenance-clients class="provenance-clients" data-form="${escapeHtml(formId)}">
-          ${credit.fields.rows.length ? "" : `<p class="meta">No agent is credited. If you know which client wrote it, add it here.</p>`}
+          ${renderProvenanceClientsIntro(credit.fields, { noun: "essay" })}
           ${renderProvenanceClientRows(credit.fields, CREDIT_FIELDS)}
         </provenance-clients>
         ${renderProvenanceCollaborationField(credit.fields, { ...CREDIT_FIELDS, unset: true })}
         ${renderProvenanceReviewedByField(credit.fields, CREDIT_FIELDS)}
-        <p class="meta">Collaboration other than "ai" credits you by name.</p>
+        <p class="meta">Collaboration other than "ai" credits you by name. A reviewer is your attribution, not a sign-off they have to click.</p>
         <p><button type="submit">Save credits</button>
           <span class="meta" data-essay-credit-status role="status">${escapeHtml(storedSyncNote(path))}</span></p>
       </form>

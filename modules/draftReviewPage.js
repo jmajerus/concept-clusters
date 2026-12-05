@@ -64,8 +64,11 @@ import { REPEATABLE_LIST_ELEMENT_SCRIPT } from "./repeatableListElement.js";
 import { CLASSIFICATION_EDITOR_SCRIPT } from "./classificationEditorElement.js";
 import { PROVENANCE_CLIENTS_TAG, PROVENANCE_LAST_USED_SCRIPT } from "./provenanceLastUsedElement.js";
 import {
+  PROVENANCE_FIELDS_STYLE,
   renderProvenanceClientRows,
+  renderProvenanceClientsIntro,
   renderProvenanceCollaborationField,
+  renderProvenanceFacts,
   renderProvenanceReviewedByField
 } from "./provenanceFields.js";
 import { provenanceFieldsSummary } from "./provenanceFieldsSummary.js";
@@ -800,22 +803,7 @@ const PAGE_STYLE = `
     font: inherit; padding: 6px 12px; border-radius: 4px; border: 1px solid #2563eb;
     background: #2563eb; color: #fff; cursor: pointer;
   }
-  .provenance-form .provenance-field { margin: 10px 0; }
-  .provenance-form select {
-    font: inherit; padding: 6px 8px; border: 1px solid #ddd; border-radius: 4px; margin: 0 8px;
-  }
-  .provenance-client-row { margin: 8px 0; }
-  provenance-clients { display: block; }
-  .provenance-override .inline-edit button.provenance-use-last {
-    padding: 3px 10px; border-radius: 999px; border: 1px solid #93c5fd;
-    background: #eff6ff; color: #1d4ed8; font-size: 0.9em;
-  }
-  .provenance-host {
-    display: inline-block;
-    min-width: 5.5em;
-    color: #1a1a1a;
-    font-weight: 600;
-  }
+  ${PROVENANCE_FIELDS_STYLE}
   form.new-puzzle {
     margin: 16px 0 24px; padding: 12px 14px; border: 1px solid #ddd; border-radius: 8px;
   }
@@ -2897,8 +2885,6 @@ function renderProvenanceOverride({
 
   const provenanceSettings = AUTHORING_SETTINGS;
   const author = authorDisplayName(actor) || AUTHORING_SETTINGS.credit?.defaultAuthorName || "";
-  const l2 = renderProvenanceL2(document?.provenance, provenanceSettings);
-  const l1 = renderProvenanceL1(document?.provenance, provenanceSettings);
   const slot = copyHidden(edit, { section: "provenance", id: "", term: "", field: "editor" });
   const form = slot.form;
   const prefix = slot.prefix;
@@ -2911,17 +2897,15 @@ function renderProvenanceOverride({
 
   return `<aside class="provenance-override">
     <h2>Provenance</h2>
-    <p class="meta">${l2
+    <p class="meta">${fields.current
       ? "Override collaboration when you have taken editorial lead (or restore AI-primary after agent drafting)."
       : "No provenance has been recorded for this draft. Add a drafting client only when you know one actually authored it."} The lesson byline is derived from provenance (read-only).</p>
-    ${l2 ? `<p class="fact"><span class="field-label">current:</span> ${escapeHtml(l2)}</p>` : ""}
-    ${l1 ? `<p class="fact"><span class="field-label">byline (derived):</span> ${escapeHtml(l1)}</p>` : ""}
+    ${renderProvenanceFacts(fields)}
     <div class="inline-edit provenance-form">
       ${slot.hidden}
       <input${form} type="hidden" name="${prefix}authorName" value="${escapeHtml(author)}">
       <${PROVENANCE_CLIENTS_TAG} class="provenance-clients" data-form="${WORKING_COPY_FORM_ID}">
-        <p class="field-label">Drafting client</p>
-        <p class="meta">Confirmed by the MCP probe when a client identifies itself, or added here. Model, reasoning, and switch are optional -- set them only when you're confident what ran; they concatenate into the derived byline after the model (for example Grok 4.6 High Fast). A "use last" button fills a row's blank fields with what you last saved for that client in this browser; nothing is filled until you click it.</p>${hasUnnamed ? `<p class="meta">This puzzle records an agent that could not be named when it was written. Choosing a drafting client above fills that blank in place -- it does not add a second contributor. Leave it unidentified unless you have evidence of which client ran. A client the MCP probe confirmed is not editable here; correcting one of those is a removal, not a rename.</p>` : ""}${unidentifiedReviewNote(reviewEvents, assistanceStamps, hasUnnamed)}${uncheckedReviewNote(reviewEvents, assistanceStamps)}
+        ${renderProvenanceClientsIntro(fields, { noun: "puzzle" })}${unidentifiedReviewNote(reviewEvents, assistanceStamps, hasUnnamed)}${uncheckedReviewNote(reviewEvents, assistanceStamps)}
         ${renderProvenanceClientRows(fields, { ...target, reportedBy: claudeReportedBy })}
       </${PROVENANCE_CLIENTS_TAG}>
       ${renderProvenanceCollaborationField(fields, target)}

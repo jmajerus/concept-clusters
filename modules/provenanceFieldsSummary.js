@@ -14,7 +14,9 @@ import {
   UNIDENTIFIED_GENERATIVE_SYSTEM,
   generativeHostKey,
   isClaudeFamilyContributor,
-  listGenerativeContributorsForEdit
+  listGenerativeContributorsForEdit,
+  renderProvenanceL1,
+  renderProvenanceL2
 } from "./authoringProvenance.js";
 import { AUTHORING_SETTINGS } from "./authoringSettings.js";
 
@@ -64,6 +66,9 @@ export function provenanceFieldsSummary(document, { settings = AUTHORING_SETTING
   const available = Boolean(modelOffers?.available);
 
   return {
+    // Read-only: the provenance as recorded, and the byline derived from it.
+    current: renderProvenanceL2(provenance, settings) || "",
+    byline: renderProvenanceL1(provenance, settings) || "",
     rows,
     creditsClaude,
     hasUnnamed: rows.some(row => row.unnamed),

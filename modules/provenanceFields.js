@@ -20,6 +20,54 @@ function escapeHtml(value) {
 }
 
 /**
+ * The editor's look, the same on every page that shows it: the puzzle page
+ * puts it in its own stylesheet, the play app (the catalogue editor) adds it
+ * once. The doubled class outranks a host page's own form rules (the
+ * catalogue inspector makes every label and input a full-width block).
+ */
+export const PROVENANCE_FIELDS_STYLE = `
+  provenance-clients { display: block; }
+  .provenance-form.provenance-form .field-label { display: inline; margin: 0; color: #888; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
+  .provenance-form.provenance-form .fact { color: #333; margin: 4px 0; }
+  .provenance-form.provenance-form .provenance-field { margin: 10px 0; }
+  .provenance-form.provenance-form .provenance-client-row { margin: 8px 0; }
+  .provenance-form.provenance-form label { display: inline; margin: 0; font-size: inherit; }
+  .provenance-form.provenance-form select,
+  .provenance-form.provenance-form input[type="text"] {
+    display: inline-block; width: auto; font: inherit; padding: 6px 8px; border: 1px solid #ddd; border-radius: 4px; margin: 0 8px;
+  }
+  .provenance-form.provenance-form input[type="checkbox"] { display: inline; width: auto; margin: 0 4px 0 8px; vertical-align: middle; }
+  .provenance-form.provenance-form .provenance-pair { display: inline-block; white-space: nowrap; margin: 2px 0; }
+  .provenance-form.provenance-form .provenance-host { display: inline-block; min-width: 5.5em; color: #1a1a1a; font-weight: 600; }
+  .provenance-form.provenance-form button.provenance-use-last {
+    padding: 3px 10px; border-radius: 999px; border: 1px solid #93c5fd; background: #eff6ff; color: #1d4ed8; font-size: 0.9em; cursor: pointer;
+  }
+`;
+
+/**
+ * The read-only lines above the fields: the provenance as recorded
+ * (`current`, e.g. "aiPrimary: Claude (generative)") and the byline derived
+ * from it.
+ */
+export function renderProvenanceFacts(fields) {
+  if (!fields) return "";
+  return [
+    fields.current ? `<p class="fact"><span class="field-label">current:</span> ${escapeHtml(fields.current)}</p>` : "",
+    fields.byline ? `<p class="fact"><span class="field-label">byline (derived):</span> ${escapeHtml(fields.byline)}</p>` : ""
+  ].filter(Boolean).join("\n    ");
+}
+
+/**
+ * The drafting-client heading and how its rows work; `noun` names the
+ * document ("puzzle", "essay") in the note about an unnamed agent.
+ */
+export function renderProvenanceClientsIntro(fields, { noun = "document" } = {}) {
+  if (!fields) return "";
+  return `<p class="field-label">Drafting client</p>
+        <p class="meta">Confirmed by the MCP probe when a client identifies itself, or added here. Model, reasoning, and switch are optional -- set them only when you're confident what ran; they concatenate into the derived byline after the model (for example Grok 4.6 High Fast). A "use last" button fills a row's blank fields with what you last saved for that client in this browser; nothing is filled until you click it.</p>${fields.hasUnnamed ? `<p class="meta">This ${escapeHtml(noun)} records an agent that could not be named when it was written. Choosing a drafting client above fills that blank in place -- it does not add a second contributor. Leave it unidentified unless you have evidence of which client ran. A client the MCP probe confirmed is not editable here; correcting one of those is a removal, not a rename.</p>` : ""}`;
+}
+
+/**
  * Where the fields post. `prefix` goes before every name (the puzzle page's
  * working-copy slot, e.g. "c3."), `form` is a form id for fields that sit
  * outside their form, and `idPrefix` keeps ids unique when two editors share
@@ -77,7 +125,7 @@ function claudeCodeToggle(t, row, slugId) {
   const id = t.id(`claude-code-${slugId}`);
   return `
       <input${t.form} type="hidden" name="${t.name("claudeSurfaceHost")}" value="${escapeHtml(row.rowKey)}">
-      <label class="field-label" for="${id}"><input${t.form} type="checkbox" id="${id}" name="${t.name("claudeCodeHost")}" value="${escapeHtml(row.rowKey)}" data-provenance-field="claudeCode"${row.claudeCode ? " checked" : ""}> Claude Code</label>`;
+      <span class="provenance-pair"><label class="field-label" for="${id}"><input${t.form} type="checkbox" id="${id}" name="${t.name("claudeCodeHost")}" value="${escapeHtml(row.rowKey)}" data-provenance-field="claudeCode"${row.claudeCode ? " checked" : ""}> Claude Code</label></span>`;
 }
 
 function clientRow(fields, t, row) {
@@ -91,11 +139,11 @@ function clientRow(fields, t, row) {
   // The unnamed placeholder is a blank, not a contributor: an agent known to
   // have run but not named. It is the one host that can be filled in here.
   const hostCell = row.unnamed
-    ? `<label class="field-label" for="${t.id("identify")}">drafting client</label>
+    ? `<span class="provenance-pair"><label class="field-label" for="${t.id("identify")}">drafting client</label>
       <select${t.form} id="${t.id("identify")}" name="${t.name("identifyHost")}" data-provenance-host-select>${[
         `<option value="">${escapeHtml(fields.unnamedLabel)} (not identified)</option>`,
         ...(fields.identifyHosts || []).map(hostOption)
-      ].join("")}</select>`
+      ].join("")}</select></span>`
     : `<span class="provenance-host">${escapeHtml(row.host)}</span>`;
   const hostKeyAttr = row.unnamed ? "" : ` data-host-key="${escapeHtml(row.hostKey)}"`;
   return `<div class="provenance-client-row${row.unnamed ? " provenance-client-unnamed" : ""}" data-provenance-row${hostKeyAttr}>
@@ -103,12 +151,12 @@ function clientRow(fields, t, row) {
       <input${t.form} type="hidden" name="${t.name("modelHost")}" value="${escapeHtml(key)}">
       <input${t.form} type="hidden" name="${t.name("reasoningHost")}" value="${escapeHtml(key)}">
       <input${t.form} type="hidden" name="${t.name("switchHost")}" value="${escapeHtml(key)}">
-      <label class="field-label" for="${modelId}">model</label>
-      <select${t.form} id="${modelId}" name="${t.name("modelValue")}" data-provenance-field="model">${modelOptions(fields, row.model, row.unnamed ? "" : row.host)}</select>
-      <label class="field-label" for="${reasoningId}">reasoning</label>
-      <select${t.form} id="${reasoningId}" name="${t.name("reasoningValue")}" data-provenance-field="reasoning">${levelOptions(fields.reasoning, row.reasoning)}</select>
-      <label class="field-label" for="${switchId}">switch</label>
-      <select${t.form} id="${switchId}" name="${t.name("switchValue")}" data-provenance-field="switch">${levelOptions(fields.switches, row.switch)}</select>${row.rowKey ? claudeCodeToggle(t, row, slugId) : ""}
+      <span class="provenance-pair"><label class="field-label" for="${modelId}">model</label>
+      <select${t.form} id="${modelId}" name="${t.name("modelValue")}" data-provenance-field="model">${modelOptions(fields, row.model, row.unnamed ? "" : row.host)}</select></span>
+      <span class="provenance-pair"><label class="field-label" for="${reasoningId}">reasoning</label>
+      <select${t.form} id="${reasoningId}" name="${t.name("reasoningValue")}" data-provenance-field="reasoning">${levelOptions(fields.reasoning, row.reasoning)}</select></span>
+      <span class="provenance-pair"><label class="field-label" for="${switchId}">switch</label>
+      <select${t.form} id="${switchId}" name="${t.name("switchValue")}" data-provenance-field="switch">${levelOptions(fields.switches, row.switch)}</select></span>${row.rowKey ? claudeCodeToggle(t, row, slugId) : ""}
       ${USE_LAST}
     </div>`;
 }
@@ -126,9 +174,9 @@ export function renderProvenanceClientRows(fields, options = {}) {
   // Once Claude is credited, a further Claude model is added here rather than
   // through the general add row. Left blank, it adds nothing.
   const addClaude = fields.creditsClaude ? `<div class="provenance-client-row provenance-client-add-claude" data-provenance-row data-provenance-add data-host-key="claude">
-      <label class="field-label" for="${t.id("add-claude-model")}">another Claude model</label>
-      <select${t.form} id="${t.id("add-claude-model")}" name="${t.name("addClaudeModel")}" data-provenance-field="model">${modelOptions(fields, "", "Claude")}</select>
-      <label class="field-label" for="${t.id("add-claude-code")}"><input${t.form} type="checkbox" id="${t.id("add-claude-code")}" name="${t.name("addClaudeCode")}" value="1" data-provenance-field="claudeCode"> Claude Code</label>
+      <span class="provenance-pair"><label class="field-label" for="${t.id("add-claude-model")}">another Claude model</label>
+      <select${t.form} id="${t.id("add-claude-model")}" name="${t.name("addClaudeModel")}" data-provenance-field="model">${modelOptions(fields, "", "Claude")}</select></span>
+      <span class="provenance-pair"><label class="field-label" for="${t.id("add-claude-code")}"><input${t.form} type="checkbox" id="${t.id("add-claude-code")}" name="${t.name("addClaudeCode")}" value="1" data-provenance-field="claudeCode"> Claude Code</label></span>
       ${USE_LAST}${options.reportedBy ? `
       <span class="meta provenance-reported-by">reported by: ${options.reportedBy}</span>` : ""}
     </div>` : "";
@@ -138,13 +186,13 @@ export function renderProvenanceClientRows(fields, options = {}) {
   // switch tune a row once it is added and saved.
   const addable = fields.hasUnnamed ? [] : (fields.addableHosts || []);
   const addClient = addable.length ? `<div class="provenance-client-row provenance-client-add" data-provenance-row data-provenance-add>
-      <label class="field-label" for="${t.id("add-host")}">add drafting client</label>
+      <span class="provenance-pair"><label class="field-label" for="${t.id("add-host")}">add drafting client</label>
       <select${t.form} id="${t.id("add-host")}" name="${t.name("modelHost")}" data-provenance-host-select>${[
         `<option value="">(choose a drafting client)</option>`,
         ...addable.map(hostOption)
-      ].join("")}</select>
-      <label class="field-label" for="${t.id("add-model")}">model</label>
-      <select${t.form} id="${t.id("add-model")}" name="${t.name("modelValue")}" data-provenance-field="model">${modelOptions(fields, "")}</select>
+      ].join("")}</select></span>
+      <span class="provenance-pair"><label class="field-label" for="${t.id("add-model")}">model</label>
+      <select${t.form} id="${t.id("add-model")}" name="${t.name("modelValue")}" data-provenance-field="model">${modelOptions(fields, "")}</select></span>
       ${USE_LAST}
     </div>` : "";
   return `${rows}

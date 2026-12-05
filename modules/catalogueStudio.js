@@ -10,6 +10,7 @@ import {
 } from "./catalogueAuthorEngine.js";
 import { bindEssaySync, renderEssayPanel } from "./essayPanel.js";
 import { PROVENANCE_CLIENTS_TAG, PROVENANCE_LAST_USED_SCRIPT } from "./provenanceLastUsedElement.js";
+import { PROVENANCE_FIELDS_STYLE } from "./provenanceFields.js";
 
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -282,12 +283,14 @@ export function createCatalogueStudio({
   }
 
   // After a sync, show the essay's new state (the link fields come with the next load).
-  // The essay's credit rows use the puzzle page's "use last" element; the
-  // play app defines it here, once.
+  // The essay's credits form is the puzzle page's provenance editor: the play
+  // app adds its look and its "use last" element here, once.
   if (root && globalThis.customElements && !customElements.get(PROVENANCE_CLIENTS_TAG)) {
+    const style = globalThis.document.createElement("style");
+    style.textContent = PROVENANCE_FIELDS_STYLE;
     const script = globalThis.document.createElement("script");
     script.textContent = PROVENANCE_LAST_USED_SCRIPT;
-    globalThis.document.head.append(script);
+    globalThis.document.head.append(style, script);
   }
   if (root) bindEssaySync(root, {
     onSynced: body => catalogueId && load(catalogueId, { message: body?.credit === "saved" ? "Essay credits saved." : "Synced from Ghost." })
