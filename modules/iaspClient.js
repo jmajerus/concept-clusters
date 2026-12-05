@@ -9,14 +9,10 @@ import { syncEssayFromGhost } from "./ghostEssayLinks.js";
 import { essayPanelSummary } from "./essayPanel.js";
 import { authoringDatabaseUrl } from "./postgresPool.js";
 import { AUTHORING_SETTINGS } from "./authoringSettings.js";
-import {
-  AUTHORING_PROVENANCE_COLLABORATION,
-  generativeHostKey,
-  isClaudeFamilyContributor,
-  listGenerativeContributorsForEdit,
-  renderProvenanceL1
-} from "./authoringProvenance.js";
-import { applyProvenanceEditor } from "./draftReviewEdit.js";
+import { renderProvenanceL1 } from "./authoringProvenance.js";
+import { applyProvenanceEditor, parseProvenanceEditorParams } from "./draftReviewEdit.js";
+import { provenanceFieldsSummary } from "./provenanceFieldsSummary.js";
+import { loadProvenanceModelOffers } from "./provenanceModelOffers.js";
 
 function toolJson(result, name) {
   const text = result?.content?.filter(part => part.type === "text").map(part => part.text).join("\n") || "";
@@ -68,74 +64,30 @@ export async function loadEssayPanelSummary({ contentDocuments, target, actor, e
   const { workingCopy, published } = await essays.get({ for: target, actor });
   const summary = essayPanelSummary({ target, workingCopy, published });
   const latest = workingCopy?.document || published?.document;
-  return latest ? { ...summary, credit: essayCreditSummary(latest) } : summary;
-}
-
-function knownGenerativeHosts(settings) {
-  return [...new Set(Object.values(settings.hosts?.labels || {})
-    .map(label => (typeof label?.system === "string" ? label.system.trim() : ""))
-    .filter(Boolean))]
-    .sort((a, b) => a.localeCompare(b));
-}
-
-function claudeCodeKey(settings) {
-  return generativeHostKey(settings.hosts?.labels?.["claude-code"]?.system || "Claude Code", settings);
+  if (!latest) return summary;
+  // provenance-mcp's model suggestions; without them the model lists are empty.
+  const modelOffers = await loadProvenanceModelOffers({ env }).catch(() => null);
+  return { ...summary, credit: essayCreditSummary(latest, { modelOffers }) };
 }
 
 /**
  * The essay panel's credits: the byline as Concept Clusters derives it, and
- * the fields the editor sets (the same ones as a puzzle's provenance form).
+ * the provenance editor's fields (provenanceFields.js), as on a puzzle.
  */
-export function essayCreditSummary(document, settings = AUTHORING_SETTINGS) {
-  const provenance = document?.provenance || null;
-  const listed = listGenerativeContributorsForEdit(document, settings);
-  const listedKeys = new Set(listed.map(row => generativeHostKey(row.host, settings)));
-  const creditsClaude = listed.some(row => row.rowKey);
+export function essayCreditSummary(document, { settings = AUTHORING_SETTINGS, modelOffers = null } = {}) {
   return {
-    byline: renderProvenanceL1(provenance, settings) || null,
-    collaboration: provenance?.collaboration || "",
-    collaborationOptions: [...AUTHORING_PROVENANCE_COLLABORATION],
-    reviewedBy: provenance?.reviewedBy || "",
-    // Drafting clients not credited yet, for an essay saved before stamping
-    // or by a client the stamp couldn't name (as on a puzzle's form).
-    addableAgents: knownGenerativeHosts(settings)
-      .filter(host => !listedKeys.has(generativeHostKey(host, settings)))
-      .filter(host => !(creditsClaude && isClaudeFamilyContributor(host, settings))),
-    agents: listed.map(row => ({
-      key: row.rowKey || row.host,
-      host: row.host,
-      model: row.model || "",
-      // Claude rows say which Claude surface ran: only the editor knows Claude Code.
-      ...(row.rowKey ? { claudeCode: generativeHostKey(row.host, settings) === claudeCodeKey(settings) } : {})
-    }))
+    byline: renderProvenanceL1(document?.provenance || null, settings) || null,
+    fields: provenanceFieldsSummary(document, { settings, modelOffers })
   };
 }
 
 /**
- * The essay panel's credit form, applied to an essay's provenance the way a
- * puzzle's provenance form is (applyProvenanceEditor): collaboration (which
- * credits the editor by name), reviewer, and each agent's model and surface.
+ * The credits form's fields (form-encoded, as the puzzle page posts its
+ * provenance), applied by the same applyProvenanceEditor. The editor named
+ * is the signed-in one, never a posted name.
  */
-export function applyEssayCreditForm(provenance, body, { authorName, settings = AUTHORING_SETTINGS } = {}) {
-  const text = value => (typeof value === "string" ? value : "");
-  const agents = Array.isArray(body?.agents) ? body.agents.filter(a => text(a?.key).trim()) : [];
-  // Adding a client goes the host-keyed way, which credits it if it isn't yet.
-  const added = text(body?.addAgent?.host).trim()
-    ? [{ key: text(body.addAgent.host).trim(), model: text(body.addAgent.model) }]
-    : [];
-  const form = {
-    authorName,
-    collaboration: text(body?.collaboration),
-    reviewedBy: body?.reviewedBy === undefined ? undefined : text(body.reviewedBy),
-    models: [...agents, ...added].map(a => ({ host: text(a.key).trim(), model: text(a.model).trim() })),
-    reasonings: [],
-    switches: [],
-    claudeSurfaces: agents
-      .filter(a => typeof a.claudeCode === "boolean")
-      .map(a => ({ host: text(a.key).trim(), claudeCode: a.claudeCode })),
-    addedClaudeRow: null,
-    identifyHost: ""
-  };
+export function applyEssayCreditForm(provenance, params, { authorName, settings = AUTHORING_SETTINGS } = {}) {
+  const form = { ...parseProvenanceEditorParams(params), authorName };
   return applyProvenanceEditor(provenance ? { provenance } : {}, form, settings).provenance || null;
 }
 
@@ -144,7 +96,7 @@ function actorName(actor) {
   return AUTHORING_SETTINGS.credit?.defaultAuthorName || "";
 }
 
-async function readJson(req, limit = 64_000) {
+async function readForm(req, limit = 64_000) {
   const chunks = [];
   let size = 0;
   for await (const chunk of req) {
@@ -152,8 +104,7 @@ async function readJson(req, limit = 64_000) {
     if (size > limit) throw new Error("Request is too large.");
     chunks.push(Buffer.from(chunk));
   }
-  const text = Buffer.concat(chunks).toString("utf8").trim();
-  return text ? JSON.parse(text) : {};
+  return new URLSearchParams(Buffer.concat(chunks).toString("utf8"));
 }
 
 const ESSAY_ADMIN_PATH = /^\/admin\/essays\/(catalogue|puzzle)\/([a-z0-9]+(?:-[a-z0-9]+)*)\/(summary\.json|source\.md|sync|credit)$/;
@@ -183,7 +134,7 @@ export async function handleEssayAdminRequest(req, res, { loadWorkspace, env = p
       return true;
     }
     if (match[3] === "credit") {
-      const body = await readJson(req);
+      const params = await readForm(req);
       const workspace = await loadWorkspace();
       const essays = essayServiceFor(workspace, env);
       if (!essays) throw new EssaysUnavailableError();
@@ -193,7 +144,7 @@ export async function handleEssayAdminRequest(req, res, { loadWorkspace, env = p
         send(404, "application/json; charset=utf-8", JSON.stringify({ credit: "failed", note: `No essay for ${target.kind} '${target.id}'.` }));
         return true;
       }
-      const provenance = applyEssayCreditForm(latest.provenance, body, { authorName: actorName(workspace.actor) });
+      const provenance = applyEssayCreditForm(latest.provenance, params, { authorName: actorName(workspace.actor) });
       const { essay } = await essays.setProvenance({ for: target, provenance, actor: workspace.actor });
       console.log(`[essay] credits for ${essay.id} saved; Ghost draft rendered again`);
       send(200, "application/json; charset=utf-8", JSON.stringify({

@@ -55,16 +55,6 @@ import {
   subcategoryIdForPuzzle
 } from "../puzzles/categories.js";
 import {
-  AUTHORING_PROVENANCE_COLLABORATION,
-  AUTHORING_PROVENANCE_REASONING_LABELS,
-  AUTHORING_PROVENANCE_REASONING_LEVELS,
-  AUTHORING_PROVENANCE_REVIEWED_BY_MAX,
-  AUTHORING_PROVENANCE_SWITCH_LABELS,
-  AUTHORING_PROVENANCE_SWITCHES,
-  generativeHostKey,
-  isClaudeFamilyContributor,
-  UNIDENTIFIED_GENERATIVE_SYSTEM,
-  listGenerativeContributorsForEdit,
   resolveLessonByline,
   renderProvenanceL1,
   renderProvenanceL2
@@ -73,20 +63,18 @@ import { AUTHORING_SETTINGS } from "./authoringSettings.js";
 import { REPEATABLE_LIST_ELEMENT_SCRIPT } from "./repeatableListElement.js";
 import { CLASSIFICATION_EDITOR_SCRIPT } from "./classificationEditorElement.js";
 import { PROVENANCE_CLIENTS_TAG, PROVENANCE_LAST_USED_SCRIPT } from "./provenanceLastUsedElement.js";
+import {
+  renderProvenanceClientRows,
+  renderProvenanceCollaborationField,
+  renderProvenanceReviewedByField
+} from "./provenanceFields.js";
+import { provenanceFieldsSummary } from "./provenanceFieldsSummary.js";
 import { authoredLinks, authoredLearningLinks, authoredLinksExcludingCitationUrls } from "./termInfo.js";
 import {
   boardLimitWaiverMatches,
   boardLimitWaiverTargets,
   boardLimitWaiverTypeSummaries
 } from "./boardLimitWaivers.js";
-
-function knownGenerativeHostSystems() {
-  const labels = AUTHORING_SETTINGS.hosts?.labels || {};
-  return [...new Set(Object.values(labels)
-    .map(label => typeof label?.system === "string" ? label.system.trim() : "")
-    .filter(Boolean))]
-    .sort((left, right) => left.localeCompare(right));
-}
 
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -2908,163 +2896,18 @@ function renderProvenanceOverride({
   if (!edit?.draftId) return "";
 
   const provenanceSettings = AUTHORING_SETTINGS;
-  const current = document?.provenance?.collaboration || "";
   const author = authorDisplayName(actor) || AUTHORING_SETTINGS.credit?.defaultAuthorName || "";
   const l2 = renderProvenanceL2(document?.provenance, provenanceSettings);
   const l1 = renderProvenanceL1(document?.provenance, provenanceSettings);
   const slot = copyHidden(edit, { section: "provenance", id: "", term: "", field: "editor" });
   const form = slot.form;
   const prefix = slot.prefix;
-  const options = AUTHORING_PROVENANCE_COLLABORATION.map(mode => {
-    const selected = mode === current ? " selected" : "";
-    return `<option value="${escapeHtml(mode)}"${selected}>${escapeHtml(mode)}</option>`;
-  }).join("");
-  const generativeHosts = listGenerativeContributorsForEdit(document, provenanceSettings);
-  const offersByName = provenanceModelOffers?.available
-    ? (provenanceModelOffers.offersByName || {})
-    : {};
-  const offeredLabels = provenanceModelOffers?.available
-    ? (provenanceModelOffers.labels || [])
-    : [];
-
-  // Model names come from provenance-mcp's catalog and per-system offers.
-  // Concept Clusters has no independent provider model curation.
-  function modelSelectOptions(current, host = "") {
-    const trimmed = typeof current === "string" ? current.trim() : "";
-    const trimmedLower = trimmed.toLowerCase();
-    const hostName = String(host || "").trim().toLowerCase();
-    const modelSuggestions = hostName
-      ? (offersByName[hostName] || offeredLabels)
-      : offeredLabels;
-    const known = modelSuggestions.some(option => option.toLowerCase() === trimmedLower);
-    const extra = trimmed && !known ? [trimmed] : [];
-    return [
-      `<option value="">(unspecified)</option>`,
-      ...modelSuggestions.map(option => {
-        // Case-insensitive match: a stored model differing only by case from
-        // a canonical suggestion (e.g. an MCP-reported slug) still lands on
-        // that option selected, rather than matching "known" above yet
-        // rendering with nothing selected.
-        const selected = option.toLowerCase() === trimmedLower ? " selected" : "";
-        return `<option value="${escapeHtml(option)}"${selected}>${escapeHtml(option)}</option>`;
-      }),
-      // A value already on the document that isn't in the shared list yet
-      // (e.g. a model newer than the last suggestions update) stays selected
-      // and visible rather than silently disappearing.
-      ...extra.map(option =>
-        `<option value="${escapeHtml(option)}" selected>${escapeHtml(option)} (not in list)</option>`
-      )
-    ].join("");
-  }
-
-  function levelSelectOptions(levels, labels, current) {
-    return [
-      `<option value="">(not set)</option>`,
-      ...levels.map(level => {
-        const selected = level === current ? " selected" : "";
-        return `<option value="${escapeHtml(level)}"${selected}>${escapeHtml(labels[level])}</option>`;
-      })
-    ].join("");
-  }
-
-  // Which "use last" memory a row reads and writes (provenanceLastUsedElement.js).
-  function lastUsedKey(host) {
-    return isClaudeFamilyContributor(host) ? "claude" : generativeHostKey(host);
-  }
-  function hostOption(host) {
-    return `<option value="${escapeHtml(host)}" data-host-key="${escapeHtml(lastUsedKey(host))}">${escapeHtml(host)}</option>`;
-  }
-  const useLastButton = `<button type="button" class="provenance-use-last" data-provenance-use-last hidden></button>`;
-
-  function clientRow({ host, rowKey, model, reasoning, switch: switchValue }) {
-    // A Claude row posts its full name (rowKey): one puzzle may credit Claude
-    // with several models, so the host alone cannot say which row to edit.
-    const key = rowKey || host;
-    // host comes from stored provenance (a contributor name), not a fixed
-    // vocabulary -- escape before it lands in an id/for attribute, same as
-    // the value attributes below.
-    const slugId = escapeHtml(key.replace(/\s+/g, "-").toLowerCase());
-    const modelId = `provenance-model-${slugId}`;
-    const reasoningId = `provenance-reasoning-${slugId}`;
-    const switchId = `provenance-switch-${slugId}`;
-    // The unnamed placeholder is a blank, not a contributor: an agent we know
-    // ran but could not name. It is the one host that can be filled in here,
-    // because naming it completes a record rather than overwriting something a
-    // client actually presented.
-    const unnamed = generativeHostKey(host) ===
-      generativeHostKey(UNIDENTIFIED_GENERATIVE_SYSTEM);
-    const hostCell = unnamed
-      ? `<label class="field-label" for="provenance-identify">drafting client</label>
-      <select${form} id="provenance-identify" name="${prefix}identifyHost" data-provenance-host-select>${[
-        `<option value="">${escapeHtml(UNIDENTIFIED_GENERATIVE_SYSTEM)} (not identified)</option>`,
-        ...knownGenerativeHostSystems().map(hostOption)
-      ].join("")}</select>`
-      : `<span class="provenance-host">${escapeHtml(host)}</span>`;
-    const hostKeyAttr = unnamed ? "" : ` data-host-key="${escapeHtml(lastUsedKey(host))}"`;
-    return `<div class="provenance-client-row${unnamed ? " provenance-client-unnamed" : ""}" data-provenance-row${hostKeyAttr}>
-      ${hostCell}
-      <input${form} type="hidden" name="${prefix}modelHost" value="${escapeHtml(key)}">
-      <input${form} type="hidden" name="${prefix}reasoningHost" value="${escapeHtml(key)}">
-      <input${form} type="hidden" name="${prefix}switchHost" value="${escapeHtml(key)}">
-      <label class="field-label" for="${modelId}">model</label>
-      <select${form} id="${modelId}" name="${prefix}modelValue" data-provenance-field="model">${modelSelectOptions(model, unnamed ? "" : host)}</select>
-      <label class="field-label" for="${reasoningId}">reasoning</label>
-      <select${form} id="${reasoningId}" name="${prefix}reasoningValue" data-provenance-field="reasoning">${levelSelectOptions(AUTHORING_PROVENANCE_REASONING_LEVELS, AUTHORING_PROVENANCE_REASONING_LABELS, reasoning)}</select>
-      <label class="field-label" for="${switchId}">switch</label>
-      <select${form} id="${switchId}" name="${prefix}switchValue" data-provenance-field="switch">${levelSelectOptions(AUTHORING_PROVENANCE_SWITCHES, AUTHORING_PROVENANCE_SWITCH_LABELS, switchValue)}</select>${rowKey ? claudeCodeToggle(host, key, slugId) : ""}
-      ${useLastButton}
-    </div>`;
-  }
+  const fields = provenanceFieldsSummary(document, { settings: provenanceSettings, modelOffers: provenanceModelOffers });
+  const target = { prefix, form: WORKING_COPY_FORM_ID };
+  const hasUnnamed = fields.hasUnnamed;
   // The MCP frame credits every Claude surface as "Claude"; only the editor
   // knows when it was Claude Code.
   const claudeReportedBy = claudeReportedBySummary(assistanceStamps);
-  const claudeCodeKey = generativeHostKey(
-    AUTHORING_SETTINGS.hosts?.labels?.["claude-code"]?.system || "Claude Code");
-  function claudeCodeToggle(host, key, slugId) {
-    const checked = generativeHostKey(host) === claudeCodeKey ? " checked" : "";
-    const toggleId = `provenance-claude-code-${slugId}`;
-    return `
-      <input${form} type="hidden" name="${prefix}claudeSurfaceHost" value="${escapeHtml(key)}">
-      <label class="field-label" for="${toggleId}"><input${form} type="checkbox" id="${toggleId}" name="${prefix}claudeCodeHost" value="${escapeHtml(key)}" data-provenance-field="claudeCode"${checked}> Claude Code</label>`;
-  }
-  const clientRows = generativeHosts.map(clientRow).join("");
-  // Once Claude is credited, a further Claude model is added here rather than
-  // through the general add row. Left blank, it adds nothing; a model the
-  // existing row already has merges into it. The frame's hint sits here, once.
-  const creditsClaude = generativeHosts.some(({ rowKey }) => rowKey);
-  const hostForClaudeRow = "Claude";
-  const addClaudeRow = creditsClaude ? `<div class="provenance-client-row provenance-client-add-claude" data-provenance-row data-provenance-add data-host-key="claude">
-      <label class="field-label" for="provenance-add-claude-model">another Claude model</label>
-      <select${form} id="provenance-add-claude-model" name="${prefix}addClaudeModel" data-provenance-field="model">${modelSelectOptions("", hostForClaudeRow)}</select>
-      <label class="field-label" for="provenance-add-claude-code"><input${form} type="checkbox" id="provenance-add-claude-code" name="${prefix}addClaudeCode" value="1" data-provenance-field="claudeCode"> Claude Code</label>
-      ${useLastButton}${claudeReportedBy ? `
-      <span class="meta provenance-reported-by">reported by: ${claudeReportedBy}</span>` : ""}
-    </div>` : "";
-
-  // Only offer hosts that don't already have a row above -- a host already
-  // stamped (by MCP or a prior manual add) is tuned in place there, not
-  // re-added here as a second, redundant path to the same fields.
-  const listedHostKeys = new Set(generativeHosts.map(({ host }) => generativeHostKey(host)));
-  const unlistedHosts = knownGenerativeHostSystems()
-    .filter(host => !listedHostKeys.has(generativeHostKey(host)))
-    .filter(host => !(creditsClaude && isClaudeFamilyContributor(host)));
-  // While the blank is unfilled there is one way to name the agent -- the
-  // select on its own row. Offering the add row too would present naming the
-  // known agent and inventing a second one as the same gesture.
-  const hasUnnamed = generativeHosts.some(({ host }) =>
-    generativeHostKey(host) === generativeHostKey(UNIDENTIFIED_GENERATIVE_SYSTEM));
-  // Reasoning/switch aren't offered on the add row itself -- they tune a
-  // specific client's row, which this one becomes only once added and saved.
-  const addClientRow = unlistedHosts.length && !hasUnnamed ? `<div class="provenance-client-row provenance-client-add" data-provenance-row data-provenance-add>
-      <label class="field-label" for="provenance-add-host">add drafting client</label>
-      <select${form} id="provenance-add-host" name="${prefix}modelHost" data-provenance-host-select>${[
-        `<option value="">(choose a drafting client)</option>`,
-        ...unlistedHosts.map(hostOption)
-      ].join("")}</select>
-      <label class="field-label" for="provenance-add-model">model</label>
-      <select${form} id="provenance-add-model" name="${prefix}modelValue" data-provenance-field="model">${modelSelectOptions("")}</select>
-      ${useLastButton}
-    </div>` : "";
 
   return `<aside class="provenance-override">
     <h2>Provenance</h2>
@@ -3079,18 +2922,10 @@ function renderProvenanceOverride({
       <${PROVENANCE_CLIENTS_TAG} class="provenance-clients" data-form="${WORKING_COPY_FORM_ID}">
         <p class="field-label">Drafting client</p>
         <p class="meta">Confirmed by the MCP probe when a client identifies itself, or added here. Model, reasoning, and switch are optional -- set them only when you're confident what ran; they concatenate into the derived byline after the model (for example Grok 4.6 High Fast). A "use last" button fills a row's blank fields with what you last saved for that client in this browser; nothing is filled until you click it.</p>${hasUnnamed ? `<p class="meta">This puzzle records an agent that could not be named when it was written. Choosing a drafting client above fills that blank in place -- it does not add a second contributor. Leave it unidentified unless you have evidence of which client ran. A client the MCP probe confirmed is not editable here; correcting one of those is a removal, not a rename.</p>` : ""}${unidentifiedReviewNote(reviewEvents, assistanceStamps, hasUnnamed)}${uncheckedReviewNote(reviewEvents, assistanceStamps)}
-        ${clientRows}
-        ${addClaudeRow}
-        ${addClientRow}
+        ${renderProvenanceClientRows(fields, { ...target, reportedBy: claudeReportedBy })}
       </${PROVENANCE_CLIENTS_TAG}>
-      <div class="provenance-field">
-        <label class="field-label" for="provenance-collaboration">collaboration</label>
-        <select${form} id="provenance-collaboration" name="${prefix}collaboration">${options}</select>
-      </div>
-      <div class="provenance-field">
-        <label class="field-label" for="provenance-reviewedBy">Reviewed by</label>
-        <input${form} type="text" id="provenance-reviewedBy" name="${prefix}reviewedBy" value="${escapeHtml(document?.provenance?.reviewedBy || "")}" placeholder="optional" maxlength="${AUTHORING_PROVENANCE_REVIEWED_BY_MAX}" autocomplete="name" size="32">
-      </div>
+      ${renderProvenanceCollaborationField(fields, target)}
+      ${renderProvenanceReviewedByField(fields, target)}
       <p class="meta">Optional reviewer name for the lesson byline (for example, reviewed by Jane Expertsmith). This is your attribution, not a sign-off the reviewer has to click. Leave blank when no one reviewed. Saved with Save working copy.</p>
     </div>
   </aside>`;
