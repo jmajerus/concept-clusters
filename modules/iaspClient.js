@@ -118,7 +118,14 @@ export async function handleEssayAdminRequest(req, res, { loadWorkspace, env = p
     if (source === undefined) send(404, "text/plain; charset=utf-8", `No essay source is kept for ${target.kind} '${target.id}'.\n`);
     else send(200, "text/markdown; charset=utf-8", source);
   } catch (error) {
-    send(500, "text/plain; charset=utf-8", `${error.message}\n`);
+    if (match[3] === "sync") {
+      // JSON, so the panel can show why; essays without iasp-mcp are unavailable, not broken.
+      const unavailable = error instanceof EssaysUnavailableError;
+      send(unavailable ? 503 : 500, "application/json; charset=utf-8",
+        JSON.stringify({ sync: unavailable ? "unavailable" : "failed", note: error.message }));
+    } else {
+      send(500, "text/plain; charset=utf-8", `${error.message}\n`);
+    }
   }
   return true;
 }

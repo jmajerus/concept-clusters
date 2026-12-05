@@ -80,6 +80,8 @@ export function essayPanelSummary({ target, workingCopy = null, published = null
     previewUrl: httpUrl(rendering?.previewUrl),
     editorUrl: rendering ? ghostEditorUrl(rendering) : null,
     sourceUrl: essaySourcePath(target),
+    // A Ghost post to sync from; an essay without a rendering has none.
+    hasGhostPost: Boolean(rendering?.postId),
     iaspVocabulary: Number.isInteger(latest.iasp?.vocabulary?.through) ? latest.iasp.vocabulary.through : null
   };
 }
@@ -130,9 +132,9 @@ export function renderEssayPanel(summary, { hasArticle = false } = {}) {
         ? `<p class="meta"><strong>Edited in Ghost:</strong> the published body isn't the one rendered from the source. Make the same fix in the source, or the next save replaces it.</p>`
         : ""}
       <p>${links}</p>
-      <p><button type="button" data-essay-sync="${escapeHtml(essaySyncPath(target))}"
+      ${summary.hasGhostPost ? `<p><button type="button" data-essay-sync="${escapeHtml(essaySyncPath(target))}"
         title="Does what Ghost's publish notice would have done, for when it was missed: links the published post here and publishes its source. Only for a post published in Ghost.">Sync from Ghost</button>
-        <span class="meta" data-essay-sync-status role="status"></span></p>
+        <span class="meta" data-essay-sync-status role="status"></span></p>` : ""}
     </div>`;
 }
 
@@ -156,11 +158,19 @@ export function bindEssaySync(root, { onSynced = () => {} } = {}) {
     if (status) status.textContent = "Checking Ghost…";
     try {
       const response = await fetch(button.getAttribute("data-essay-sync"), { method: "POST" });
-      const body = await response.json().catch(() => ({}));
-      const errors = (body.results || []).filter(r => r.error).map(r => r.error);
+      const raw = await response.text();
+      let body = {};
+      try {
+        body = JSON.parse(raw);
+      } catch {
+        body = { note: raw.trim() };
+      }
+      const results = body.results || [];
+      const errors = results.filter(r => r.error).map(r => r.error);
       const text = errors.length ? `Failed: ${errors.join("; ")}` : SYNC_TEXT[body.sync] || body.note || `HTTP ${response.status}`;
       if (status) status.textContent = text;
-      if (body.sync === "synced") onSynced(body);
+      // Refresh after anything that changed, a partial sync included.
+      if (results.some(r => !r.error)) await onSynced(body);
     } catch (error) {
       if (status) status.textContent = `Failed: ${error.message}`;
     } finally {

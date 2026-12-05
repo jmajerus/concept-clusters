@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createMemoryContentDocumentRepository } from "../modules/contentDocumentRepository.js";
-import { essayPanelSummary, essayWordCount, renderEssayPanel } from "../modules/essayPanel.js";
+import { bindEssaySync, essayPanelSummary, essayWordCount, renderEssayPanel } from "../modules/essayPanel.js";
 import { handleEssayAdminRequest, loadEssayPanelSummary } from "../modules/iaspClient.js";
 import { createEssayService } from "../modules/essays.js";
 import { syncEssayFromGhost } from "../modules/ghostEssayLinks.js";
@@ -132,6 +132,9 @@ export async function run() {
   // The panel offers Sync from Ghost once there is a Ghost post, not before.
   assert.match(renderEssayPanel(draft), /data-essay-sync="\/admin\/essays\/catalogue\/the-uses-of-attention\/sync"/);
   assert.doesNotMatch(renderEssayPanel({ target: TARGET, state: "none" }), /data-essay-sync/);
+  const noRendering = essayPanelSummary({ target: TARGET, workingCopy: { document: { ...essay("t1"), renderings: [] } } });
+  assert.equal(noRendering.hasGhostPost, false);
+  assert.doesNotMatch(renderEssayPanel(noRendering), /data-essay-sync/);
 
   // Sync from Ghost: only a post Ghost has published; then what the publish delivery does.
   {
@@ -176,5 +179,34 @@ export async function run() {
     };
     assert.equal((await call("GET", {})).status, 405);
     assert.equal((await call("POST", { origin: "https://evil.example", host: "authoring.example.org" })).status, 403);
+    // Without iasp-mcp the sync is unavailable (503, with why), not a server error.
+    const off = await call("POST", { origin: "http://authoring.example.org", host: "authoring.example.org" });
+    assert.equal(off.status, 503);
+    assert.equal(JSON.parse(off.body).sync, "unavailable");
+  }
+
+  // The button's handler: shows a plain-text error as is, and refreshes (awaited) after a partial sync.
+  {
+    let handler;
+    const root = { addEventListener: (_type, fn) => { handler = fn; } };
+    const status = { textContent: "" };
+    const button = { disabled: false, getAttribute: () => "/sync", parentElement: { querySelector: () => status } };
+    const click = () => handler({ target: { closest: () => button } });
+    let refreshed = 0;
+    bindEssaySync(root, { onSynced: async () => { await Promise.resolve(); refreshed++; } });
+    const realFetch = globalThis.fetch;
+    try {
+      globalThis.fetch = async () => new Response("iasp-mcp has no tool get_ghost_post\n", { status: 500 });
+      await click();
+      assert.equal(status.textContent, "iasp-mcp has no tool get_ghost_post");
+      assert.equal(refreshed, 0);
+      globalThis.fetch = async () => new Response(JSON.stringify({ sync: "failed", results: [{ action: "link" }, { action: "essay", error: "conflict" }] }), { status: 500 });
+      await click();
+      assert.equal(status.textContent, "Failed: conflict");
+      assert.equal(refreshed, 1, "a partial sync still refreshes");
+      assert.equal(button.disabled, false);
+    } finally {
+      globalThis.fetch = realFetch;
+    }
   }
 }
