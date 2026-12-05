@@ -1206,6 +1206,12 @@ export function applyProvenanceCollaboration(document, {
   // fit the contributor list. All four modes report the same way: previously
   // "human" and "ai" raised this, while "humanPrimary" and "aiPrimary" fell
   // through and were silently rewritten by inference.
+  if (provenance.collaboration !== collaboration && collaboration === "human" && hasGenerative) {
+    throw new Error(
+      'collaboration "human" means no agent contributed, but this document ' +
+      "credits one. Choose another part, or remove the agent first."
+    );
+  }
   if (provenance.collaboration !== collaboration) {
     const missing = hasGenerative ? "a human contributor" : "a generative contributor";
     throw new Error(

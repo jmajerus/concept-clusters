@@ -257,7 +257,7 @@ the published post (URL, title, custom excerpt, reading time).
   no `provenance` sends no credit. The essay panel's credits form is the
   puzzle page's provenance editor (the same fields, from
   `provenanceFields.js`, read by the same parser and `applyProvenanceEditor`):
-  collaboration (which credits the editor by name), naming an agent the stamp
+  your part (see Provenance editor below), naming an agent the stamp
   couldn't, adding a drafting client, each agent's model, reasoning, switch,
   and Claude surface, and a reviewer
   (`POST /admin/essays/<kind>/<id>/credit`, form-encoded, same origin only). Saving it
@@ -284,6 +284,28 @@ the published post (URL, title, custom excerpt, reading time).
   target `https://<authoring host>/hooks/ghost` and the same secret. Results
   are logged on the server as `[ghost essay] link|unlink|essay <slug> → <kind> <id>`.
 
+
+### Provenance editor
+
+The puzzle page's Provenance section and the essay panel's credits form are
+one editor (`provenanceFields.js`, fed by `provenanceFieldsSummary.js`):
+
+- **Your part.** One select says how the signed-in editor contributed, each
+  choice named by the byline it gives: Wrote it (`human`), Directed it
+  (`humanPrimary`, "with editorial direction by"), Edited it (`aiPrimary`,
+  "edited by"), Reviewed it (mode `ai` with you as `reviewedBy`), or None
+  (`ai`). "Reviewed by" is then for someone other than you, and hides while
+  Reviewed it is chosen.
+- **Credited as.** A read-only line names who "you" is: sign-in's display
+  name, else `AUTHORING_AUTHOR_NAME` from the server's environment. With
+  neither, a part that names you is refused, saying so. No name is written
+  into the settings (the repo is public).
+- **Live preview.** As a field changes, the page posts the fields with the
+  saved provenance to `POST /admin/provenance/preview` (same origin only),
+  which applies them with Save's parser and `applyProvenanceEditor`, saves
+  nothing, and answers the "current" and "byline (derived)" lines. They are
+  marked "preview, unsaved" until they match what is saved, and a part Save
+  would refuse shows why.
 ## Files
 
 | File | Purpose |
@@ -377,6 +399,7 @@ anything ever imports from it directly):
 | `authoringServerRevision.js` | The branch and commit the LAN server started on, compared with the current checkout, `origin/main`, and the branch's origin ref; `createServerRevisionMonitor` turns `.git` changes, push webhooks, and the fallback `ls-remote` poller into change events for `/admin/server-revision/events` | — |
 | `githubPushWebhook.js` | `POST /hooks/github`: verifies GitHub's `X-Hub-Signature-256` against `AUTHORING_GITHUB_WEBHOOK_SECRET` and triggers a fetch and status refresh on push | — |
 | `ghostEssayLinks.js` | `POST /hooks/ghost`: verifies Ghost's `X-Ghost-Signature` against `AUTHORING_GHOST_WEBHOOK_SECRET` and links a published essay as the article of the catalogue or puzzle its `#cc-…` tag names, publishing its kept source | — |
+| `provenancePreview.js` | `POST /admin/provenance/preview`: the provenance editor's unsaved byline, from Save's parser and apply | — |
 | `provenanceFields.js` | The provenance editor's fields (drafting-client rows, collaboration, reviewer), browser-safe; shared by the puzzle page and the essay panel. `provenanceFieldsSummary.js` builds what they show on the server | — |
 | `essays.js` | Essay documents (an essay's IASP source, kept as the master copy) and the service behind `save_essay`, `get_essay`, the webhook's publish, and `npm run essays:rerender` | — |
 | `iaspClient.js` | iasp-mcp's Ghost tools over MCP (`IASP_MCP_URL`), the LAN workspace's essay service, and the essay admin routes | — |

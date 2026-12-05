@@ -12,7 +12,7 @@
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { AUTHORING_SETTINGS } from "../modules/authoringSettings.js";
+import { AUTHORING_SETTINGS, defaultAuthorName } from "../modules/authoringSettings.js";
 import {
   normalizeLessonCredit,
   systemsForLessonCredit
@@ -62,7 +62,7 @@ async function main() {
         document.provenance?.contributors,
         AUTHORING_SETTINGS
       ),
-      authorName: AUTHORING_SETTINGS.credit.defaultAuthorName,
+      authorName: defaultAuthorName(AUTHORING_SETTINGS),
       settings: AUTHORING_SETTINGS,
       allowOpaqueAppend: false
     });

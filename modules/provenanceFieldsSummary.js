@@ -5,7 +5,6 @@
 // are; the result is plain JSON, so the essay panel can send it to the
 // browser (summary.json).
 import {
-  AUTHORING_PROVENANCE_COLLABORATION,
   AUTHORING_PROVENANCE_REASONING_LABELS,
   AUTHORING_PROVENANCE_REASONING_LEVELS,
   AUTHORING_PROVENANCE_REVIEWED_BY_MAX,
@@ -18,7 +17,39 @@ import {
   renderProvenanceL1,
   renderProvenanceL2
 } from "./authoringProvenance.js";
-import { AUTHORING_SETTINGS } from "./authoringSettings.js";
+import { AUTHORING_SETTINGS, defaultAuthorName } from "./authoringSettings.js";
+
+/**
+ * The name the signed-in editor is credited by: sign-in's display name,
+ * else AUTHORING_AUTHOR_NAME (defaultAuthorName), else none.
+ */
+export function creditedAuthorName(actor, settings = AUTHORING_SETTINGS) {
+  if (typeof actor?.name === "string" && actor.name.trim()) return actor.name.trim();
+  return defaultAuthorName(settings) || "";
+}
+
+/**
+ * "Your part" choices, each named by the byline it gives (the credit
+ * templates' wording). "reviewed" is mode ai with you as the reviewer.
+ */
+export const PROVENANCE_PARTS = Object.freeze([
+  Object.freeze({ value: "human", label: "Wrote it: By you" }),
+  Object.freeze({ value: "humanPrimary", label: "Directed it: …, with editorial direction by you" }),
+  Object.freeze({ value: "aiPrimary", label: "Edited it: …; edited by you" }),
+  Object.freeze({ value: "reviewed", label: "Reviewed it: …; reviewed by you" }),
+  Object.freeze({ value: "ai", label: "None: Drafted with …" })
+]);
+
+function sameName(left, right) {
+  const norm = value => (typeof value === "string" ? value.trim().replace(/\s+/g, " ").toLowerCase() : "");
+  return Boolean(norm(left)) && norm(left) === norm(right);
+}
+
+/** The part a provenance gives its editor: its mode, or "reviewed" when you are an ai mode's reviewer. */
+export function provenancePart(provenance, authorName) {
+  const mode = provenance?.collaboration || "";
+  return mode === "ai" && sameName(provenance?.reviewedBy, authorName) ? "reviewed" : mode;
+}
 
 /** Every drafting client the settings name, sorted. */
 export function knownGenerativeHostSystems(settings = AUTHORING_SETTINGS) {
@@ -42,7 +73,7 @@ export function lastUsedHostKey(host, settings = AUTHORING_SETTINGS) {
  * @param {{ settings?: object, modelOffers?: object|null }} options
  *   modelOffers: loadProvenanceModelOffers' answer; unavailable means no suggestions
  */
-export function provenanceFieldsSummary(document, { settings = AUTHORING_SETTINGS, modelOffers = null } = {}) {
+export function provenanceFieldsSummary(document, { settings = AUTHORING_SETTINGS, modelOffers = null, actor = null } = {}) {
   const provenance = document?.provenance || null;
   const hostOption = host => ({ host, hostKey: lastUsedHostKey(host, settings) });
   const unnamedKey = generativeHostKey(UNIDENTIFIED_GENERATIVE_SYSTEM, settings);
@@ -65,7 +96,14 @@ export function provenanceFieldsSummary(document, { settings = AUTHORING_SETTING
   const known = knownGenerativeHostSystems(settings);
   const available = Boolean(modelOffers?.available);
 
+  const authorName = creditedAuthorName(actor, settings);
+  const part = provenancePart(provenance, authorName);
   return {
+    // As saved, for the live preview to apply the form's fields to.
+    provenance,
+    authorName,
+    part,
+    partOptions: PROVENANCE_PARTS.map(option => ({ ...option })),
     // Read-only: the provenance as recorded, and the byline derived from it.
     current: renderProvenanceL2(provenance, settings) || "",
     byline: renderProvenanceL1(provenance, settings) || "",
@@ -86,9 +124,8 @@ export function provenanceFieldsSummary(document, { settings = AUTHORING_SETTING
     },
     reasoning: { levels: [...AUTHORING_PROVENANCE_REASONING_LEVELS], labels: { ...AUTHORING_PROVENANCE_REASONING_LABELS } },
     switches: { levels: [...AUTHORING_PROVENANCE_SWITCHES], labels: { ...AUTHORING_PROVENANCE_SWITCH_LABELS } },
-    collaboration: provenance?.collaboration || "",
-    collaborationOptions: [...AUTHORING_PROVENANCE_COLLABORATION],
-    reviewedBy: provenance?.reviewedBy || "",
+    // Someone other than you; when you are the reviewer, the box is empty.
+    reviewedBy: part === "reviewed" ? "" : provenance?.reviewedBy || "",
     reviewedByMax: AUTHORING_PROVENANCE_REVIEWED_BY_MAX
   };
 }

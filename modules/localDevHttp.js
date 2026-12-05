@@ -11,6 +11,7 @@ import { handleAuthoringAdminIndex, SERVER_SHUTDOWN_EVENT } from "./authoringAdm
 import { handleGithubPushWebhook } from "./githubPushWebhook.js";
 import { applyEssayLinks, createGhostWebhookHandler } from "./ghostEssayLinks.js";
 import { essayServiceFor, handleEssayAdminRequest } from "./iaspClient.js";
+import { handleProvenancePreviewRequest } from "./provenancePreview.js";
 import { loadWikiLinkHealth } from "./wikiLinkCheck.js";
 import { createServerRevisionMonitor, readGitRevision } from "./authoringServerRevision.js";
 import {
@@ -210,6 +211,9 @@ export function createLocalDevDraftHandler(repositoryRoot = DEFAULT_ROOT) {
     })) return true;
     if (await ghostEssays(req, res)) return true;
     if (await handleEssayAdminRequest(req, res, {
+      loadWorkspace: () => resolveLocalAuthoringWorkspace({ repositoryRoot })
+    })) return true;
+    if (await handleProvenancePreviewRequest(req, res, {
       loadWorkspace: () => resolveLocalAuthoringWorkspace({ repositoryRoot })
     })) return true;
     const admin = await handleAuthoringAdminIndex(req, res, {
