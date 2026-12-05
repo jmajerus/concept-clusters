@@ -134,8 +134,34 @@ export function renderEssayPanel(summary, { hasArticle = false } = {}) {
       <p>${links}</p>
       ${summary.hasGhostPost ? `<p><button type="button" data-essay-sync="${escapeHtml(essaySyncPath(target))}"
         title="Does what Ghost's publish notice would have done, for when it was missed: links the published post here and publishes its source. Only for a post published in Ghost.">Sync from Ghost</button>
-        <span class="meta" data-essay-sync-status role="status"></span></p>` : ""}
+        <span class="meta" data-essay-sync-status role="status">${escapeHtml(storedSyncNote(essaySyncPath(target)))}</span></p>` : ""}
     </div>`;
+}
+
+// A sync's outcome outlives the refresh that follows it (the puzzle page
+// reloads; the catalogue editor redraws): kept in sessionStorage, keyed by
+// the sync path, and shown for a couple of minutes.
+const SYNC_NOTE_MS = 2 * 60 * 1000;
+
+function syncNoteKey(path) {
+  return `essay-sync:${path}`;
+}
+
+export function storedSyncNote(path) {
+  try {
+    const note = JSON.parse(globalThis.sessionStorage?.getItem(syncNoteKey(path)) || "null");
+    return note && Date.now() - note.at < SYNC_NOTE_MS ? note.text : "";
+  } catch {
+    return "";
+  }
+}
+
+function storeSyncNote(path, text) {
+  try {
+    globalThis.sessionStorage?.setItem(syncNoteKey(path), JSON.stringify({ text, at: Date.now() }));
+  } catch {
+    // Storage off: the note shows until the refresh.
+  }
 }
 
 const SYNC_TEXT = {
@@ -150,6 +176,12 @@ const SYNC_TEXT = {
  * after a sync that changed something, to show the new state.
  */
 export function bindEssaySync(root, { onSynced = () => {} } = {}) {
+  // A page rendered on the server shows the last sync's note here.
+  for (const button of root.querySelectorAll?.("[data-essay-sync]") || []) {
+    const status = button.parentElement?.querySelector("[data-essay-sync-status]");
+    const note = storedSyncNote(button.getAttribute("data-essay-sync"));
+    if (status && note) status.textContent = note;
+  }
   root.addEventListener("click", async event => {
     const button = event.target.closest?.("[data-essay-sync]");
     if (!button || button.disabled) return;
@@ -167,8 +199,10 @@ export function bindEssaySync(root, { onSynced = () => {} } = {}) {
       }
       const results = body.results || [];
       const errors = results.filter(r => r.error).map(r => r.error);
-      const text = errors.length ? `Failed: ${errors.join("; ")}` : SYNC_TEXT[body.sync] || body.note || `HTTP ${response.status}`;
+      const outcome = errors.length ? `Failed: ${errors.join("; ")}` : SYNC_TEXT[body.sync] || body.note || `HTTP ${response.status}`;
+      const text = `${outcome} (${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })})`;
       if (status) status.textContent = text;
+      storeSyncNote(button.getAttribute("data-essay-sync"), text);
       // Refresh after anything that changed, a partial sync included.
       if (results.some(r => !r.error)) await onSynced(body);
     } catch (error) {

@@ -195,18 +195,27 @@ export async function run() {
     let refreshed = 0;
     bindEssaySync(root, { onSynced: async () => { await Promise.resolve(); refreshed++; } });
     const realFetch = globalThis.fetch;
+    const store = new Map();
+    globalThis.sessionStorage = { getItem: k => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) };
     try {
       globalThis.fetch = async () => new Response("iasp-mcp has no tool get_ghost_post\n", { status: 500 });
       await click();
-      assert.equal(status.textContent, "iasp-mcp has no tool get_ghost_post");
+      assert.match(status.textContent, /^iasp-mcp has no tool get_ghost_post \(/);
       assert.equal(refreshed, 0);
       globalThis.fetch = async () => new Response(JSON.stringify({ sync: "failed", results: [{ action: "link" }, { action: "essay", error: "conflict" }] }), { status: 500 });
       await click();
-      assert.equal(status.textContent, "Failed: conflict");
+      assert.match(status.textContent, /^Failed: conflict \(/);
       assert.equal(refreshed, 1, "a partial sync still refreshes");
       assert.equal(button.disabled, false);
+      // The note survives the refresh: a redrawn panel, or a reloaded page, shows it.
+      assert.match(renderEssayPanel({ ...draft, sourceUrl: draft.sourceUrl, target: { kind: "catalogue", id: "x" } }), /data-essay-sync-status role="status"><\/span>/);
+      store.set("essay-sync:/admin/essays/catalogue/the-uses-of-attention/sync", JSON.stringify({ text: "Synced (00:31)", at: Date.now() }));
+      assert.match(renderEssayPanel(draft), /role="status">Synced \(00:31\)<\/span>/);
+      store.set("essay-sync:/admin/essays/catalogue/the-uses-of-attention/sync", JSON.stringify({ text: "Old", at: Date.now() - 10 * 60 * 1000 }));
+      assert.match(renderEssayPanel(draft), /role="status"><\/span>/, "an old note is not shown");
     } finally {
       globalThis.fetch = realFetch;
+      delete globalThis.sessionStorage;
     }
   }
 }
