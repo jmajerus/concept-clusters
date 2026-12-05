@@ -4,7 +4,7 @@
 
 import {
   ContentDocumentNotFoundError,
-  PUBLISHED_DOCUMENT_KINDS,
+  POSTGRES_PUBLISHED_DOCUMENT_KINDS,
   PublishedRevisionConflictError,
   preparePublishedWrite,
   publishedRecordFromRow,
@@ -23,7 +23,7 @@ import { affectedRows, uniqueViolation, withTransaction } from "./postgresPool.j
 import { enqueueDocumentReplica, publicReplicaHash } from "./publishedReplica.js";
 
 function assertKind(kind) {
-  if (!PUBLISHED_DOCUMENT_KINDS.includes(kind)) {
+  if (!POSTGRES_PUBLISHED_DOCUMENT_KINDS.includes(kind)) {
     throw new Error(`Unsupported content kind: ${kind}`);
   }
 }
@@ -108,7 +108,7 @@ export class PostgresPublishedRepository {
 
   // Kind, id, and content hash of each live row, without parsing documents:
   // what a downstream copy compares on every drain tick.
-  async listPublishedHashes({ kinds = PUBLISHED_DOCUMENT_KINDS } = {}) {
+  async listPublishedHashes({ kinds = POSTGRES_PUBLISHED_DOCUMENT_KINDS } = {}) {
     kinds.forEach(assertKind);
     const { rows } = await this.pool.query(
       "SELECT kind, id, content_hash FROM published_documents WHERE withdrawn_at IS NULL AND kind = ANY($1) ORDER BY kind, id",

@@ -4,6 +4,7 @@
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { createEssayService } from "./essays.js";
+import { authoringDatabaseUrl } from "./postgresPool.js";
 
 function toolJson(result, name) {
   const text = result?.content?.filter(part => part.type === "text").map(part => part.text).join("\n") || "";
@@ -44,7 +45,8 @@ export function iaspClientFromEnv(env = process.env) {
  * Ghost publishes its post, but can't save or render essays.
  */
 export function essayServiceFor(workspace, env = process.env) {
-  if (!workspace?.contentDocuments) return null;
+  // Essays live only in Postgres; a D1 workspace has none.
+  if (!workspace?.contentDocuments || !authoringDatabaseUrl(env)) return null;
   return createEssayService({
     contentDocuments: workspace.contentDocuments,
     puzzleDrafts: workspace.draftRepository || null,

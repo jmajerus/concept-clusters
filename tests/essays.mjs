@@ -1,7 +1,13 @@
 import assert from "node:assert/strict";
-import { createMemoryContentDocumentRepository } from "../modules/contentDocumentRepository.js";
+import {
+  CONTENT_DRAFT_KINDS,
+  D1ContentDocumentRepository,
+  PUBLISHED_DOCUMENT_KINDS,
+  createMemoryContentDocumentRepository
+} from "../modules/contentDocumentRepository.js";
 import { DraftNotFoundError } from "../modules/draftRepository.js";
-import { EssaysUnavailableError, createEssayService, essayIdFor, ghostRendering } from "../modules/essays.js";
+import { ESSAY_SOURCE_MAX_LENGTH, EssaysUnavailableError, createEssayService, essayIdFor, ghostRendering } from "../modules/essays.js";
+import { essayServiceFor } from "../modules/iaspClient.js";
 import { applyEssayLinks } from "../modules/ghostEssayLinks.js";
 import { enqueueDocumentReplica } from "../modules/publishedReplica.js";
 
@@ -200,6 +206,28 @@ export async function run() {
     await essays.save({ for: FOR, markdown: SOURCE.replace("Body.", "Revised."), actor });
     assert.deepEqual((await essays.rerender({ actor })).map(r => [r.id, r.outcome]), [[ID, "revision pending"]]);
   }
+
+  // ...also when the newer save renders to the same body (a source-only change).
+  {
+    const { contentDocuments, actor, essays } = await fixture();
+    await essays.save({ for: FOR, markdown: SOURCE, actor });
+    await essays.publishFromGhost({ target: FOR, post: published(), actor });
+    await essays.save({ for: FOR, markdown: `${SOURCE}\n`, actor });
+    assert.deepEqual((await essays.rerender({ actor, apply: true })).map(r => [r.id, r.outcome]), [[ID, "revision pending"]]);
+    assert.equal((await contentDocuments.getDraft({ kind: "essay", id: ID, actor })).document.source, `${SOURCE}\n`);
+  }
+
+  // A source too long to keep never reaches Ghost.
+  {
+    const { actor, essays, iasp } = await fixture();
+    await assert.rejects(essays.save({ for: FOR, markdown: "x".repeat(ESSAY_SOURCE_MAX_LENGTH + 1), actor }));
+    assert.equal(iasp.calls.length, 0);
+  }
+
+  // The D1 authoring tables don't take essays; Postgres (and its in-memory stand-in) does.
+  assert.ok(!CONTENT_DRAFT_KINDS.includes("essay") && !PUBLISHED_DOCUMENT_KINDS.includes("essay"));
+  await assert.rejects(new D1ContentDocumentRepository({}).getDraft({ kind: "essay", id: ID, actor: { subject: "owner" } }), /Unsupported content kind/);
+  assert.equal(essayServiceFor({ contentDocuments: {} }, {}), null);
 
   // Essays are never queued for the public play database.
   {

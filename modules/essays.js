@@ -22,6 +22,7 @@ export const ESSAY_KIND = "essay";
 export const ESSAY_TARGET_KINDS = Object.freeze(["catalogue", "puzzle"]);
 const TARGET_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const SHA256 = /^[0-9a-f]{64}$/;
+export const ESSAY_SOURCE_MAX_LENGTH = 500_000;
 
 export const EssayTargetSchema = z.object({
   kind: z.enum(ESSAY_TARGET_KINDS),
@@ -52,7 +53,7 @@ export const EssayDocumentSchema = z.object({
   id: z.string().regex(TARGET_ID),
   title: z.string().min(1).max(300),
   for: EssayTargetSchema,
-  source: z.string().min(1).max(500_000),
+  source: z.string().min(1).max(ESSAY_SOURCE_MAX_LENGTH),
   renderOptions: EssayRenderOptionsSchema.optional(),
   renderings: z.array(GhostRenderingSchema).optional()
 }).strict();
@@ -155,6 +156,9 @@ export function createEssayService({ contentDocuments, puzzleDrafts = null, iasp
     requireAvailable();
     const target = EssayTargetSchema.parse(rawTarget);
     const options = EssayRenderOptionsSchema.parse(renderOptions);
+    // Checked before Ghost is touched: a source that can't be kept here must
+    // not reach Ghost either.
+    EssayDocumentSchema.shape.source.parse(markdown);
     const id = essayIdFor(target);
     await assertTarget(target, actor);
     const [copy, live] = await Promise.all([workingCopy(id, actor), published(ESSAY_KIND, id)]);
@@ -268,8 +272,11 @@ export function createEssayService({ contentDocuments, puzzleDrafts = null, iasp
         results.push({ id: row.id, outcome: "no Ghost rendering" });
         continue;
       }
+      // Publishing from Ghost and re-rendering keep the working copy equal to
+      // the published one, so any difference is a newer save (source, options,
+      // or render) awaiting review.
       const copy = await workingCopy(row.id, actor);
-      if (copy && ghostRendering(copy.document)?.renderedSha256 !== rendering.renderedSha256) {
+      if (copy && !sameStoredDocument(copy.document, essay)) {
         results.push({ id: row.id, outcome: "revision pending", note: "Its working copy has a newer save awaiting review in Ghost." });
         continue;
       }

@@ -102,7 +102,7 @@ import {
 } from "./ontologyAuthoringQueries.js";
 import { CC, ONTOLOGY_PUZZLE_GRAPH_PREFIX, ONTOLOGY_TAXONOMY_GRAPH } from "./ontologyGraph.js";
 import { OntologyStoreError } from "./ontologyStore.js";
-import { EssaysUnavailableError } from "./essays.js";
+import { ESSAY_SOURCE_MAX_LENGTH, EssaysUnavailableError } from "./essays.js";
 import { openPuzzleWorkingCopy, upsertCatalogueDraft, upsertCategoryDraft } from "./contentDocumentSeed.js";
 import { matchReviewIssue, nextReviewIssueId, publishedRowOrNull } from "./contentDocumentRepository.js";
 import {
@@ -2698,7 +2698,7 @@ export function createAuthoringMcpServer({
       "A puzzle needs a learningIntroduction before it can have an extended lesson. Validate the Markdown with iasp-mcp's validate_markdown first.",
     inputSchema: z.object({
       for: essayTargetSchema,
-      markdown: z.string().min(1).describe("The essay's complete IASP Markdown source, front matter included"),
+      markdown: z.string().min(1).max(ESSAY_SOURCE_MAX_LENGTH).describe("The essay's complete IASP Markdown source, front matter included"),
       title: z.string().min(1).max(300).optional().describe("Post title (default: front-matter title, then the leading H1)"),
       excerpt: z.string().max(300).optional().describe("Custom excerpt (default: front-matter summary or description)"),
       tags: z.array(z.string()).optional().describe("Ghost tag names (default: front-matter tags); the #cc-… tag is added anyway"),
