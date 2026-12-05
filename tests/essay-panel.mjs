@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { createMemoryContentDocumentRepository } from "../modules/contentDocumentRepository.js";
-import { bindEssaySync, essayPanelSummary, essayWordCount, renderEssayPanel } from "../modules/essayPanel.js";
-import { handleEssayAdminRequest, loadEssayPanelSummary } from "../modules/iaspClient.js";
+import { bindEssaySync, essayCreditFormBody, essayPanelSummary, essayWordCount, renderEssayPanel } from "../modules/essayPanel.js";
+import { applyEssayCreditForm, essayCreditSummary, handleEssayAdminRequest, loadEssayPanelSummary } from "../modules/iaspClient.js";
 import { createEssayService } from "../modules/essays.js";
 import { syncEssayFromGhost } from "../modules/ghostEssayLinks.js";
 import { renderDraftPage } from "../modules/draftReviewPage.js";
@@ -217,5 +217,56 @@ export async function run() {
       globalThis.fetch = realFetch;
       delete globalThis.sessionStorage;
     }
+  }
+
+  // Credits: the summary carries the byline and the editor's fields; the form
+  // applies them as a puzzle's provenance form does.
+  {
+    const stamped = { contributors: [{ name: "Claude" }], collaboration: "ai" };
+    const credit = essayCreditSummary({ provenance: stamped });
+    assert.equal(credit.byline, "Drafted with Claude");
+    assert.deepEqual(credit.agents, [{ key: "Claude", host: "Claude", model: "", claudeCode: false }]);
+    const html = renderEssayPanel({ ...draft, credit });
+    assert.match(html, /<summary><strong>Credit:<\/strong> Drafted with Claude<\/summary>/);
+    assert.match(html, /data-essay-credit="\/admin\/essays\/catalogue\/the-uses-of-attention\/credit"/);
+    assert.match(html, /data-essay-credit-agent="Claude"/);
+    assert.doesNotMatch(renderEssayPanel(draft), /data-essay-credit=/, "no credits form without a summary's credit");
+    assert.match(renderEssayPanel({ ...draft, credit: { ...credit, collaboration: "" } }), /\(not set\)/);
+    assert.doesNotMatch(html, /\(not set\)/, "a chosen mode can't be picked back to unset");
+
+    const edited = applyEssayCreditForm(stamped, {
+      collaboration: "humanPrimary", reviewedBy: "Sam Reviewer", agents: [{ key: "Claude", model: "Opus 5.5", claudeCode: false }]
+    }, { authorName: "Jane Editor" });
+    assert.equal(essayCreditSummary({ provenance: edited }).byline,
+      "By Claude (Opus 5.5), with editorial direction by Jane Editor; reviewed by Sam Reviewer");
+    assert.throws(() => applyEssayCreditForm(stamped, { collaboration: "nonsense" }, { authorName: "Jane Editor" }));
+
+    // What the form sends, read from its fields.
+    const field = values => ({ querySelector: sel => {
+      const name = /data-essay-credit-field="(\w+)"/.exec(sel)?.[1];
+      return name in values ? values[name] : null;
+    } });
+    const row = { ...field({ model: { value: "Opus 5.5" }, claudeCode: { checked: true } }), getAttribute: () => "Claude" };
+    const form = { ...field({ collaboration: { value: "humanPrimary" }, reviewedBy: { value: "" } }), querySelectorAll: () => [row] };
+    assert.deepEqual(essayCreditFormBody(form), {
+      collaboration: "humanPrimary", reviewedBy: "", agents: [{ key: "Claude", model: "Opus 5.5", claudeCode: true }]
+    });
+
+    // The route: POST, same origin, and unavailable without iasp-mcp.
+    const docs = createMemoryContentDocumentRepository();
+    await docs.createDraft({ kind: "essay", id: "catalogue-the-uses-of-attention", document: { ...essay("t1"), provenance: stamped }, actor });
+    const summary = await loadEssayPanelSummary({ contentDocuments: docs, target: TARGET, actor, env });
+    assert.equal(summary.credit.byline, "Drafted with Claude");
+    const post = async headers => {
+      const res = fakeResponse();
+      const req = { method: "POST", url: "/admin/essays/catalogue/the-uses-of-attention/credit", headers,
+        async *[Symbol.asyncIterator]() { yield Buffer.from(JSON.stringify({ collaboration: "humanPrimary" })); } };
+      await handleEssayAdminRequest(req, res, { loadWorkspace: async () => ({ contentDocuments: docs, actor }), env });
+      return res;
+    };
+    assert.equal((await post({ origin: "https://evil.example", host: "authoring.example.org" })).status, 403);
+    const off = await post({ origin: "http://authoring.example.org", host: "authoring.example.org" });
+    assert.equal(off.status, 503);
+    assert.equal(JSON.parse(off.body).credit, "unavailable");
   }
 }

@@ -70,8 +70,23 @@ export const EssayDocumentSchema = z.object({
   source: z.string().min(1).max(ESSAY_SOURCE_MAX_LENGTH),
   renderOptions: EssayRenderOptionsSchema.optional(),
   iasp: IaspEditionSchema.optional(),
+  // Who wrote it, in provenance-mcp's shape (as on a puzzle): the agent
+  // stamped by save_essay, the people added on the essay panel. Never read
+  // from the source; it reaches the render as iasp-mcp's `credit`.
+  provenance: z.record(z.string(), z.unknown()).optional(),
   renderings: z.array(GhostRenderingSchema).optional()
 }).strict();
+
+// Where the credit line goes: right after the title (the top of the body in Ghost).
+export const ESSAY_CREDIT_PLACEMENT = "titlepage";
+
+// The credit every render of an essay carries: the same on save, on the
+// publish check, and on a re-render, or the body (and its fingerprint) differs.
+function creditArgs(document) {
+  return document?.provenance
+    ? { credit: { provenance: document.provenance, placement: ESSAY_CREDIT_PLACEMENT } }
+    : {};
+}
 
 export function essayIdFor(target) {
   const { kind, id } = EssayTargetSchema.parse(target);
@@ -168,7 +183,7 @@ export function createEssayService({ contentDocuments, puzzleDrafts = null, iasp
    * two can't drift). Ghost first: if Ghost refuses (a published post must be
    * unpublished before it is revised), nothing is saved here.
    */
-  async function save({ for: rawTarget, markdown, title, excerpt, tags, renderOptions = {}, actor }) {
+  async function save({ for: rawTarget, markdown, title, excerpt, tags, renderOptions = {}, stamp = null, actor }) {
     requireAvailable();
     const target = EssayTargetSchema.parse(rawTarget);
     const options = EssayRenderOptionsSchema.parse(renderOptions);
@@ -178,15 +193,32 @@ export function createEssayService({ contentDocuments, puzzleDrafts = null, iasp
     const id = essayIdFor(target);
     await assertTarget(target, actor);
     const [copy, live] = await Promise.all([workingCopy(id, actor), published(ESSAY_KIND, id)]);
-    const known = ghostRendering(copy?.document) || ghostRendering(live?.document);
+    const prior = copy?.document || live?.document || null;
+    // The caller stamps who made this save (save_essay: the agent, from the
+    // MCP frame) onto the credits kept so far.
+    const stamped = stamp
+      ? await stamp(prior?.provenance || null, { drafted: !prior })
+      : prior?.provenance || null;
+    const provenance = EssayDocumentSchema.shape.provenance.parse(stamped || undefined);
+    return renderAndKeep({
+      id, target, copy, known: ghostRendering(prior),
+      fields: { source: markdown, options, provenance },
+      post: { title, excerpt, tags },
+      actor
+    });
+  }
 
+  // Render the essay to its Ghost post, then keep it as the working copy.
+  // Ghost first: if Ghost refuses, nothing is saved here.
+  async function renderAndKeep({ id, target, copy, known, fields: { source, options, provenance }, post, actor }) {
     const args = {
-      markdown,
+      markdown: source,
       for: target,
-      ...(title ? { title } : {}),
-      ...(excerpt ? { excerpt } : {}),
-      ...(tags ? { tags } : {}),
-      ...renderArgs(options)
+      ...(post.title ? { title: post.title } : {}),
+      ...(post.excerpt ? { excerpt: post.excerpt } : {}),
+      ...(post.tags ? { tags: post.tags } : {}),
+      ...renderArgs(options),
+      ...creditArgs({ provenance })
     };
     let ghost;
     try {
@@ -204,10 +236,11 @@ export function createEssayService({ contentDocuments, puzzleDrafts = null, iasp
       id,
       title: ghost.title,
       for: target,
-      source: markdown,
+      source,
       ...(Object.keys(options).length ? { renderOptions: options } : {}),
       // An older iasp-mcp returns none; the essay is saved without it.
-      ...(IaspEditionSchema.safeParse(ghost.iasp).success ? { iasp: ghost.iasp } : {})
+      ...(IaspEditionSchema.safeParse(ghost.iasp).success ? { iasp: ghost.iasp } : {}),
+      ...(provenance ? { provenance } : {})
     }, {
       target: "ghost",
       postId: ghost.id,
@@ -219,7 +252,33 @@ export function createEssayService({ contentDocuments, puzzleDrafts = null, iasp
     const record = copy
       ? await contentDocuments.saveDraft({ kind: ESSAY_KIND, id, document, actor, expectedRevision: copy.revision })
       : await contentDocuments.createDraft({ kind: ESSAY_KIND, id, document, actor });
-    return { essay: { id, revision: record.revision, title: document.title, for: target }, ghost };
+    return { essay: { id, revision: record.revision, title: document.title, for: target }, ghost, document };
+  }
+
+  /**
+   * Change an essay's credits (the essay panel) and render it again to its
+   * Ghost draft, since the credit line is part of the body. Like any change to
+   * what readers see, a published post is refused: a person unpublishes it in
+   * Ghost first, then publishes it again. Nothing is stamped: the editor's
+   * credits are the editor's.
+   */
+  async function setProvenance({ for: rawTarget, provenance, actor }) {
+    requireAvailable();
+    const target = EssayTargetSchema.parse(rawTarget);
+    const id = essayIdFor(target);
+    const [copy, live] = await Promise.all([workingCopy(id, actor), published(ESSAY_KIND, id)]);
+    const latest = copy?.document || live?.document;
+    if (!latest) throw new Error(`There is no essay for ${target.kind} '${target.id}'.`);
+    return renderAndKeep({
+      id, target, copy, known: ghostRendering(latest),
+      fields: {
+        source: latest.source,
+        options: latest.renderOptions || {},
+        provenance: EssayDocumentSchema.shape.provenance.parse(provenance || undefined)
+      },
+      post: { title: latest.title },
+      actor
+    });
   }
 
   /**
@@ -244,7 +303,8 @@ export function createEssayService({ contentDocuments, puzzleDrafts = null, iasp
           markdown: copy.document.source,
           rendered_sha256: rendering.renderedSha256,
           apply: false,
-          ...renderArgs(copy.document.renderOptions)
+          ...renderArgs(copy.document.renderOptions),
+          ...creditArgs(copy.document)
         });
         editedInGhost = check.outcome === "edited in Ghost";
         checked = true;
@@ -304,7 +364,8 @@ export function createEssayService({ contentDocuments, puzzleDrafts = null, iasp
         markdown: essay.source,
         rendered_sha256: rendering.renderedSha256,
         apply,
-        ...renderArgs(essay.renderOptions)
+        ...renderArgs(essay.renderOptions),
+        ...creditArgs(essay)
       });
       results.push({ id: row.id, ...answer });
       if (answer.outcome !== "updated") continue;
@@ -338,5 +399,5 @@ export function createEssayService({ contentDocuments, puzzleDrafts = null, iasp
     return iasp.getGhostPost({ post_id: rendering.postId });
   }
 
-  return { get, save, publishFromGhost, rerender, ghostPost };
+  return { get, save, setProvenance, publishFromGhost, rerender, ghostPost };
 }

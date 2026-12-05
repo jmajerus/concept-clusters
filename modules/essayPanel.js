@@ -53,6 +53,46 @@ export function essaySyncPath(target) {
   return `/admin/essays/${encodeURIComponent(target.kind)}/${encodeURIComponent(target.id)}/sync`;
 }
 
+export function essayCreditPath(target) {
+  return `/admin/essays/${encodeURIComponent(target.kind)}/${encodeURIComponent(target.id)}/credit`;
+}
+
+// The credits form: the agent stamped by save_essay, and what only the editor
+// knows (how they collaborated, which model and Claude surface, a reviewer).
+// Its byline is printed after the essay's title, so saving renders the Ghost
+// draft again.
+function renderCreditForm(target, credit) {
+  if (!credit) return "";
+  const path = essayCreditPath(target);
+  // As on a puzzle's form, a mode once chosen is changed, not cleared: "(not
+  // set)" is offered only while none is (an empty choice changes nothing).
+  const options = [...(credit.collaboration ? [] : [""]), ...credit.collaborationOptions].map(mode =>
+    `<option value="${escapeHtml(mode)}"${mode === credit.collaboration ? " selected" : ""}>${escapeHtml(mode || "(not set)")}</option>`
+  ).join("");
+  const agents = credit.agents.map((agent, index) => `<span class="essay-credit-agent" data-essay-credit-agent="${escapeHtml(agent.key)}">
+          <span class="field-label">${escapeHtml(agent.host)}</span>
+          <label class="field-label" for="essay-credit-model-${index}">model</label>
+          <input type="text" id="essay-credit-model-${index}" data-essay-credit-field="model" value="${escapeHtml(agent.model)}" placeholder="unspecified" size="14">${
+            typeof agent.claudeCode === "boolean"
+              ? ` <label class="field-label"><input type="checkbox" data-essay-credit-field="claudeCode"${agent.claudeCode ? " checked" : ""}> Claude Code</label>`
+              : ""}
+        </span>`).join("");
+  return `<details class="essay-credit">
+      <summary><strong>Credit:</strong> ${credit.byline ? escapeHtml(credit.byline) : "none recorded"}</summary>
+      <form data-essay-credit="${escapeHtml(path)}">
+        <p class="meta">The agent is credited when it saves the essay. Saving here renders the Ghost draft again, since the byline is printed after the title; a published essay is unpublished in Ghost first, like any change readers would see.</p>
+        ${agents ? `<p>${agents}</p>` : `<p class="meta">No agent is credited.</p>`}
+        <p><label class="field-label" for="essay-credit-collaboration">collaboration</label>
+          <select id="essay-credit-collaboration" data-essay-credit-field="collaboration">${options}</select>
+          <label class="field-label" for="essay-credit-reviewed-by">reviewed by</label>
+          <input type="text" id="essay-credit-reviewed-by" data-essay-credit-field="reviewedBy" value="${escapeHtml(credit.reviewedBy)}" placeholder="optional" size="20" autocomplete="name"></p>
+        <p class="meta">Collaboration other than "ai" credits you by name.</p>
+        <p><button type="submit">Save credits</button>
+          <span class="meta" data-essay-credit-status role="status">${escapeHtml(storedSyncNote(path))}</span></p>
+      </form>
+    </details>`;
+}
+
 /**
  * @param {{ target: { kind: string, id: string }, workingCopy?: object|null, published?: object|null }} essay
  *   as essays.get returns it
@@ -132,6 +172,7 @@ export function renderEssayPanel(summary, { hasArticle = false } = {}) {
         ? `<p class="meta"><strong>Edited in Ghost:</strong> the published body isn't the one rendered from the source. Make the same fix in the source, or the next save replaces it.</p>`
         : ""}
       <p>${links}</p>
+      ${renderCreditForm(target, summary.credit)}
       ${summary.hasGhostPost ? `<p><button type="button" data-essay-sync="${escapeHtml(essaySyncPath(target))}"
         title="Does what Ghost's publish notice would have done, for when it was missed: links the published post here and publishes its source. Only for a post published in Ghost.">Sync from Ghost</button>
         <span class="meta" data-essay-sync-status role="status">${escapeHtml(storedSyncNote(essaySyncPath(target)))}</span></p>` : ""}
@@ -171,9 +212,43 @@ const SYNC_TEXT = {
   "no Ghost post": "No Ghost post is recorded for this essay."
 };
 
+function stamped(outcome) {
+  return `${outcome} (${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })})`;
+}
+
+async function postJson(path, body) {
+  const response = await fetch(path, {
+    method: "POST",
+    ...(body ? { headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {})
+  });
+  const raw = await response.text();
+  try {
+    return { response, body: JSON.parse(raw) };
+  } catch {
+    return { response, body: { note: raw.trim() } };
+  }
+}
+
+/** What the credits form sends: only what the editor sets. */
+export function essayCreditFormBody(form) {
+  const field = (root, name) => root.querySelector(`[data-essay-credit-field="${name}"]`);
+  return {
+    collaboration: field(form, "collaboration")?.value || "",
+    reviewedBy: field(form, "reviewedBy")?.value || "",
+    agents: [...form.querySelectorAll("[data-essay-credit-agent]")].map(row => {
+      const claudeCode = field(row, "claudeCode");
+      return {
+        key: row.getAttribute("data-essay-credit-agent"),
+        model: field(row, "model")?.value || "",
+        ...(claudeCode ? { claudeCode: claudeCode.checked } : {})
+      };
+    })
+  };
+}
+
 /**
- * Wire the panel's Sync from Ghost button (in the browser). onSynced runs
- * after a sync that changed something, to show the new state.
+ * Wire the panel's Sync from Ghost button and credits form (in the browser).
+ * onSynced runs after either changed something, to show the new state.
  */
 export function bindEssaySync(root, { onSynced = () => {} } = {}) {
   // A page rendered on the server shows the last sync's note here.
@@ -182,6 +257,36 @@ export function bindEssaySync(root, { onSynced = () => {} } = {}) {
     const note = storedSyncNote(button.getAttribute("data-essay-sync"));
     if (status && note) status.textContent = note;
   }
+  for (const form of root.querySelectorAll?.("[data-essay-credit]") || []) {
+    const status = form.querySelector("[data-essay-credit-status]");
+    const note = storedSyncNote(form.getAttribute("data-essay-credit"));
+    if (status && note) status.textContent = note;
+  }
+  root.addEventListener("submit", async event => {
+    const form = event.target.closest?.("[data-essay-credit]");
+    if (!form) return;
+    event.preventDefault();
+    const path = form.getAttribute("data-essay-credit");
+    const button = form.querySelector("button[type=submit]");
+    const status = form.querySelector("[data-essay-credit-status]");
+    if (button?.disabled) return;
+    if (button) button.disabled = true;
+    if (status) status.textContent = "Saving and rendering…";
+    try {
+      const { response, body } = await postJson(path, essayCreditFormBody(form));
+      const saved = response.ok && body.credit === "saved";
+      const text = stamped(saved
+        ? `Saved; the Ghost draft is rendered again${body.byline ? `: ${body.byline}` : ""}.`
+        : `Failed: ${body.note || `HTTP ${response.status}`}`);
+      if (status) status.textContent = text;
+      storeSyncNote(path, text);
+      if (saved) await onSynced(body);
+    } catch (error) {
+      if (status) status.textContent = `Failed: ${error.message}`;
+    } finally {
+      if (button) button.disabled = false;
+    }
+  });
   root.addEventListener("click", async event => {
     const button = event.target.closest?.("[data-essay-sync]");
     if (!button || button.disabled) return;
@@ -189,18 +294,11 @@ export function bindEssaySync(root, { onSynced = () => {} } = {}) {
     button.disabled = true;
     if (status) status.textContent = "Checking Ghost…";
     try {
-      const response = await fetch(button.getAttribute("data-essay-sync"), { method: "POST" });
-      const raw = await response.text();
-      let body = {};
-      try {
-        body = JSON.parse(raw);
-      } catch {
-        body = { note: raw.trim() };
-      }
+      const { response, body } = await postJson(button.getAttribute("data-essay-sync"));
       const results = body.results || [];
       const errors = results.filter(r => r.error).map(r => r.error);
       const outcome = errors.length ? `Failed: ${errors.join("; ")}` : SYNC_TEXT[body.sync] || body.note || `HTTP ${response.status}`;
-      const text = `${outcome} (${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })})`;
+      const text = stamped(outcome);
       if (status) status.textContent = text;
       storeSyncNote(button.getAttribute("data-essay-sync"), text);
       // Refresh after anything that changed, a partial sync included.

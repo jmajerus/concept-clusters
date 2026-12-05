@@ -242,6 +242,50 @@ export async function run() {
     assert.equal((await contentDocuments.getDraft({ kind: "essay", id: ID, actor })).document.source, `${SOURCE}\n`);
   }
 
+  // Credit: the stamp runs on each save with the credits kept so far, and every
+  // render (save, the publish check, a re-render) carries the same credit.
+  {
+    const { contentDocuments, actor, iasp, essays } = await fixture();
+    const seen = [];
+    const stamp = async (provenance, { drafted }) => {
+      seen.push({ provenance, drafted });
+      return { ...(provenance || {}), contributors: [...(provenance?.contributors || []), { name: "Claude" }] };
+    };
+    await essays.save({ for: FOR, markdown: SOURCE, stamp, actor });
+    const credit = { provenance: { contributors: [{ name: "Claude" }] }, placement: "titlepage" };
+    assert.deepEqual(seen, [{ provenance: null, drafted: true }]);
+    assert.deepEqual(iasp.calls.at(-1)[1].credit, credit);
+    const copy = await contentDocuments.getDraft({ kind: "essay", id: ID, actor });
+    assert.deepEqual(copy.document.provenance, credit.provenance);
+
+    await essays.publishFromGhost({ target: FOR, post: published(), actor });
+    assert.deepEqual(iasp.calls.at(-1), ["rerender_ghost_post", { post_id: "post-1", markdown: SOURCE, rendered_sha256: SHA(1), apply: false, credit }]);
+    await essays.rerender({ actor });
+    assert.deepEqual(iasp.calls.at(-1)[1].credit, credit);
+    assert.deepEqual((await contentDocuments.getPublished({ kind: "essay", id: ID })).document.provenance, credit.provenance);
+
+    // A later save is an edit, stamped onto what was kept.
+    await essays.save({ for: FOR, markdown: SOURCE, stamp: async (provenance, how) => { seen.push({ provenance, ...how }); return provenance; }, actor });
+    assert.deepEqual(seen.at(-1), { provenance: credit.provenance, drafted: false });
+
+    // The editor's credits render the same source again, unstamped.
+    const before = iasp.calls.length;
+    const people = { contributors: [{ name: "Claude" }, "Jane Editor"], collaboration: "humanPrimary" };
+    await essays.setProvenance({ for: FOR, provenance: people, actor });
+    assert.equal(iasp.calls.length, before + 1);
+    assert.deepEqual(iasp.calls.at(-1), ["publish_to_ghost", {
+      markdown: SOURCE, for: FOR, title: "Whoever Must Play", post_id: "post-1", credit: { provenance: people, placement: "titlepage" }
+    }]);
+    assert.deepEqual((await contentDocuments.getDraft({ kind: "essay", id: ID, actor })).document.provenance, people);
+  }
+
+  // No credits kept: no credit sent, so the source's front matter still decides.
+  {
+    const { iasp, actor, essays } = await fixture();
+    await essays.save({ for: FOR, markdown: SOURCE, actor });
+    assert.equal("credit" in iasp.calls.at(-1)[1], false);
+  }
+
   // A source too long to keep never reaches Ghost.
   {
     const { actor, essays, iasp } = await fixture();

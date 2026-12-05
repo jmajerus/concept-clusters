@@ -246,14 +246,28 @@ the published post (URL, title, custom excerpt, reading time).
   A post edited in Ghost is left alone, a published post whose words or links
   would change is refused, and an essay with a newer save awaiting review is
   skipped. The new fingerprint is recorded on both copies.
+- **Credit.** An essay's `provenance` (the same shape as a puzzle's) is kept on
+  the essay, never read from its source. `save_essay` stamps the agent from
+  the MCP frame, as a puzzle save does (drafted on the first save, edited
+  after; audit rows keyed by the essay id). Every render passes it to
+  iasp-mcp as `credit` (placement `titlepage`), which prints provenance-mcp's
+  credit line in a `note.ai` box after the title, in place of any front-matter
+  `provenance` or `ai-disclosure`. The save, the publish check, and a
+  re-render all pass the same credit, so the fingerprints agree. An essay with
+  no `provenance` sends no credit. The essay panel's credits form sets what
+  only the editor knows: collaboration (which credits the editor by name),
+  each agent's model and Claude surface, and a reviewer
+  (`POST /admin/essays/<kind>/<id>/credit`, same origin only). Saving it
+  renders the Ghost draft again; a published post is refused, so a person
+  unpublishes it in Ghost first and publishes it again after.
 - **Not replicated.** Essays never reach the public play database and are not
   part of Freeze.
 - **On the edit screens.** The puzzle page (in its learning introduction) and
   the catalogue editor (under Companion essay) show an essay panel: the
   essay's title, state (draft in Ghost, published, revision awaiting
   review), word count, an edited-in-Ghost warning, and links to the Ghost
-  preview and editor, the published essay, and the source. It edits nothing:
-  an essay is revised with `save_essay` and reviewed in Ghost. The catalogue
+  preview and editor, the published essay, and the source. It edits only the
+  credits: an essay is revised with `save_essay` and reviewed in Ghost. The catalogue
   editor reads `GET /admin/essays/<kind>/<id>/summary.json`; the source is
   `GET /admin/essays/<kind>/<id>/source.md`.
 - **Sync from Ghost.** The panel's button (`POST /admin/essays/<kind>/<id>/sync`,
