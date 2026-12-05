@@ -106,8 +106,10 @@ export function articleFromPost(post) {
 }
 
 /**
- * What the post's current state asks for: { link: [{kind,id}], article,
- * urls }. Ghost's payload is { post: { current, previous } }.
+ * What the post's current state asks for: { justPublished, link:
+ * [{kind,id}], article, urls }. justPublished is true only for the act of
+ * publishing, which also publishes a kept essay source. Ghost's payload is
+ * { post: { current, previous } }.
  */
 export function planEssayLinks(payload) {
   const current = payload?.post?.current || {};
