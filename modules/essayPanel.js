@@ -16,6 +16,7 @@ import {
   renderProvenancePartField,
   renderProvenanceReviewedByField
 } from "./provenanceFields.js";
+import { pendingProvenanceSentence } from "./provenancePending.js";
 
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -146,6 +147,14 @@ function formatDate(iso) {
  * hasArticle says the document already links an essay, for an essay that
  * predates kept sources.
  */
+// A save_essay whose credit provenance-mcp still owes. Escaped here as well:
+// a summary can come from the network (catalogueStudio.js).
+function renderPendingCredit(pending) {
+  if (!pending?.count) return "";
+  const sentence = pendingProvenanceSentence(pending, { what: "this essay" });
+  return `<p class="review-note" data-essay-credit-pending>${escapeHtml(sentence)} The essay is saved; the credit is replayed hourly while its Ghost post is a draft, or on the next save_essay.</p>`;
+}
+
 export function renderEssayPanel(summary, { hasArticle = false } = {}) {
   if (!summary || summary.available === false) return "";
   const { target } = summary;
@@ -176,6 +185,7 @@ export function renderEssayPanel(summary, { hasArticle = false } = {}) {
         ? `<p class="meta"><strong>Edited in Ghost:</strong> the published body isn't the one rendered from the source. Make the same fix in the source, or the next save replaces it.</p>`
         : ""}
       <p>${links}</p>
+      ${renderPendingCredit(summary.pendingCredit)}
       ${renderCreditForm(target, summary.credit)}
       ${summary.hasGhostPost ? `<p><button type="button" data-essay-sync="${escapeHtml(essaySyncPath(target))}"
         title="Does what Ghost's publish notice would have done, for when it was missed: links the published post here and publishes its source. Only for a post published in Ghost.">Sync from Ghost</button>

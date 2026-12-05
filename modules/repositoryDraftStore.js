@@ -1,4 +1,4 @@
-import { draftContentHash } from "./draftRepository.js";
+import { draftContentHash, normalizeDraftActor } from "./draftRepository.js";
 
 function record(draft) {
   return {
@@ -89,6 +89,13 @@ export function createRepositoryDraftStore({ repository, actor }) {
       const draftId = typeof input === "string" ? input : input?.draftId;
       if (typeof repository.listAssistanceStamps !== "function") return [];
       return repository.listAssistanceStamps({ draftId, actor });
+    },
+    // This owner's unreplayed deferred stamps, puzzle drafts and essays.
+    async listPendingDeferredStamps() {
+      if (typeof repository.listPendingDeferredStamps !== "function") return [];
+      const owner = normalizeDraftActor(actor).subject;
+      return (await repository.listPendingDeferredStamps())
+        .filter(stamp => stamp.ownerSubject === owner);
     },
     async decideBoardLimitWaiver(input) {
       return record(await repository.decideBoardLimitWaiver({ ...input, actor }));

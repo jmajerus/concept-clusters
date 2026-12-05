@@ -8,6 +8,7 @@ import {
   MAX_WORKING_COPY_HISTORY,
   boundedListLimit,
   normalizeDraftActor,
+  pendingStampSummary,
   PublishedIdConflictError,
   serializeDraftDocument
 } from "./draftRepository.js";
@@ -1004,6 +1005,24 @@ export class PostgresDraftRepository extends DraftRepository {
       ORDER BY d.draft_id
     `);
     return rows.map(row => ({ draftId: row.draft_id, ownerSubject: row.owner_subject }));
+  }
+
+  // Every deferred stamp no later row has replayed, puzzle drafts and essays
+  // alike, oldest first: what the drafts list and essay panel flag as
+  // "provenance pending", and what the sweep works through.
+  async listPendingDeferredStamps() {
+    const { rows } = await this.pool.query(`
+      SELECT d.draft_id, d.owner_subject, d.captured_at, d.record_json
+      FROM draft_assistance_stamps d
+      WHERE (d.record_json::jsonb -> 'deferred') IS NOT NULL
+        AND NOT EXISTS (
+          SELECT 1 FROM draft_assistance_stamps r
+          WHERE r.draft_id = d.draft_id AND r.owner_subject = d.owner_subject
+            AND r.record_json::jsonb ->> 'replayOf' = d.record_json::jsonb ->> 'stampId'
+        )
+      ORDER BY d.captured_at ASC, d.id ASC
+    `);
+    return rows.flatMap(row => pendingStampSummary(row));
   }
 
   async listAssistanceStamps({ draftId, actor }) {

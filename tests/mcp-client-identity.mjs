@@ -33,7 +33,10 @@ import {
 } from "../modules/provenanceStampService.js";
 import { buildStdioProbeRecord, forwardStdioProbe } from "../modules/mcpClientProbe.js";
 import { UNIDENTIFIED_GENERATIVE_SYSTEM } from "../modules/authoringProvenance.js";
-import { sweepDeferredStamps } from "../modules/deferredStampSweep.js";
+import { replayDraftDeferredStamps, sweepDeferredStamps } from "../modules/deferredStampSweep.js";
+import { createRepositoryDraftStore } from "../modules/repositoryDraftStore.js";
+import { groupPendingStamps, pendingProvenanceSentence, stampsOfKind } from "../modules/provenancePending.js";
+import { EssaysUnavailableError } from "../modules/essays.js";
 import { mcpReviewClientStamp } from "../modules/hostedMcpAuthoringServer.js";
 import { D1DraftRepository } from "../modules/d1DraftRepository.js";
 import { createSqliteD1 } from "./lib/sqlite-d1.mjs";
@@ -583,15 +586,39 @@ export async function run() {
   });
   assert.deepEqual(await swept.listDraftsWithDeferredStamps(),
     [{ draftId: "orphan-board", ownerSubject: "sweep-owner" }]);
+  // The drafts list's "credit pending" flag reads every unreplayed row with
+  // its reason; the list keeps only rows for drafts it shows.
+  assert.deepEqual((await swept.listPendingDeferredStamps()).map(stamp =>
+    [stamp.draftId, stamp.ownerSubject, stamp.reason, stamp.tool, stamp.clientName]).sort(), [
+    ["deleted-board", "sweep-owner", "unreachable", "create_puzzle_draft", "codex"],
+    ["orphan-board", "sweep-owner", "unreachable", "create_puzzle_draft", "codex"]
+  ]);
+  const ownerStore = createRepositoryDraftStore({ repository: swept, actor: owner });
+  assert.equal((await ownerStore.listPendingDeferredStamps()).length, 2);
+  assert.deepEqual(await createRepositoryDraftStore({
+    repository: swept, actor: { subject: "someone-else" }
+  }).listPendingDeferredStamps(), []);
+  const grouped = groupPendingStamps(await ownerStore.listPendingDeferredStamps());
+  assert.deepEqual(grouped.drafts.get("orphan-board"), {
+    count: 1, reasons: ["unreachable"], clients: ["codex"], since: grouped.drafts.get("orphan-board").since
+  });
+  assert.equal(grouped.essays.size, 0);
+  assert.match(pendingProvenanceSentence(grouped.drafts.get("orphan-board")),
+    /^Provenance pending: 1 save to this draft \(from codex\) not credited yet: the provenance service couldn't be reached/);
+
+  // Replay now, while still down: nothing changes, and it says so.
+  assert.deepEqual(await replayDraftDeferredStamps({
+    draftRepository: swept, stampService: offline, draftId: "orphan-board", ownerSubject: "sweep-owner"
+  }), { pending: 1, replayed: 0, updated: false, reachable: false });
 
   // Still down: nothing changes and the draft stays queued.
   assert.deepEqual(await sweepDeferredStamps({ draftRepository: swept, stampService: offline }),
-    { drafts: 1, replayed: 0, updated: 0, skipped: 0 });
+    { drafts: 1, essays: 0, replayed: 0, updated: 0, skipped: 0 });
   assert.equal((await swept.get({ draftId: "orphan-board", actor: owner })).revision, created.revision);
 
   offline.fail = false;
   assert.deepEqual(await sweepDeferredStamps({ draftRepository: swept, stampService: offline }),
-    { drafts: 1, replayed: 1, updated: 1, skipped: 0 });
+    { drafts: 1, essays: 0, replayed: 1, updated: 1, skipped: 0 });
   const healed = await swept.get({ draftId: "orphan-board", actor: owner });
   assert.deepEqual(healed.document.provenance, { collaboration: "ai", contributors: [{ name: "codex" }] });
   assert.equal(healed.document.title, "Orphan");
@@ -599,10 +626,91 @@ export async function run() {
   assert.deepEqual(await swept.listDraftsWithDeferredStamps(), []);
   // A second pass has nothing to do.
   assert.deepEqual(await sweepDeferredStamps({ draftRepository: swept, stampService: offline }),
-    { drafts: 0, replayed: 0, updated: 0, skipped: 0 });
+    { drafts: 0, essays: 0, replayed: 0, updated: 0, skipped: 0 });
   // No service, or a store without the query, sweeps nothing.
   assert.deepEqual(await sweepDeferredStamps({ draftRepository: swept, stampService: null }),
-    { drafts: 0, replayed: 0, updated: 0, skipped: 0 });
+    { drafts: 0, essays: 0, replayed: 0, updated: 0, skipped: 0 });
+  assert.deepEqual(await replayDraftDeferredStamps({
+    draftRepository: swept, stampService: offline, draftId: "orphan-board", ownerSubject: "sweep-owner"
+  }), { pending: 0, replayed: 0, updated: false, reachable: true });
+
+  // An essay id can also be a puzzle draft id ("puzzle-collide"): each
+  // replay takes only its own kind's rows, so neither credits the other.
+  await swept.create({ draftId: "puzzle-collide", document: { id: "puzzle-collide", title: "Collide" }, actor: owner });
+  await swept.recordAssistanceStamp({
+    record: { ...orphan.stampRecord, stampId: "collide-essay", tool: "save_essay", draftId: "puzzle-collide" },
+    actor: owner
+  });
+  assert.deepEqual(await replayDraftDeferredStamps({
+    draftRepository: swept, stampService: offline, draftId: "puzzle-collide", ownerSubject: "sweep-owner"
+  }), { pending: 0, replayed: 0, updated: false, reachable: true });
+  assert.equal((await swept.get({ draftId: "puzzle-collide", actor: owner })).document.provenance, undefined);
+  const collide = groupPendingStamps(await ownerStore.listPendingDeferredStamps());
+  assert.equal(collide.drafts.has("puzzle-collide"), false);
+  assert.equal(collide.essays.get("puzzle-collide").count, 1);
+  assert.deepEqual(stampsOfKind(await swept.listAssistanceStamps({ draftId: "puzzle-collide", actor: owner }))
+    .map(row => row.stampId), []);
+  // Closed (as its essay's own replay would), so the essay sweep below
+  // sees only its essay.
+  await swept.recordAssistanceStamp({
+    record: { stampId: "collide-replay", replayOf: "collide-essay", tool: "save_essay", draftId: "puzzle-collide" },
+    actor: owner
+  });
+
+  // Essays: save_essay's deferred rows are kept under the essay id and
+  // replayed through the essay service, which renders the Ghost draft again.
+  const essayStamp = await stampDocumentAssistanceFromMcp({ id: "catalogue-vectors" }, {
+    ctx: frameFor("codex"), role: "drafted", substantial: true, domain: "content",
+    stampService: fakeService({ fail: true }),
+    log: { tool: "save_essay", draftId: "catalogue-vectors" }
+  });
+  for (const record of essayStamp.stampRecords) {
+    await swept.recordAssistanceStamp({ record: { ...record, draftId: "catalogue-vectors" }, actor: owner });
+  }
+  const essayGroups = groupPendingStamps(await ownerStore.listPendingDeferredStamps());
+  assert.equal(essayGroups.essays.get("catalogue-vectors").count, 1);
+  assert.equal(essayGroups.drafts.has("catalogue-vectors"), false);
+  const essayDocs = {
+    async getDraft({ kind, id }) {
+      assert.equal(kind, "essay");
+      if (id !== "catalogue-vectors") throw new Error("not found");
+      return { document: { id, for: { kind: "catalogue", id: "vectors" } }, revision: 3 };
+    },
+    async getPublished() { throw new Error("not found"); }
+  };
+  const rendered = [];
+  const essayService = {
+    refuse: "Ghost refused: the post is published",
+    async setProvenance(input) {
+      if (this.refuse) throw new Error(this.refuse);
+      rendered.push(input);
+    }
+  };
+  // Published in Ghost: refused, so the row stays pending (and skipped is
+  // counted, not thrown).
+  assert.deepEqual(await sweepDeferredStamps({
+    draftRepository: swept, stampService: offline, essays: essayService, contentDocuments: essayDocs
+  }), { drafts: 0, essays: 1, replayed: 0, updated: 0, skipped: 1 });
+  assert.equal(groupPendingStamps(await ownerStore.listPendingDeferredStamps()).essays.size, 1);
+  essayService.refuse = null;
+  assert.deepEqual(await sweepDeferredStamps({
+    draftRepository: swept, stampService: offline, essays: essayService, contentDocuments: essayDocs
+  }), { drafts: 0, essays: 1, replayed: 1, updated: 1, skipped: 0 });
+  assert.deepEqual(rendered, [{
+    for: { kind: "catalogue", id: "vectors" },
+    provenance: { collaboration: "ai", contributors: [{ name: "codex" }] },
+    actor: owner,
+    expectedRevision: 3
+  }]);
+  assert.equal(groupPendingStamps(await ownerStore.listPendingDeferredStamps()).essays.size, 0);
+  // Without iasp-mcp the essay pass stops at once instead of failing each.
+  await swept.recordAssistanceStamp({
+    record: { ...essayStamp.stampRecord, stampId: "essay-again", draftId: "catalogue-vectors" }, actor: owner
+  });
+  assert.deepEqual(await sweepDeferredStamps({
+    draftRepository: swept, stampService: offline, contentDocuments: essayDocs,
+    essays: { async setProvenance() { throw new EssaysUnavailableError(); } }
+  }), { drafts: 0, essays: 1, replayed: 0, updated: 0, skipped: 0 });
 
   // An unrecognized client is pending too: the service answered, but the
   // write is credited only once a rule or a reviewer names that client.
@@ -693,7 +801,7 @@ export async function run() {
   // Still unknown: the sweep only re-asks, without counting a sighting, and
   // nothing is written.
   assert.deepEqual(await sweepDeferredStamps({ draftRepository: named, stampService: naming }),
-    { drafts: 1, replayed: 0, updated: 0, skipped: 0 });
+    { drafts: 1, essays: 0, replayed: 0, updated: 0, skipped: 0 });
   assert.deepEqual(naming.asked, [{ name: "github/autopilot", observe: false }]);
   assert.equal(naming.stamps.length, 1);
 
@@ -701,7 +809,7 @@ export async function run() {
   // not as a second contributor beside it.
   naming.known.add("github/autopilot");
   assert.deepEqual(await sweepDeferredStamps({ draftRepository: named, stampService: naming }),
-    { drafts: 1, replayed: 1, updated: 1, skipped: 0 });
+    { drafts: 1, essays: 0, replayed: 1, updated: 1, skipped: 0 });
   const credited = await named.get({ draftId: "unknown-board", actor: editor });
   assert.deepEqual(credited.document.provenance.contributors.map(entry => entry.name ?? entry),
     ["Jane Doe", "github/autopilot"]);

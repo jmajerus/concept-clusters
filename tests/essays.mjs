@@ -277,6 +277,19 @@ export async function run() {
       markdown: SOURCE, for: FOR, title: "Whoever Must Play", post_id: "post-1", credit: { provenance: people, placement: "titlepage" }
     }]);
     assert.deepEqual((await contentDocuments.getDraft({ kind: "essay", id: ID, actor })).document.provenance, people);
+
+    // A write conditional on an older read (the sweep's replay) is refused
+    // before Ghost is touched, so the editor's credits stand.
+    const now = (await contentDocuments.getDraft({ kind: "essay", id: ID, actor })).revision;
+    const calls = iasp.calls.length;
+    await assert.rejects(
+      essays.setProvenance({ for: FOR, provenance: { contributors: ["Stale"] }, actor, expectedRevision: now - 1 }),
+      error => error.name === "DraftConflictError"
+    );
+    assert.equal(iasp.calls.length, calls);
+    assert.deepEqual((await contentDocuments.getDraft({ kind: "essay", id: ID, actor })).document.provenance, people);
+    await essays.setProvenance({ for: FOR, provenance: people, actor, expectedRevision: now });
+    assert.equal(iasp.calls.length, calls + 1);
   }
 
   // No credits kept: no credit sent, so the source's front matter still decides.

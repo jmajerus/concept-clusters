@@ -157,3 +157,28 @@ export class DraftRepository {
     throw new Error("DraftRepository.recordAssistanceStamp is not implemented");
   }
 }
+
+/**
+ * One unreplayed deferred stamp, from a draft_assistance_stamps row
+ * (listPendingDeferredStamps): whose draft or essay it is, why it waits
+ * ("unreachable", "noService" or "unidentified"), and which tool and client
+ * made the call. An unreadable row yields nothing.
+ */
+export function pendingStampSummary(row) {
+  let record;
+  try {
+    record = JSON.parse(row.record_json);
+  } catch {
+    return [];
+  }
+  if (!record?.deferred || typeof record.stampId !== "string") return [];
+  return [{
+    draftId: row.draft_id,
+    ownerSubject: row.owner_subject,
+    capturedAt: row.captured_at,
+    stampId: record.stampId,
+    tool: record.tool || null,
+    reason: record.deferred.reason || "unreachable",
+    clientName: record.client?.clientName || null
+  }];
+}

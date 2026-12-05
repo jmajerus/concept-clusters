@@ -3,7 +3,9 @@
 // unset, essays are unavailable.
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
-import { EssaysUnavailableError, createEssayService } from "./essays.js";
+import { EssaysUnavailableError, createEssayService, essayIdFor } from "./essays.js";
+import { pendingDeferredStamps } from "./mcpClientIdentity.js";
+import { stampsOfKind, summarizePendingStamps } from "./provenancePending.js";
 import { isSameOriginRequest } from "./draftReviewSubmit.js";
 import { syncEssayFromGhost } from "./ghostEssayLinks.js";
 import { essayPanelSummary } from "./essayPanel.js";
@@ -59,11 +61,21 @@ export function iaspClientFromEnv(env = process.env) {
  * or `{ available: false }` without the Postgres store. Reading needs no
  * iasp-mcp.
  */
-export async function loadEssayPanelSummary({ contentDocuments, target, actor, env = process.env }) {
+export async function loadEssayPanelSummary({ contentDocuments, target, actor, env = process.env, draftStore = null }) {
   if (!contentDocuments || !authoringDatabaseUrl(env)) return { available: false };
   const essays = createEssayService({ contentDocuments, iasp: null });
-  const { workingCopy, published } = await essays.get({ for: target, actor });
-  const summary = essayPanelSummary({ target, workingCopy, published });
+  const [{ workingCopy, published }, stamps] = await Promise.all([
+    essays.get({ for: target, actor }),
+    // Saves whose credit provenance-mcp still owes (the stamp log is keyed
+    // by essay id, like a draft's). A flag only: a failed read shows none.
+    typeof draftStore?.listAssistanceStamps === "function"
+      ? draftStore.listAssistanceStamps({ draftId: essayIdFor(target) }).catch(() => [])
+      : []
+  ]);
+  const summary = {
+    ...essayPanelSummary({ target, workingCopy, published }),
+    pendingCredit: summarizePendingStamps(pendingDeferredStamps(stampsOfKind(stamps, { essay: true })))
+  };
   const latest = workingCopy?.document || published?.document;
   if (!latest) return summary;
   // provenance-mcp's model suggestions; without them the model lists are empty.
@@ -159,7 +171,8 @@ export async function handleEssayAdminRequest(req, res, { loadWorkspace, env = p
     const workspace = await loadWorkspace();
     if (match[3] === "summary.json") {
       const summary = await loadEssayPanelSummary({
-        contentDocuments: workspace.contentDocuments, target, actor: workspace.actor, env
+        contentDocuments: workspace.contentDocuments, target, actor: workspace.actor, env,
+        draftStore: workspace.draftStore
       });
       send(200, "application/json; charset=utf-8", JSON.stringify(summary));
       return true;

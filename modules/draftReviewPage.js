@@ -73,6 +73,8 @@ import {
   renderProvenanceReviewedByField
 } from "./provenanceFields.js";
 import { provenanceFieldsSummary } from "./provenanceFieldsSummary.js";
+import { pendingProvenanceBadgeLabel, pendingProvenanceSentence, summarizePendingStamps } from "./provenancePending.js";
+import { pendingDeferredStamps } from "./mcpClientIdentity.js";
 import { authoredLinks, authoredLearningLinks, authoredLinksExcludingCitationUrls } from "./termInfo.js";
 import {
   boardLimitWaiverMatches,
@@ -906,6 +908,11 @@ function renderPendingReviewBadge(count) {
   return ` <span class="badge badge-warn" title="Agent review proposals are pending changes to the working copy. Open the puzzle to accept, reject, or defer them.">${label}</span>`;
 }
 
+function renderProvenancePendingBadge(summary) {
+  if (!summary?.count) return "";
+  return ` <span class="badge badge-warn" title="${escapeHtml(pendingProvenanceSentence(summary, { what: "this puzzle or its extended lesson" }))}">${escapeHtml(pendingProvenanceBadgeLabel(summary))}</span>`;
+}
+
 function renderPuzzlePathBadges(item, { detail = false } = {}) {
   // Computed before the withdrawn branch returns: a withdrawn row's id is
   // still spoken for (puzzleIdIsLive treats it as live), so a shadow over one
@@ -958,6 +965,9 @@ function listIntro(variant) {
        Badges in the Unpublished Changes column identify the changed domains. <strong>Cued</strong>
        selects explicit freeze cues. <strong>Review pending</strong> selects
        puzzles with agent review proposals waiting for a decision.
+       <strong>Credit pending</strong> selects puzzles with a save, or an
+       extended-lesson save, whose provenance credit the provenance service
+       hasn't stamped yet.
        <strong>Published only</strong> selects published puzzles with no private
        working copy. By category browses the corpus; Recent groups working
        copies by last update. Open a row to edit its working copy, creating
@@ -1290,14 +1300,14 @@ function renderCorpusRow(item, variant, { includeCategory = false } = {}) {
       : ""}</td>`
     : "";
   const lessonHref = local && item.hasLesson ? lessonReviewHref(hrefId) : "";
-  return `<tr data-puzzle-id="${escapeHtml(item.id)}" data-draft-id="${escapeHtml(item.draftId || "")}" data-has-draft="${item.hasWorkingCopy ? "1" : "0"}" data-working-copy="${isWorkingCopyStatus(item) ? "1" : "0"}" data-published-live="${isPublishedLive(item) ? "1" : "0"}" data-modified="${isModifiedStatus(item) ? "1" : "0"}" data-unpublished-changes="${hasUnpublishedChanges(item) ? "1" : "0"}" data-cued="${isCuedStatus(item) ? "1" : "0"}" data-layout-fix="${layoutToFix}" data-layout-work="${layoutWork}" data-auto-pending="${["pending", "running"].includes(item.autoLayout?.state) ? "1" : "0"}" data-review-pending="${item.pendingReviewCount > 0 ? "1" : "0"}" data-github="${githubProductionAttr(item.inGithubProduction)}" data-updated-at="${escapeHtml(item.updatedAt || "")}" data-recency="${recencyKey(item.updatedAt)}" data-publishable="${publishable ? "1" : "0"}"${lessonHref ? ` data-lesson-href="${escapeHtml(lessonHref)}"` : ""} data-title="${escapeHtml(item.title || item.id)}" data-filter="${escapeHtml(filter)}">
+  return `<tr data-puzzle-id="${escapeHtml(item.id)}" data-draft-id="${escapeHtml(item.draftId || "")}" data-has-draft="${item.hasWorkingCopy ? "1" : "0"}" data-working-copy="${isWorkingCopyStatus(item) ? "1" : "0"}" data-published-live="${isPublishedLive(item) ? "1" : "0"}" data-modified="${isModifiedStatus(item) ? "1" : "0"}" data-unpublished-changes="${hasUnpublishedChanges(item) ? "1" : "0"}" data-cued="${isCuedStatus(item) ? "1" : "0"}" data-layout-fix="${layoutToFix}" data-layout-work="${layoutWork}" data-auto-pending="${["pending", "running"].includes(item.autoLayout?.state) ? "1" : "0"}" data-review-pending="${item.pendingReviewCount > 0 ? "1" : "0"}" data-credit-pending="${item.provenancePending?.count > 0 ? "1" : "0"}" data-github="${githubProductionAttr(item.inGithubProduction)}" data-updated-at="${escapeHtml(item.updatedAt || "")}" data-recency="${recencyKey(item.updatedAt)}" data-publishable="${publishable ? "1" : "0"}"${lessonHref ? ` data-lesson-href="${escapeHtml(lessonHref)}"` : ""} data-title="${escapeHtml(item.title || item.id)}" data-filter="${escapeHtml(filter)}">
     ${selectCell}
     <td><a href="/admin/drafts/${encodeURIComponent(hrefId)}">${escapeHtml(item.title || item.id)}</a></td>
     <td><code>${escapeHtml(item.id)}</code></td>
     ${categoryCell}
     <td>${secondaryCategoryCell}</td>
     <td>${subcategoryCell}</td>
-    <td>${renderPuzzlePathBadges(item)}${renderPendingReviewBadge(item.pendingReviewCount)}</td>
+    <td>${renderPuzzlePathBadges(item)}${renderPendingReviewBadge(item.pendingReviewCount)}${renderProvenancePendingBadge(item.provenancePending)}</td>
     <td>${renderUnpublishedDomains(item)}</td>
     ${layoutsCell}
     <td>${renderGithubSnapshotStatus(item.inGithubProduction)}</td>
@@ -1474,6 +1484,7 @@ const CORPUS_FILTER_SCRIPT = `
       var cued = row.getAttribute("data-cued") === "1";
       var layoutWork = row.getAttribute("data-layout-work") === "1";
       var reviewPending = row.getAttribute("data-review-pending") === "1";
+      var creditPending = row.getAttribute("data-credit-pending") === "1";
       var github = row.getAttribute("data-github");
       var publishable = row.getAttribute("data-publishable") === "1";
       var matchQuery = !query || hay.indexOf(query) !== -1;
@@ -1486,6 +1497,7 @@ const CORPUS_FILTER_SCRIPT = `
         || (scope === "cued" && cued)
         || (scope === "layouts" && layoutWork)
         || (scope === "review" && reviewPending)
+        || (scope === "credit" && creditPending)
         || (scope === "ready" && publishable)
         || (scope === "published" && publishedLive && !hasDraft);
       row.hidden = !(matchQuery && matchScope && matchRecency);
@@ -1762,6 +1774,7 @@ export function renderDraftListPage(rows, {
            <label title="Saved content, board settings, provenance, or layout differs from the published D1 snapshot"><input type="radio" name="puzzle-corpus-scope" value="unpublished"> Unpublished changes</label>
            <label title="Published D1 snapshot explicitly cued for the next Freeze into git"><input type="radio" name="puzzle-corpus-scope" value="cued"> Cued</label>
            <label title="Agent review proposals waiting for a person to publish one or keep the published puzzle"><input type="radio" name="puzzle-corpus-scope" value="review"> Review pending</label>
+           <label title="Saves whose provenance credit is still waiting on the provenance service: it was unreachable, or didn't recognize the client. Saved and publishable; the credit lands when the stamp replays."><input type="radio" name="puzzle-corpus-scope" value="credit"> Credit pending</label>
            <label title="Published in D1 with no private working copy (the Published only group under Recent)"><input type="radio" name="puzzle-corpus-scope" value="published"> Published only</label>
            ${variant === "local" ? `<label title="Published puzzles whose working copy has unpublished changes and nothing waiting on a person: no pending review proposals and not a shadow. These rows have a Publish selected checkbox."><input type="radio" name="puzzle-corpus-scope" value="ready"> Ready to publish</label>` : ""}
            ${variant === "local" ? `<label title="Layouts that need a person: a mode with no saved layout or one that needs repair (! on its chip), an automatic layout pass still to come or failed (auto … ▶ ✗), or one finished on layouts not yet published (auto ✓). Newest first under Recent."><input type="radio" name="puzzle-corpus-scope" value="layouts"> Layout work</label>` : ""}
@@ -2188,6 +2201,28 @@ export function renderUndecidedProposalsPage({ draftId, proposals, params }) {
     <form method="post" action="${action}">
       ${hiddenReviewFields(params)}
       <input type="hidden" name="acknowledge_open_proposals" value="1">
+      <div class="actions"><button type="submit">Publish anyway</button></div>
+    </form>
+    <p><a href="${action}">Back to the draft</a></p>`);
+}
+
+// A publish while a save's credit is still waiting on provenance-mcp. Not a
+// block: the editor has the last word on attribution, and the replay still
+// lands on the working copy (publish again to carry it to the live puzzle).
+export function renderPendingCreditPublishPage({ draftId, pending, params }) {
+  const action = `/admin/drafts/${encodeURIComponent(draftId)}`;
+  const carried = [...params.entries()]
+    .filter(([key]) => key !== "acknowledge_pending_credit")
+    .map(([key, value]) => `<input type="hidden" name="${escapeHtml(key)}" value="${escapeHtml(value)}">`)
+    .join("\n");
+  return pageShell("Credit still pending", `
+    <p class="meta">${authoringAdminNav()}</p>
+    <h1>This puzzle's credit is still pending</h1>
+    <p>${escapeHtml(pendingProvenanceSentence(pending))}</p>
+    <p>Publishing now publishes the provenance the working copy has today. When the stamp replays it updates the working copy, and the puzzle shows it after its next publish. You can also set the credit yourself on the draft page first.</p>
+    <form method="post" action="${action}">
+      ${carried}
+      <input type="hidden" name="acknowledge_pending_credit" value="1">
       <div class="actions"><button type="submit">Publish anyway</button></div>
     </form>
     <p><a href="${action}">Back to the draft</a></p>`);
@@ -2874,13 +2909,31 @@ function unidentifiedReviewNote(events, stamps, hasUnnamed) {
   return `<p class="meta">A client that wrote or reviewed this draft called itself ${called}. The server does not recognize that name as an agent, so the review is not stamped from it. ${where}</p>`;
 }
 
+// Saves whose credit provenance-mcp still owes this draft, and a button to
+// ask again now instead of waiting for the hourly sweep or the next save.
+export const REPLAY_STAMPS_CONFIRM = "replay-deferred-stamps";
+
+function renderProvenancePendingNote(edit, assistanceStamps, { replayed = null } = {}) {
+  const summary = summarizePendingStamps(pendingDeferredStamps(assistanceStamps));
+  const outcome = replayed ? `<p class="meta" role="status">${escapeHtml(replayed)}</p>` : "";
+  if (!summary) return outcome;
+  return `${outcome}<div class="provenance-pending">
+    <p class="review-note">${escapeHtml(pendingProvenanceSentence(summary))} The draft is saved and can be published; its credit is updated when the stamp replays.</p>
+    <form method="post" action="/admin/drafts/${encodeURIComponent(edit.draftId)}">
+      <input type="hidden" name="confirm" value="${REPLAY_STAMPS_CONFIRM}">
+      <div class="actions"><button type="submit" class="secondary">Replay now</button></div>
+    </form>
+  </div>`;
+}
+
 function renderProvenanceOverride({
   edit,
   document,
   actor,
   provenanceModelOffers = null,
   assistanceStamps = [],
-  reviewEvents = []
+  reviewEvents = [],
+  replayed = null
 }) {
   if (!edit?.draftId) return "";
 
@@ -2901,6 +2954,7 @@ function renderProvenanceOverride({
       ? "Override collaboration when you have taken editorial lead (or restore AI-primary after agent drafting)."
       : "No provenance has been recorded for this draft. Add a drafting client only when you know one actually authored it."} The lesson byline is derived from provenance (read-only).</p>
     ${renderProvenanceFacts(fields)}
+    ${renderProvenancePendingNote(edit, assistanceStamps, { replayed })}
     <div class="inline-edit provenance-form">
       ${slot.hidden}
       <${PROVENANCE_CLIENTS_TAG} class="provenance-clients" data-form="${WORKING_COPY_FORM_ID}">
@@ -3194,7 +3248,8 @@ export function renderDraftPage(draft, {
       actor,
       provenanceModelOffers,
       assistanceStamps: draft.assistanceStamps,
-      reviewEvents: draft.reviewEvents
+      reviewEvents: draft.reviewEvents,
+      replayed: draft.replayedNotice || null
     })}
     ${renderInfo(document.info, {
       alwaysShowReferences: true,
