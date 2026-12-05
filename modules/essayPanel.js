@@ -80,8 +80,16 @@ function renderCreditForm(target, credit) {
   return `<details class="essay-credit">
       <summary><strong>Credit:</strong> ${credit.byline ? escapeHtml(credit.byline) : "none recorded"}</summary>
       <form data-essay-credit="${escapeHtml(path)}">
-        <p class="meta">The agent is credited when it saves the essay. Saving here renders the Ghost draft again, since the byline is printed after the title; a published essay is unpublished in Ghost first, like any change readers would see.</p>
-        ${agents ? `<p>${agents}</p>` : `<p class="meta">No agent is credited.</p>`}
+        <p class="meta">The agent is credited when it saves the essay; one saved before that is added here. Saving here renders the Ghost draft again, since the byline is printed after the title; a published essay is unpublished in Ghost first, like any change readers would see.</p>
+        ${agents ? `<p>${agents}</p>` : `<p class="meta">No agent is credited. If you know which client wrote it, add it here.</p>`}
+        ${credit.addableAgents?.length ? `<p data-essay-credit-add>
+          <label class="field-label" for="essay-credit-add-host">add drafting client</label>
+          <select id="essay-credit-add-host" data-essay-credit-field="addHost">${[
+            `<option value="">(choose)</option>`,
+            ...credit.addableAgents.map(host => `<option value="${escapeHtml(host)}">${escapeHtml(host)}</option>`)
+          ].join("")}</select>
+          <label class="field-label" for="essay-credit-add-model">model</label>
+          <input type="text" id="essay-credit-add-model" data-essay-credit-field="addModel" placeholder="unspecified" size="14"></p>` : ""}
         <p><label class="field-label" for="essay-credit-collaboration">collaboration</label>
           <select id="essay-credit-collaboration" data-essay-credit-field="collaboration">${options}</select>
           <label class="field-label" for="essay-credit-reviewed-by">reviewed by</label>
@@ -232,7 +240,9 @@ async function postJson(path, body) {
 /** What the credits form sends: only what the editor sets. */
 export function essayCreditFormBody(form) {
   const field = (root, name) => root.querySelector(`[data-essay-credit-field="${name}"]`);
+  const addHost = field(form, "addHost")?.value || "";
   return {
+    ...(addHost ? { addAgent: { host: addHost, model: field(form, "addModel")?.value || "" } } : {}),
     collaboration: field(form, "collaboration")?.value || "",
     reviewedBy: field(form, "reviewedBy")?.value || "",
     agents: [...form.querySelectorAll("[data-essay-credit-agent]")].map(row => {

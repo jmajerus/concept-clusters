@@ -241,6 +241,14 @@ export async function run() {
       "By Claude (Opus 5.5), with editorial direction by Jane Editor; reviewed by Sam Reviewer");
     assert.throws(() => applyEssayCreditForm(stamped, { collaboration: "nonsense" }, { authorName: "Jane Editor" }));
 
+    // An essay saved before stamping has no agent: the editor adds one, with a mode, in one save.
+    const unstamped = essayCreditSummary({});
+    assert.ok(unstamped.addableAgents.includes("Claude"));
+    assert.match(renderEssayPanel({ ...draft, credit: unstamped }), /data-essay-credit-field="addHost"/);
+    const added = applyEssayCreditForm(null, { collaboration: "humanPrimary", agents: [], addAgent: { host: "Claude", model: "" } }, { authorName: "Jane Editor" });
+    assert.equal(essayCreditSummary({ provenance: added }).byline, "By Claude, with editorial direction by Jane Editor");
+    assert.ok(!essayCreditSummary({ provenance: added }).addableAgents.includes("Claude Code"), "Claude is added once, then tuned on its row");
+
     // What the form sends, read from its fields.
     const field = values => ({ querySelector: sel => {
       const name = /data-essay-credit-field="(\w+)"/.exec(sel)?.[1];

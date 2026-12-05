@@ -12,6 +12,7 @@ import { AUTHORING_SETTINGS } from "./authoringSettings.js";
 import {
   AUTHORING_PROVENANCE_COLLABORATION,
   generativeHostKey,
+  isClaudeFamilyContributor,
   listGenerativeContributorsForEdit,
   renderProvenanceL1
 } from "./authoringProvenance.js";
@@ -70,6 +71,13 @@ export async function loadEssayPanelSummary({ contentDocuments, target, actor, e
   return latest ? { ...summary, credit: essayCreditSummary(latest) } : summary;
 }
 
+function knownGenerativeHosts(settings) {
+  return [...new Set(Object.values(settings.hosts?.labels || {})
+    .map(label => (typeof label?.system === "string" ? label.system.trim() : ""))
+    .filter(Boolean))]
+    .sort((a, b) => a.localeCompare(b));
+}
+
 function claudeCodeKey(settings) {
   return generativeHostKey(settings.hosts?.labels?.["claude-code"]?.system || "Claude Code", settings);
 }
@@ -80,12 +88,20 @@ function claudeCodeKey(settings) {
  */
 export function essayCreditSummary(document, settings = AUTHORING_SETTINGS) {
   const provenance = document?.provenance || null;
+  const listed = listGenerativeContributorsForEdit(document, settings);
+  const listedKeys = new Set(listed.map(row => generativeHostKey(row.host, settings)));
+  const creditsClaude = listed.some(row => row.rowKey);
   return {
     byline: renderProvenanceL1(provenance, settings) || null,
     collaboration: provenance?.collaboration || "",
     collaborationOptions: [...AUTHORING_PROVENANCE_COLLABORATION],
     reviewedBy: provenance?.reviewedBy || "",
-    agents: listGenerativeContributorsForEdit(document, settings).map(row => ({
+    // Drafting clients not credited yet, for an essay saved before stamping
+    // or by a client the stamp couldn't name (as on a puzzle's form).
+    addableAgents: knownGenerativeHosts(settings)
+      .filter(host => !listedKeys.has(generativeHostKey(host, settings)))
+      .filter(host => !(creditsClaude && isClaudeFamilyContributor(host, settings))),
+    agents: listed.map(row => ({
       key: row.rowKey || row.host,
       host: row.host,
       model: row.model || "",
@@ -103,11 +119,15 @@ export function essayCreditSummary(document, settings = AUTHORING_SETTINGS) {
 export function applyEssayCreditForm(provenance, body, { authorName, settings = AUTHORING_SETTINGS } = {}) {
   const text = value => (typeof value === "string" ? value : "");
   const agents = Array.isArray(body?.agents) ? body.agents.filter(a => text(a?.key).trim()) : [];
+  // Adding a client goes the host-keyed way, which credits it if it isn't yet.
+  const added = text(body?.addAgent?.host).trim()
+    ? [{ key: text(body.addAgent.host).trim(), model: text(body.addAgent.model) }]
+    : [];
   const form = {
     authorName,
     collaboration: text(body?.collaboration),
     reviewedBy: body?.reviewedBy === undefined ? undefined : text(body.reviewedBy),
-    models: agents.map(a => ({ host: text(a.key).trim(), model: text(a.model).trim() })),
+    models: [...agents, ...added].map(a => ({ host: text(a.key).trim(), model: text(a.model).trim() })),
     reasonings: [],
     switches: [],
     claudeSurfaces: agents
