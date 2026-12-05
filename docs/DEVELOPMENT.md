@@ -256,6 +256,12 @@ the published post (URL, title, custom excerpt, reading time).
   an essay is revised with `save_essay` and reviewed in Ghost. The catalogue
   editor reads `GET /admin/essays/<kind>/<id>/summary.json`; the source is
   `GET /admin/essays/<kind>/<id>/source.md`.
+- **Sync from Ghost.** The panel's button (`POST /admin/essays/<kind>/<id>/sync`,
+  same origin only) does what Ghost's publish delivery would have done, for
+  when it was missed, say while the server restarted: it asks iasp-mcp
+  (`get_ghost_post`) for the post, and only if Ghost has it published, links
+  it and publishes the essay's source. A post still a draft in Ghost is left
+  for its review there.
 - **Ghost setup.** In Ghost, add a custom integration webhook for
   `post.published`, `post.published.edited` and `post.unpublished`, with
   target `https://<authoring host>/hooks/ghost` and the same secret. Results

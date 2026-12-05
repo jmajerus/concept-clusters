@@ -49,6 +49,10 @@ export function essaySourcePath(target) {
   return `/admin/essays/${encodeURIComponent(target.kind)}/${encodeURIComponent(target.id)}/source.md`;
 }
 
+export function essaySyncPath(target) {
+  return `/admin/essays/${encodeURIComponent(target.kind)}/${encodeURIComponent(target.id)}/sync`;
+}
+
 /**
  * @param {{ target: { kind: string, id: string }, workingCopy?: object|null, published?: object|null }} essay
  *   as essays.get returns it
@@ -76,6 +80,8 @@ export function essayPanelSummary({ target, workingCopy = null, published = null
     previewUrl: httpUrl(rendering?.previewUrl),
     editorUrl: rendering ? ghostEditorUrl(rendering) : null,
     sourceUrl: essaySourcePath(target),
+    // A Ghost post to sync from; an essay without a rendering has none.
+    hasGhostPost: Boolean(rendering?.postId),
     iaspVocabulary: Number.isInteger(latest.iasp?.vocabulary?.through) ? latest.iasp.vocabulary.through : null
   };
 }
@@ -126,5 +132,49 @@ export function renderEssayPanel(summary, { hasArticle = false } = {}) {
         ? `<p class="meta"><strong>Edited in Ghost:</strong> the published body isn't the one rendered from the source. Make the same fix in the source, or the next save replaces it.</p>`
         : ""}
       <p>${links}</p>
+      ${summary.hasGhostPost ? `<p><button type="button" data-essay-sync="${escapeHtml(essaySyncPath(target))}"
+        title="Does what Ghost's publish notice would have done, for when it was missed: links the published post here and publishes its source. Only for a post published in Ghost.">Sync from Ghost</button>
+        <span class="meta" data-essay-sync-status role="status"></span></p>` : ""}
     </div>`;
+}
+
+const SYNC_TEXT = {
+  synced: "Synced: linked and published from Ghost.",
+  "awaiting review": "Not published in Ghost yet; publishing it there links it.",
+  "not in Ghost": "The post was deleted in Ghost.",
+  "no Ghost post": "No Ghost post is recorded for this essay."
+};
+
+/**
+ * Wire the panel's Sync from Ghost button (in the browser). onSynced runs
+ * after a sync that changed something, to show the new state.
+ */
+export function bindEssaySync(root, { onSynced = () => {} } = {}) {
+  root.addEventListener("click", async event => {
+    const button = event.target.closest?.("[data-essay-sync]");
+    if (!button || button.disabled) return;
+    const status = button.parentElement?.querySelector("[data-essay-sync-status]");
+    button.disabled = true;
+    if (status) status.textContent = "Checking Ghost…";
+    try {
+      const response = await fetch(button.getAttribute("data-essay-sync"), { method: "POST" });
+      const raw = await response.text();
+      let body = {};
+      try {
+        body = JSON.parse(raw);
+      } catch {
+        body = { note: raw.trim() };
+      }
+      const results = body.results || [];
+      const errors = results.filter(r => r.error).map(r => r.error);
+      const text = errors.length ? `Failed: ${errors.join("; ")}` : SYNC_TEXT[body.sync] || body.note || `HTTP ${response.status}`;
+      if (status) status.textContent = text;
+      // Refresh after anything that changed, a partial sync included.
+      if (results.some(r => !r.error)) await onSynced(body);
+    } catch (error) {
+      if (status) status.textContent = `Failed: ${error.message}`;
+    } finally {
+      button.disabled = false;
+    }
+  });
 }

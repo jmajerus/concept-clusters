@@ -3,7 +3,9 @@
 // unset, essays are unavailable.
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
-import { createEssayService } from "./essays.js";
+import { EssaysUnavailableError, createEssayService } from "./essays.js";
+import { isSameOriginRequest } from "./draftReviewSubmit.js";
+import { syncEssayFromGhost } from "./ghostEssayLinks.js";
 import { essayPanelSummary } from "./essayPanel.js";
 import { authoringDatabaseUrl } from "./postgresPool.js";
 
@@ -30,7 +32,8 @@ export function createIaspClient({ url }) {
   }
   return {
     publishToGhost: args => call("publish_to_ghost", args),
-    rerenderGhostPost: args => call("rerender_ghost_post", args)
+    rerenderGhostPost: args => call("rerender_ghost_post", args),
+    getGhostPost: args => call("get_ghost_post", args)
   };
 }
 
@@ -57,7 +60,7 @@ export async function loadEssayPanelSummary({ contentDocuments, target, actor, e
   return essayPanelSummary({ target, workingCopy, published });
 }
 
-const ESSAY_ADMIN_PATH = /^\/admin\/essays\/(catalogue|puzzle)\/([a-z0-9]+(?:-[a-z0-9]+)*)\/(summary\.json|source\.md)$/;
+const ESSAY_ADMIN_PATH = /^\/admin\/essays\/(catalogue|puzzle)\/([a-z0-9]+(?:-[a-z0-9]+)*)\/(summary\.json|source\.md|sync)$/;
 
 /**
  * GET /admin/essays/<kind>/<id>/summary.json: the essay panel's summary
@@ -67,8 +70,9 @@ const ESSAY_ADMIN_PATH = /^\/admin\/essays\/(catalogue|puzzle)\/([a-z0-9]+(?:-[a
 export async function handleEssayAdminRequest(req, res, { loadWorkspace, env = process.env }) {
   const match = ESSAY_ADMIN_PATH.exec(new URL(req.url, "http://local").pathname);
   if (!match) return false;
-  if (req.method !== "GET") {
-    res.writeHead(405, { Allow: "GET" }).end();
+  const method = match[3] === "sync" ? "POST" : "GET";
+  if (req.method !== method) {
+    res.writeHead(405, { Allow: method }).end();
     return true;
   }
   const target = { kind: match[1], id: match[2] };
@@ -77,6 +81,29 @@ export async function handleEssayAdminRequest(req, res, { loadWorkspace, env = p
     res.end(body);
   };
   try {
+    if (match[3] === "sync") {
+      if (!isSameOriginRequest({ origin: req.headers?.origin, referer: req.headers?.referer, host: req.headers?.host })) {
+        send(403, "application/json; charset=utf-8", JSON.stringify({ sync: "refused", note: "Cross-origin request." }));
+        return true;
+      }
+      const workspace = await loadWorkspace();
+      const essays = essayServiceFor(workspace, env);
+      if (!essays) {
+        send(503, "application/json; charset=utf-8", JSON.stringify({ sync: "unavailable", note: new EssaysUnavailableError().message }));
+        return true;
+      }
+      const result = await syncEssayFromGhost({
+        contentDocuments: workspace.contentDocuments,
+        puzzleDrafts: workspace.draftRepository,
+        actor: workspace.actor,
+        essays
+      }, target);
+      for (const r of result.results || []) {
+        console.log(`[ghost essay] sync ${r.action} → ${r.kind} ${r.id}: ${r.error ? `failed: ${r.error}` : r.essay || `published ${r.published}`}`);
+      }
+      send(result.sync === "failed" ? 500 : 200, "application/json; charset=utf-8", JSON.stringify(result));
+      return true;
+    }
     const workspace = await loadWorkspace();
     if (match[3] === "summary.json") {
       const summary = await loadEssayPanelSummary({
@@ -91,7 +118,14 @@ export async function handleEssayAdminRequest(req, res, { loadWorkspace, env = p
     if (source === undefined) send(404, "text/plain; charset=utf-8", `No essay source is kept for ${target.kind} '${target.id}'.\n`);
     else send(200, "text/markdown; charset=utf-8", source);
   } catch (error) {
-    send(500, "text/plain; charset=utf-8", `${error.message}\n`);
+    if (match[3] === "sync") {
+      // JSON, so the panel can show why; essays without iasp-mcp are unavailable, not broken.
+      const unavailable = error instanceof EssaysUnavailableError;
+      send(unavailable ? 503 : 500, "application/json; charset=utf-8",
+        JSON.stringify({ sync: unavailable ? "unavailable" : "failed", note: error.message }));
+    } else {
+      send(500, "text/plain; charset=utf-8", `${error.message}\n`);
+    }
   }
   return true;
 }

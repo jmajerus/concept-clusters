@@ -324,5 +324,19 @@ export function createEssayService({ contentDocuments, puzzleDrafts = null, iasp
     return results;
   }
 
-  return { get, save, publishFromGhost, rerender };
+  /**
+   * The essay's Ghost post as Ghost has it now (iasp-mcp's get_ghost_post), or
+   * null when no rendering is recorded. For Sync from Ghost.
+   */
+  async function ghostPost({ for: target, actor }) {
+    requireAvailable();
+    if (typeof iasp.getGhostPost !== "function") throw new EssaysUnavailableError();
+    const id = essayIdFor(target);
+    const [copy, live] = await Promise.all([workingCopy(id, actor), published(ESSAY_KIND, id)]);
+    const rendering = ghostRendering(copy?.document) || ghostRendering(live?.document);
+    if (!rendering) return null;
+    return iasp.getGhostPost({ post_id: rendering.postId });
+  }
+
+  return { get, save, publishFromGhost, rerender, ghostPost };
 }
