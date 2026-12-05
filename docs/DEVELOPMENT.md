@@ -236,7 +236,9 @@ the published post (URL, title, custom excerpt, reading time).
   iasp-mcp (`rerender_ghost_post`, report only) whether the published body is
   the one sent; if a person edited it in Ghost, the rendering is marked
   `editedInGhost`. Such a fix belongs in the source, since the next
-  `save_essay` replaces the body. Unpublishing removes the link and leaves the
+  `save_essay` replaces the body. Only the act of publishing does this: an edit
+  to a post that is already live (a re-render, or a fix made in Ghost) updates
+  the link but not the essay. Unpublishing removes the link and leaves the
   essay's published copy.
 - **Re-rendering.** After an iasp-mcp renderer change that the site stylesheet
   can't carry, `npm run essays:rerender` reports what would change for each

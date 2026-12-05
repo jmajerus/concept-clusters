@@ -106,14 +106,19 @@ export function articleFromPost(post) {
 }
 
 /**
- * What the post's current state asks for: { link: [{kind,id}], article,
- * urls }. Ghost's payload is { post: { current, previous } }.
+ * What the post's current state asks for: { justPublished, link:
+ * [{kind,id}], article, urls }. justPublished is true only for the act of
+ * publishing, which also publishes a kept essay source. Ghost's payload is
+ * { post: { current, previous } }.
  */
 export function planEssayLinks(payload) {
   const current = payload?.post?.current || {};
   const previous = payload?.post?.previous || {};
   const published = current.status === "published" && Boolean(current.url);
   return {
+    // Ghost's `previous` holds only the fields that changed, so a status in it
+    // means this delivery is the act of publishing, not an edit to a live post.
+    justPublished: published && typeof previous.status === "string" && previous.status !== "published",
     link: published ? essayTargets(current.tags) : [],
     article: published ? articleFromPost(current) : null,
     urls: essayUrls(current, previous)
@@ -281,7 +286,10 @@ export async function applyEssayLinks(deps, payload) {
     }
     // The essay's source, when Concept Clusters keeps it (modules/essays.js),
     // is published by the same act: one review covers the link and the source.
-    if (deps.essays) {
+    // Only the act of publishing: an edit to a live post (a re-render saving a
+    // new body, or a person's fix in Ghost) doesn't publish the source again,
+    // and a re-render records its own new body.
+    if (deps.essays && plan.justPublished) {
       try {
         const done = await deps.essays.publishFromGhost({ target, post: payload.post.current, actor: deps.actor });
         results.push({ ...target, action: "essay", ...done });

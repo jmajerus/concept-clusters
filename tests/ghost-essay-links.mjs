@@ -109,7 +109,12 @@ export async function run() {
     { kind: "puzzle", id: "photo-claims" }
   ]);
   assert.deepEqual(essayTargets([{ name: "cc-catalogue-x" }, { name: "#cc-category-x" }]), []);
+  // The act of publishing, not an edit to a live post (whose `previous` has no status).
+  assert.equal(planEssayLinks({ post: { current: post(), previous: { status: "draft" } } }).justPublished, true);
+  assert.equal(planEssayLinks({ post: { current: post(), previous: { status: "scheduled" } } }).justPublished, true);
+  assert.equal(planEssayLinks({ post: { current: post(), previous: { html: "<p>old</p>" } } }).justPublished, false);
   assert.deepEqual(planEssayLinks({ post: { current: post({ status: "draft", url: `${SITE}/p/abc-123/` }) } }), {
+    justPublished: false,
     link: [],
     article: null,
     urls: [`${SITE}/reading-images/`]
