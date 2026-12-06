@@ -2,7 +2,35 @@
   "id": "revolutions-modern-world",
   "title": "Revolutions of the modern world",
   "category": "history-society",
-  "large": true,
+  "info": {
+    "citations": [
+      {
+        "title": "Making Sense of World History",
+        "author": "Szostak, Rick",
+        "publisher": "Routledge",
+        "year": "2021",
+        "pages": "1190–1192"
+      },
+      {
+        "title": "Revolutions: America, France, and Haiti",
+        "author": "OpenStax",
+        "publisher": "OpenStax",
+        "year": "2022",
+        "url": "https://openstax.org/books/world-history-volume-2/pages/7-3-revolutions-america-france-and-haiti"
+      },
+      {
+        "title": "Internal Workings of the Soviet Union",
+        "author": "Library of Congress",
+        "publisher": "Revelations from the Russian Archives",
+        "url": "https://www.loc.gov/exhibits/archives/intn.html"
+      },
+      {
+        "title": "Conseil exécutif provisoire",
+        "author": "Archives nationales",
+        "url": "https://rdf.archives-nationales.culture.gouv.fr/garance/entities/agent/051693/?lang=en"
+      }
+    ]
+  },
   "clusters": [
     {
       "id": "american-revolution",
@@ -65,7 +93,7 @@
       "id": "french-revolution",
       "name": "French Revolution",
       "color": "blue",
-      "fact": "The French Revolution overthrew the monarchy in the name of liberty and equality, but its radical phase descended into mass executions.",
+      "fact": "The French Revolution abolished the monarchy and created a republic. War and internal conflict led revolutionary authorities to exercise extraordinary powers during the Reign of Terror.",
       "termInfo": {
         "Estates-General": {
           "text": "France's traditional assembly of the three social estates (clergy, nobility, commoners) — its convening in 1789 triggered the Revolution.",
@@ -182,7 +210,7 @@
       "id": "russian-revolution",
       "name": "Russian Revolution",
       "color": "magenta",
-      "fact": "The Russian Revolution toppled the Tsar and, months later, brought the Bolsheviks to power, founding the world's first communist state.",
+      "fact": "Revolution ended tsarist rule in 1917. The Bolsheviks overthrew the Provisional Government later that year and consolidated their power through civil war before the Soviet Union was established in 1922.",
       "termInfo": {
         "Bolsheviks": {
           "links": [
@@ -266,7 +294,7 @@
         "french-revolution",
         "haitian-revolution"
       ],
-      "fact": "Abolition of slavery bridges the two: enslaved Haitians invoked the French Revolution's own Declaration of the Rights of Man to demand freedom, and the French Convention briefly abolished slavery in response in 1794.",
+      "fact": "The uprising in Saint-Domingue put emancipation on the revolutionary agenda. Local commissioners proclaimed emancipation in 1793, and France’s National Convention abolished slavery in the colonies in 1794.",
       "info": {
         "links": [
           {
@@ -287,7 +315,7 @@
         "french-revolution",
         "russian-revolution"
       ],
-      "fact": "Provisional government bridges the two: both revolutions passed through an initial moderate government before radicals — Jacobins in France, Bolsheviks in Russia — overthrew it and seized full control.",
+      "fact": "France’s provisional executive council took over executive duties after Louis XVI was suspended in 1792. Russia’s Provisional Government took power after tsarist rule ended in 1917 and was later overthrown by the Bolsheviks.",
       "info": {
         "links": [
           {
@@ -301,11 +329,24 @@
       }
     }
   ],
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "Four revolutions and the problem of political authority",
+    "summary": "Compare what changed in America, France, Haiti, and Russia, and whose freedom was at stake.",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "Each of these revolutions challenged a political order and created new institutions. They began under different conditions and gave different answers to the question of who could exercise power.\n\nIn the **American Revolution**, disputes over taxation and political representation helped turn resistance within the British Empire into a claim for **independence**. The 1776 Declaration invoked **natural rights** and government by consent. Independence cleared the way for a republic, with public offices in place of hereditary monarchy. Slavery and other exclusions persisted within the new order.\n\nIn **France**, a fiscal crisis brought the **Estates-General**, a body representing the clergy, nobility, and Third Estate, together in 1789. The Declaration of the Rights of Man and of the Citizen asserted liberty and equality before the law. After the king’s suspension in 1792, a provisional executive council took over executive duties. Later that year the National Convention abolished the monarchy and established a republic. During the **Reign of Terror**, revolutionary authorities used extraordinary powers amid war and internal conflict.\n\nIn **Saint-Domingue**, enslaved people rose up in 1791. Their struggle pushed the question of liberty beyond the declarations made in Paris. France’s National Convention abolished slavery in the colonies in 1794. Toussaint Louverture became a leading figure, and after France sent forces to reassert control, others carried the struggle to Haitian independence in 1804.\n\nIn **Russia**, revolution ended tsarist rule in 1917. The **Provisional Government** governed amid continuing war and challenges from councils of workers and soldiers. Lenin’s **Bolsheviks** overthrew it in the October Revolution. Civil war followed, and the Soviet Union was established in 1922.\n\nTo compare the outcomes, distinguish a declaration of rights, a transfer of governing power, and a change in people’s legal status. Each answers a different question about what the revolution accomplished."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "Claude (Sonnet 5)"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

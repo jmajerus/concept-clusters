@@ -3,7 +3,7 @@
 
 import { definePuzzle } from "../../modules/puzzleManifest.js";
 
-export default definePuzzle(import.meta.url, {
+const puzzle = definePuzzle(import.meta.url, {
   "id": "social-media-hygiene",
   "title": "Social media hygiene",
   "category": "media-information-literacy",
@@ -403,9 +403,310 @@ export default definePuzzle(import.meta.url, {
         "kind": "generative"
       },
       {
-        "name": "Claude Code (Claude Sonnet 5.5)",
+        "name": "Claude Code (Sonnet 5.5)",
         "reasoning": "high"
       }
     ]
   }
 });
+puzzle.layout = {
+  "schemaVersion": 1,
+  "modes": {
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "social-media-hygiene",
+      "puzzleRevision": "fnv1a32:09dab2d3",
+      "board": {
+        "width": 640,
+        "height": 460
+      },
+      "nodes": {
+        "term:emotional urgency": {
+          "x": 302.8,
+          "y": 387.97,
+          "pinned": false
+        },
+        "term:engagement traps": {
+          "x": 443.37,
+          "y": 437,
+          "pinned": false
+        },
+        "term:copy-and-paste posts": {
+          "x": 412.85,
+          "y": 268.38,
+          "pinned": false
+        },
+        "term:share-shaming": {
+          "x": 188.62,
+          "y": 437,
+          "pinned": false
+        },
+        "term:original source": {
+          "x": 405.11,
+          "y": 23,
+          "pinned": false
+        },
+        "term:authority claims": {
+          "x": 318.07,
+          "y": 137.22,
+          "pinned": false
+        },
+        "term:reverse image search": {
+          "x": 555,
+          "y": 23,
+          "pinned": false
+        },
+        "term:quote search": {
+          "x": 275.55,
+          "y": 23,
+          "pinned": false
+        },
+        "term:relational trust": {
+          "x": 72.4,
+          "y": 201.51,
+          "pinned": false
+        },
+        "term:informational trust": {
+          "x": 212.27,
+          "y": 254.34,
+          "pinned": false
+        },
+        "term:institutional sources": {
+          "x": 88.15,
+          "y": 364.1,
+          "pinned": false
+        },
+        "term:story polish": {
+          "x": 59.8,
+          "y": 23,
+          "pinned": false
+        },
+        "term:pause before sharing": {
+          "x": 555,
+          "y": 195.29,
+          "pinned": false
+        },
+        "term:gentle correction": {
+          "x": 564.45,
+          "y": 359.44,
+          "pinned": false
+        },
+        "term:provenance": {
+          "x": 445.29,
+          "y": 130.08,
+          "pinned": false
+        },
+        "term:source credibility": {
+          "x": 169.68,
+          "y": 95.6,
+          "pinned": false
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 2551.77,
+        "score": 2551.7721558749167
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T00:26:45.587Z"
+    },
+    "sets": {
+      "schemaVersion": 1,
+      "puzzleId": "social-media-hygiene",
+      "puzzleRevision": "fnv1a32:09dab2d3",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "stripHeight": 16,
+      "circles": {
+        "cluster:0": {
+          "x": 139.41,
+          "y": 318,
+          "pinned": false
+        },
+        "cluster:1": {
+          "x": 480,
+          "y": 159.85,
+          "pinned": false
+        },
+        "cluster:2": {
+          "x": 480,
+          "y": 476.15,
+          "pinned": false
+        },
+        "cluster:3": {
+          "x": 820.59,
+          "y": 318,
+          "pinned": false
+        }
+      },
+      "bridges": {
+        "term:provenance": {
+          "x": 320.42,
+          "y": 264.79,
+          "pinned": false
+        },
+        "term:source credibility": {
+          "x": 584,
+          "y": 318,
+          "pinned": false
+        }
+      },
+      "clusterTerms": {
+        "cluster:0": [
+          "emotional urgency",
+          "engagement traps",
+          "copy-and-paste posts",
+          "share-shaming"
+        ],
+        "cluster:1": [
+          "original source",
+          "authority claims",
+          "reverse image search",
+          "quote search"
+        ],
+        "cluster:2": [
+          "relational trust",
+          "informational trust",
+          "institutional sources",
+          "story polish"
+        ],
+        "cluster:3": [
+          "pause before sharing",
+          "gentle correction"
+        ]
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "circleOverlaps": 0,
+        "headingOverlaps": 0,
+        "bridgeCircleOverlaps": 0,
+        "bridgeHeadingOverlaps": 0,
+        "bridgeBridgeOverlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "lineHeadingIntersections": 0,
+        "lineCircleIntersections": 0,
+        "totalLength": 227.15876275447917
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T00:26:48.167Z"
+    },
+    "star": {
+      "schemaVersion": 1,
+      "puzzleId": "social-media-hygiene",
+      "puzzleRevision": "fnv1a32:09dab2d3",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:emotional urgency": {
+          "x": 361.32,
+          "y": 23.46
+        },
+        "term:engagement traps": {
+          "x": 386.67,
+          "y": 304.27
+        },
+        "term:copy-and-paste posts": {
+          "x": 636.42,
+          "y": 22
+        },
+        "term:share-shaming": {
+          "x": 319.64,
+          "y": 168.87
+        },
+        "term:original source": {
+          "x": 885.84,
+          "y": 155.24
+        },
+        "term:authority claims": {
+          "x": 731.49,
+          "y": 157.12
+        },
+        "term:reverse image search": {
+          "x": 851.13,
+          "y": 445.13
+        },
+        "term:quote search": {
+          "x": 900.01,
+          "y": 295.46
+        },
+        "term:relational trust": {
+          "x": 581.95,
+          "y": 593.99
+        },
+        "term:informational trust": {
+          "x": 308.09,
+          "y": 449.15
+        },
+        "term:institutional sources": {
+          "x": 409.77,
+          "y": 598
+        },
+        "term:story polish": {
+          "x": 636.53,
+          "y": 461.21
+        },
+        "term:pause before sharing": {
+          "x": 113.5,
+          "y": 155.27
+        },
+        "term:gentle correction": {
+          "x": 92.27,
+          "y": 407.62
+        },
+        "term:provenance": {
+          "x": 795.34,
+          "y": 36.48
+        },
+        "term:source credibility": {
+          "x": 600.98,
+          "y": 314.8
+        },
+        "cluster:0": {
+          "x": 494.71,
+          "y": 155.85
+        },
+        "cluster:1": {
+          "x": 759.86,
+          "y": 306.28
+        },
+        "cluster:2": {
+          "x": 487.06,
+          "y": 439.79
+        },
+        "cluster:3": {
+          "x": 221.56,
+          "y": 297.96
+        }
+      },
+      "metrics": {
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "overlaps": 0
+      },
+      "source": "auto",
+      "savedAt": "2026-10-08T00:26:50.288Z"
+    }
+  },
+  "board": {
+    "sizeFactor": 1,
+    "source": "auto",
+    "savedAt": "2026-10-08T00:26:42.875Z"
+  }
+};
+puzzle.starLayout = puzzle.layout?.modes?.star || null;
+export default puzzle;

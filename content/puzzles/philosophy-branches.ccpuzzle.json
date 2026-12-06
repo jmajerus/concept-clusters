@@ -2,7 +2,24 @@
   "id": "philosophy-branches",
   "title": "Branches of philosophy",
   "category": "philosophy",
-  "large": true,
+  "info": {
+    "citations": [
+      {
+        "title": "Logic: A Complete Introduction",
+        "author": "Lee, Siu-Fan",
+        "publisher": "John Murray Press",
+        "year": "2017",
+        "pages": "17–23"
+      },
+      {
+        "title": "An Overview of Contemporary Philosophy",
+        "author": "OpenStax",
+        "publisher": "OpenStax",
+        "year": "2022",
+        "url": "https://openstax.org/books/introduction-philosophy/pages/1-4-an-overview-of-contemporary-philosophy"
+      }
+    ]
+  },
   "clusters": [
     {
       "id": "epistemology",
@@ -10,18 +27,18 @@
       "color": "teal",
       "fact": "Epistemology studies what knowledge is and what justifies believing something is true.",
       "termInfo": {
+        "evidence": {
+          "links": [
+            {
+              "href": "wiki:Evidence"
+            }
+          ]
+        },
         "justified belief": {
           "text": "The traditional core requirement for knowledge: a belief must not just be true, but backed by adequate reasons or evidence.",
           "links": [
             {
               "href": "wiki:Justification (epistemology)"
-            }
-          ]
-        },
-        "skepticism": {
-          "links": [
-            {
-              "href": "wiki:Skepticism"
             }
           ]
         },
@@ -32,10 +49,10 @@
             }
           ]
         },
-        "evidence": {
+        "skepticism": {
           "links": [
             {
-              "href": "wiki:Evidence"
+              "href": "wiki:Skepticism"
             }
           ]
         }
@@ -69,10 +86,11 @@
       "color": "blue",
       "fact": "Ethics asks what makes an action right or wrong, and what we owe to one another.",
       "termInfo": {
-        "virtue": {
+        "consequences": {
+          "text": "The ethical view that an action's rightness depends only on its outcomes, not the intentions or rules behind it.",
           "links": [
             {
-              "href": "wiki:Virtue"
+              "href": "wiki:Consequentialism"
             }
           ]
         },
@@ -83,18 +101,17 @@
             }
           ]
         },
-        "consequences": {
-          "text": "The ethical view that an action's rightness depends only on its outcomes, not the intentions or rules behind it.",
-          "links": [
-            {
-              "href": "wiki:Consequentialism"
-            }
-          ]
-        },
         "moral agent": {
           "links": [
             {
               "href": "wiki:Moral agency"
+            }
+          ]
+        },
+        "virtue": {
+          "links": [
+            {
+              "href": "wiki:Virtue"
             }
           ]
         }
@@ -189,22 +206,6 @@
       "color": "magenta",
       "fact": "Logic studies what makes an argument valid — whether its conclusion truly follows from its premises.",
       "termInfo": {
-        "validity": {
-          "text": "An argument is valid when its conclusion truly follows from its premises — regardless of whether the premises are actually true.",
-          "links": [
-            {
-              "href": "wiki:Validity (logic)"
-            }
-          ]
-        },
-        "syllogism": {
-          "text": "A logical argument with two premises and a conclusion that necessarily follows — the classic form: \"All men are mortal; Socrates is a man; therefore Socrates is mortal.\"",
-          "links": [
-            {
-              "href": "wiki:Syllogism"
-            }
-          ]
-        },
         "inference": {
           "links": [
             {
@@ -216,6 +217,22 @@
           "links": [
             {
               "href": "wiki:Soundness"
+            }
+          ]
+        },
+        "syllogism": {
+          "text": "A logical argument with two premises and a conclusion that necessarily follows — the classic form: \"All men are mortal; Socrates is a man; therefore Socrates is mortal.\"",
+          "links": [
+            {
+              "href": "wiki:Syllogism"
+            }
+          ]
+        },
+        "validity": {
+          "text": "An argument is valid when its conclusion truly follows from its premises — regardless of whether the premises are actually true.",
+          "links": [
+            {
+              "href": "wiki:Validity (logic)"
             }
           ]
         }
@@ -252,7 +269,7 @@
         "ethics",
         "metaphysics"
       ],
-      "fact": "Free will bridges the two: ethics presupposes that moral agents could have done otherwise, which is itself a metaphysical claim about whether the universe allows genuine choice.",
+      "fact": "Debates about free will link metaphysics and ethics by asking what kind of control a person must have over an action to be morally responsible for it.",
       "info": {
         "links": [
           {
@@ -260,6 +277,7 @@
           }
         ]
       },
+      "relationKind": "foundation",
       "idealTerms": {
         "ethics": "moral agent",
         "metaphysics": "causation"
@@ -308,12 +326,24 @@
       }
     }
   ],
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "Four kinds of philosophical question",
+    "summary": "Use one everyday case to distinguish questions about knowledge, conduct, reality, and reasoning.",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "Suppose a neighbor receives a notice that their water is unsafe. They wonder whether to trust it, what caused the problem, and whether to warn other people. Each question calls for a different kind of inquiry.\n\n**Epistemology** asks what makes a belief count as knowledge. Your neighbor might check who issued the notice, how the sample was collected, and whether the result applies to their building. These details matter because a belief can be true by luck. Philosophical **skepticism** asks whether the grounds for a claim are as strong as they first appear.\n\n**Ethics** asks what people should do and what they owe one another. A duty to warn others, the likely consequences of raising a false alarm, and virtues such as honesty and care can each matter to the decision. **Metaphysics** asks what reality must be like for claims about it to make sense. The water test may reveal a particular cause. The philosophical question is what it means for one event to *cause* another, or what it takes for something to remain the same thing as it changes. Questions about **free will** likewise connect what human agency is with when a person can fairly be held responsible.\n\n**Logic** asks what follows from what. If the notice applies to every apartment in the building, and your neighbor lives in that building, then the notice applies to their apartment. That inference is **valid** because the premises guarantee the conclusion. The argument is **sound** if those premises are also true. Logical necessity concerns what must follow from the stated premises. Metaphysical necessity concerns what could not have been otherwise in reality."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "generative assistance",
-        "kind": "generative"
+        "name": "Muse Code"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

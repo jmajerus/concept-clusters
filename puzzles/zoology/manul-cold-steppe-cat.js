@@ -3,7 +3,7 @@
 
 import { definePuzzle } from "../../modules/puzzleManifest.js";
 
-export default definePuzzle(import.meta.url, {
+const puzzle = definePuzzle(import.meta.url, {
   "id": "manul-cold-steppe-cat",
   "title": "The Cold-Steppe Cat",
   "category": "zoology",
@@ -185,9 +185,344 @@ export default definePuzzle(import.meta.url, {
         "reasoning": "high"
       },
       {
-        "name": "Claude Code (Claude Opus 5.5)",
+        "name": "Claude Code (Opus 5.5)",
         "reasoning": "medium"
       }
     ]
   }
 });
+puzzle.layout = {
+  "schemaVersion": 1,
+  "modes": {
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "manul-cold-steppe-cat",
+      "puzzleRevision": "fnv1a32:f0eac79b",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:densest fur of any cat": {
+          "x": 269.33,
+          "y": 420.15,
+          "pinned": false
+        },
+        "term:thick, black-ringed tail": {
+          "x": 163.68,
+          "y": 597,
+          "pinned": false
+        },
+        "term:denser winter coat": {
+          "x": 537.92,
+          "y": 476.61,
+          "pinned": false
+        },
+        "term:house-cat body under the fluff": {
+          "x": 381.57,
+          "y": 597,
+          "pinned": false
+        },
+        "term:low-set rounded ears": {
+          "x": 711.72,
+          "y": 433.21,
+          "pinned": false
+        },
+        "term:flat face, short nose": {
+          "x": 871.85,
+          "y": 380.89,
+          "pinned": false
+        },
+        "term:round pupils, not slits": {
+          "x": 657.26,
+          "y": 597,
+          "pinned": false
+        },
+        "term:grey-ochre camouflage": {
+          "x": 839.28,
+          "y": 556.85,
+          "pinned": false
+        },
+        "term:high, treeless cold steppe": {
+          "x": 517.61,
+          "y": 172.94,
+          "pinned": false
+        },
+        "term:−50 °C winters": {
+          "x": 590.92,
+          "y": 23,
+          "pinned": false
+        },
+        "term:only shallow snow (under 20 cm)": {
+          "x": 780.65,
+          "y": 23,
+          "pinned": false
+        },
+        "term:rocky outcrops for shelter": {
+          "x": 740.99,
+          "y": 243.07,
+          "pinned": false
+        },
+        "term:dens in old marmot burrows": {
+          "x": 371.14,
+          "y": 23,
+          "pinned": false
+        },
+        "term:pikas as staple prey": {
+          "x": 136.99,
+          "y": 249.79,
+          "pinned": false
+        },
+        "term:ambush at burrow exits": {
+          "x": 91.3,
+          "y": 421.92,
+          "pinned": false
+        },
+        "term:raking voles out of shallow burrows": {
+          "x": 132.25,
+          "y": 28.63,
+          "pinned": false
+        },
+        "term:a continental winter": {
+          "x": 432.27,
+          "y": 345.9,
+          "pinned": false
+        },
+        "term:nowhere to hide": {
+          "x": 590.07,
+          "y": 334.25,
+          "pinned": false
+        },
+        "term:dens beside the larder": {
+          "x": 313.06,
+          "y": 211.14,
+          "pinned": false
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 4334.74,
+        "score": 4334.744545307199
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T02:26:05.985Z"
+    },
+    "sets": {
+      "schemaVersion": 1,
+      "puzzleId": "manul-cold-steppe-cat",
+      "puzzleRevision": "fnv1a32:f0eac79b",
+      "board": {
+        "width": 1050,
+        "height": 780
+      },
+      "stripHeight": 16,
+      "circles": {
+        "cluster:0": {
+          "x": 525,
+          "y": 225.02,
+          "pinned": false
+        },
+        "cluster:1": {
+          "x": 823.92,
+          "y": 398,
+          "pinned": false
+        },
+        "cluster:2": {
+          "x": 525,
+          "y": 570.98,
+          "pinned": false
+        },
+        "cluster:3": {
+          "x": 226.08,
+          "y": 398,
+          "pinned": false
+        }
+      },
+      "bridges": {
+        "term:a continental winter": {
+          "x": 499.13,
+          "y": 387.28,
+          "pinned": false
+        },
+        "term:nowhere to hide": {
+          "x": 748,
+          "y": 558.03,
+          "pinned": false
+        },
+        "term:dens beside the larder": {
+          "x": 279.37,
+          "y": 580.65,
+          "pinned": false
+        }
+      },
+      "clusterTerms": {
+        "cluster:0": [
+          "densest fur of any cat",
+          "thick, black-ringed tail",
+          "denser winter coat",
+          "house-cat body under the fluff"
+        ],
+        "cluster:1": [
+          "low-set rounded ears",
+          "flat face, short nose",
+          "round pupils, not slits",
+          "grey-ochre camouflage"
+        ],
+        "cluster:2": [
+          "high, treeless cold steppe",
+          "−50 °C winters",
+          "only shallow snow (under 20 cm)",
+          "rocky outcrops for shelter",
+          "dens in old marmot burrows"
+        ],
+        "cluster:3": [
+          "pikas as staple prey",
+          "ambush at burrow exits",
+          "raking voles out of shallow burrows"
+        ]
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "circleOverlaps": 0,
+        "headingOverlaps": 0,
+        "bridgeCircleOverlaps": 0,
+        "bridgeHeadingOverlaps": 0,
+        "bridgeBridgeOverlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "lineHeadingIntersections": 0,
+        "lineCircleIntersections": 0,
+        "totalLength": 324.36920726618007
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T02:26:08.738Z"
+    },
+    "star": {
+      "schemaVersion": 1,
+      "puzzleId": "manul-cold-steppe-cat",
+      "puzzleRevision": "fnv1a32:f0eac79b",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:densest fur of any cat": {
+          "x": 419.81,
+          "y": 136.36
+        },
+        "term:thick, black-ringed tail": {
+          "x": 726.27,
+          "y": 22
+        },
+        "term:denser winter coat": {
+          "x": 580.91,
+          "y": 80.7
+        },
+        "term:house-cat body under the fluff": {
+          "x": 248.49,
+          "y": 22
+        },
+        "term:low-set rounded ears": {
+          "x": 780.04,
+          "y": 349.45
+        },
+        "term:flat face, short nose": {
+          "x": 726.27,
+          "y": 150.5
+        },
+        "term:round pupils, not slits": {
+          "x": 867.55,
+          "y": 598
+        },
+        "term:grey-ochre camouflage": {
+          "x": 873.85,
+          "y": 75.33
+        },
+        "term:high, treeless cold steppe": {
+          "x": 680.46,
+          "y": 397.47
+        },
+        "term:−50 °C winters": {
+          "x": 428.16,
+          "y": 263.05
+        },
+        "term:only shallow snow (under 20 cm)": {
+          "x": 483.64,
+          "y": 598
+        },
+        "term:rocky outcrops for shelter": {
+          "x": 619.22,
+          "y": 446.36
+        },
+        "term:dens in old marmot burrows": {
+          "x": 262.93,
+          "y": 598
+        },
+        "term:pikas as staple prey": {
+          "x": 112.12,
+          "y": 168.51
+        },
+        "term:ambush at burrow exits": {
+          "x": 89.3,
+          "y": 557.82
+        },
+        "term:raking voles out of shallow burrows": {
+          "x": 130.25,
+          "y": 396.4
+        },
+        "term:a continental winter": {
+          "x": 574.58,
+          "y": 237.48
+        },
+        "term:nowhere to hide": {
+          "x": 624.6,
+          "y": 318.86
+        },
+        "term:dens beside the larder": {
+          "x": 312.32,
+          "y": 302.21
+        },
+        "cluster:0": {
+          "x": 462.25,
+          "y": 22
+        },
+        "cluster:1": {
+          "x": 861.25,
+          "y": 275.26
+        },
+        "cluster:2": {
+          "x": 448.56,
+          "y": 397.47
+        },
+        "cluster:3": {
+          "x": 315.89,
+          "y": 447.38
+        }
+      },
+      "metrics": {
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "overlaps": 0
+      },
+      "source": "auto",
+      "savedAt": "2026-10-08T02:26:11.530Z"
+    }
+  },
+  "board": {
+    "sizeFactor": 1,
+    "source": "auto",
+    "savedAt": "2026-10-08T02:26:03.147Z"
+  }
+};
+puzzle.starLayout = puzzle.layout?.modes?.star || null;
+export default puzzle;

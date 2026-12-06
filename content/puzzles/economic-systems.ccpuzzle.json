@@ -2,6 +2,22 @@
   "id": "economic-systems",
   "title": "Economic systems",
   "category": "history-society",
+  "info": {
+    "citations": [
+      {
+        "title": "How To Organize Economies: An Overview of Economic Systems",
+        "author": "OpenStax",
+        "publisher": "OpenStax",
+        "year": "2022",
+        "url": "https://openstax.org/books/principles-economics-3e/pages/1-4-how-to-organize-economies-an-overview-of-economic-systems"
+      },
+      {
+        "title": "Socialism",
+        "author": "Stanford Encyclopedia of Philosophy",
+        "url": "https://plato.stanford.edu/entries/socialism/"
+      }
+    ]
+  },
   "clusters": [
     {
       "id": "capitalism",
@@ -66,7 +82,7 @@
       "id": "socialism",
       "name": "Socialism",
       "color": "blue",
-      "fact": "Socialism emphasizes collective or state ownership of resources to reduce inequality.",
+      "fact": "Socialism centers social ownership or control of productive assets. Socialist arrangements can coordinate production through planning, markets, or a combination of both.",
       "termInfo": {
         "collective ownership": {
           "links": [
@@ -198,7 +214,7 @@
         "socialism",
         "mixed-economy"
       ],
-      "fact": "Taxation bridges the two: it funds socialism's public services and a mixed economy's welfare state alike.",
+      "fact": "Governments can use taxation to fund public services across different systems of ownership, including socialist and mixed economies.",
       "info": {
         "links": [
           {
@@ -213,11 +229,24 @@
       }
     }
   ],
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "Who owns, who decides, who pays?",
+    "summary": "Distinguish ownership, economic coordination, and public provision.",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "Imagine a town that needs more housing. Who owns the land and buildings? Who decides what to build, and how do people gain access to the homes? Ownership, the coordination of production, and the distribution of its benefits are three different questions.\n\nIn **capitalism**, productive assets are predominantly privately owned, and firms commonly respond to prices and the prospect of profit. Rising demand can draw more builders into the market, if they can obtain land and financing. **Competition** gives buyers alternatives when several firms can supply the same thing. The outcome still depends on who can afford the price and what rules govern building.\n\n**Socialism** puts social ownership or control of the **means of production** at the center. The term covers resources such as land, machinery, and factories. Some socialist systems have used **central planning**, in which public authorities set production priorities. Other proposals retain markets while placing firms under worker, cooperative, or public ownership. Asking who owns productive assets is therefore a different question from asking whether prices or plans coordinate production.\n\nA **mixed economy** combines private markets with public ownership, regulation, or provision in varying degrees. Private builders might sell homes while local government enforces safety rules and uses **taxation** to finance housing assistance. A **welfare state** makes public provision and social insurance part of how people gain access to goods or services. The presence of a public service tells you how that service is funded or delivered. To describe an economy as a whole, ask about the wider pattern of ownership and decision-making."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "Claude (Sonnet 5)"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

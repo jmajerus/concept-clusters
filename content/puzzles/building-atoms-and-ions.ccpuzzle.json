@@ -9,7 +9,6 @@
     "ions",
     "periodic table"
   ],
-  "large": true,
   "info": {
     "text": "Atomic structure separates three questions that are often blurred together: what fixes an element's identity, what contributes most of its mass, and what gives an atom a net charge.",
     "citations": [
@@ -19,15 +18,29 @@
         "publisher": "OpenStax",
         "year": "2019",
         "url": "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism"
+      },
+      {
+        "title": "Electronic Structure of Atoms (Electron Configurations)",
+        "author": "Paul Flowers et al.",
+        "publisher": "OpenStax",
+        "year": "2019",
+        "url": "https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations"
       }
     ]
   },
   "clusters": [
     {
-      "id": "cluster-inside-the-nucleus",
+      "id": "inside-the-nucleus",
       "name": "Inside the nucleus",
       "color": "teal",
-      "fact": "A tiny nucleus contains positively charged protons and uncharged neutrons; together they contribute nearly all atomic mass, while proton count sets the nucleus's positive charge.",
+      "fact": "A tiny nucleus contains positively charged protons and, in most atoms, uncharged neutrons. The nucleus accounts for nearly all of an atom’s mass, and its charge is set by the number of protons.",
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Atomic nucleus"
+          }
+        ]
+      },
       "seeds": [
         "proton",
         "neutron"
@@ -41,20 +54,20 @@
         "neutron",
         "mass number",
         "nuclear charge"
-      ],
-      "info": {
-        "links": [
-          {
-            "href": "wiki:Atomic nucleus"
-          }
-        ]
-      }
+      ]
     },
     {
-      "id": "cluster-arranging-electrons",
+      "id": "arranging-electrons",
       "name": "Arranging electrons",
       "color": "blue",
       "fact": "Electron configuration describes how negatively charged electrons occupy shells around the nucleus, with the outermost valence electrons most directly involved in bonding.",
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Electron configuration"
+          }
+        ]
+      },
       "seeds": [
         "electron",
         "valence electron"
@@ -68,20 +81,20 @@
         "electron shell",
         "valence electron",
         "electron configuration"
-      ],
-      "info": {
-        "links": [
-          {
-            "href": "wiki:Electron configuration"
-          }
-        ]
-      }
+      ]
     },
     {
-      "id": "cluster-identifying-an-element",
+      "id": "identifying-an-element",
       "name": "Identifying an element",
       "color": "amber",
       "fact": "Atomic number counts protons and uniquely identifies an element; symbols and periodic groups organize those identities and recurring properties.",
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Chemical element"
+          }
+        ]
+      },
       "seeds": [
         "atomic number",
         "element symbol"
@@ -93,20 +106,20 @@
         "atomic number",
         "element symbol",
         "periodic group"
-      ],
-      "info": {
-        "links": [
-          {
-            "href": "wiki:Chemical element"
-          }
-        ]
-      }
+      ]
     },
     {
-      "id": "cluster-isotopes-and-atomic-mass",
+      "id": "isotopes-and-atomic-mass",
       "name": "Isotopes and atomic mass",
       "color": "magenta",
       "fact": "Isotopes of one element vary in neutron number; their natural abundances determine the weighted average atomic mass reported on a periodic table.",
+      "info": {
+        "links": [
+          {
+            "href": "wiki:Isotope"
+          }
+        ]
+      },
       "seeds": [
         "isotope",
         "average atomic mass"
@@ -118,20 +131,20 @@
         "isotope",
         "isotopic abundance",
         "average atomic mass"
-      ],
+      ]
+    },
+    {
+      "id": "ions-and-charge",
+      "name": "Ions and charge",
+      "color": "olive",
+      "fact": "A single-atom ion has a different electron count from the neutral atom of the same element. Losing electrons gives a positive cation, and gaining electrons gives a negative anion.",
       "info": {
         "links": [
           {
-            "href": "wiki:Isotope"
+            "href": "wiki:Ion"
           }
         ]
-      }
-    },
-    {
-      "id": "cluster-ions-and-charge",
-      "name": "Ions and charge",
-      "color": "olive",
-      "fact": "Ions vary in electron count: losing electrons makes a positive cation, while gaining electrons makes a negative anion.",
+      },
       "seeds": [
         "cation",
         "anion"
@@ -145,23 +158,16 @@
         "cation",
         "anion",
         "net charge"
-      ],
-      "info": {
-        "links": [
-          {
-            "href": "wiki:Ion"
-          }
-        ]
-      }
+      ]
     }
   ],
   "bridges": [
     {
-      "id": "bridge-atom",
+      "id": "atom",
       "term": "atom",
       "clusters": [
-        "cluster-inside-the-nucleus",
-        "cluster-arranging-electrons"
+        "inside-the-nucleus",
+        "arranging-electrons"
       ],
       "fact": "An atom joins a compact nucleus to a much larger electron cloud; these parts jointly determine its mass, charge, and interactions.",
       "info": {
@@ -173,16 +179,16 @@
       },
       "relationKind": "foundation",
       "idealTerms": {
-        "cluster-inside-the-nucleus": "proton",
-        "cluster-arranging-electrons": "electron"
+        "inside-the-nucleus": "proton",
+        "arranging-electrons": "electron"
       }
     },
     {
-      "id": "bridge-element",
+      "id": "element",
       "term": "element",
       "clusters": [
-        "cluster-inside-the-nucleus",
-        "cluster-identifying-an-element"
+        "inside-the-nucleus",
+        "identifying-an-element"
       ],
       "fact": "An element is defined by its proton count, the same quantity recorded as atomic number in the periodic table.",
       "info": {
@@ -194,16 +200,16 @@
       },
       "relationKind": "foundation",
       "idealTerms": {
-        "cluster-inside-the-nucleus": "proton",
-        "cluster-identifying-an-element": "atomic number"
+        "inside-the-nucleus": "proton",
+        "identifying-an-element": "atomic number"
       }
     },
     {
-      "id": "bridge-electron-count",
+      "id": "electron-count",
       "term": "electron count",
       "clusters": [
-        "cluster-arranging-electrons",
-        "cluster-ions-and-charge"
+        "arranging-electrons",
+        "ions-and-charge"
       ],
       "fact": "Gaining or losing electrons changes electron count and therefore net charge, producing an ion without changing the element.",
       "info": {
@@ -211,16 +217,16 @@
       },
       "relationKind": "dynamic",
       "idealTerms": {
-        "cluster-arranging-electrons": "electron",
-        "cluster-ions-and-charge": "ion"
+        "arranging-electrons": "electron",
+        "ions-and-charge": "ion"
       }
     },
     {
-      "id": "bridge-isotopic-composition",
+      "id": "isotopic-composition",
       "term": "isotopic composition",
       "clusters": [
-        "cluster-inside-the-nucleus",
-        "cluster-isotopes-and-atomic-mass"
+        "inside-the-nucleus",
+        "isotopes-and-atomic-mass"
       ],
       "fact": "Isotopic composition connects neutron-level differences to a sample's average atomic mass by recording the relative abundance of each isotope.",
       "info": {
@@ -232,8 +238,8 @@
       },
       "relationKind": "foundation",
       "idealTerms": {
-        "cluster-inside-the-nucleus": "neutron",
-        "cluster-isotopes-and-atomic-mass": "isotopic abundance"
+        "inside-the-nucleus": "neutron",
+        "isotopes-and-atomic-mass": "isotopic abundance"
       }
     }
   ],
@@ -302,11 +308,21 @@
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "What can change while magnesium stays magnesium?",
+    "summary": "Use the counts of protons, neutrons, and electrons to distinguish elements, isotopes, and ions.",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "An atom has a small **nucleus** surrounded by an electron cloud. The nucleus contains positively charged **protons**. It also contains uncharged **neutrons**, except in the most common isotope of hydrogen, hydrogen-1. Together these particles account for nearly all of an atom’s mass. Negatively charged **electrons** occupy states organized into shells. The **electron configuration** describes which states are occupied. The outer electrons most involved in bonding are called **valence electrons**.\n\nAn element’s identity depends on the number of protons. Magnesium has 12 protons, so its **atomic number** is 12 and its symbol is **Mg**. A **periodic group** is a column in the periodic table. Main-group elements in the same column often have similar valence electron arrangements and chemical behavior.\n\nTwo magnesium atoms can have different numbers of neutrons. Magnesium-24 has 12 neutrons, whereas magnesium-26 has 14. The **mass number** is the whole-number count of protons plus neutrons. These atoms are **isotopes** of the same element. The **average atomic mass** takes the mass of each isotope and weights it by its **isotopic abundance**, the fraction of atoms of that isotope in the sample. Common isotopes contribute more to the result.\n\nA neutral magnesium atom has 12 electrons, so its charges cancel. If it loses two electrons, it has a net charge of +2 and is written Mg²⁺. This positive **ion** is a **cation**. An atom that gains electrons becomes a negative ion, an **anion**. The proton count stays the same during ion formation. Changing neutrons changes the isotope, and changing electrons changes the charge."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Codex"
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

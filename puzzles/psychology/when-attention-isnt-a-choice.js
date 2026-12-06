@@ -28,7 +28,8 @@ const puzzle = definePuzzle(import.meta.url, {
         "author": "Mani, Anandi, Mullainathan, Sendhil, Shafir, Eldar, and Zhao, Jiaying",
         "publisher": "Science, 341(6149)",
         "year": "2013",
-        "pages": "976-980"
+        "pages": "976-980",
+        "url": "https://doi.org/10.1126/science.1238041"
       },
       {
         "title": "Scarcity: Why Having Too Little Means So Much",
@@ -42,6 +43,22 @@ const puzzle = definePuzzle(import.meta.url, {
         "publisher": "Human Restoration Project",
         "year": "2021",
         "url": "https://www.humanrestorationproject.org/writing/review-flow-the-psychology-of-optimal-experience"
+      },
+      {
+        "title": "The Impact of Financial Resources on Cognitive Performance: A Systematic Review and Meta-Analysis",
+        "author": "Szecsi, Peter, Pal Kolumban, Aikaterini Taka, and Barnabas Szaszi",
+        "publisher": "Collabra: Psychology, 11(1)",
+        "year": "2025",
+        "pages": "Article 147236",
+        "url": "https://doi.org/10.1525/collabra.147236"
+      },
+      {
+        "title": "Revisiting Evidence for an Attentional Tunneling Effect Caused by Scarcity",
+        "author": "tho Pesch, Fiona, Antonia F. Langenhoff, and Mahesh Srinivasan",
+        "publisher": "Nature Communications, 17",
+        "year": "2026",
+        "pages": "Article 10233",
+        "url": "https://doi.org/10.1038/s41467-026-78074-y"
       }
     ]
   },
@@ -50,7 +67,7 @@ const puzzle = definePuzzle(import.meta.url, {
       "id": "the-bandwidth-tax",
       "name": "The Bandwidth Tax",
       "color": "amber",
-      "fact": "Testing the same Tamil Nadu sugarcane farmers before and after harvest, Mani, Mullainathan, Shafir, and Zhao found that being poor -- not being a different kind of person -- cost their fluid intelligence, measured with Raven's matrices, an amount comparable to losing a full night's sleep.",
+      "fact": "In Mani and colleagues’ study, the same sugarcane farmers scored higher on tasks of fluid reasoning and cognitive control after harvest. The result is evidence about performance in that setting. Findings across other designs and populations vary.",
       "terms": [
         "cognitive bandwidth",
         "sugarcane farmers",
@@ -74,7 +91,7 @@ const puzzle = definePuzzle(import.meta.url, {
       "id": "tunneling",
       "name": "Tunneling",
       "color": "blue",
-      "fact": "Mullainathan and Shafir describe scarcity as producing a 'tunnel': the pressing shortage captures attention so completely that other obligations and opportunities, however important, fall outside the tunnel's edge and go unattended -- not from carelessness, but because there is no spare bandwidth left to notice them.",
+      "fact": "The tunneling hypothesis says an urgent shortage may draw attention toward managing it and away from other obligations. Follow-up work has challenged whether some findings attributed to tunneling actually measured a shift in attention.",
       "terms": [
         "tunneling",
         "financial preoccupation",
@@ -98,7 +115,7 @@ const puzzle = definePuzzle(import.meta.url, {
       "id": "limits-of-attentional-control",
       "name": "The Limits of Attentional Control",
       "color": "brown",
-      "fact": "Csikszentmihalyi argued that attention is 'ours to do with as we please,' and that psychic entropy is chiefly a failure of discipline. Critics reply that this reverses the arrow he needed: scarcity itself depletes the bandwidth available for that discipline, so two people are never starting the exercise of attentional control from the same place.",
+      "fact": "Csikszentmihalyi emphasizes directing attention through practice. Scarcity research asks how material conditions affect the mental resources that people can devote to that effort.",
       "terms": [
         "disciplined attention",
         "material conditions",
@@ -127,7 +144,7 @@ const puzzle = definePuzzle(import.meta.url, {
         0,
         1
       ],
-      "fact": "Both concepts describe the same finite resource under strain: the bandwidth tax measures how much cognitive capacity scarcity actually removes, while tunneling describes what the remaining capacity does under pressure -- narrowing around the shortage itself.",
+      "fact": "The bandwidth-tax hypothesis concerns the resources available for cognitive work. The tunneling hypothesis concerns which demands receive attention when resources are scarce.",
       "relationKind": "foundation",
       "idealTerms": [
         "cognitive bandwidth",
@@ -141,7 +158,7 @@ const puzzle = definePuzzle(import.meta.url, {
         0,
         2
       ],
-      "fact": "The sugarcane farmer result is the evidence the critique invokes directly: if the same farmer's fluid intelligence and self-control measurably improve after harvest with nothing else in their life changed except money, attentional discipline cannot be the free-standing variable Csikszentmihalyi described -- it is downstream of how much bandwidth scarcity has already taken.",
+      "fact": "Comparing the same farmers across harvest seasons reduces the role of stable differences between people. Differences in cognitive test performance are consistent with an effect of material conditions, although other conditions can also change with the season.",
       "relationKind": "evaluation",
       "idealTerms": [
         "sugarcane farmers",
@@ -168,11 +185,25 @@ const puzzle = definePuzzle(import.meta.url, {
       }
     }
   ],
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "What scarcity can ask of attention",
+    "summary": "Distinguish the bandwidth-tax and tunneling hypotheses, and see what research can tell us about each.",
+    "estimatedMinutes": 3,
+    "content": {
+      "mediaType": "text/markdown",
+      "text": "A person who needs to cover rent by Friday may spend much of the week weighing bills and working out which payments can wait. That effort can compete with other demands on attention. The scarcity account asks how the situation itself changes what a person can readily attend to.\n\n**Cognitive bandwidth** is a metaphor for mental resources used in reasoning, holding information in mind, and directing attention. In a 2013 study, Anandi Mani and colleagues tested the same sugarcane farmers in Tamil Nadu before and after harvest, when many had been paid. The farmers performed better on tasks measuring **fluid reasoning** and **cognitive control** after harvest. Comparing people with themselves reduces the influence of stable differences between individuals. Other conditions can also change with the season. Later studies have found varied results, so the size and generality of the proposed **bandwidth tax** remain open questions.\n\n**Tunneling** is a related hypothesis about where attention goes. Pressure might sharpen focus on an urgent shortage and leave other obligations less noticeable. That could help explain why someone who is working hard to avoid one missed payment overlooks a renewal deadline. A 2026 reanalysis and experiment found that some results previously attributed to tunneling could be explained by the structure of the experimental game itself. A narrowed decision space can change behavior even if attention has not shifted in the proposed way.\n\nCsikszentmihalyi emphasized how people can gather attention around an activity. Scarcity research asks what that effort costs in different material circumstances. Two people can exercise care and effort while facing very different demands on their attention. Observing a missed task alone cannot tell us whether a person overlooked it, lacked time, or had no workable option."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "Claude"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

@@ -294,7 +294,7 @@
         "reading-instrument-signals",
         "reconstructing-longer-sequence"
       ],
-      "fact": "Long-read technologies generate longer fragments that can span repeats and reduce ambiguity during assembly, though read length is only one dimension of data quality.",
+      "fact": "Long-read sequencing produces longer sequence records. A read that spans a repeat and includes distinctive flanking sequence can help place the repeat in the assembly. Read length and base accuracy are different aspects of the evidence.",
       "info": {
         "text": "A sequencing read thousands to hundreds of thousands of nucleotides long, depending on the technology and experiment.",
         "links": [
@@ -430,11 +430,21 @@
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "From pieces of evidence to a genome map",
+    "summary": "Distinguish a sequencing read, an assembled sequence, and an annotation.",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "Imagine reading a published genome of a plant. An entry can show you a stretch of DNA letters and mark where a gene is thought to be. Those are different kinds of information. The sequence is assembled from measurements. The gene label is an interpretation of that sequence.\n\nA **sequencing library** is a collection of DNA molecules prepared for an instrument to read. An **adapter** is a short attachment that helps the instrument handle a molecule. The instrument detects signals, and **base calling** translates those signals into DNA letters. A **read** is the resulting sequence record for a piece of DNA. A **base quality** score estimates confidence in a particular letter call.\n\nAssembly looks for evidence of how reads fit together. Shared sequence can show where two reads overlap. Where multiple pieces of evidence support a continuous stretch, it can be represented as a **contig**. A **scaffold** orders and orients contigs using evidence that connects them. It can include gaps where the sequence is still unknown. **Coverage** describes how much evidence spans a position, and a **consensus sequence** gives the sequence supported by the combined observations. Repeats complicate that inference because a short read may fit several places. A **long read** can sometimes span a repeat and reach distinctive sequence on both sides.\n\nAn **annotation** marks features on assembly coordinates. A **gene model** proposes where a gene and its component parts lie. Other annotations identify repeats or suggest possible functions from related sequences and other evidence. A **genome browser** lets readers inspect those tracks alongside the assembly, including where the map is complete and where questions remain."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Codex"
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

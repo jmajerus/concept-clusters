@@ -3,11 +3,10 @@
 
 import { definePuzzle } from "../../modules/puzzleManifest.js";
 
-export default definePuzzle(import.meta.url, {
+const puzzle = definePuzzle(import.meta.url, {
   "id": "light-wave-and-particle-evidence",
   "title": "Light: wave and particle evidence",
   "category": "physics",
-  "large": true,
   "info": {
     "text": "Classical wave and particle models make different predictions. Light needs both descriptions: interference and diffraction reveal phase-sensitive wave behavior, while photoelectric and Compton experiments reveal discrete transfers of energy and momentum.",
     "links": [
@@ -272,3 +271,313 @@ export default definePuzzle(import.meta.url, {
     ]
   }
 });
+puzzle.layout = {
+  "schemaVersion": 1,
+  "modes": {
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "light-wave-and-particle-evidence",
+      "puzzleRevision": "fnv1a32:024d4679",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:frequency": {
+          "x": 671.48,
+          "y": 146.15,
+          "pinned": false
+        },
+        "term:amplitude": {
+          "x": 566.8,
+          "y": 147.06,
+          "pinned": false
+        },
+        "term:phase": {
+          "x": 715.3,
+          "y": 65.15,
+          "pinned": false
+        },
+        "term:superposition": {
+          "x": 788.6,
+          "y": 139.91,
+          "pinned": false
+        },
+        "term:interference": {
+          "x": 722.68,
+          "y": 248.17,
+          "pinned": false
+        },
+        "term:diffraction": {
+          "x": 618.28,
+          "y": 48.73,
+          "pinned": false
+        },
+        "term:position": {
+          "x": 523.44,
+          "y": 418.31,
+          "pinned": false
+        },
+        "term:collision": {
+          "x": 451.29,
+          "y": 489.76,
+          "pinned": false
+        },
+        "term:trajectory": {
+          "x": 555.37,
+          "y": 518.03,
+          "pinned": false
+        },
+        "term:point particle": {
+          "x": 640.32,
+          "y": 428.26,
+          "pinned": false
+        },
+        "term:photon": {
+          "x": 251.94,
+          "y": 176.51,
+          "pinned": false
+        },
+        "term:photoelectric effect": {
+          "x": 125.03,
+          "y": 148.9,
+          "pinned": false
+        },
+        "term:electromagnetic wave": {
+          "x": 85,
+          "y": 318.22,
+          "pinned": false
+        },
+        "term:Young double-slit experiment": {
+          "x": 406.77,
+          "y": 185.4,
+          "pinned": false
+        },
+        "term:threshold frequency": {
+          "x": 264.62,
+          "y": 50.39,
+          "pinned": false
+        },
+        "term:Compton scattering": {
+          "x": 251.69,
+          "y": 300.1,
+          "pinned": false
+        },
+        "term:interference pattern": {
+          "x": 578.75,
+          "y": 285.9,
+          "pinned": false
+        },
+        "term:discrete transfer": {
+          "x": 391.35,
+          "y": 374.52,
+          "pinned": false
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 2673.2,
+        "score": 2673.1968124822583
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T01:43:31.698Z"
+    },
+    "sets": {
+      "schemaVersion": 1,
+      "puzzleId": "light-wave-and-particle-evidence",
+      "puzzleRevision": "fnv1a32:024d4679",
+      "board": {
+        "width": 1050,
+        "height": 780
+      },
+      "stripHeight": 16,
+      "circles": {
+        "cluster:0": {
+          "x": 267.3,
+          "y": 310.58,
+          "pinned": false
+        },
+        "cluster:1": {
+          "x": 782.7,
+          "y": 310.58,
+          "pinned": false
+        },
+        "cluster:2": {
+          "x": 525,
+          "y": 572.83,
+          "pinned": false
+        }
+      },
+      "bridges": {
+        "term:interference pattern": {
+          "x": 270.5,
+          "y": 493.75,
+          "pinned": false
+        },
+        "term:discrete transfer": {
+          "x": 580.31,
+          "y": 368.17,
+          "pinned": false
+        }
+      },
+      "clusterTerms": {
+        "cluster:0": [
+          "frequency",
+          "amplitude",
+          "phase",
+          "superposition",
+          "interference",
+          "diffraction"
+        ],
+        "cluster:1": [
+          "position",
+          "collision",
+          "trajectory",
+          "point particle"
+        ],
+        "cluster:2": [
+          "photon",
+          "photoelectric effect",
+          "electromagnetic wave",
+          "Young double-slit experiment",
+          "threshold frequency",
+          "Compton scattering"
+        ]
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "circleOverlaps": 0,
+        "headingOverlaps": 0,
+        "bridgeCircleOverlaps": 0,
+        "bridgeHeadingOverlaps": 0,
+        "bridgeBridgeOverlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "lineHeadingIntersections": 0,
+        "lineCircleIntersections": 0,
+        "totalLength": 250.27915809878652
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T01:43:34.019Z"
+    },
+    "star": {
+      "schemaVersion": 1,
+      "puzzleId": "light-wave-and-particle-evidence",
+      "puzzleRevision": "fnv1a32:024d4679",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:frequency": {
+          "x": 270.6,
+          "y": 22
+        },
+        "term:amplitude": {
+          "x": 379.37,
+          "y": 22
+        },
+        "term:phase": {
+          "x": 475.26,
+          "y": 22
+        },
+        "term:superposition": {
+          "x": 583.91,
+          "y": 22
+        },
+        "term:interference": {
+          "x": 324.24,
+          "y": 126.34
+        },
+        "term:diffraction": {
+          "x": 670.62,
+          "y": 115.32
+        },
+        "term:position": {
+          "x": 793.88,
+          "y": 371.57
+        },
+        "term:collision": {
+          "x": 560.42,
+          "y": 371.47
+        },
+        "term:trajectory": {
+          "x": 789.85,
+          "y": 480.2
+        },
+        "term:point particle": {
+          "x": 688.14,
+          "y": 557.25
+        },
+        "term:photon": {
+          "x": 382.11,
+          "y": 454.13
+        },
+        "term:photoelectric effect": {
+          "x": 340.37,
+          "y": 598
+        },
+        "term:electromagnetic wave": {
+          "x": 162.23,
+          "y": 597.59
+        },
+        "term:Young double-slit experiment": {
+          "x": 381.06,
+          "y": 295
+        },
+        "term:threshold frequency": {
+          "x": 79.95,
+          "y": 443.17
+        },
+        "term:Compton scattering": {
+          "x": 169.54,
+          "y": 300.27
+        },
+        "term:interference pattern": {
+          "x": 573.08,
+          "y": 228.73
+        },
+        "term:discrete transfer": {
+          "x": 500.8,
+          "y": 491.16
+        },
+        "cluster:0": {
+          "x": 454.99,
+          "y": 126.87
+        },
+        "cluster:1": {
+          "x": 675.95,
+          "y": 417.58
+        },
+        "cluster:2": {
+          "x": 251.61,
+          "y": 447.49
+        }
+      },
+      "metrics": {
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "overlaps": 0
+      },
+      "source": "auto",
+      "savedAt": "2026-10-08T01:43:36.927Z"
+    }
+  },
+  "board": {
+    "sizeFactor": 1,
+    "source": "auto",
+    "savedAt": "2026-10-08T01:43:28.703Z"
+  }
+};
+puzzle.starLayout = puzzle.layout?.modes?.star || null;
+export default puzzle;

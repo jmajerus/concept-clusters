@@ -41,18 +41,6 @@
       "name": "The Reduction to a Thing",
       "color": "brown",
       "fact": "Weil defines force by what it does: it turns anyone it touches into a thing. She distinguishes three positions where the operation lands. The corpse is the limit — a man converted to inert matter. The suppliant is the intermediate case, 'still breathing... still thinking, he can think no longer,' the flesh having lost the property that in the laboratory distinguishes living flesh from dead. The slave is the permanent case in the ancient war-world Weil is reading — kept alive because a corpse is less useful, 'become a thing for the rest of his life.' Not degrees of harm. The same operation, at three depths.",
-      "seeds": [
-        "the corpse",
-        "the suppliant"
-      ],
-      "floatingTerms": [
-        "the slave"
-      ],
-      "terms": [
-        "the corpse",
-        "the suppliant",
-        "the slave"
-      ],
       "termInfo": {
         "the corpse": "Force taken to its limit — a man converted to inert matter. Weil's most literal case: 'somebody was here, and the next minute there is nobody here at all.'",
         "the slave": {
@@ -72,27 +60,25 @@
             "href": "wiki:The Iliad or the Poem of Force"
           }
         ]
-      }
+      },
+      "seeds": [
+        "the corpse",
+        "the suppliant"
+      ],
+      "floatingTerms": [
+        "the slave"
+      ],
+      "terms": [
+        "the corpse",
+        "the suppliant",
+        "the slave"
+      ]
     },
     {
       "id": "the-empire-of-force",
       "name": "The Empire of Force",
       "color": "amber",
       "fact": "Weil traces four distinct effects of force on the wielder, not one. Force intoxicates him — it feels like his own possession, not fate's loan. That intoxication produces blindness: he cannot see that his relations with others are a balance between unequal amounts of force, or that the reversal is already coming. Blindness in turn produces excess — with no interval of reflection between impulse and act, he acts past the measure of force actually at his disposal. And at the height of battle itself, Weil says the wielder drops 'to the level of blind force, which is pure momentum' — the same petrifying transformation that drops his victim to 'the level of inert matter, which is pure passivity.' Two parallel descents, not one. He is being turned into a thing too, in a different fashion.",
-      "seeds": [
-        "intoxication",
-        "blindness"
-      ],
-      "floatingTerms": [
-        "excess",
-        "blind force"
-      ],
-      "terms": [
-        "intoxication",
-        "blindness",
-        "excess",
-        "blind force"
-      ],
       "termInfo": {
         "blind force": "Weil's name for the wielder's own transformation at the height of combat — dropping to 'the level of blind force, which is pure momentum,' the direct structural counterpart to the victim's drop to inert matter. Not a metaphor for the other three terms; a separate, momentary petrification Weil names explicitly and pairs with the corpse.",
         "blindness": "The wielder cannot see that he holds force only on loan from fate, or that the reversal is already coming for him. Weil: 'they do not see that the force in their possession is only a limited quantity.'",
@@ -106,25 +92,27 @@
             "href": "wiki:The Iliad or the Poem of Force"
           }
         ]
-      }
+      },
+      "seeds": [
+        "intoxication",
+        "blindness"
+      ],
+      "floatingTerms": [
+        "excess",
+        "blind force"
+      ],
+      "terms": [
+        "intoxication",
+        "blindness",
+        "excess",
+        "blind force"
+      ]
     },
     {
       "id": "the-moments-of-grace",
       "name": "Moments of Grace",
       "color": "teal",
       "fact": "A monotonous desolation would result, Weil says, were it not for a few 'luminous moments... scattered here and there throughout the poem.' These are the rare exceptions where force loses its grip on someone. The soul briefly awakens — Hector alone before the walls of Troy, meeting destiny on his own terms. Hospitality — a tradition binding host to guest that persists across generations, even into combat. And the crowning grace of war: the friendship that floods the hearts of mortal enemies — Priam kneeling to kiss the hands that killed his sons, and Achilles feeding him, and both weeping. These moments are 'brief and celestial.' Weil does not claim they are more than that.",
-      "seeds": [
-        "hospitality",
-        "friendship of enemies"
-      ],
-      "floatingTerms": [
-        "the awakened soul"
-      ],
-      "terms": [
-        "hospitality",
-        "friendship of enemies",
-        "the awakened soul"
-      ],
       "termInfo": {
         "friendship of enemies": "Weil's 'crowning grace of war': the friendship that floods the hearts of mortal enemies. The Priam-Achilles scene in Book 24 — 'the distance between benefactor and suppliant, between victor and vanquished, shrinks to nothing.'",
         "hospitality": {
@@ -145,7 +133,19 @@
             "label": "Iliad, Book 24 (translation)"
           }
         ]
-      }
+      },
+      "seeds": [
+        "hospitality",
+        "friendship of enemies"
+      ],
+      "floatingTerms": [
+        "the awakened soul"
+      ],
+      "terms": [
+        "hospitality",
+        "friendship of enemies",
+        "the awakened soul"
+      ]
     }
   ],
   "bridges": [
@@ -298,7 +298,7 @@
         "model": "Claude Opus 4.7"
       },
       {
-        "name": "jmajerus"
+        "name": "John Majerus"
       }
     ]
   }

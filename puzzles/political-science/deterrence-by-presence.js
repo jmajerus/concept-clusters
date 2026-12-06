@@ -478,7 +478,7 @@ const puzzle = definePuzzle(import.meta.url, {
         "name": "Claude"
       },
       {
-        "name": "jmajerus"
+        "name": "John Majerus"
       }
     ]
   }

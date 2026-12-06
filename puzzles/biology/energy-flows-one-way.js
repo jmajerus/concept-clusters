@@ -3,7 +3,7 @@
 
 import { definePuzzle } from "../../modules/puzzleManifest.js";
 
-export default definePuzzle(import.meta.url, {
+const puzzle = definePuzzle(import.meta.url, {
   "id": "energy-flows-one-way",
   "title": "Why energy flows one way",
   "category": "biology",
@@ -195,9 +195,224 @@ export default definePuzzle(import.meta.url, {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Claude Code (Claude Opus 5)",
+        "name": "Claude Code (Opus 5)",
         "reasoning": "high"
       }
     ]
   }
 });
+puzzle.layout = {
+  "schemaVersion": 1,
+  "modes": {
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "energy-flows-one-way",
+      "puzzleRevision": "fnv1a32:5d74193b",
+      "board": {
+        "width": 640,
+        "height": 460
+      },
+      "nodes": {
+        "term:first law of thermodynamics": {
+          "x": 428.52,
+          "y": 23,
+          "pinned": false
+        },
+        "term:second law of thermodynamics": {
+          "x": 421.89,
+          "y": 244.12,
+          "pinned": false
+        },
+        "term:entropy": {
+          "x": 273.58,
+          "y": 29.83,
+          "pinned": false
+        },
+        "term:free energy": {
+          "x": 553.35,
+          "y": 135,
+          "pinned": false
+        },
+        "term:exergonic": {
+          "x": 589.65,
+          "y": 30.15,
+          "pinned": false
+        },
+        "term:endergonic": {
+          "x": 301.4,
+          "y": 127.48,
+          "pinned": false
+        },
+        "term:carbon cycle": {
+          "x": 59.8,
+          "y": 379.09,
+          "pinned": false
+        },
+        "term:biogeochemical cycle": {
+          "x": 192.35,
+          "y": 311.52,
+          "pinned": false
+        },
+        "term:open system": {
+          "x": 56.65,
+          "y": 258.67,
+          "pinned": false
+        },
+        "term:heat": {
+          "x": 311.61,
+          "y": 344.01,
+          "pinned": false
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 1781.49,
+        "score": 1781.4938194253298
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T02:11:51.205Z"
+    },
+    "sets": {
+      "schemaVersion": 1,
+      "puzzleId": "energy-flows-one-way",
+      "puzzleRevision": "fnv1a32:5d74193b",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "stripHeight": 16,
+      "circles": {
+        "cluster:0": {
+          "x": 639.31,
+          "y": 255.7,
+          "pinned": false
+        },
+        "cluster:1": {
+          "x": 320.69,
+          "y": 380.3,
+          "pinned": false
+        }
+      },
+      "bridges": {
+        "term:heat": {
+          "x": 424.85,
+          "y": 262.85,
+          "pinned": false
+        }
+      },
+      "clusterTerms": {
+        "cluster:0": [
+          "first law of thermodynamics",
+          "second law of thermodynamics",
+          "entropy",
+          "free energy",
+          "exergonic",
+          "endergonic"
+        ],
+        "cluster:1": [
+          "carbon cycle",
+          "biogeochemical cycle",
+          "open system"
+        ]
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "circleOverlaps": 0,
+        "headingOverlaps": 0,
+        "bridgeCircleOverlaps": 0,
+        "bridgeHeadingOverlaps": 0,
+        "bridgeBridgeOverlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "lineHeadingIntersections": 0,
+        "lineCircleIntersections": 0,
+        "totalLength": 78.4876523207551
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T02:11:53.596Z"
+    },
+    "star": {
+      "schemaVersion": 1,
+      "puzzleId": "energy-flows-one-way",
+      "puzzleRevision": "fnv1a32:5d74193b",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:first law of thermodynamics": {
+          "x": 642.57,
+          "y": 43.56
+        },
+        "term:second law of thermodynamics": {
+          "x": 524.29,
+          "y": 291.66
+        },
+        "term:entropy": {
+          "x": 800.9,
+          "y": 27.85
+        },
+        "term:free energy": {
+          "x": 826.31,
+          "y": 133.53
+        },
+        "term:exergonic": {
+          "x": 852.66,
+          "y": 245.48
+        },
+        "term:endergonic": {
+          "x": 797.96,
+          "y": 343.12
+        },
+        "term:carbon cycle": {
+          "x": 556.96,
+          "y": 598
+        },
+        "term:biogeochemical cycle": {
+          "x": 630.75,
+          "y": 464.85
+        },
+        "term:open system": {
+          "x": 348.94,
+          "y": 598
+        },
+        "term:heat": {
+          "x": 668.32,
+          "y": 343.06
+        },
+        "cluster:0": {
+          "x": 713.66,
+          "y": 227.16
+        },
+        "cluster:1": {
+          "x": 450.68,
+          "y": 484.43
+        }
+      },
+      "metrics": {
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "overlaps": 0
+      },
+      "source": "auto",
+      "savedAt": "2026-10-08T02:11:55.852Z"
+    }
+  },
+  "board": {
+    "sizeFactor": 1,
+    "source": "auto",
+    "savedAt": "2026-10-08T02:11:48.815Z"
+  }
+};
+puzzle.starLayout = puzzle.layout?.modes?.star || null;
+export default puzzle;

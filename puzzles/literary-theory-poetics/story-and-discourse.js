@@ -3,7 +3,7 @@
 
 import { definePuzzle } from "../../modules/puzzleManifest.js";
 
-export default definePuzzle(import.meta.url, {
+const puzzle = definePuzzle(import.meta.url, {
   "id": "story-and-discourse",
   "title": "Story and discourse",
   "category": "literary-theory-poetics",
@@ -271,9 +271,265 @@ export default definePuzzle(import.meta.url, {
         "name": "Cursor"
       },
       {
-        "name": "jmajerus"
+        "name": "John Majerus"
       }
     ]
   },
   "language": "en"
 });
+puzzle.layout = {
+  "schemaVersion": 1,
+  "modes": {
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "story-and-discourse",
+      "puzzleRevision": "fnv1a32:8d979610",
+      "board": {
+        "width": 640,
+        "height": 460
+      },
+      "nodes": {
+        "term:fabula": {
+          "x": 428.52,
+          "y": 191.08,
+          "pinned": false
+        },
+        "term:syuzhet": {
+          "x": 364.37,
+          "y": 129.48,
+          "pinned": false
+        },
+        "term:defamiliarization": {
+          "x": 548.48,
+          "y": 201.87,
+          "pinned": false
+        },
+        "term:automatization": {
+          "x": 467.59,
+          "y": 80.75,
+          "pinned": false
+        },
+        "term:analepsis": {
+          "x": 228.68,
+          "y": 126.31,
+          "pinned": false
+        },
+        "term:prolepsis": {
+          "x": 212.79,
+          "y": 23,
+          "pinned": false
+        },
+        "term:ellipsis": {
+          "x": 166.63,
+          "y": 206.68,
+          "pinned": false
+        },
+        "term:iterative narrative": {
+          "x": 96.45,
+          "y": 93.65,
+          "pinned": false
+        },
+        "term:internal focalization": {
+          "x": 300.11,
+          "y": 249.58,
+          "pinned": false
+        },
+        "term:zero focalization": {
+          "x": 154.55,
+          "y": 332.85,
+          "pinned": false
+        },
+        "term:external focalization": {
+          "x": 455.32,
+          "y": 341.32,
+          "pinned": false
+        },
+        "term:free indirect discourse": {
+          "x": 294.6,
+          "y": 436.1,
+          "pinned": false
+        },
+        "term:anachrony": {
+          "x": 315.3,
+          "y": 44.18,
+          "pinned": false
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 1782.21,
+        "score": 1782.2111635902454
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T01:37:39.895Z"
+    },
+    "sets": {
+      "schemaVersion": 1,
+      "puzzleId": "story-and-discourse",
+      "puzzleRevision": "fnv1a32:8d979610",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "stripHeight": 16,
+      "circles": {
+        "cluster:0": {
+          "x": 721.94,
+          "y": 251.2,
+          "pinned": false
+        },
+        "cluster:1": {
+          "x": 480,
+          "y": 451.59,
+          "pinned": false
+        },
+        "cluster:2": {
+          "x": 238.06,
+          "y": 251.2,
+          "pinned": false
+        }
+      },
+      "bridges": {
+        "term:anachrony": {
+          "x": 633.5,
+          "y": 390.68,
+          "pinned": false
+        }
+      },
+      "clusterTerms": {
+        "cluster:0": [
+          "fabula",
+          "syuzhet",
+          "defamiliarization",
+          "automatization"
+        ],
+        "cluster:1": [
+          "analepsis",
+          "prolepsis",
+          "ellipsis",
+          "iterative narrative"
+        ],
+        "cluster:2": [
+          "internal focalization",
+          "zero focalization",
+          "external focalization",
+          "free indirect discourse"
+        ]
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "circleOverlaps": 0,
+        "headingOverlaps": 0,
+        "bridgeCircleOverlaps": 0,
+        "bridgeHeadingOverlaps": 0,
+        "bridgeBridgeOverlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "lineHeadingIntersections": 0,
+        "lineCircleIntersections": 0,
+        "totalLength": 97.07510120046567
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T01:37:42.387Z"
+    },
+    "star": {
+      "schemaVersion": 1,
+      "puzzleId": "story-and-discourse",
+      "puzzleRevision": "fnv1a32:8d979610",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:fabula": {
+          "x": 791.97,
+          "y": 358.93
+        },
+        "term:syuzhet": {
+          "x": 533.47,
+          "y": 447.96
+        },
+        "term:defamiliarization": {
+          "x": 802.26,
+          "y": 482.95
+        },
+        "term:automatization": {
+          "x": 674.21,
+          "y": 560.4
+        },
+        "term:analepsis": {
+          "x": 423.76,
+          "y": 443.55
+        },
+        "term:prolepsis": {
+          "x": 271,
+          "y": 551.1
+        },
+        "term:ellipsis": {
+          "x": 178.62,
+          "y": 500.03
+        },
+        "term:iterative narrative": {
+          "x": 154.74,
+          "y": 365.08
+        },
+        "term:internal focalization": {
+          "x": 506.51,
+          "y": 22
+        },
+        "term:zero focalization": {
+          "x": 678.17,
+          "y": 22
+        },
+        "term:external focalization": {
+          "x": 845.88,
+          "y": 58.75
+        },
+        "term:free indirect discourse": {
+          "x": 743.46,
+          "y": 219.5
+        },
+        "term:anachrony": {
+          "x": 488.26,
+          "y": 356.06
+        },
+        "cluster:0": {
+          "x": 658.11,
+          "y": 408.45
+        },
+        "cluster:1": {
+          "x": 303.08,
+          "y": 413.2
+        },
+        "cluster:2": {
+          "x": 597.45,
+          "y": 148.74
+        }
+      },
+      "metrics": {
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "overlaps": 0
+      },
+      "source": "auto",
+      "savedAt": "2026-10-08T01:37:44.814Z"
+    }
+  },
+  "board": {
+    "sizeFactor": 1,
+    "source": "auto",
+    "savedAt": "2026-10-08T01:37:37.579Z"
+  }
+};
+puzzle.starLayout = puzzle.layout?.modes?.star || null;
+export default puzzle;

@@ -366,6 +366,9 @@ import signalsAndTheMembrane from "./biology/signals-and-the-membrane.js";
 import tCellScrutinyAndRestraint from "./biology/t-cell-scrutiny-and-restraint.js";
 import theCriticsOfCapitalism from "./economics/the-critics-of-capitalism.js";
 import theMarxianCritique from "./economics/the-marxian-critique.js";
+import attentionAndWorkingMemory from "./psychology/attention-and-working-memory.js";
+import emotionAndMemory from "./neuroscience/emotion-and-memory.js";
+import sleepAndMemory from "./neuroscience/sleep-and-memory.js";
 
 export const PUZZLES = [
   energyFlow,
@@ -727,6 +730,9 @@ export const PUZZLES = [
   tCellScrutinyAndRestraint,
   theCriticsOfCapitalism,
   theMarxianCritique,
+  attentionAndWorkingMemory,
+  emotionAndMemory,
+  sleepAndMemory,
 ];
 
 export default PUZZLES;

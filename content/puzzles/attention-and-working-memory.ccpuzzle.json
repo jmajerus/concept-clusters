@@ -1,0 +1,269 @@
+{
+  "id": "attention-and-working-memory",
+  "title": "How attention selects and working memory holds",
+  "category": "psychology",
+  "subcategories": {
+    "psychology": "cognitive-psychology"
+  },
+  "info": {
+    "text": "Attention selects what working memory holds, and both are strictly limited: a control system plus stores, kinds of selection, debated capacity, and the demonstrations that prove the limits.",
+    "links": [
+      {
+        "href": "https://en.wikipedia.org/wiki/Baddeley%27s_model_of_working_memory"
+      }
+    ],
+    "citations": [
+      {
+        "title": "Working memory and language: an overview",
+        "author": "Alan Baddeley",
+        "year": "2003",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/12742667/"
+      }
+    ]
+  },
+  "clusters": [
+    {
+      "id": "architecture",
+      "name": "Working memory architecture",
+      "color": "teal",
+      "fact": "Short-term memory is not one box: Baddeley splits it into a control executive, speech-based and visual stores, and a buffer that binds episodes together.",
+      "termInfo": {
+        "articulatory rehearsal": "Inner speech that refreshes the store — the voice in the loop.",
+        "episodic buffer": "Added in 2000: binds loop, sketchpad, and long-term knowledge into unitary episodes.",
+        "phonological store": "The loop's inner vault: speech-based traces that fade within seconds.",
+        "visuospatial sketchpad": "Holds and manipulates visual and spatial information — the mind's sketch surface."
+      },
+      "info": {
+        "text": "Baddeley and Hitch (1974): three components, plus the episodic buffer added in 2000.",
+        "links": [
+          {
+            "href": "https://en.wikipedia.org/wiki/Baddeley%27s_model_of_working_memory"
+          }
+        ]
+      },
+      "seeds": [
+        "visuospatial sketchpad",
+        "episodic buffer"
+      ],
+      "floatingTerms": [
+        "phonological store",
+        "articulatory rehearsal"
+      ],
+      "terms": [
+        "visuospatial sketchpad",
+        "episodic buffer",
+        "phonological store",
+        "articulatory rehearsal"
+      ]
+    },
+    {
+      "id": "kinds",
+      "name": "Kinds of attention",
+      "color": "blue",
+      "fact": "Attention divides by resource question: how many streams at once, for how long — watched with the eyes or with the mind alone.",
+      "termInfo": {
+        "covert attention": "The mind's spotlight without eye movement — Posner's orienting.",
+        "divided attention": "Splitting resources across tasks; easier when tasks are practiced and dissimilar.",
+        "overt attention": "Looking with the eyes: orienting plus movement.",
+        "sustained attention": "Holding focus over time to catch rare signals — vigilance."
+      },
+      "info": {
+        "text": "Which stream, how many, how long — and whether the eyes move with the mind.",
+        "links": [
+          {
+            "href": "https://oercollective.caul.edu.au/neuroscience-psychology-conflict/chapter/2-3-attention/"
+          }
+        ]
+      },
+      "seeds": [
+        "divided attention",
+        "sustained attention"
+      ],
+      "floatingTerms": [
+        "overt attention",
+        "covert attention"
+      ],
+      "terms": [
+        "divided attention",
+        "sustained attention",
+        "overt attention",
+        "covert attention"
+      ]
+    },
+    {
+      "id": "capacity",
+      "name": "Capacity and its signatures",
+      "color": "amber",
+      "fact": "About seven items by Miller's count, about four by Cowan's: chunking stretches the span while decay, displacement, and the recency edge reveal its shape.",
+      "termInfo": {
+        "Cowan's four": "About four chunks once rehearsal and grouping are prevented.",
+        "Miller's magical number": "Seven plus-or-minus two: Miller's 1956 span of immediate memory.",
+        "chunking": "Grouping items into meaningful units to stretch limited span.",
+        "decay": "Traces fading with time unless refreshed.",
+        "displacement": "New items pushing old ones out of the limited store.",
+        "recency effect": "Last list items recalled best — the short-term signature in free recall."
+      },
+      "info": {
+        "text": "Seven plus-or-minus two, revised to about four chunks once chunking is controlled.",
+        "links": [
+          {
+            "href": "https://www.simplypsychology.org/short-term-memory.html"
+          }
+        ]
+      },
+      "seeds": [
+        "Miller's magical number",
+        "chunking"
+      ],
+      "floatingTerms": [
+        "Cowan's four",
+        "decay",
+        "displacement",
+        "recency effect"
+      ],
+      "terms": [
+        "Miller's magical number",
+        "chunking",
+        "Cowan's four",
+        "decay",
+        "displacement",
+        "recency effect"
+      ]
+    },
+    {
+      "id": "demonstrations",
+      "name": "Classic demonstrations",
+      "color": "magenta",
+      "fact": "The landmark findings: a name heard across a noisy room, a color-word that slows naming, a gorilla missed in plain sight, a scene changed unnoticed.",
+      "termInfo": {
+        "Stroop effect": "Naming ink color slows when the word names another color — automatic reading interferes.",
+        "change blindness": "Missing big scene changes between views when attention is elsewhere.",
+        "cocktail party effect": "Following one conversation in noise — and catching your name across the room. Cherry, 1953.",
+        "dichotic listening": "Different messages to each ear; shadowing one reveals filtering. Broadbent.",
+        "inattentional blindness": "Missing a fully visible gorilla while counting passes. Simons and Chabris, 1999."
+      },
+      "info": {
+        "text": "Parties, ears, colors, blinks, and gorillas: the findings attention theories must explain.",
+        "links": [
+          {
+            "href": "https://en.wikipedia.org/wiki/Inattentional_blindness"
+          }
+        ]
+      },
+      "seeds": [
+        "cocktail party effect",
+        "inattentional blindness"
+      ],
+      "floatingTerms": [
+        "dichotic listening",
+        "Stroop effect",
+        "change blindness"
+      ],
+      "terms": [
+        "cocktail party effect",
+        "inattentional blindness",
+        "dichotic listening",
+        "Stroop effect",
+        "change blindness"
+      ]
+    }
+  ],
+  "bridges": [
+    {
+      "id": "central-executive",
+      "term": "central executive",
+      "clusters": [
+        "architecture",
+        "kinds"
+      ],
+      "fact": "The executive is attention inside working memory: it allocates the resource the attention kinds taxonomize.",
+      "info": "The allocator both sides describe: control in the model, resource in the taxonomy.",
+      "relationKind": "foundation"
+    },
+    {
+      "id": "selective-attention",
+      "term": "selective attention",
+      "clusters": [
+        "kinds",
+        "demonstrations"
+      ],
+      "fact": "The demonstrations are selective attention under the microscope: filtering tested with parties, ears, colors, and gorillas.",
+      "info": "The kind the paradigms test: every demonstration here probes filtering.",
+      "relationKind": "cross-cutting"
+    },
+    {
+      "id": "phonological-loop",
+      "term": "phonological loop",
+      "clusters": [
+        "architecture",
+        "capacity"
+      ],
+      "fact": "The loop is where verbal capacity bites: span tasks measure it, and chunking stretches it.",
+      "info": "The store span tasks measure and chunking stretches.",
+      "relationKind": "foundation",
+      "idealTerms": {
+        "capacity": "chunking"
+      }
+    },
+    {
+      "id": "attentional-blink",
+      "term": "attentional blink",
+      "clusters": [
+        "capacity",
+        "demonstrations"
+      ],
+      "fact": "The blink is a capacity limit measured in time: two targets too close together exceed what the moment holds.",
+      "info": "A limit in time: the second target blinks out.",
+      "relationKind": "cross-cutting"
+    }
+  ],
+  "lenses": [
+    {
+      "id": "stores-by-content",
+      "prompt": "Which components store verbal or visual content?",
+      "explanation": "The loop and its store hold speech-based traces; the sketchpad holds visual-spatial content. The executive allocates rather than stores; the buffer binds episodes across stores.",
+      "targets": [
+        "phonological loop",
+        "phonological store",
+        "visuospatial sketchpad"
+      ]
+    },
+    {
+      "id": "fading-with-time",
+      "prompt": "Which nodes describe performance fading with time?",
+      "explanation": "Decay fades traces unless refreshed; sustained attention declines over time-on-task. Displacement loses items to interference, not time; selective and divided attention allocate rather than fade; the blink is a fixed window, not a decline.",
+      "targets": [
+        "decay",
+        "sustained attention"
+      ]
+    },
+    {
+      "id": "selection-failures",
+      "prompt": "Which demonstrations show selection failing?",
+      "explanation": "Stroop shows irrelevant words intruding; the blindnesses and the blink show attended-away targets missed. The cocktail party and dichotic shadowing show selection succeeding — the contrast cases.",
+      "targets": [
+        "Stroop effect",
+        "inattentional blindness",
+        "change blindness",
+        "attentional blink"
+      ]
+    }
+  ],
+  "relatedPuzzles": {
+    "entries": [
+      {
+        "id": "how-memory-works",
+        "reason": "Start with the memory architecture: the stages and systems whose short-term store this board fractionates."
+      }
+    ]
+  },
+  "provenance": {
+    "collaboration": "ai",
+    "contributors": [
+      {
+        "name": "Muse Code (Spark 1.3)",
+        "reasoning": "max"
+      }
+    ]
+  }
+}

@@ -1,0 +1,245 @@
+{
+  "id": "emotion-and-memory",
+  "title": "How emotion shapes memory",
+  "category": "neuroscience",
+  "info": {
+    "text": "Emotion is memory's gain control: arousal strengthens and narrows traces, fear learning writes threat associations, and stress chemistry plus mood set how much sticks.",
+    "links": [
+      {
+        "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4194069/"
+      }
+    ],
+    "citations": [
+      {
+        "title": "Differential contribution of amygdala and hippocampus to cued and contextual fear conditioning",
+        "author": "R. G. Phillips and J. E. LeDoux",
+        "year": "1992",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/1590953/"
+      },
+      {
+        "title": "Asymmetric effects of emotion on mnemonic interference",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4194069/"
+      },
+      {
+        "title": "Memory retrieval, how stored information comes back",
+        "url": "https://www.medcoach.io/resources/mcat/6b-memory-retrieval"
+      }
+    ]
+  },
+  "clusters": [
+    {
+      "id": "enhancement",
+      "name": "Emotional enhancement",
+      "color": "teal",
+      "fact": "Emotional events stick: arousal strengthens central traces, narrows attention to what matters, and freezes flashbulb moments — with positive or negative valence coloring the record.",
+      "termInfo": {
+        "amygdala modulation": "The amygdala tunes hippocampal consolidation up or down. McGaugh.",
+        "flashbulb memory": "Vivid, confident recall of where you were for shocking news. Brown and Kulik, 1977.",
+        "memory narrowing": "Arousal preserves central detail while peripheral detail suffers.",
+        "valence": "The pleasant↔unpleasant dimension of feeling, orthogonal to arousal.",
+        "weapon focus": "Witnesses remember the gun, not the face: arousal narrows encoding. Easterbrook, 1959."
+      },
+      "info": {
+        "text": "Arousal enhances central memory and narrows the rest; vivid is not the same as accurate.",
+        "links": [
+          {
+            "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4194069/"
+          }
+        ]
+      },
+      "seeds": [
+        "flashbulb memory",
+        "weapon focus"
+      ],
+      "floatingTerms": [
+        "valence",
+        "amygdala modulation",
+        "memory narrowing"
+      ],
+      "terms": [
+        "flashbulb memory",
+        "weapon focus",
+        "valence",
+        "amygdala modulation",
+        "memory narrowing"
+      ]
+    },
+    {
+      "id": "fear",
+      "name": "Fear learning",
+      "color": "blue",
+      "fact": "Threat learning binds fear to cues and contexts, spreads it to lookalikes, sustains it through avoidance — and unbinds it through extinction.",
+      "termInfo": {
+        "avoidance learning": "Warning signals acquire fear then reinforce escape: Mowrer's two factors.",
+        "contextual fear conditioning": "The place predicts shock: needs hippocampus plus amygdala.",
+        "cued fear conditioning": "A tone predicts shock: fast, amygdala-dependent, extinction-resistant.",
+        "extinction": "Repeated cue-without-shock builds a competing safety trace.",
+        "fear generalization": "Fear spreads to lookalike cues — the gradient behind anxious overreach."
+      },
+      "info": {
+        "text": "Cued and contextual conditioning dissociate amygdala from hippocampus; extinction builds a competing safety trace.",
+        "links": [
+          {
+            "href": "https://pubmed.ncbi.nlm.nih.gov/1590953/"
+          }
+        ]
+      },
+      "seeds": [
+        "extinction",
+        "avoidance learning"
+      ],
+      "floatingTerms": [
+        "cued fear conditioning",
+        "contextual fear conditioning",
+        "fear generalization"
+      ],
+      "terms": [
+        "extinction",
+        "avoidance learning",
+        "cued fear conditioning",
+        "contextual fear conditioning",
+        "fear generalization"
+      ]
+    },
+    {
+      "id": "bodymood",
+      "name": "Body and mood",
+      "color": "amber",
+      "fact": "Adrenaline and cortisol ride the HPA axis to set arousal's gain — moderate levels help, extremes hurt — while ambient mood steers what returns.",
+      "termInfo": {
+        "HPA axis": "Hypothalamus→pituitary→adrenal: the slow cortisol cascade.",
+        "Yerkes-Dodson law": "The inverted-U: moderate arousal helps, extremes hurt. 1908.",
+        "adrenaline": "Epinephrine: the fast alarm that triggers amygdala modulation.",
+        "mood congruence": "Happy moods retrieve happy memories: content matches state. Bower, 1981.",
+        "state-dependent memory": "Recall succeeds when internal state matches encoding."
+      },
+      "info": {
+        "text": "Stress hormones follow the inverted-U; mood at recall favors matching memories.",
+        "links": [
+          {
+            "href": "https://www.medcoach.io/resources/mcat/6b-memory-retrieval"
+          }
+        ]
+      },
+      "seeds": [
+        "adrenaline",
+        "Yerkes-Dodson law"
+      ],
+      "floatingTerms": [
+        "HPA axis",
+        "mood congruence",
+        "state-dependent memory"
+      ],
+      "terms": [
+        "adrenaline",
+        "Yerkes-Dodson law",
+        "HPA axis",
+        "mood congruence",
+        "state-dependent memory"
+      ]
+    }
+  ],
+  "bridges": [
+    {
+      "id": "amygdala",
+      "term": "amygdala",
+      "clusters": [
+        "enhancement",
+        "fear"
+      ],
+      "fact": "The amygdala is both the fear-learning structure and the modulator that tunes hippocampal consolidation.",
+      "info": "Fear's home and memory's tuner in one nucleus.",
+      "relationKind": "cross-cutting",
+      "idealTerms": {
+        "enhancement": "amygdala modulation"
+      }
+    },
+    {
+      "id": "emotional-arousal",
+      "term": "emotional arousal",
+      "clusters": [
+        "enhancement",
+        "bodymood"
+      ],
+      "fact": "Arousal both strengthens traces and follows the inverted-U: the same activation that enhances also obeys the dose curve.",
+      "info": "The enhancer that obeys a dose curve.",
+      "relationKind": "cross-cutting",
+      "idealTerms": {
+        "bodymood": "Yerkes-Dodson law"
+      }
+    },
+    {
+      "id": "cortisol",
+      "term": "cortisol",
+      "clusters": [
+        "fear",
+        "bodymood"
+      ],
+      "fact": "Cortisol acts on the amygdala that fear learning conditions: stress hormones strengthen threat associations.",
+      "info": "The stress hormone that strengthens threat associations.",
+      "relationKind": "dynamic",
+      "direction": {
+        "kind": "through",
+        "from": "bodymood",
+        "to": "fear"
+      }
+    }
+  ],
+  "lenses": [
+    {
+      "id": "after-acquisition",
+      "prompt": "Which fear-learning processes act after the threat association forms?",
+      "explanation": "Extinction builds a competing trace, generalization spreads fear to lookalikes, avoidance sustains it through relief. Cued and contextual conditioning are the acquisition itself; the amygdala is where it happens; cortisol strengthens associations as they form.",
+      "targets": [
+        "extinction",
+        "fear generalization",
+        "avoidance learning"
+      ]
+    },
+    {
+      "id": "setting-the-gain",
+      "prompt": "Which nodes set the gain on arousal?",
+      "explanation": "Adrenaline sounds the alarm, cortisol sustains it via the HPA axis, and Yerkes-Dodson describes the resulting dose curve. Mood congruence and state-dependence steer recall by match, not by gain.",
+      "targets": [
+        "adrenaline",
+        "cortisol",
+        "HPA axis",
+        "Yerkes-Dodson law"
+      ]
+    },
+    {
+      "id": "costs-of-emotion",
+      "prompt": "Which nodes show emotional memory failing or misleading?",
+      "explanation": "Weapon focus and narrowing lose the periphery, flashbulbs trade accuracy for confidence, and extremes on the dose curve impair. Arousal is the force behind all of it; these are where it costs.",
+      "targets": [
+        "weapon focus",
+        "memory narrowing",
+        "flashbulb memory",
+        "Yerkes-Dodson law"
+      ]
+    }
+  ],
+  "relatedPuzzles": {
+    "entries": [
+      {
+        "id": "how-memory-works",
+        "reason": "Start with the memory architecture: the structures emotion modulates and the systems fear learning exploits."
+      }
+    ]
+  },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "content": {
+      "text": "Memory does not record experience evenly: it amplifies what emotion marks as important and discounts the rest. Arousal strengthens traces, threat writes its own fast associations, and the body's stress chemistry plus ambient mood set the gain on everything. This subject is that gain control in three parts: how emotion enhances and narrows memory, how fear learning works, and how bodily arousal and mood tune encoding and recall.\r\n\r\n## Enhancement and narrowing\r\n\r\nAffective experience has two dimensions: valence, pleasant to unpleasant, and arousal, calming to agitating — and arousal is what drives the memory effects. James McGaugh's modulation account holds that the amygdala tunes hippocampal consolidation up or down: arousal at encoding strengthens the trace. The strengthening is selective. Flashbulb memories (Brown and Kulik, 1977) freeze vivid, confident recall of where you were for shocking news — though vivid is not the same as accurate. And arousal narrows: memory narrowing preserves central detail while peripheral detail suffers, with weapon focus as the flagship case — witnesses remember the gun, not the face — exactly as Easterbrook's 1959 cue-utilization account predicts.\r\n\r\n## Fear learning\r\n\r\nThe amygdala is also where threat associations form. In cued fear conditioning a signal such as a tone predicts shock: fast, amygdala-dependent, resistant to extinction. In contextual fear conditioning the place itself predicts shock, which needs the hippocampus plus the amygdala — the dissociation Phillips and LeDoux demonstrated in 1992. Learned fear then spreads through fear generalization to lookalike cues and sustains itself through avoidance learning: Mowrer's two factors, Pavlovian fear plus relief-reinforced escape. Extinction — repeated cue without shock — builds a competing safety trace rather than erasing the original.\r\n\r\n## Body and mood\r\n\r\nThe chemistry runs on two speeds. Adrenaline — epinephrine — is the fast alarm that triggers amygdala modulation; the HPA axis, hypothalamus to pituitary to adrenal, is the slow cortisol cascade behind it. Together they follow the Yerkes-Dodson law, the 1908 inverted-U: moderate arousal helps, extremes hurt. Finally, ambient state steers recall: mood congruence (Bower, 1981) means happy moods retrieve happy memories, and state-dependent memory generalizes the point — recall succeeds when internal state matches encoding.\r\n\r\n::: {.note .insight}\r\nEmotion is memory's gain control: arousal decides what sticks, fear learning writes threats fast, and chemistry plus mood set the volume. Nothing here is neutral — every trace carries the state it was encoded in.\r\n:::"
+    }
+  },
+  "provenance": {
+    "collaboration": "ai",
+    "contributors": [
+      {
+        "name": "Muse Code (Spark 1.3)",
+        "reasoning": "max"
+      }
+    ]
+  }
+}

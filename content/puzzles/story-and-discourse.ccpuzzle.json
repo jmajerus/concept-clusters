@@ -37,20 +37,6 @@
       "name": "Fabula and syuzhet",
       "color": "teal",
       "fact": "Russian Formalists split a narrative's chronological events (fabula) from the arranged sequence that presents them (syuzhet), treating that rearrangement as a device that slows automatic recognition.",
-      "seeds": [
-        "fabula",
-        "syuzhet"
-      ],
-      "floatingTerms": [
-        "defamiliarization",
-        "automatization"
-      ],
-      "terms": [
-        "fabula",
-        "syuzhet",
-        "defamiliarization",
-        "automatization"
-      ],
       "termInfo": {
         "fabula": {
           "text": "The chronological 'story stuff': events in the order they would have happened, independent of how the telling presents them."
@@ -79,27 +65,27 @@
             "href": "wiki:Russian formalism"
           }
         ]
-      }
+      },
+      "seeds": [
+        "fabula",
+        "syuzhet"
+      ],
+      "floatingTerms": [
+        "defamiliarization",
+        "automatization"
+      ],
+      "terms": [
+        "fabula",
+        "syuzhet",
+        "defamiliarization",
+        "automatization"
+      ]
     },
     {
       "id": "cluster-narrative-time",
       "name": "Narrative time",
       "color": "blue",
       "fact": "Genette describes narrative time as the relation between the order, span, and repetition of events in the story and the order, span, and repetition of their telling.",
-      "seeds": [
-        "analepsis",
-        "prolepsis"
-      ],
-      "floatingTerms": [
-        "ellipsis",
-        "iterative narrative"
-      ],
-      "terms": [
-        "analepsis",
-        "prolepsis",
-        "ellipsis",
-        "iterative narrative"
-      ],
       "termInfo": {
         "analepsis": {
           "text": "A telling that evokes an earlier event than the narrative's current moment: a flashback in story time.",
@@ -135,27 +121,27 @@
             "href": "wiki:Gérard Genette"
           }
         ]
-      }
+      },
+      "seeds": [
+        "analepsis",
+        "prolepsis"
+      ],
+      "floatingTerms": [
+        "ellipsis",
+        "iterative narrative"
+      ],
+      "terms": [
+        "analepsis",
+        "prolepsis",
+        "ellipsis",
+        "iterative narrative"
+      ]
     },
     {
       "id": "cluster-focalization",
       "name": "Focalization",
       "color": "amber",
       "fact": "Genette's focalization names a restriction of narrative information: who perceives, as distinct from who speaks, and how fully the telling can enter a mind.",
-      "seeds": [
-        "internal focalization",
-        "zero focalization"
-      ],
-      "floatingTerms": [
-        "external focalization",
-        "free indirect discourse"
-      ],
-      "terms": [
-        "internal focalization",
-        "zero focalization",
-        "external focalization",
-        "free indirect discourse"
-      ],
       "termInfo": {
         "internal focalization": {
           "text": "The telling is restricted to what one character perceives, knows, or thinks; the narrator may speak, but the field is that character's."
@@ -181,7 +167,21 @@
             "href": "wiki:Focalisation"
           }
         ]
-      }
+      },
+      "seeds": [
+        "internal focalization",
+        "zero focalization"
+      ],
+      "floatingTerms": [
+        "external focalization",
+        "free indirect discourse"
+      ],
+      "terms": [
+        "internal focalization",
+        "zero focalization",
+        "external focalization",
+        "free indirect discourse"
+      ]
     }
   ],
   "bridges": [
@@ -270,7 +270,6 @@
       }
     ]
   },
-  "language": "en",
   "provenance": {
     "collaboration": "humanPrimary",
     "contributors": [
@@ -278,8 +277,9 @@
         "name": "Cursor"
       },
       {
-        "name": "jmajerus"
+        "name": "John Majerus"
       }
     ]
-  }
+  },
+  "language": "en"
 }

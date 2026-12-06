@@ -249,7 +249,7 @@ const puzzle = definePuzzle(import.meta.url, {
         "model": "Cursor Grok 4.6"
       },
       {
-        "name": "Claude Code (Claude Opus 5.5)",
+        "name": "Claude Code (Opus 5.5)",
         "reasoning": "medium"
       }
     ]

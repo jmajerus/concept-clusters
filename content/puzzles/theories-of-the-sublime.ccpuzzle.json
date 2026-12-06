@@ -2,7 +2,6 @@
   "id": "theories-of-the-sublime",
   "title": "Theories of the sublime",
   "category": "literary-theory-poetics",
-  "large": true,
   "info": {
     "text": "Longinus treated the sublime as rhetorical height that transports a hearer beyond persuasion; Burke relocated it in terror and obscurity; Kant split it into mathematical and dynamical encounters in which reason outruns imagination.",
     "links": [
@@ -41,24 +40,6 @@
       "name": "Longinian elevation",
       "color": "teal",
       "fact": "Longinus treats the sublime as a height of language that transports the hearer beyond persuasion, produced chiefly by great conceptions and vehement passion, then by noble diction and dignified composition.",
-      "seeds": [
-        "transport",
-        "great conceptions"
-      ],
-      "floatingTerms": [
-        "vehement passion",
-        "noble diction",
-        "dignified composition",
-        "amplification"
-      ],
-      "terms": [
-        "transport",
-        "great conceptions",
-        "vehement passion",
-        "noble diction",
-        "dignified composition",
-        "amplification"
-      ],
       "termInfo": {
         "amplification": {
           "text": "Expansion of a subject through accumulating details. Longinus distinguishes it from sublimity: without height, amplification is a body without a soul.",
@@ -115,29 +96,31 @@
             "href": "wiki:On the Sublime"
           }
         ]
-      }
+      },
+      "seeds": [
+        "transport",
+        "great conceptions"
+      ],
+      "floatingTerms": [
+        "vehement passion",
+        "noble diction",
+        "dignified composition",
+        "amplification"
+      ],
+      "terms": [
+        "transport",
+        "great conceptions",
+        "vehement passion",
+        "noble diction",
+        "dignified composition",
+        "amplification"
+      ]
     },
     {
       "id": "cluster-burkean-sublime",
       "name": "Burkean sublime",
       "color": "blue",
       "fact": "Burke locates the sublime in terror, sharpened by obscurity, privation, and vastness, and distinguishes the resulting delight from positive pleasure.",
-      "seeds": [
-        "terror",
-        "obscurity"
-      ],
-      "floatingTerms": [
-        "privation",
-        "vastness",
-        "delight"
-      ],
-      "terms": [
-        "terror",
-        "obscurity",
-        "privation",
-        "vastness",
-        "delight"
-      ],
       "termInfo": {
         "delight": {
           "text": "Burke's name for the mixed feeling of the sublime—a tranquillity tinged with terror—explicitly opposed to actual positive pleasure.",
@@ -181,29 +164,29 @@
             "href": "wiki:A Philosophical Enquiry into the Origin of Our Ideas of the Sublime and Beautiful"
           }
         ]
-      }
+      },
+      "seeds": [
+        "terror",
+        "obscurity"
+      ],
+      "floatingTerms": [
+        "privation",
+        "vastness",
+        "delight"
+      ],
+      "terms": [
+        "terror",
+        "obscurity",
+        "privation",
+        "vastness",
+        "delight"
+      ]
     },
     {
       "id": "cluster-kantian-sublime",
       "name": "Kantian sublime",
       "color": "amber",
       "fact": "Kant splits the sublime into mathematical and dynamical modes in which imagination fails to present what reason can think, and the resulting negative pleasure discloses a supersensible vocation.",
-      "seeds": [
-        "mathematical sublime",
-        "dynamical sublime"
-      ],
-      "floatingTerms": [
-        "negative pleasure",
-        "inadequacy of imagination",
-        "supersensible vocation"
-      ],
-      "terms": [
-        "mathematical sublime",
-        "dynamical sublime",
-        "negative pleasure",
-        "inadequacy of imagination",
-        "supersensible vocation"
-      ],
       "termInfo": {
         "dynamical sublime": {
           "text": "Nature judged as might that has no dominion over us: fearful power (storm, volcano, ocean) contemplated from a position of safety.",
@@ -255,7 +238,23 @@
             "href": "https://plato.stanford.edu/entries/kant-aesthetics/"
           }
         ]
-      }
+      },
+      "seeds": [
+        "mathematical sublime",
+        "dynamical sublime"
+      ],
+      "floatingTerms": [
+        "negative pleasure",
+        "inadequacy of imagination",
+        "supersensible vocation"
+      ],
+      "terms": [
+        "mathematical sublime",
+        "dynamical sublime",
+        "negative pleasure",
+        "inadequacy of imagination",
+        "supersensible vocation"
+      ]
     }
   ],
   "bridges": [
@@ -422,7 +421,7 @@
         "name": "Cursor"
       },
       {
-        "name": "jmajerus"
+        "name": "John Majerus"
       }
     ]
   }

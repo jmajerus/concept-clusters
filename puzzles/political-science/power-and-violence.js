@@ -3,7 +3,7 @@
 
 import { definePuzzle } from "../../modules/puzzleManifest.js";
 
-export default definePuzzle(import.meta.url, {
+const puzzle = definePuzzle(import.meta.url, {
   "id": "power-and-violence",
   "title": "Power and Violence",
   "category": "political-science",
@@ -26,7 +26,15 @@ export default definePuzzle(import.meta.url, {
         "title": "On Violence",
         "author": "Hannah Arendt",
         "publisher": "Harcourt, Brace & World",
-        "year": "1970"
+        "year": "1970",
+        "pages": "Part II"
+      },
+      {
+        "title": "The Human Condition",
+        "author": "Arendt, Hannah",
+        "publisher": "University of Chicago Press",
+        "year": "1958",
+        "pages": "Chapter V"
       }
     ]
   },
@@ -35,7 +43,7 @@ export default definePuzzle(import.meta.url, {
       "id": "power-as-acting-in-concert",
       "name": "Power as Acting in Concert",
       "color": "teal",
-      "fact": "Arendt located power not in any individual but in plurality itself: it springs up the instant people act together in public and vanishes the moment they disperse, which is why no ruler can simply possess, store, or inherit it.",
+      "fact": "For Arendt, power arises when people act together and lasts while their association and support sustain it. It belongs to the group acting in concert.",
       "terms": [
         "acting in concert",
         "plurality",
@@ -76,7 +84,7 @@ export default definePuzzle(import.meta.url, {
       "id": "authority-strength-and-force",
       "name": "Authority, Strength, and Force",
       "color": "magenta",
-      "fact": "Arendt complained that ordinary political language collapses five distinct phenomena into one blurry word. Strength belongs to a single body, force names the impersonal energy of nature or circumstance, and authority survives only as long as it is never seriously questioned -- argued for or fought for -- because the moment it needs a reason or a weapon behind it, it has already stopped being authority.",
+      "fact": "Arendt uses strength for an individual capacity, force for impersonal processes such as forces of nature or circumstances, and authority for standing that people recognize without persuasion or coercion.",
       "terms": [
         "authority",
         "strength",
@@ -97,7 +105,7 @@ export default definePuzzle(import.meta.url, {
         0,
         1
       ],
-      "fact": "Arendt's central claim is not that violence is power taken to an extreme, but that the two are opposites: violence characteristically appears exactly when power is already draining away, and left to its own course it ends in power's total disappearance rather than restoring it.",
+      "fact": "Arendt argues that violence often appears when power is in jeopardy. It can destroy the capacity to act together, while coercion alone cannot produce the mutual support on which power depends.",
       "relationKind": "dynamic",
       "direction": {
         "kind": "through",
@@ -112,7 +120,7 @@ export default definePuzzle(import.meta.url, {
         0,
         2
       ],
-      "fact": "Power and authority are the two forms of political strength Arendt thought could operate without coercion: authority commands unquestioning recognition and power arises from people simply choosing to act together -- but authority is vertical and can be held by one office over many, while power is inherently horizontal and belongs only to the many who are, at that moment, acting in concert.",
+      "fact": "Arendt distinguishes the power people generate by acting together from the authority they recognize in a person or office. Both can secure cooperation without coercion.",
       "relationKind": "cross-cutting",
       "idealTerms": [
         null,
@@ -171,12 +179,300 @@ export default definePuzzle(import.meta.url, {
       }
     }
   ],
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "What makes collective power possible?",
+    "summary": "Distinguish Arendt’s account of collective action from strength, authority, force, and violence.",
+    "estimatedMinutes": 2,
+    "content": {
+      "mediaType": "text/markdown",
+      "text": "Picture a group of residents who meet, speak, and agree to keep a public service open. Their capacity to act comes from their ability to make and sustain a common undertaking. Hannah Arendt calls this **power**. It arises when people act in concert and lasts as long as their association and support can sustain it.\n\nPower depends on **plurality**. People can begin something together while remaining distinct, with different views. The **space of appearance** is the public space that takes shape when they appear to one another through speech and action. A **promise** can make a shared undertaking more durable by giving participants something they can count on from one another.\n\nArendt uses **violence** for means that compel or destroy through implements. Such means can multiply an individual’s **strength**, the capacity that belongs to an individual. In this vocabulary, **force** is best reserved for impersonal processes, such as forces of nature or circumstances. **Authority** is recognized standing attached to a person or office. While people recognize it, compliance requires neither persuasion nor coercion.\n\nPower and violence often occur together in political life. In Arendt’s analysis, however, they do different work. Coercion may secure immediate compliance or break up an association. It cannot by itself produce the mutual support on which a continuing common undertaking depends. Arendt distinguishes the **justification** of a violent means by the end it claims to serve from the **legitimacy** of power, which rests on people coming together."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "Claude"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }
 });
+puzzle.layout = {
+  "schemaVersion": 1,
+  "modes": {
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "power-and-violence",
+      "puzzleRevision": "fnv1a32:989d7093",
+      "board": {
+        "width": 640,
+        "height": 460
+      },
+      "nodes": {
+        "term:acting in concert": {
+          "x": 369.56,
+          "y": 289.03,
+          "pinned": false
+        },
+        "term:plurality": {
+          "x": 476.29,
+          "y": 214.98,
+          "pinned": false
+        },
+        "term:space of appearance": {
+          "x": 521.51,
+          "y": 343.44,
+          "pinned": false
+        },
+        "term:the promise": {
+          "x": 402.15,
+          "y": 421.28,
+          "pinned": false
+        },
+        "term:implements": {
+          "x": 160.74,
+          "y": 298.26,
+          "pinned": false
+        },
+        "term:single-handed action": {
+          "x": 103.34,
+          "y": 167.85,
+          "pinned": false
+        },
+        "term:justification": {
+          "x": 98.69,
+          "y": 401.49,
+          "pinned": false
+        },
+        "term:muteness": {
+          "x": 56.08,
+          "y": 295.59,
+          "pinned": false
+        },
+        "term:authority": {
+          "x": 321.42,
+          "y": 23,
+          "pinned": false
+        },
+        "term:strength": {
+          "x": 256.74,
+          "y": 101.21,
+          "pinned": false
+        },
+        "term:force": {
+          "x": 413.3,
+          "y": 29.28,
+          "pinned": false
+        },
+        "term:power's disappearance": {
+          "x": 253.76,
+          "y": 410.33,
+          "pinned": false
+        },
+        "term:without coercion": {
+          "x": 376.19,
+          "y": 137.23,
+          "pinned": false
+        },
+        "term:amplification": {
+          "x": 247.79,
+          "y": 215.01,
+          "pinned": false
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 2189.16,
+        "score": 2189.1620200303933
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T01:19:45.153Z"
+    },
+    "sets": {
+      "schemaVersion": 1,
+      "puzzleId": "power-and-violence",
+      "puzzleRevision": "fnv1a32:989d7093",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "stripHeight": 16,
+      "circles": {
+        "cluster:0": {
+          "x": 688.54,
+          "y": 375.07,
+          "pinned": false
+        },
+        "cluster:1": {
+          "x": 271.46,
+          "y": 375.07,
+          "pinned": false
+        },
+        "cluster:2": {
+          "x": 480,
+          "y": 203.87,
+          "pinned": false
+        }
+      },
+      "bridges": {
+        "term:power's disappearance": {
+          "x": 490.72,
+          "y": 400.93,
+          "pinned": false
+        },
+        "term:without coercion": {
+          "x": 488.18,
+          "y": 329.27,
+          "pinned": false
+        },
+        "term:amplification": {
+          "x": 302.19,
+          "y": 215.93,
+          "pinned": false
+        }
+      },
+      "clusterTerms": {
+        "cluster:0": [
+          "acting in concert",
+          "plurality",
+          "space of appearance",
+          "the promise"
+        ],
+        "cluster:1": [
+          "implements",
+          "single-handed action",
+          "justification",
+          "muteness"
+        ],
+        "cluster:2": [
+          "authority",
+          "strength",
+          "force"
+        ]
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "circleOverlaps": 0,
+        "headingOverlaps": 0,
+        "bridgeCircleOverlaps": 0,
+        "bridgeHeadingOverlaps": 0,
+        "bridgeBridgeOverlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "lineHeadingIntersections": 0,
+        "lineCircleIntersections": 0,
+        "totalLength": 416.8755464250733
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T01:19:47.764Z"
+    },
+    "star": {
+      "schemaVersion": 1,
+      "puzzleId": "power-and-violence",
+      "puzzleRevision": "fnv1a32:989d7093",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:acting in concert": {
+          "x": 807.82,
+          "y": 309.03
+        },
+        "term:plurality": {
+          "x": 824.73,
+          "y": 441.85
+        },
+        "term:space of appearance": {
+          "x": 787.12,
+          "y": 576.94
+        },
+        "term:the promise": {
+          "x": 641.69,
+          "y": 595.31
+        },
+        "term:implements": {
+          "x": 392.48,
+          "y": 187.12
+        },
+        "term:single-handed action": {
+          "x": 361.4,
+          "y": 22
+        },
+        "term:justification": {
+          "x": 517.41,
+          "y": 22
+        },
+        "term:muteness": {
+          "x": 635.38,
+          "y": 26.55
+        },
+        "term:authority": {
+          "x": 439.54,
+          "y": 515.39
+        },
+        "term:strength": {
+          "x": 398.75,
+          "y": 295.48
+        },
+        "term:force": {
+          "x": 145.17,
+          "y": 503.08
+        },
+        "term:power's disappearance": {
+          "x": 573.02,
+          "y": 249.62
+        },
+        "term:without coercion": {
+          "x": 482.38,
+          "y": 391.85
+        },
+        "term:amplification": {
+          "x": 280.14,
+          "y": 239.91
+        },
+        "cluster:0": {
+          "x": 663.07,
+          "y": 428.16
+        },
+        "cluster:1": {
+          "x": 487.31,
+          "y": 134.8
+        },
+        "cluster:2": {
+          "x": 288.57,
+          "y": 427.18
+        }
+      },
+      "metrics": {
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "overlaps": 0
+      },
+      "source": "auto",
+      "savedAt": "2026-10-08T01:19:50.813Z"
+    }
+  },
+  "board": {
+    "sizeFactor": 1,
+    "source": "auto",
+    "savedAt": "2026-10-08T01:19:42.689Z"
+  }
+};
+puzzle.starLayout = puzzle.layout?.modes?.star || null;
+export default puzzle;

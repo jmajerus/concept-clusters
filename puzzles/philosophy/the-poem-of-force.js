@@ -3,7 +3,7 @@
 
 import { definePuzzle } from "../../modules/puzzleManifest.js";
 
-export default definePuzzle(import.meta.url, {
+const puzzle = definePuzzle(import.meta.url, {
   "id": "the-poem-of-force",
   "title": "The Poem of Force",
   "category": "philosophy",
@@ -145,7 +145,6 @@ export default definePuzzle(import.meta.url, {
   ],
   "bridges": [
     {
-      "id": "retribution",
       "term": "retribution",
       "clusters": [
         1,
@@ -160,7 +159,6 @@ export default definePuzzle(import.meta.url, {
       ]
     },
     {
-      "id": "generosity",
       "term": "generosity",
       "clusters": [
         1,
@@ -175,7 +173,6 @@ export default definePuzzle(import.meta.url, {
       ]
     },
     {
-      "id": "the-common-lot",
       "term": "the common lot",
       "clusters": [
         0,
@@ -190,7 +187,6 @@ export default definePuzzle(import.meta.url, {
       ]
     },
     {
-      "id": "petrification",
       "term": "petrification",
       "clusters": [
         1,
@@ -294,8 +290,286 @@ export default definePuzzle(import.meta.url, {
         "model": "Claude Opus 4.7"
       },
       {
-        "name": "jmajerus"
+        "name": "John Majerus"
       }
     ]
   }
 });
+puzzle.layout = {
+  "schemaVersion": 1,
+  "modes": {
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "the-poem-of-force",
+      "puzzleRevision": "fnv1a32:876ee065",
+      "board": {
+        "width": 640,
+        "height": 460
+      },
+      "nodes": {
+        "term:the corpse": {
+          "x": 136.46,
+          "y": 120.27,
+          "pinned": false
+        },
+        "term:the suppliant": {
+          "x": 154.28,
+          "y": 239.4,
+          "pinned": false
+        },
+        "term:the slave": {
+          "x": 50.35,
+          "y": 185.13,
+          "pinned": false
+        },
+        "term:intoxication": {
+          "x": 439.05,
+          "y": 107.55,
+          "pinned": false
+        },
+        "term:blindness": {
+          "x": 543.71,
+          "y": 61.99,
+          "pinned": false
+        },
+        "term:excess": {
+          "x": 346.58,
+          "y": 156.64,
+          "pinned": false
+        },
+        "term:blind force": {
+          "x": 344.41,
+          "y": 33.05,
+          "pinned": false
+        },
+        "term:hospitality": {
+          "x": 583.35,
+          "y": 274.67,
+          "pinned": false
+        },
+        "term:friendship of enemies": {
+          "x": 434.64,
+          "y": 271.8,
+          "pinned": false
+        },
+        "term:the awakened soul": {
+          "x": 538.68,
+          "y": 403.32,
+          "pinned": false
+        },
+        "term:retribution": {
+          "x": 245.04,
+          "y": 155.5,
+          "pinned": false
+        },
+        "term:generosity": {
+          "x": 538.52,
+          "y": 169.71,
+          "pinned": false
+        },
+        "term:the common lot": {
+          "x": 277.42,
+          "y": 289.78,
+          "pinned": false
+        },
+        "term:petrification": {
+          "x": 220.82,
+          "y": 34.3,
+          "pinned": false
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 2240.33,
+        "score": 2240.3329125903147
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T01:53:45.219Z"
+    },
+    "sets": {
+      "schemaVersion": 1,
+      "puzzleId": "the-poem-of-force",
+      "puzzleRevision": "fnv1a32:876ee065",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "stripHeight": 16,
+      "circles": {
+        "cluster:0": {
+          "x": 480,
+          "y": 199.78,
+          "pinned": false
+        },
+        "cluster:1": {
+          "x": 686.55,
+          "y": 377.11,
+          "pinned": false
+        },
+        "cluster:2": {
+          "x": 273.45,
+          "y": 377.11,
+          "pinned": false
+        }
+      },
+      "bridges": {
+        "term:retribution": {
+          "x": 457.63,
+          "y": 340.49,
+          "pinned": false
+        },
+        "term:generosity": {
+          "x": 454.13,
+          "y": 387.83,
+          "pinned": false
+        },
+        "term:the common lot": {
+          "x": 303.18,
+          "y": 214.91,
+          "pinned": false
+        },
+        "term:petrification": {
+          "x": 656.82,
+          "y": 214.91,
+          "pinned": false
+        }
+      },
+      "clusterTerms": {
+        "cluster:0": [
+          "the corpse",
+          "the suppliant",
+          "the slave"
+        ],
+        "cluster:1": [
+          "intoxication",
+          "blindness",
+          "excess",
+          "blind force"
+        ],
+        "cluster:2": [
+          "hospitality",
+          "friendship of enemies",
+          "the awakened soul"
+        ]
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "circleOverlaps": 0,
+        "headingOverlaps": 0,
+        "bridgeCircleOverlaps": 0,
+        "bridgeHeadingOverlaps": 0,
+        "bridgeBridgeOverlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "lineHeadingIntersections": 0,
+        "lineCircleIntersections": 0,
+        "totalLength": 529.5397518693271
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T01:53:47.988Z"
+    },
+    "star": {
+      "schemaVersion": 1,
+      "puzzleId": "the-poem-of-force",
+      "puzzleRevision": "fnv1a32:876ee065",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:the corpse": {
+          "x": 617.23,
+          "y": 127.28
+        },
+        "term:the suppliant": {
+          "x": 409.07,
+          "y": 236.27
+        },
+        "term:the slave": {
+          "x": 599.44,
+          "y": 22
+        },
+        "term:intoxication": {
+          "x": 836.5,
+          "y": 529.39
+        },
+        "term:blindness": {
+          "x": 589.75,
+          "y": 479.82
+        },
+        "term:excess": {
+          "x": 749.59,
+          "y": 306.3
+        },
+        "term:blind force": {
+          "x": 629.63,
+          "y": 319.87
+        },
+        "term:hospitality": {
+          "x": 397.59,
+          "y": 598
+        },
+        "term:friendship of enemies": {
+          "x": 487.13,
+          "y": 375.37
+        },
+        "term:the awakened soul": {
+          "x": 257.55,
+          "y": 598
+        },
+        "term:retribution": {
+          "x": 693.68,
+          "y": 216.95
+        },
+        "term:generosity": {
+          "x": 488.08,
+          "y": 524.85
+        },
+        "term:the common lot": {
+          "x": 310.53,
+          "y": 331.08
+        },
+        "term:petrification": {
+          "x": 542.61,
+          "y": 226.27
+        },
+        "cluster:0": {
+          "x": 453.91,
+          "y": 73.88
+        },
+        "cluster:1": {
+          "x": 721.66,
+          "y": 433.64
+        },
+        "cluster:2": {
+          "x": 349.49,
+          "y": 472.3
+        }
+      },
+      "metrics": {
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "overlaps": 0
+      },
+      "source": "auto",
+      "savedAt": "2026-10-08T01:53:50.582Z"
+    }
+  },
+  "board": {
+    "sizeFactor": 1,
+    "source": "auto",
+    "savedAt": "2026-10-08T01:53:42.779Z"
+  }
+};
+puzzle.starLayout = puzzle.layout?.modes?.star || null;
+export default puzzle;

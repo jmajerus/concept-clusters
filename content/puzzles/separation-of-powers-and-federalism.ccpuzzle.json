@@ -8,6 +8,29 @@
       {
         "href": "wiki:Separation of powers"
       }
+    ],
+    "citations": [
+      {
+        "title": "The Spirit of the Laws",
+        "author": "Montesquieu",
+        "year": "1748",
+        "pages": "Book XI, chapter 6",
+        "url": "https://en.wikisource.org/wiki/The_Spirit_of_Laws_%281758%29/Book_XI"
+      },
+      {
+        "title": "Constitution of the United States",
+        "author": "United States",
+        "publisher": "National Archives",
+        "year": "1787",
+        "pages": "Articles I–III and Amendment X",
+        "url": "https://www.archives.gov/founding-docs/constitution-transcript"
+      },
+      {
+        "title": "Separation of Powers and Checks and Balances",
+        "author": "Congressional Research Service",
+        "publisher": "Constitution Annotated",
+        "url": "https://www.law.cornell.edu/constitution-conan/article-1/section-1/separation-of-powers-and-checks-and-balances"
+      }
     ]
   },
   "clusters": [
@@ -16,18 +39,6 @@
       "name": "Branches of Government",
       "color": "blue",
       "fact": "Montesquieu's 1748 argument in The Spirit of the Laws split lawmaking, law-enforcing, and law-interpreting into three distinct branches so that no single actor could do all three.",
-      "seeds": [
-        "legislative branch",
-        "executive branch"
-      ],
-      "floatingTerms": [
-        "judicial branch"
-      ],
-      "terms": [
-        "legislative branch",
-        "executive branch",
-        "judicial branch"
-      ],
       "termInfo": {
         "executive branch": {
           "links": [
@@ -58,27 +69,25 @@
             "href": "wiki:Separation of powers"
           }
         ]
-      }
+      },
+      "seeds": [
+        "legislative branch",
+        "executive branch"
+      ],
+      "floatingTerms": [
+        "judicial branch"
+      ],
+      "terms": [
+        "legislative branch",
+        "executive branch",
+        "judicial branch"
+      ]
     },
     {
       "id": "checks-and-balances",
       "name": "Checks and Balances",
       "color": "olive",
       "fact": "Separation alone doesn't prevent one branch from dominating the others; checks and balances give each branch specific tools to constrain the other two.",
-      "seeds": [
-        "veto",
-        "judicial review"
-      ],
-      "floatingTerms": [
-        "override",
-        "impeachment"
-      ],
-      "terms": [
-        "veto",
-        "judicial review",
-        "override",
-        "impeachment"
-      ],
       "termInfo": {
         "impeachment": {
           "links": [
@@ -109,27 +118,27 @@
             "href": "wiki:Separation of powers"
           }
         ]
-      }
+      },
+      "seeds": [
+        "veto",
+        "judicial review"
+      ],
+      "floatingTerms": [
+        "override",
+        "impeachment"
+      ],
+      "terms": [
+        "veto",
+        "judicial review",
+        "override",
+        "impeachment"
+      ]
     },
     {
       "id": "federalism",
       "name": "Federalism",
       "color": "cyan",
       "fact": "Power can also be divided vertically, between a national government and its constituent parts, rather than just horizontally among branches -- and countries differ sharply in how much authority they push down to that level.",
-      "seeds": [
-        "federal system",
-        "unitary system"
-      ],
-      "floatingTerms": [
-        "confederation",
-        "subsidiarity"
-      ],
-      "terms": [
-        "federal system",
-        "unitary system",
-        "confederation",
-        "subsidiarity"
-      ],
       "termInfo": {
         "confederation": {
           "links": [
@@ -167,7 +176,21 @@
             "href": "wiki:Federalism"
           }
         ]
-      }
+      },
+      "seeds": [
+        "federal system",
+        "unitary system"
+      ],
+      "floatingTerms": [
+        "confederation",
+        "subsidiarity"
+      ],
+      "terms": [
+        "federal system",
+        "unitary system",
+        "confederation",
+        "subsidiarity"
+      ]
     }
   ],
   "bridges": [
@@ -179,7 +202,7 @@
         "checks-and-balances",
         "federalism"
       ],
-      "fact": "A single constitutional text typically does all three jobs at once: it creates the branches, hands each one specific tools to check the others, and divides authority between the national government and its constituent parts.",
+      "fact": "A federal constitution can assign functions to branches, provide checks among them, and divide authority between levels of government. Separation of powers and federalism address different dimensions of that design.",
       "info": {
         "links": [
           {
@@ -207,11 +230,24 @@
       "relationKind": "cross-cutting"
     }
   ],
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "Dividing power within and across governments",
+    "summary": "Distinguish the functions of government, the checks among branches, and the constitutional division of authority across levels.",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "When a legislature passes a bill, an executive can sometimes veto it, and a court may later review the resulting law. A separate question is whether the national legislature has authority over the subject in the first place. One question concerns branches of government. The other concerns levels of government.\n\n**Separation of powers** assigns different functions to different institutions. The **legislative** branch makes laws, the **executive** carries them out, and the **judicial** branch decides cases under the law. Montesquieu’s concern was that concentrating these powers would endanger political liberty. Constitutions often give branches some shared responsibilities so that each can restrain the others.\n\nThose restraints are **checks and balances**. In the United States, a presidential **veto** can return a bill to Congress, and each house can vote by a two-thirds majority to **override** it. **Judicial review** lets courts decide, in cases before them, whether government action is consistent with the Constitution. **Impeachment** is a formal charge by the House. The Senate holds the trial and may convict and remove the official.\n\n**Federalism** distributes constitutionally protected powers between a national government and constituent governments. A **unitary system** can devolve substantial powers to regions, while the ultimate constitutional authority remains at the center. A **confederation** rests on an association of constituent polities that grant limited powers to common institutions. **Subsidiarity** is a principle for asking which decisions can be made effectively at a more local level and which need wider coordination.\n\nChecks and divisions can limit arbitrary action or make room for regional choices. They can also produce **gridlock** when agreement is needed and the institutions involved cannot reach it."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "Claude"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }
