@@ -290,7 +290,8 @@ const puzzle = definePuzzle(import.meta.url, {
         "model": "Claude Opus 4.7"
       },
       {
-        "name": "John Majerus"
+        "name": "John Majerus",
+        "kind": "human"
       }
     ]
   }

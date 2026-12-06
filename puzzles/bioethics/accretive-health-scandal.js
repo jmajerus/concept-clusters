@@ -403,7 +403,8 @@ const puzzle = definePuzzle(import.meta.url, {
         "reasoning": "high"
       },
       {
-        "name": "John Majerus"
+        "name": "John Majerus",
+        "kind": "human"
       }
     ]
   }
