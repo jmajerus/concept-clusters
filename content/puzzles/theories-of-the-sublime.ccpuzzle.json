@@ -421,7 +421,8 @@
         "name": "Cursor"
       },
       {
-        "name": "John Majerus"
+        "name": "John Majerus",
+        "kind": "human"
       }
     ]
   }

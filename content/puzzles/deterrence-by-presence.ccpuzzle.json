@@ -485,7 +485,8 @@
         "name": "Claude"
       },
       {
-        "name": "John Majerus"
+        "name": "John Majerus",
+        "kind": "human"
       }
     ]
   }

@@ -369,7 +369,8 @@
         "reasoning": "high"
       },
       {
-        "name": "John Majerus"
+        "name": "John Majerus",
+        "kind": "human"
       }
     ]
   }
