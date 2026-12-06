@@ -6,7 +6,6 @@
 // draft_assistance_stamps audit, including deferred stamps: ones the service
 // could not be reached for, and ones whose client it did not recognize. Both
 // replay later, the second once a rule or a reviewer names that client.
-import { AUTHORING_SETTINGS } from "./authoringSettings.js";
 import { CREDITED_WRITE_DOMAINS } from "./authoringChangeScore.js";
 import {
   canonicalizeDocumentProvenance,
@@ -75,6 +74,7 @@ function clientFromService(client) {
   }
   return {
     system: client.system,
+    ...(client.label ? { label: client.label } : {}),
     ...(client.matched ? { hostId: client.matched } : {}),
     ...(client.via ? { via: client.via } : {}),
     ...(client.model ? { model: client.model } : {}),
@@ -120,9 +120,9 @@ export async function identifyMcpClientViaService({
 // stamp from one stops replaying.
 const SETTLED_UNIDENTIFIED_STATUSES = new Set(["ignored", "infrastructure"]);
 
-function placeholderIndex(provenance, settings) {
+function placeholderIndex(provenance) {
   const contributors = Array.isArray(provenance?.contributors) ? provenance.contributors : [];
-  return contributors.findIndex(entry => isUnidentifiedGenerativeContributor(entry, settings));
+  return contributors.findIndex(entry => isUnidentifiedGenerativeContributor(entry));
 }
 
 /**
@@ -131,8 +131,8 @@ function placeholderIndex(provenance, settings) {
  * choosing a drafting client for it, rather than becoming a second
  * contributor beside it.
  */
-async function stampInPlaceOfPlaceholder(stampService, request, settings) {
-  const index = placeholderIndex(request.provenance, settings);
+async function stampInPlaceOfPlaceholder(stampService, request) {
+  const index = placeholderIndex(request.provenance);
   if (index < 0) return callService(stampService, request);
   const contributors = [...request.provenance.contributors];
   contributors.splice(index, 1);
@@ -172,8 +172,7 @@ async function stampInPlaceOfPlaceholder(stampService, request, settings) {
 export async function replayDeferredStamps(provenance, pendingStamps, {
   stampService = null,
   recordFor = () => null,
-  date = todayStamp(),
-  settings = AUTHORING_SETTINGS
+  date = todayStamp()
 } = {}) {
   let current = provenance ?? null;
   const stampRecords = [];
@@ -220,7 +219,7 @@ export async function replayDeferredStamps(provenance, pendingStamps, {
         }
         continue;
       }
-      if (deferred.placeholderAdded && placeholderIndex(current, settings) < 0) {
+      if (deferred.placeholderAdded && placeholderIndex(current) < 0) {
         const closed = recordFor({
           ...rowFields,
           client: clientFromService(answer.client),
@@ -238,7 +237,7 @@ export async function replayDeferredStamps(provenance, pendingStamps, {
       frame
     };
     const result = unidentified && deferred.placeholderAdded
-      ? await stampInPlaceOfPlaceholder(stampService, request, settings)
+      ? await stampInPlaceOfPlaceholder(stampService, request)
       : await callService(stampService, request);
     if (!result) {
       reachable = false;
@@ -285,7 +284,6 @@ export async function stampDocumentAssistanceFromMcp(document, {
   substantial = false,
   domain = "complete",
   date = todayStamp(),
-  settings = AUTHORING_SETTINGS,
   log = null,
   stampService = null,
   pendingStamps = []
@@ -293,7 +291,7 @@ export async function stampDocumentAssistanceFromMcp(document, {
   if (!document || typeof document !== "object") {
     return { document, stampRecord: null, stampRecords: [] };
   }
-  const base = canonicalizeDocumentProvenance(document, { settings });
+  const base = canonicalizeDocumentProvenance(document);
   const recordFor = (fields) => log
     ? buildAssistanceStampRecord({
       draftId: log.draftId ?? null,
@@ -308,8 +306,7 @@ export async function stampDocumentAssistanceFromMcp(document, {
   const replayed = await replayDeferredStamps(base.provenance, pendingStamps, {
     stampService,
     recordFor,
-    date,
-    settings
+    date
   });
   let provenance = replayed.provenance;
   const reachable = replayed.reachable;
@@ -333,8 +330,8 @@ export async function stampDocumentAssistanceFromMcp(document, {
   // replay then fills in place.
   const unrecognized = result && !result.client?.system;
   const placeholderAdded = Boolean(unrecognized && result.changed !== false &&
-    placeholderIndex(result.provenance, settings) >= 0 &&
-    placeholderIndex(provenance, settings) < 0);
+    placeholderIndex(result.provenance) >= 0 &&
+    placeholderIndex(provenance) < 0);
   if (result && result.changed !== false) provenance = result.provenance;
 
   const next = provenance ? { ...base, provenance } : base;

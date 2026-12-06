@@ -14,18 +14,15 @@ import * as z from "zod/v4";
 import { IDENTITY_COLOR_KEYS } from "./colorPalette.js";
 import { canonicalBoardSizeFactor } from "./puzzleBoardSize.js";
 import { LENS_REVEAL_CUES, isLensRevealCue } from "./lensRevealCue.js";
-import { lessonCreditFieldDescription } from "./authoringSettings.js";
 import {
   AUTHORING_PROVENANCE_COLLABORATION,
   AUTHORING_PROVENANCE_KINDS,
   AUTHORING_PROVENANCE_REASONING_LEVELS,
   AUTHORING_PROVENANCE_REVIEWED_BY_MAX,
   AUTHORING_PROVENANCE_SWITCHES,
+  CREDIT_MAX_LENGTH as MAX_LESSON_CREDIT_LENGTH,
   normalizeAuthoringProvenance
 } from "./authoringProvenance.js";
-import {
-  MAX_LESSON_CREDIT_LENGTH
-} from "./generativeAssistance.js";
 import { stripSystemAuthoredMetadata } from "./authoringDomains.js";
 import {
   decodeAuthoredEscapedNewlines,
@@ -136,7 +133,10 @@ const LEGACY_TERM_ROLES = new Set(["reference", "connector"]);
 
 export const LEARNING_MARKDOWN_DESCRIPTION =
   "One Markdown document with real line breaks in the string value: blank lines between paragraphs, headings on their own lines. Write the lesson the subject needs, in that order, as one text. Do not author a preview, a teaser, or a split. The dialog already shows title, so do not repeat it as the first line. Do not write the two-character sequence backslash-n; the tool serializer encodes newlines.";
-export const LESSON_CREDIT_DESCRIPTION = lessonCreditFieldDescription();
+export const LESSON_CREDIT_DESCRIPTION =
+  "Optional hand-written lesson byline the human sets on the drafts page. When set, it replaces the byline " +
+  "Concept Clusters derives from provenance. Leave unset; do not put it in content.text. Authoring agents " +
+  "must not write this field.";
 
 // Matches VALID_BRIDGE_DIRECTIONS in modules/contentValidation.js. Whether
 // `kind` is consistent with the bridge's own cluster count, and whether
@@ -174,10 +174,10 @@ const LensSchema = z.object({
   options: z.array(LensOptionSchema).optional()
 }).strict();
 
-// Two-axis stored-document provenance (docs/dev-briefs/authoring-provenance-shape.md).
-// The MCP authoring schema filters this field out; infrastructure stamps a
-// recognized client and human/editorial paths maintain attribution. Normalize
-// persists a lean shape (name + non-derivable overrides only).
+// Stored-document provenance (docs/dev-briefs/authoring-provenance-shape.md).
+// The MCP authoring schema filters this field out; provenance-mcp writes the
+// rows (stamps and the drafts-page editor). Normalize keeps the lean shape;
+// see modules/authoringProvenance.js.
 const ProvenanceContributorInputSchema = z.union([
   z.string().min(1),
   z.object({
@@ -185,9 +185,6 @@ const ProvenanceContributorInputSchema = z.union([
     name: z.string().min(1),
     provider: z.string().min(1).optional(),
     model: z.string().min(1).optional(),
-    // Per-contributor now (see authoringProvenance.js); the top-level
-    // fields below remain only for legacy documents predating that move,
-    // folded onto the sole generative contributor on normalize.
     reasoning: z.enum([...AUTHORING_PROVENANCE_REASONING_LEVELS]).optional(),
     switch: z.enum([...AUTHORING_PROVENANCE_SWITCHES]).optional()
   }).strict()
@@ -196,14 +193,10 @@ const ProvenanceContributorInputSchema = z.union([
 const ProvenanceSchema = z.object({
   collaboration: z.enum([...AUTHORING_PROVENANCE_COLLABORATION]).optional(),
   contributors: z.array(ProvenanceContributorInputSchema).min(1),
-  // Document-wide reasoning/switch predated per-contributor reasoning/switch
-  // and have been eliminated: put them on the contributor entry in
-  // `contributors` instead. Not declared here, so this strict object rejects
-  // them if they ever reach it directly -- but canonicalizeDocumentProvenance
-  // (authoredDocumentForSchema, ahead of every parse of this schema) already
-  // folds any surviving top-level value onto the sole generative contributor
-  // and strips it before this schema ever sees it, so a legacy or previously
-  // stored document still round-trips without failing validation.
+  // Document-wide reasoning/switch predate per-contributor values and are
+  // not declared, so this strict object rejects them. Documents reach it
+  // through canonicalizeDocumentProvenance (authoredDocumentForSchema),
+  // whose normalize drops them.
   speed: z.enum(["fast", "normal", "max", "ultracode"]).optional(),
   reviewedBy: z.string().max(AUTHORING_PROVENANCE_REVIEWED_BY_MAX).optional()
     .describe("Author-owned reviewer name for the lesson byline. Leave unset; the human fills this on the drafts page. Do not invent a reviewer.")

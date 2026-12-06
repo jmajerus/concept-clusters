@@ -245,25 +245,15 @@ last real call went. Unset or unreachable shows as a warning.
   identified MCP host. Current writes use the modern `provenance` shape; JSON-LD
   interchange is handled only by the explicit import/export boundary.
 
-**Host labels:** `modules/authoringHosts.js` still supplies picker and review
-labels in Concept Clusters; it no longer drives identification.
-
-**Credit/byline policy:** `modules/authoringSettings.js` — templates, max
-length, default author, preferred render (`directed` / `compact`), and accept
-patterns for known bylines (authoring-only; not ops/deploy).
-The player-facing byline derives from puzzle-level `provenance` when it can.
-A human may still retain or edit an opaque
-`learningIntroduction.credit` line when no derived byline is available, e.g.:
-
-`By Cursor, with editorial direction by Jane Doe`
-
-Corpus dry-run / apply on canonical files:
-
-`npm run content:normalize-credits` (add `-- --write` to apply).
-
-That names the drafting tool first and keeps the human as accountable editor
-(COPE/CASRAI: AI tools are not legal authors). Humans still own and apply the
-freeform lesson credit; agents must not write it.
+**Labels and credit wording** belong to provenance-mcp: system labels come
+back from `/api/identify` (`client.label`) and are written into rows by
+`/api/stamp`; the credit templates are its `GET /api/credit-templates`.
+Concept Clusters renders the player byline from the stored rows with no lookup
+(`modules/authoringProvenance.js`), for example
+`By Cursor, with editorial direction by Jane Doe`, which names the drafting
+tool first and keeps the human as accountable editor (COPE/CASRAI: AI tools
+are not legal authors). A hand-written `learningIntroduction.credit` replaces
+it when a human sets one; agents must not write it.
 
 ## What the stdio probe returns
 

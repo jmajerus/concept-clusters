@@ -683,10 +683,9 @@ export async function run() {
     });
     const { puzzle, errors } = puzzleFromAuthoredDocument(input);
     assert.deepEqual(errors, []);
-    // Parseable legacy bylines seed provenance; stored credit is dropped when
-    // L1 can be derived.
-    assert.equal(puzzle.learningIntroduction.credit, undefined);
-    assert.equal(puzzle.provenance?.collaboration, "humanPrimary");
+    // A hand-written credit is kept as written; it no longer seeds provenance.
+    assert.equal(puzzle.learningIntroduction.credit, "By Jane Doe, with assistance from Gemini 3.1 Pro");
+    assert.equal(puzzle.provenance, undefined);
   }
 
   // Tool-argument Markdown that used the two-character sequence \n instead
@@ -886,9 +885,9 @@ export async function run() {
   }));
   assert.equal(withDefaultClientSettings.success, true, JSON.stringify(withDefaultClientSettings.error?.issues));
 
-  // Legacy document-wide reasoning/switch (pre-per-client) is still accepted
-  // at the authoring compatibility boundary and folds onto the sole
-  // generative contributor. The raw strict schema correctly rejects it.
+  // Document-wide reasoning/switch (pre-per-client; no stored document still
+  // carries one) is dropped at the authoring compatibility boundary. The raw
+  // strict schema rejects it.
   const legacyClientInput = validPuzzle({
     provenance: {
       collaboration: "ai",
@@ -901,7 +900,5 @@ export async function run() {
   const { puzzle: legacyClientSettings, errors: legacyClientErrors } =
     puzzleFromAuthoredDocument(legacyClientInput);
   assert.deepEqual(legacyClientErrors, []);
-  assert.deepEqual(legacyClientSettings.provenance.contributors, [
-    { name: "Cursor", reasoning: "high", switch: "fast" }
-  ]);
+  assert.deepEqual(legacyClientSettings.provenance, { collaboration: "ai", contributors: [{ name: "Cursor" }] });
 }

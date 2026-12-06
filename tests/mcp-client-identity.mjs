@@ -1,21 +1,5 @@
 import assert from "node:assert/strict";
 import {
-  AUTHORING_SETTINGS,
-  fillAuthoringTemplate,
-  lessonCreditFieldDescription,
-  preferredLessonCreditExample
-} from "../modules/authoringSettings.js";
-import {
-  formatHostCredit,
-  formatDirectedCredit,
-  formatSystemsList,
-  normalizeLessonCredit,
-  parseLessonCredit,
-  parseSystemsList,
-  renderLessonCredit,
-  suggestLessonCredit
-} from "../modules/generativeAssistance.js";
-import {
   identifyMcpClientViaService,
   isCreditWorthyStamp,
   pendingDeferredStamps,
@@ -41,189 +25,9 @@ import { mcpReviewClientStamp } from "../modules/hostedMcpAuthoringServer.js";
 import { D1DraftRepository } from "../modules/d1DraftRepository.js";
 import { createSqliteD1 } from "./lib/sqlite-d1.mjs";
 
-export const name = "MCP provenance stamping and lesson credit suggestions";
+export const name = "MCP provenance stamping";
 
 export async function run() {
-  assert.equal(
-    fillAuthoringTemplate(AUTHORING_SETTINGS.credit.templates.directed, {
-      hosts: "Cursor",
-      author: "Jane Doe"
-    }),
-    "By Cursor, with editorial direction by Jane Doe"
-  );
-  assert.equal(
-    preferredLessonCreditExample(),
-    "By Cursor, with editorial direction by Jane Doe"
-  );
-  assert.match(lessonCreditFieldDescription(), /editorial direction by Jane Doe/);
-
-  assert.deepEqual(
-    parseLessonCredit("By Cursor, with editorial direction by John"),
-    { hosts: ["Cursor"], author: "John", acceptId: "directed" }
-  );
-  assert.deepEqual(
-    parseLessonCredit("By Jane Doe, with assistance from Cursor"),
-    { hosts: ["Cursor"], author: "Jane Doe", acceptId: "legacyAssist" }
-  );
-  assert.deepEqual(
-    parseLessonCredit("Cursor and Claude Code; editor: John"),
-    { hosts: ["Cursor", "Claude Code"], author: "John", acceptId: "compact" }
-  );
-  assert.deepEqual(
-    parseLessonCredit("Drafted with Cursor"),
-    { hosts: ["Cursor"], author: null, acceptId: "draftedOnly" }
-  );
-  assert.equal(parseLessonCredit("Custom freeform credit line"), null);
-
-  assert.equal(
-    renderLessonCredit({ hosts: ["Cursor"], author: "John" }),
-    "By Cursor, with editorial direction by John"
-  );
-  assert.equal(
-    renderLessonCredit(
-      { hosts: ["Cursor"], author: "John" },
-      {
-        ...AUTHORING_SETTINGS,
-        credit: { ...AUTHORING_SETTINGS.credit, preferred: "compact" }
-      }
-    ),
-    "Cursor; editor: John"
-  );
-
-  assert.equal(formatSystemsList(["Cursor"]), "Cursor");
-  assert.equal(formatSystemsList(["Cursor", "Claude Code"]), "Cursor and Claude Code");
-  assert.equal(
-    formatSystemsList(["Cursor", "Claude Code", "Gemini CLI"]),
-    "Cursor, Claude Code, and Gemini CLI"
-  );
-  assert.deepEqual(parseSystemsList("Cursor and Claude Code"), ["Cursor", "Claude Code"]);
-  assert.deepEqual(
-    parseSystemsList("Cursor, Claude Code, and Gemini CLI"),
-    ["Cursor", "Claude Code", "Gemini CLI"]
-  );
-
-  assert.equal(
-    formatDirectedCredit(["Cursor"], "John"),
-    "By Cursor, with editorial direction by John"
-  );
-  assert.equal(
-    formatDirectedCredit(["Cursor", "Claude Code"], "John"),
-    "By Cursor and Claude Code, with editorial direction by John"
-  );
-  assert.equal(formatDirectedCredit(["Cursor"], null), "Drafted with Cursor");
-
-  const customSettings = {
-    ...AUTHORING_SETTINGS,
-    credit: {
-      ...AUTHORING_SETTINGS.credit,
-      maxLength: 160,
-      preferred: "directed",
-      defaultAuthorName: "Default Editor",
-      templates: {
-        ...AUTHORING_SETTINGS.credit.templates,
-        directed: "Hosts: {hosts}; editor: {author}",
-        draftedOnly: "Hosts only: {hosts}",
-        humanOnly: "Editor: {author}"
-      }
-    },
-    hosts: {
-      ...AUTHORING_SETTINGS.hosts,
-      includeModelInLabel: false,
-      labels: {
-        ...AUTHORING_SETTINGS.hosts.labels,
-        cursor: { system: "Cursor IDE", provider: "Cursor" }
-      }
-    }
-  };
-  assert.equal(
-    formatDirectedCredit(["Cursor"], "John", customSettings),
-    "Hosts: Cursor; editor: John"
-  );
-  assert.equal(
-    suggestLessonCredit("", [{ system: "Cursor", scope: "puzzle" }], {
-      settings: customSettings
-    }),
-    "Hosts: Cursor; editor: Default Editor"
-  );
-
-  // Preferred rewrite when hosts are already present (no missing systems).
-  assert.equal(
-    suggestLessonCredit("By Jane Doe, with assistance from Cursor", [
-      { system: "Cursor", scope: "puzzle" }
-    ]),
-    "By Cursor, with editorial direction by Jane Doe"
-  );
-  assert.equal(
-    normalizeLessonCredit("By Cursor, with editorial direction by John", {
-      settings: {
-        ...AUTHORING_SETTINGS,
-        credit: { ...AUTHORING_SETTINGS.credit, preferred: "compact" }
-      }
-    }),
-    "Cursor; editor: John"
-  );
-  assert.equal(
-    normalizeLessonCredit("Cursor; editor: John", {
-      hosts: ["Claude Code"],
-      settings: {
-        ...AUTHORING_SETTINGS,
-        credit: { ...AUTHORING_SETTINGS.credit, preferred: "compact" }
-      }
-    }),
-    "Cursor and Claude Code; editor: John"
-  );
-
-  assert.equal(
-    suggestLessonCredit("", [
-      { system: "Cursor", scope: "puzzle" }
-    ], { authorName: null, settings: {
-      ...AUTHORING_SETTINGS,
-      credit: { ...AUTHORING_SETTINGS.credit, defaultAuthorName: null }
-    }}),
-    "Drafted with Cursor"
-  );
-  assert.equal(
-    suggestLessonCredit("", [
-      { system: "Cursor", scope: "puzzle" }
-    ], { authorName: "John" }),
-    "By Cursor, with editorial direction by John"
-  );
-  assert.equal(
-    suggestLessonCredit("By Cursor, with editorial direction by John", [
-      { system: "Cursor", scope: "puzzle" },
-      { system: "Claude Code", scope: "puzzle" }
-    ]),
-    "By Cursor and Claude Code, with editorial direction by John"
-  );
-  assert.equal(
-    suggestLessonCredit("By Jane Doe, with assistance from Cursor", [
-      { system: "Cursor", scope: "puzzle" },
-      { system: "Claude Code", scope: "learningIntroduction" }
-    ]),
-    "By Cursor and Claude Code, with editorial direction by Jane Doe"
-  );
-  assert.equal(
-    suggestLessonCredit("By Jane Doe", [
-      { system: "Gemini CLI", scope: "puzzle" }
-    ]),
-    "By Gemini CLI, with editorial direction by Jane Doe"
-  );
-  assert.equal(
-    suggestLessonCredit("By Cursor and Claude Code, with editorial direction by John", [
-      { system: "Cursor", scope: "puzzle" },
-      { system: "Claude Code", scope: "puzzle" }
-    ]),
-    null
-  );
-  assert.equal(
-    formatHostCredit([
-      { system: "Cursor", scope: "puzzle" },
-      { system: "Claude Code", scope: "puzzle" }
-    ]),
-    "Drafted with Cursor and Claude Code"
-  );
-
-
   // Client identification and the contributor upsert are provenance-mcp's
   // (its conformance suite pins the match rules). What stays here: the frame
   // sent, the credit policy, the request shape, and deferral when the service
@@ -450,7 +254,7 @@ export async function run() {
   const down = fakeService({ fail: true });
   const human = {
     id: "deferred-board",
-    provenance: { collaboration: "human", contributors: [{ name: "Jane Doe" }] }
+    provenance: { collaboration: "human", contributors: [{ name: "Jane Doe", kind: "human" }] }
   };
   const deferred = await stampDocumentAssistanceFromMcp(human, {
     ctx: frameFor("some-unreleased-agent"),
@@ -478,15 +282,6 @@ export async function run() {
   assert.deepEqual(
     (await stampDocumentAssistanceFromMcp({ id: "no-log" }, { role: "drafted", stampService: service })).stampRecords,
     []
-  );
-
-  // The unnamed contributor is not a host: it must never be offered in the
-  // admin host pickers as something selectable.
-  assert.equal(
-    Object.values(AUTHORING_SETTINGS.hosts?.labels || {}).some(label =>
-      label?.system === UNIDENTIFIED_GENERATIVE_SYSTEM
-    ),
-    false
   );
 
   // Deferred rows round-trip through the draft's stamp log and are replayed,
@@ -561,7 +356,16 @@ export async function run() {
   assert.equal(await identifyMcpClientViaService({ ctx: frameFor("codex") }), null);
   // A review whose agent was never looked up says why, so the review page
   // does not call it unrecognized.
-  assert.equal((await mcpReviewClientStamp(frameFor("codex"), null, { stampService: reviewer })).clientUnchecked, null);
+  const reviewed = await mcpReviewClientStamp(frameFor("codex"), null, { stampService: reviewer });
+  assert.equal(reviewed.clientUnchecked, null);
+  // The service's display label when it sends one (client.label); its slug otherwise.
+  assert.equal(reviewed.clientSystem, "codex");
+  const labelled = {
+    async identify() {
+      return { client: { system: "codex", label: "Codex", matched: "codex", via: "clientInfo", clientName: "codex" } };
+    }
+  };
+  assert.equal((await mcpReviewClientStamp(frameFor("codex"), null, { stampService: labelled })).clientSystem, "Codex");
   const offReview = await mcpReviewClientStamp(frameFor("github/autopilot"), null, {});
   assert.equal(offReview.clientUnchecked, "noService");
   assert.equal(offReview.clientSystem, null);

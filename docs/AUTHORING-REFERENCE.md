@@ -1023,9 +1023,9 @@ Bibliographic credit is **not** authored on the lesson. Use puzzle
 When a learning introduction exists, that same list renders at the bottom
 of the Lesson dialog under a **References** heading (below `links` when
 both are present); without a lesson, it renders on the board.
-`learningIntroduction.credit` remains only as a **legacy** stored byline when
-provenance cannot derive L1 (or for opaque freeform lines). Prefer structured
-puzzle-level `provenance`; the Lesson modal and drafts derive the visible
+`learningIntroduction.credit` is an optional hand-written byline a human
+sets on the drafts page; when set it replaces the byline derived from
+puzzle-level `provenance`. The Lesson modal and drafts pick the visible
 byline via `resolveLessonByline`. See
 [authoring provenance shape](dev-briefs/authoring-provenance-shape.md).
 
@@ -1033,9 +1033,10 @@ byline via `resolveLessonByline`. See
 
 Puzzle-level `provenance` is the current model of record for authoring
 attribution. Agents should send the compact L2 shape, normally just bare
-contributor names (for example `{ contributors: ["Claude", "Jane Doe"] }`);
-the server infers contributor kinds and collaboration mode and may stamp the
-identified MCP host. Player bylines are derived from provenance, not authored
+contributor names; provenance-mcp writes each row with its kind (a row is
+human only when it says `kind: "human"`), Concept Clusters infers the
+collaboration mode from the kinds, and the server stamps the identified MCP
+host. Player bylines are derived from provenance, not authored
 as `learningIntroduction.credit`. Optional `reviewedBy` is human-owned
 attribution on that derived byline, not a contributor or sign-off.
 

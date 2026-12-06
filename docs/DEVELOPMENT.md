@@ -365,8 +365,8 @@ anything ever imports from it directly):
 | `puzzleManifest.js` | Non-serializing puzzle module origins plus package-scoped local resource resolution | browser/Node URL APIs only |
 | `learningIntroduction.js` | Learning-introduction normalization, gating, and lazy Markdown loading | `puzzleManifest.js` |
 | `learningIntroductionStore.js` | Content-fingerprint-aware read/skipped acknowledgement records | nothing — caller supplies storage |
-| `learningIntroductionElement.js` | Controlled `<cc-learning-introduction>` offer/review dialog | `learningIntroduction.js`, `puzzleManifest.js`, `safeMarkdown.js`, `generativeAssistance.js` |
-| `generativeAssistance.js` | Lesson-credit parsing/rendering helpers; current authoring attribution comes from `provenance` | nothing — pure |
+| `learningIntroductionElement.js` | Controlled `<cc-learning-introduction>` offer/review dialog | `learningIntroduction.js`, `puzzleManifest.js`, `safeMarkdown.js`, `authoringProvenance.js` |
+| `authoringProvenance.js` | Lookup-free provenance shape, validation, and lesson byline (`resolveLessonByline`) | nothing — pure |
 | `safeMarkdown.js` | DOM-built safe Markdown subset plus allowlisted IASP lesson blocks; no raw-HTML insertion | `lessonBlocks.js`, browser DOM APIs |
 | `lessonBlocks.js` | IASP fenced-block allowlist for lessons (`epigraph`, `note.insight`, `note.definition`, `sidebar.example`), fence parsing, validation issues | none |
 | `learningIntroductionValidation.js` | Node-side manifest, Markdown, and packaged-image validation | Node file APIs plus the learning/resource modules |
