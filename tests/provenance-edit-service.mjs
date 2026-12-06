@@ -102,7 +102,7 @@ export async function run() {
     fields: { part: "humanPrimary" },
     options: { ...CC_EDIT_OPTIONS, authorName: "Jane Editor" }
   });
-  assert.deepEqual(CC_EDIT_OPTIONS, { modelForm: "label", mixedDefault: "aiPrimary", suffixes: true, collapseFamilies: true });
+  assert.deepEqual(CC_EDIT_OPTIONS, { modelForm: "label", mixedDefault: "aiPrimary", suffixes: true, collapseFamilies: true, storeKind: true });
   service.answer = { status: 422, body: { error: { code: "noAuthorName", message: "No name to credit you by." }, view: {} } };
   assert.deepEqual(await applyProvenanceFields({ provenance: stored, fields: { part: "human" }, client }),
     { outcome: "refused", message: "No name to credit you by." });
