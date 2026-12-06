@@ -11,7 +11,7 @@ import { handleAuthoringAdminIndex, SERVER_SHUTDOWN_EVENT } from "./authoringAdm
 import { handleGithubPushWebhook } from "./githubPushWebhook.js";
 import { applyEssayLinks, createGhostWebhookHandler } from "./ghostEssayLinks.js";
 import { essayServiceFor, handleEssayAdminRequest } from "./iaspClient.js";
-import { handleProvenancePreviewRequest } from "./provenancePreview.js";
+import { createProvenanceEditorHandler } from "./provenanceEditService.js";
 import { loadWikiLinkHealth } from "./wikiLinkCheck.js";
 import { createServerRevisionMonitor, readGitRevision } from "./authoringServerRevision.js";
 import {
@@ -203,6 +203,11 @@ export function createLocalDevDraftHandler(repositoryRoot = DEFAULT_ROOT) {
       console.error(`[ghost essay] ${slug}: not applied: ${error?.stack || error}`);
     }
   });
+  // provenance-mcp's editor element and its preview, proxied (keeps the
+  // element's script cached across requests).
+  const provenanceEditor = createProvenanceEditorHandler({
+    loadWorkspace: () => resolveLocalAuthoringWorkspace({ repositoryRoot })
+  });
   return async function handleLocalDevRequest(req, res) {
     if (await handleLocalMcpRequest(req, res, { repositoryRoot })) return true;
     if (await handleGithubPushWebhook(req, res, {
@@ -213,9 +218,7 @@ export function createLocalDevDraftHandler(repositoryRoot = DEFAULT_ROOT) {
     if (await handleEssayAdminRequest(req, res, {
       loadWorkspace: () => resolveLocalAuthoringWorkspace({ repositoryRoot })
     })) return true;
-    if (await handleProvenancePreviewRequest(req, res, {
-      loadWorkspace: () => resolveLocalAuthoringWorkspace({ repositoryRoot })
-    })) return true;
+    if (await provenanceEditor(req, res)) return true;
     const admin = await handleAuthoringAdminIndex(req, res, {
       canApplyFreeze: true,
       loadServerRevision: () => revisions.refresh({ fetchRemote: true }),

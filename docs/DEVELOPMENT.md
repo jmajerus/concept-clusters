@@ -255,14 +255,12 @@ the published post (URL, title, custom excerpt, reading time).
   `provenance` or `ai-disclosure`. The save, the publish check, and a
   re-render all pass the same credit, so the fingerprints agree. An essay with
   no `provenance` sends no credit. The essay panel's credits form is the
-  puzzle page's provenance editor (the same fields, from
-  `provenanceFields.js`, read by the same parser and `applyProvenanceEditor`):
-  your part (see Provenance editor below), naming an agent the stamp
-  couldn't, adding a drafting client, each agent's model, reasoning, switch,
-  and Claude surface, and a reviewer
-  (`POST /admin/essays/<kind>/<id>/credit`, form-encoded, same origin only). Saving it
-  renders the Ghost draft again; a published post is refused, so a person
-  unpublishes it in Ghost first and publishes it again after.
+  puzzle page's provenance editor (see Provenance editor below)
+  (`POST /admin/essays/<kind>/<id>/credit`, form-encoded, same origin only).
+  Saving it renders the Ghost draft again; a published post is refused, so a
+  person unpublishes it in Ghost first and publishes it again after. Credits
+  are all that form saves, so while provenance-mcp is down it saves nothing
+  and says so.
 - **Not replicated.** Essays never reach the public play database and are not
   part of Freeze.
 - **On the edit screens.** The puzzle page (in its learning introduction) and
@@ -288,24 +286,36 @@ the published post (URL, title, custom excerpt, reading time).
 ### Provenance editor
 
 The puzzle page's Provenance section and the essay panel's credits form are
-one editor (`provenanceFields.js`, fed by `provenanceFieldsSummary.js`):
+provenance-mcp's `<provenance-editor>` element: provenance-mcp owns the
+editor's rules and the element, and Concept Clusters keeps none of its own
+(`provenanceEditorElement.js` mounts it; `provenanceEditService.js` is the
+server side). The element offers your part, naming an unnamed agent, adding
+a drafting client, each agent's model, reasoning and switch, and a reviewer,
+with a live preview.
 
-- **Your part.** One select says how the signed-in editor contributed, each
-  choice named by the byline it gives: Wrote it (`human`), Directed it
-  (`humanPrimary`, "with editorial direction by"), Edited it (`aiPrimary`,
-  "edited by"), Reviewed it (mode `ai` with you as `reviewedBy`), or None
-  (`ai`). "Reviewed by" is then for someone other than you, and hides while
-  Reviewed it is chosen.
-- **Credited as.** A read-only line names who "you" is: sign-in's display
-  name, else `AUTHORING_AUTHOR_NAME` from the server's environment. With
-  neither, a part that names you is refused, saying so. No name is written
-  into the settings (the repo is public).
-- **Live preview.** As a field changes, the page posts the fields with the
-  saved provenance to `POST /admin/provenance/preview` (same origin only),
-  which applies them with Save's parser and `applyProvenanceEditor`, saves
-  nothing, and answers the "current" and "byline (derived)" lines. They are
-  marked "preview, unsaved" until they match what is saved, and a part Save
-  would refuse shows why.
+- **Proxied.** The browser talks only to this server:
+  `GET /admin/provenance/editor.js` serves the element (fetched from the
+  service and kept for a while), and `POST /admin/provenance/edit` (same
+  origin only) forwards the live preview to the service's `POST /api/edit`.
+  The server adds who "you" are (sign-in's display name, else
+  `AUTHORING_AUTHOR_NAME`; never a posted name) and Concept Clusters' credit
+  options: models stored as labels, AI-primary for an unspecified mixed mode,
+  reasoning and switch suffixes, and one Claude entry for the family.
+- **On Save.** The element posts one field, `provenance_fields` (JSON), and
+  only once the editor changed something. Save sends those fields with the
+  provenance *stored* here to `/api/edit` and keeps what it returns.
+- **Never blocks a save.** If the service doesn't answer, the rest of the
+  working copy is saved, the stored provenance is kept, and the page says the
+  provenance change wasn't saved (`?provenance=unsaved`). While the service
+  is down at page load, the element shows the stored "current" and "byline
+  (derived)" lines instead of the editor and posts nothing. A refusal (422,
+  say a part that needs your name when there is none) stops the save with the
+  reason, and the live preview shows it before Save.
+- **Notes CC adds.** Beside the element: agents that called themselves
+  something the service doesn't recognize, writes recorded without a service,
+  which Claude clients reported a Claude credit, and pending credit with
+  Replay now (see [MCP-CLIENT-PROBES.md](MCP-CLIENT-PROBES.md)).
+
 ## Files
 
 | File | Purpose |
@@ -399,8 +409,8 @@ anything ever imports from it directly):
 | `authoringServerRevision.js` | The branch and commit the LAN server started on, compared with the current checkout, `origin/main`, and the branch's origin ref; `createServerRevisionMonitor` turns `.git` changes, push webhooks, and the fallback `ls-remote` poller into change events for `/admin/server-revision/events` | — |
 | `githubPushWebhook.js` | `POST /hooks/github`: verifies GitHub's `X-Hub-Signature-256` against `AUTHORING_GITHUB_WEBHOOK_SECRET` and triggers a fetch and status refresh on push | — |
 | `ghostEssayLinks.js` | `POST /hooks/ghost`: verifies Ghost's `X-Ghost-Signature` against `AUTHORING_GHOST_WEBHOOK_SECRET` and links a published essay as the article of the catalogue or puzzle its `#cc-…` tag names, publishing its kept source | — |
-| `provenancePreview.js` | `POST /admin/provenance/preview`: the provenance editor's unsaved byline, from Save's parser and apply | — |
-| `provenanceFields.js` | The provenance editor's fields (drafting-client rows, collaboration, reviewer), browser-safe; shared by the puzzle page and the essay panel. `provenanceFieldsSummary.js` builds what they show on the server | — |
+| `provenanceEditorElement.js` | Mounts provenance-mcp's `<provenance-editor>` on the puzzle page and in the essay panel; browser-safe | — |
+| `provenanceEditService.js` | The editor's server side: proxies the element and its preview, and applies its fields on Save through provenance-mcp's `/api/edit` | provenance-mcp |
 | `essays.js` | Essay documents (an essay's IASP source, kept as the master copy) and the service behind `save_essay`, `get_essay`, the webhook's publish, and `npm run essays:rerender` | — |
 | `iaspClient.js` | iasp-mcp's Ghost tools over MCP (`IASP_MCP_URL`), the LAN workspace's essay service, and the essay admin routes | — |
 | `essayPanel.js` | The essay panel on the puzzle and catalogue edit screens (state and links, no editing); loaded by the browser too | — |

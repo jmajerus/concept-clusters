@@ -1628,15 +1628,45 @@ export async function run() {
     1
   );
 
-  // A direct browser-created draft has no MCP call frame to stamp. Its
-  // provenance editor must still be available for a human to record a known
-  // drafting client rather than disappearing altogether.
+  // The Provenance section mounts provenance-mcp's <provenance-editor> on
+  // the stored provenance, in the working-copy form; CC adds only its notes
+  // and the stored lines shown while the service is down. A browser-created
+  // draft (no MCP frame to stamp) still gets the editor.
   const blankProvenancePage = renderDraftPage(baseDraft, {
     actor: { name: "Jane Doe", email: "jane@example.com" }
   });
   assert.match(blankProvenancePage, /<h2>Provenance<\/h2>/);
   assert.match(blankProvenancePage, /No provenance has been recorded for this draft/);
-  assert.match(blankProvenancePage, /add drafting client/);
+  assert.match(blankProvenancePage, /<provenance-editor name="provenance_fields" endpoint="\/admin\/provenance\/edit" form="draft-working-copy" provenance="null"/);
+  assert.match(blankProvenancePage, /<script type="module" src="\/admin\/provenance\/editor\.js"><\/script>/);
+  assert.match(blankProvenancePage, /<div slot="unavailable"><p class="meta">No provenance is recorded\.<\/p><\/div>/);
+  assert.match(blankProvenancePage, /<div slot="notes">[\s\S]*not a sign-off the reviewer has to click/);
+  assert.doesNotMatch(blankProvenancePage, /modelHost|identifyHost|provenance-clients|\/admin\/provenance\/preview/);
+  const storedPage = renderDraftPage({
+    ...baseDraft,
+    document: {
+      ...baseDraft.document,
+      provenance: { collaboration: "ai", contributors: [{ name: "Cursor (Grok 4.6 High Fast)", reasoning: "high", switch: "thinking" }] }
+    }
+  });
+  assert.match(storedPage, /provenance="\{&quot;collaboration&quot;:&quot;ai&quot;,&quot;contributors&quot;:\[\{&quot;name&quot;:&quot;Cursor \(Grok 4\.6 High Fast\)&quot;/);
+  assert.match(storedPage, /<strong>byline \(derived\):<\/strong> Drafted with Cursor \(Grok 4\.6 High Thinking\)/);
+  // Stored names can't break out of the attribute.
+  const unsafeHostPage = renderDraftPage({
+    ...baseDraft,
+    document: {
+      ...baseDraft.document,
+      provenance: { collaboration: "ai", contributors: [{ kind: "generative", name: 'Evil" onmouseover="alert(1)' }] }
+    }
+  });
+  assert.doesNotMatch(unsafeHostPage, /Evil" onmouseover/);
+  // After a Save the service couldn't take the provenance part of.
+  assert.match(renderDraftPage({ ...baseDraft, provenanceNotice: "Saved, except the provenance change." }),
+    /class="review-note" role="status">Saved, except the provenance change\./);
+
+  // CC's notes, in the element's intro slot: an agent the service doesn't
+  // recognize (until a later row resolves it), and writes recorded without a
+  // service or while it was unreachable.
   const unidentifiedProvenancePage = renderDraftPage({
     ...baseDraft,
     document: {
@@ -1649,11 +1679,8 @@ export async function run() {
     assistanceStamps: [{ clientName: "mcp-client" }],
     reviewEvents: [{ eventType: "proposed", clientName: "mcp-client" }]
   }, { actor: { name: "Jane Doe", email: "jane@example.com" } });
-  assert.match(unidentifiedProvenancePage, /id="provenance-identify"/);
-  assert.match(unidentifiedProvenancePage, /called itself <code>mcp-client<\/code>/);
+  assert.match(unidentifiedProvenancePage, /<div slot="intro"><p class="meta">A client that wrote or reviewed this draft called itself <code>mcp-client<\/code>/);
   assert.match(unidentifiedProvenancePage, /Choose that agent on the drafting client row/);
-  // A pending unidentified stamp is still reported; once a later row
-  // resolves it, neither row is.
   const pendingRow = {
     stampId: "first", clientName: "github/autopilot",
     deferred: { reason: "unidentified", creditWorthy: true, frame: {} }
@@ -1671,8 +1698,6 @@ export async function run() {
     /called itself/);
   assert.doesNotMatch(reviewNoteFor([{ clientName: "offline", deferred: { creditWorthy: true, frame: {} } }]),
     /called itself/);
-  // A write deferred because no service was set up is a server setting, not
-  // an unrecognized agent, until a later row replays it.
   const offRow = {
     stampId: "off", clientName: "github/autopilot",
     deferred: { reason: "noService", creditWorthy: true, frame: {} }
@@ -1688,251 +1713,33 @@ export async function run() {
   }, { actor: { name: "Jane Doe", email: "jane@example.com" } });
   assert.match(uncheckedReviewPage, /recorded with the provenance service unreachable/);
   assert.doesNotMatch(uncheckedReviewPage, /called itself/);
-  // The unnamed row's client is chosen in the browser, so its model list is
-  // the whole catalog (like the add row), not the placeholder name's offers.
-  const unidentifiedWithOffersPage = renderDraftPage({
-    ...baseDraft,
-    document: {
-      ...baseDraft.document,
-      provenance: {
-        collaboration: "ai",
-        contributors: [{ name: "generative assistance", kind: "generative" }]
-      }
-    }
-  }, {
-    actor: { name: "Jane Doe" },
-    provenanceModelOffers: {
-      available: true,
-      labels: ["Claude Sonnet 5", "GPT-5.6 Sol"],
-      offersByName: { "github copilot": ["Claude Sonnet 5", "GPT-5.6 Sol"] }
-    }
-  });
-  assert.match(unidentifiedWithOffersPage, /provenance-client-unnamed(?:(?!data-provenance-field="model")[\s\S])*data-provenance-field="model"><option value="">\(unspecified\)<\/option><option value="Claude Sonnet 5">/);
-  assert.match(blankProvenancePage, /<option value="Muse Code"[^>]*>Muse Code<\/option>/);
 
-  // A host already stamped (MCP auto-stamp or a prior manual add) gets one
-  // editable model row. It must not also appear in the "add drafting client"
-  // dropdown as a second, redundant way to set the same field.
-  const stampedProvenancePage = renderDraftPage({
+  // Which Claude clients the frame reported for this draft's Claude calls,
+  // raw, in the notes slot: the editor alone knows Claude Code from Claude.
+  const reportedPage = renderDraftPage({
     ...baseDraft,
-    document: {
-      ...baseDraft.document,
-      provenance: {
-        collaboration: "ai",
-        contributors: [{ name: "Codex (GPT-5.6 Sol)" }]
-      }
-    }
-  }, {
-    actor: { name: "Jane Doe", email: "jane@example.com" },
-    provenanceModelOffers: {
-      available: true,
-      labels: ["GPT-5.6 Sol"],
-      offersByName: { codex: ["GPT-5.6 Sol"] }
-    }
+    document: { ...baseDraft.document, provenance: { collaboration: "ai", contributors: [{ name: "Claude (Claude Opus 5.5)" }] } },
+    assistanceStamps: [
+      { capturedAt: "2026-10-14T02:48:40.189Z", hostId: "claude", clientName: "Anthropic/ClaudeAI" },
+      { capturedAt: "2026-10-14T02:49:26.860Z", hostId: "claude", clientName: "Anthropic/ClaudeAI" },
+      { capturedAt: "2026-10-15T03:57:18.236Z", hostId: "claude-code", clientName: "claude-code" },
+      { capturedAt: "2026-10-15T04:00:00.000Z", hostId: "zcode", clientName: "zcode" }
+    ]
   });
-  assert.match(stampedProvenancePage, /id="provenance-model-codex"[\s\S]*?<option value="GPT-5\.6 Sol" selected>GPT-5\.6 Sol<\/option>/);
-  assert.match(stampedProvenancePage, /add drafting client/);
-  assert.doesNotMatch(stampedProvenancePage, /<option value="Codex"[^>]*>Codex<\/option>/);
-  assert.match(stampedProvenancePage, /<option value="Muse Code"[^>]*>Muse Code<\/option>/);
-
-  const copilotOffers = {
-    available: true,
-    labels: ["Claude Sonnet 5", "GPT-5.6 Sol"],
-    offersByName: {
-      "github copilot": ["Claude Sonnet 5", "GPT-5.6 Sol"],
-      codex: ["GPT-5.6 Sol"]
-    }
-  };
-  const copilotPage = renderDraftPage({
-    ...baseDraft,
-    document: {
-      ...baseDraft.document,
-      provenance: {
-        collaboration: "ai",
-        contributors: [{ name: "GitHub Copilot" }]
-      }
-    }
-  }, {
-    actor: { name: "Jane Doe" },
-    provenanceModelOffers: copilotOffers
-  });
-  assert.match(copilotPage, /id="provenance-model-github-copilot"[\s\S]*?<option value="Claude Sonnet 5">Claude Sonnet 5<\/option>/);
-  assert.doesNotMatch(copilotPage, /id="provenance-model-github-copilot"[\s\S]*?<option value="GPT-5\.6 Terra">GPT-5\.6 Terra<\/option>/);
-  // Only Claude rows carry the Claude Code checkbox, addressed by the row's
-  // full name and checked when the row already says Claude Code.
-  assert.doesNotMatch(stampedProvenancePage, /name="[^"]*claudeCodeHost"/);
-  assert.doesNotMatch(stampedProvenancePage, /another Claude model/);
-  const claudeRowPage = (contributors, assistanceStamps = []) => renderDraftPage({
-    ...baseDraft,
-    document: { ...baseDraft.document, provenance: { collaboration: "ai", contributors } },
-    assistanceStamps
-  }, { actor: { name: "Jane Doe", email: "jane@example.com" } });
-  const claudePage = claudeRowPage([{ name: "Claude (Claude Opus 5.5)" }]);
-  assert.match(claudePage, /name="[^"]*modelHost" value="Claude \(Opus 5\.5\)"/);
-  assert.match(claudePage, /type="checkbox" id="provenance-claude-code-claude-\(opus-5\.5\)" name="[^"]*claudeCodeHost" value="Claude \(Opus 5\.5\)" data-provenance-field="claudeCode">/);
-  assert.match(
-    claudeRowPage([{ name: "Claude Code" }]),
-    /type="checkbox" id="provenance-claude-code-claude-code" name="[^"]*claudeCodeHost" value="Claude Code" data-provenance-field="claudeCode" checked>/
-  );
-  // Each Claude model is its own row; the blank row adds another, and the
-  // general add row no longer offers a Claude client.
-  const twoClaudePage = claudeRowPage([
-    { name: "Claude (Sonnet 5)" },
-    { name: "Claude Code (Claude Sonnet 5.5)", reasoning: "high" }
-  ]);
-  assert.match(twoClaudePage, /name="[^"]*modelHost" value="Claude \(Sonnet 5\)"/);
-  assert.match(twoClaudePage, /name="[^"]*modelHost" value="Claude Code \(Claude Sonnet 5\.5\)"/);
-  assert.match(twoClaudePage, /another Claude model<\/label>\s*<select[^>]*name="[^"]*addClaudeModel"/);
-  assert.match(twoClaudePage, /byline \(derived\):<\/span> Drafted with Claude \(Sonnet 5, Sonnet 5\.5\)/);
-  assert.doesNotMatch(twoClaudePage, /<option value="Claude Code"[^>]*>Claude Code<\/option>/);
-  assert.doesNotMatch(twoClaudePage, /<option value="Claude"[^>]*>Claude<\/option>/);
-  assert.match(stampedProvenancePage, /<option value="Claude"[^>]*>Claude<\/option>/);
-
-  // With the blank row, once: what the frame reported for this draft's
-  // Claude calls, raw.
-  assert.doesNotMatch(claudePage, /reported by:/);
-  const reportedPage = claudeRowPage([{ name: "Claude (Claude Opus 5.5)" }], [
-    { capturedAt: "2026-10-14T02:48:40.189Z", hostId: "claude", clientName: "Anthropic/ClaudeAI" },
-    { capturedAt: "2026-10-14T02:49:26.860Z", hostId: "claude", clientName: "Anthropic/ClaudeAI" },
-    { capturedAt: "2026-10-15T03:57:18.236Z", hostId: "claude-code", clientName: "claude-code" },
-    { capturedAt: "2026-10-15T04:00:00.000Z", hostId: "zcode", clientName: "zcode" }
-  ]);
-  assert.match(
-    reportedPage,
-    /reported by: <code>Anthropic\/ClaudeAI<\/code> ×2 \(10-14\) · <code>claude-code<\/code> ×1 \(10-15\)<\/span>/
-  );
-  assert.equal(reportedPage.match(/reported by:/g).length, 1);
+  assert.match(reportedPage,
+    /<div slot="notes"><p class="meta">Claude reported by: <code>Anthropic\/ClaudeAI<\/code> ×2 \(10-14\) · <code>claude-code<\/code> ×1 \(10-15\)<\/p>/);
   assert.doesNotMatch(reportedPage, /<code>zcode<\/code>/);
-
-  // A stored model differing only by case from a canonical suggestion must
-  // still land on that option selected -- a case-sensitive comparison would
-  // treat it as "known" (skipping the not-in-list fallback) while matching
-  // no <option>, silently rendering nothing selected.
-  const caseInsensitiveModelPage = renderDraftPage({
-    ...baseDraft,
-    document: {
-      ...baseDraft.document,
-      provenance: {
-        collaboration: "ai",
-        contributors: [{ name: "Codex (gpt-5.6 sol)", model: "gpt-5.6 sol" }]
-      }
-    }
-  }, {
-    actor: { name: "Jane Doe", email: "jane@example.com" },
-    provenanceModelOffers: {
-      available: true,
-      labels: ["GPT-5.6 Sol"],
-      offersByName: { codex: ["GPT-5.6 Sol"] }
-    }
-  });
-  assert.match(caseInsensitiveModelPage, /<option value="GPT-5\.6 Sol" selected>GPT-5\.6 Sol<\/option>/);
-  assert.doesNotMatch(caseInsensitiveModelPage, /\(not in list\)/);
-
-  // A generative contributor's name is stored data, not a fixed vocabulary
-  // -- it must not break out of the id/for attributes built from it.
-  const unsafeHostPage = renderDraftPage({
-    ...baseDraft,
-    document: {
-      ...baseDraft.document,
-      provenance: {
-        collaboration: "ai",
-        contributors: [{ kind: "generative", name: 'Evil" onmouseover="alert(1)' }]
-      }
-    }
-  }, { actor: { name: "Jane Doe", email: "jane@example.com" } });
-  assert.doesNotMatch(unsafeHostPage, /id="provenance-model-evil"-onmouseover="alert\(1\)"/);
-  assert.match(unsafeHostPage, /id="provenance-model-evil&quot;-onmouseover=&quot;alert\(1\)"/);
+  assert.doesNotMatch(storedPage, /reported by:/);
 
   const creditsOnlyPage = renderDraftPage({
     ...baseDraft,
     document: {
       ...baseDraft.document,
-      provenance: {
-        collaboration: "ai",
-        contributors: [{ name: "Codex" }]
-      }
+      provenance: { collaboration: "ai", contributors: [{ name: "Codex" }] }
     }
   }, { actor: { name: "Jane Doe", email: "jane@example.com" } });
   assert.match(creditsOnlyPage, /<h2>Credits<\/h2>/);
   assert.match(creditsOnlyPage, /<h2>Provenance<\/h2>/);
-  assert.match(creditsOnlyPage, /byline \(derived\):/);
-
-  const modelEditorPage = renderDraftPage({
-    ...baseDraft,
-    document: {
-      ...baseDraft.document,
-      provenance: {
-        collaboration: "ai",
-        contributors: [{ name: "Codex (GPT-5.6 Sol)" }, { name: "Cursor" }]
-      },
-      learningIntroduction: {
-        requirement: "optional",
-        content: { text: "Intro body." }
-      }
-    }
-  }, {
-    actor: { name: "Jane Doe", email: "jane@example.com" },
-    provenanceModelOffers: {
-      available: true,
-      labels: ["GPT-5.6 Sol", "Composer 2.5"],
-      offersByName: {
-        codex: ["GPT-5.6 Sol"],
-        cursor: ["Composer 2.5"]
-      }
-    }
-  });
-  assert.match(modelEditorPage, /Confirmed by the MCP probe/);
-  assert.match(modelEditorPage, /field" value="editor"/);
-  // The model editor retains the contributor's exact client surface.
-  assert.match(modelEditorPage, /modelHost" value="Codex"/);
-  assert.match(modelEditorPage, /class="provenance-host">Codex</);
-  assert.doesNotMatch(modelEditorPage, /class="field-label">Codex</);
-  assert.match(modelEditorPage, /class="field-label">Drafting client</);
-  assert.match(modelEditorPage, />model<\/label>/);
-  assert.match(modelEditorPage, /<option value="GPT-5\.6 Sol" selected>GPT-5\.6 Sol<\/option>/);
-  assert.match(modelEditorPage, /<option value="">\(unspecified\)<\/option>/);
-  assert.match(modelEditorPage, /<option value="Composer 2\.5">/);
-  assert.doesNotMatch(modelEditorPage, /By Cursor, with editorial direction/);
-  assert.match(modelEditorPage, /\.reasoningValue"/);
-  assert.match(modelEditorPage, /\.switchValue"/);
-  assert.match(modelEditorPage, /\.reasoningHost"/);
-  assert.match(modelEditorPage, /\.switchHost"/);
-  assert.match(modelEditorPage, /\.collaboration"/);
-  assert.match(modelEditorPage, /\.reviewedBy"/);
-  assert.match(modelEditorPage, />Reviewed by</);
-  assert.match(modelEditorPage, /not a sign-off the reviewer has to click/);
-  assert.match(modelEditorPage, /Saved with Save working copy/);
-  assert.doesNotMatch(modelEditorPage, />Update provenance</);
-  assert.doesNotMatch(modelEditorPage, /Set model/);
-  assert.doesNotMatch(modelEditorPage, /Set collaboration/);
-  assert.doesNotMatch(modelEditorPage, /Set reasoning/);
-  assert.doesNotMatch(modelEditorPage, /field" value="generativeModel"/);
-  assert.match(modelEditorPage, /<option value="default">Default<\/option>/);
-  assert.match(modelEditorPage, /<option value="max">Max<\/option>/);
-  assert.match(modelEditorPage, /<option value="noThinking">No Thinking<\/option>/);
-  assert.match(modelEditorPage, /<option value="thinking">Thinking<\/option>/);
-  assert.match(modelEditorPage, /concatenate into the derived byline/);
-
-  const retargetedBylinePage = renderDraftPage({
-    ...baseDraft,
-    document: {
-      ...baseDraft.document,
-      provenance: {
-        collaboration: "ai",
-        contributors: [{ name: "Cursor (Grok 4.6 High Fast)", reasoning: "high", switch: "thinking" }]
-      },
-      learningIntroduction: {
-        requirement: "optional",
-        content: { text: "Intro body." }
-      }
-    }
-  });
-  assert.match(retargetedBylinePage, /byline \(derived\):<\/span> Drafted with Cursor \(Grok 4\.6 High Thinking\)/);
-  // The stripped model ("Grok 4.6") isn't itself a canonical suggestion
-  // ("Cursor Grok 4.6" is) -- it stays selected and visible rather than
-  // silently disappearing from the dropdown.
-  assert.match(retargetedBylinePage, /<option value="Grok 4\.6" selected>Grok 4\.6 \(not in list\)<\/option>/);
-  assert.doesNotMatch(retargetedBylinePage, /value="Grok 4\.6 High Fast"/);
 
   const bridgePage = renderDraftPage({
     ...baseDraft,

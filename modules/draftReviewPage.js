@@ -55,6 +55,7 @@ import {
   subcategoryIdForPuzzle
 } from "../puzzles/categories.js";
 import {
+  UNIDENTIFIED_GENERATIVE_SYSTEM,
   resolveLessonByline,
   renderProvenanceL1,
   renderProvenanceL2
@@ -62,17 +63,11 @@ import {
 import { AUTHORING_SETTINGS } from "./authoringSettings.js";
 import { REPEATABLE_LIST_ELEMENT_SCRIPT } from "./repeatableListElement.js";
 import { CLASSIFICATION_EDITOR_SCRIPT } from "./classificationEditorElement.js";
-import { PROVENANCE_CLIENTS_TAG, PROVENANCE_LAST_USED_SCRIPT } from "./provenanceLastUsedElement.js";
 import {
-  PROVENANCE_FIELDS_STYLE,
-  renderProvenanceClientRows,
-  renderProvenanceClientsIntro,
-  provenanceEditorAttributes,
-  renderProvenanceFacts,
-  renderProvenancePartField,
-  renderProvenanceReviewedByField
-} from "./provenanceFields.js";
-import { provenanceFieldsSummary } from "./provenanceFieldsSummary.js";
+  PROVENANCE_EDITOR_SCRIPT_PATH,
+  renderProvenanceEditor,
+  renderStoredProvenanceLines
+} from "./provenanceEditorElement.js";
 import { pendingProvenanceBadgeLabel, pendingProvenanceSentence, summarizePendingStamps } from "./provenancePending.js";
 import { pendingDeferredStamps } from "./mcpClientIdentity.js";
 import { authoredLinks, authoredLearningLinks, authoredLinksExcludingCitationUrls } from "./termInfo.js";
@@ -806,7 +801,6 @@ const PAGE_STYLE = `
     font: inherit; padding: 6px 12px; border-radius: 4px; border: 1px solid #2563eb;
     background: #2563eb; color: #fff; cursor: pointer;
   }
-  ${PROVENANCE_FIELDS_STYLE}
   form.new-puzzle {
     margin: 16px 0 24px; padding: 12px 14px; border: 1px solid #ddd; border-radius: 8px;
   }
@@ -880,7 +874,6 @@ function pageShell(title, body) {
 <script>${COPY_FIELD_ELEMENT_SCRIPT}</script>
 <script>${REPEATABLE_LIST_ELEMENT_SCRIPT}</script>
 <script>${CLASSIFICATION_EDITOR_SCRIPT}</script>
-<script>${PROVENANCE_LAST_USED_SCRIPT}</script>
 <script>${PUBLISH_UNSAVED_GUARD_SCRIPT}</script>
 </body>
 </html>`;
@@ -2926,46 +2919,57 @@ function renderProvenancePendingNote(edit, assistanceStamps, { replayed = null }
   </div>`;
 }
 
+// What the page says after a Save whose provenance change couldn't be applied
+// (?provenance=unsaved): the rest was saved, the stored provenance kept.
+export const PROVENANCE_UNSAVED_NOTICE =
+  "Saved, except the provenance change: the provenance service didn't answer, so the stored provenance is unchanged. Make the change again once it is back.";
+
 function renderProvenanceOverride({
   edit,
   document,
-  actor,
-  provenanceModelOffers = null,
   assistanceStamps = [],
   reviewEvents = [],
-  replayed = null
+  replayed = null,
+  provenanceNotice = null
 }) {
   if (!edit?.draftId) return "";
 
-  const provenanceSettings = AUTHORING_SETTINGS;
-  const slot = copyHidden(edit, { section: "provenance", id: "", term: "", field: "editor" });
-  const form = slot.form;
-  const prefix = slot.prefix;
-  const fields = provenanceFieldsSummary(document, { settings: provenanceSettings, modelOffers: provenanceModelOffers, actor });
-  const target = { prefix, form: WORKING_COPY_FORM_ID };
-  const hasUnnamed = fields.hasUnnamed;
+  const settings = AUTHORING_SETTINGS;
+  const provenance = document?.provenance || null;
+  const stored = {
+    current: renderProvenanceL2(provenance, settings) || "",
+    byline: renderProvenanceL1(provenance, settings) || ""
+  };
+  const hasUnnamed = (provenance?.contributors || []).some(entry =>
+    (typeof entry === "string" ? entry : entry?.name) === UNIDENTIFIED_GENERATIVE_SYSTEM);
   // The MCP frame credits every Claude surface as "Claude"; only the editor
   // knows when it was Claude Code.
   const claudeReportedBy = claudeReportedBySummary(assistanceStamps);
+  const intro = [
+    unidentifiedReviewNote(reviewEvents, assistanceStamps, hasUnnamed),
+    uncheckedReviewNote(reviewEvents, assistanceStamps)
+  ].join("");
+  const notes = [
+    claudeReportedBy ? `<p class="meta">Claude reported by: ${claudeReportedBy}</p>` : "",
+    `<p class="meta">Reviewer: an optional name for the lesson byline (for example, reviewed by Jane Expertsmith). This is your attribution, not a sign-off the reviewer has to click. Saved with Save working copy.</p>`
+  ].join("");
 
-  return `<aside class="provenance-override"${provenanceEditorAttributes(fields, { prefix })}>
+  return `<aside class="provenance-override">
     <h2>Provenance</h2>
-    <p class="meta">${fields.current
+    <p class="meta">${stored.current
       ? "Override collaboration when you have taken editorial lead (or restore AI-primary after agent drafting)."
       : "No provenance has been recorded for this draft. Add a drafting client only when you know one actually authored it."} The lesson byline is derived from provenance (read-only).</p>
-    ${renderProvenanceFacts(fields)}
+    ${provenanceNotice ? `<p class="review-note" role="status">${escapeHtml(provenanceNotice)}</p>` : ""}
     ${renderProvenancePendingNote(edit, assistanceStamps, { replayed })}
-    <div class="inline-edit provenance-form">
-      ${slot.hidden}
-      <${PROVENANCE_CLIENTS_TAG} class="provenance-clients" data-form="${WORKING_COPY_FORM_ID}">
-        ${renderProvenanceClientsIntro(fields, { noun: "puzzle" })}${unidentifiedReviewNote(reviewEvents, assistanceStamps, hasUnnamed)}${uncheckedReviewNote(reviewEvents, assistanceStamps)}
-        ${renderProvenanceClientRows(fields, { ...target, reportedBy: claudeReportedBy })}
-      </${PROVENANCE_CLIENTS_TAG}>
-      ${renderProvenancePartField(fields, { ...target, unset: true })}
-      ${renderProvenanceReviewedByField(fields, target)}
-      <p class="meta">Optional reviewer name for the lesson byline (for example, reviewed by Jane Expertsmith). This is your attribution, not a sign-off the reviewer has to click. Leave blank when no one reviewed. Saved with Save working copy.</p>
-    </div>
-    <script type="module">import { bindProvenancePreview } from "/modules/provenanceFields.js"; bindProvenancePreview(document);</script>
+    ${renderProvenanceEditor({
+      provenance,
+      form: WORKING_COPY_FORM_ID,
+      intro,
+      notes,
+      unavailable: renderStoredProvenanceLines(stored),
+      unavailableMessage: "The provenance service didn't answer, so provenance can't be edited right now. The rest of the page saves as usual."
+    })}
+    <script type="module" src="${PROVENANCE_EDITOR_SCRIPT_PATH}"></script>
   </aside>`;
 }
 
@@ -3167,7 +3171,6 @@ function renderPublicationNotice(notice) {
 export function renderDraftPage(draft, {
   variant = "hosted",
   actor = null,
-  provenanceModelOffers = null,
   relatedPuzzleOptions = [],
   categoryRegistry,
   notice = null,
@@ -3245,11 +3248,10 @@ export function renderDraftPage(draft, {
     ${renderProvenanceOverride({
       edit,
       document,
-      actor,
-      provenanceModelOffers,
       assistanceStamps: draft.assistanceStamps,
       reviewEvents: draft.reviewEvents,
-      replayed: draft.replayedNotice || null
+      replayed: draft.replayedNotice || null,
+      provenanceNotice: draft.provenanceNotice || null
     })}
     ${renderInfo(document.info, {
       alwaysShowReferences: true,

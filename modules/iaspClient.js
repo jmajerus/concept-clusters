@@ -11,11 +11,15 @@ import { syncEssayFromGhost } from "./ghostEssayLinks.js";
 import { essayPanelSummary } from "./essayPanel.js";
 import { authoringDatabaseUrl } from "./postgresPool.js";
 import { AUTHORING_SETTINGS } from "./authoringSettings.js";
-import { renderProvenanceL1 } from "./authoringProvenance.js";
-import { DraftFieldError, applyProvenanceEditor, parseProvenanceEditorParams } from "./draftReviewEdit.js";
-import { creditedAuthorName, provenanceFieldsSummary } from "./provenanceFieldsSummary.js";
-import { readFormBody } from "./provenancePreview.js";
-import { loadProvenanceModelOffers } from "./provenanceModelOffers.js";
+import { renderProvenanceL1, renderProvenanceL2 } from "./authoringProvenance.js";
+import {
+  applyProvenanceFields,
+  creditedAuthorName,
+  postedProvenanceFields,
+  provenanceEditClientFromEnv,
+  readBoundedForm,
+  RequestTooLargeError
+} from "./provenanceEditService.js";
 
 function toolJson(result, name) {
   const text = result?.content?.filter(part => part.type === "text").map(part => part.text).join("\n") || "";
@@ -78,30 +82,21 @@ export async function loadEssayPanelSummary({ contentDocuments, target, actor, e
   };
   const latest = workingCopy?.document || published?.document;
   if (!latest) return summary;
-  // provenance-mcp's model suggestions; without them the model lists are empty.
-  const modelOffers = await loadProvenanceModelOffers({ env }).catch(() => null);
-  return { ...summary, credit: essayCreditSummary(latest, { modelOffers, actor }) };
+  return { ...summary, credit: essayCreditSummary(latest) };
 }
 
 /**
- * The essay panel's credits: the byline as Concept Clusters derives it, and
- * the provenance editor's fields (provenanceFields.js), as on a puzzle.
+ * The essay panel's credits: the stored provenance, which the panel's
+ * <provenance-editor> edits, and the lines Concept Clusters derives from it
+ * (the byline, and what shows while provenance-mcp is down).
  */
-export function essayCreditSummary(document, { settings = AUTHORING_SETTINGS, modelOffers = null, actor = null } = {}) {
+export function essayCreditSummary(document, { settings = AUTHORING_SETTINGS } = {}) {
+  const provenance = document?.provenance || null;
   return {
-    byline: renderProvenanceL1(document?.provenance || null, settings) || null,
-    fields: provenanceFieldsSummary(document, { settings, modelOffers, actor })
+    provenance,
+    current: renderProvenanceL2(provenance, settings) || null,
+    byline: renderProvenanceL1(provenance, settings) || null
   };
-}
-
-/**
- * The credits form's fields (form-encoded, as the puzzle page posts its
- * provenance), applied by the same applyProvenanceEditor. The editor named
- * is the signed-in one, never a posted name.
- */
-export function applyEssayCreditForm(provenance, params, { authorName, settings = AUTHORING_SETTINGS } = {}) {
-  const form = { ...parseProvenanceEditorParams(params), authorName };
-  return applyProvenanceEditor(provenance ? { provenance } : {}, form, settings).provenance || null;
 }
 
 const ESSAY_ADMIN_PATH = /^\/admin\/essays\/(catalogue|puzzle)\/([a-z0-9]+(?:-[a-z0-9]+)*)\/(summary\.json|source\.md|sync|credit)$/;
@@ -111,7 +106,12 @@ const ESSAY_ADMIN_PATH = /^\/admin\/essays\/(catalogue|puzzle)\/([a-z0-9]+(?:-[a
  * (catalogueStudio.js fetches it). GET …/source.md: the IASP source, the
  * working copy's (else the published one's), for reading. Read-only.
  */
-export async function handleEssayAdminRequest(req, res, { loadWorkspace, env = process.env }) {
+export async function handleEssayAdminRequest(req, res, {
+  loadWorkspace,
+  env = process.env,
+  // provenance-mcp's editor endpoint (provenanceEditService.js); a test passes its own.
+  provenanceEdits = currentEnv => provenanceEditClientFromEnv(currentEnv)
+}) {
   const match = ESSAY_ADMIN_PATH.exec(new URL(req.url, "http://local").pathname);
   if (!match) return false;
   const writes = match[3] === "sync" || match[3] === "credit";
@@ -131,7 +131,7 @@ export async function handleEssayAdminRequest(req, res, { loadWorkspace, env = p
       return true;
     }
     if (match[3] === "credit") {
-      const params = await readFormBody(req);
+      const params = await readBoundedForm(req);
       const workspace = await loadWorkspace();
       const essays = essayServiceFor(workspace, env);
       if (!essays) throw new EssaysUnavailableError();
@@ -141,8 +141,28 @@ export async function handleEssayAdminRequest(req, res, { loadWorkspace, env = p
         send(404, "application/json; charset=utf-8", JSON.stringify({ credit: "failed", note: `No essay for ${target.kind} '${target.id}'.` }));
         return true;
       }
-      const provenance = applyEssayCreditForm(latest.provenance, params, { authorName: creditedAuthorName(workspace.actor) });
-      const { essay } = await essays.setProvenance({ for: target, provenance, actor: workspace.actor });
+      // The editor's fields, applied by provenance-mcp to the credits stored
+      // here. Credits are all this form saves, so no answer saves nothing.
+      const edit = await applyProvenanceFields({
+        provenance: latest.provenance ?? null,
+        fields: postedProvenanceFields(params),
+        authorName: creditedAuthorName(workspace.actor),
+        client: provenanceEdits(env)
+      });
+      if (edit.outcome !== "applied") {
+        const [status, note] = {
+          untouched: [200, "Nothing changed."],
+          refused: [400, edit.message],
+          unavailable: [503, "The provenance service didn't answer; the credits are unchanged. Try again once it is back."]
+        }[edit.outcome];
+        send(status, "application/json; charset=utf-8", JSON.stringify({ credit: edit.outcome, note }));
+        return true;
+      }
+      const provenance = edit.provenance;
+      // Only onto the essay as read: credits saved meanwhile aren't overwritten.
+      const { essay } = await essays.setProvenance({
+        for: target, provenance, actor: workspace.actor, expectedRevision: workingCopy?.revision ?? null
+      });
       console.log(`[essay] credits for ${essay.id} saved; Ghost draft rendered again`);
       send(200, "application/json; charset=utf-8", JSON.stringify({
         credit: "saved", byline: renderProvenanceL1(provenance, AUTHORING_SETTINGS) || null, revision: essay.revision
@@ -185,9 +205,9 @@ export async function handleEssayAdminRequest(req, res, { loadWorkspace, env = p
   } catch (error) {
     if (writes) {
       // JSON, so the panel can show why; essays without iasp-mcp are unavailable, not broken.
-      // A refused credit (no name to credit you by, a part that doesn't fit) is the form's, not the server's.
+      // Credits saved meanwhile (the essay changed since it was read) are a conflict, not a failure.
       const unavailable = error instanceof EssaysUnavailableError;
-      send(unavailable ? 503 : error instanceof DraftFieldError ? 400 : 500, "application/json; charset=utf-8",
+      send(unavailable ? 503 : error?.name === "DraftConflictError" ? 409 : error instanceof RequestTooLargeError ? 413 : 500, "application/json; charset=utf-8",
         JSON.stringify({ [match[3]]: unavailable ? "unavailable" : "failed", note: error.message }));
     } else {
       send(500, "text/plain; charset=utf-8", `${error.message}\n`);

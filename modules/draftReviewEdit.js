@@ -8,18 +8,6 @@ import { PUZZLE_LEVELS } from "../puzzles/categories.js";
 import { DraftConflictError } from "./draftRepository.js";
 import { decodeAuthoredEscapedNewlines } from "./learningIntroduction.js";
 import { AUTHORING_SETTINGS } from "./authoringSettings.js";
-import {
-  applyProvenanceCollaboration,
-  applyGenerativeContributorModel,
-  applyProvenanceClientSetting,
-  applyReviewedBy,
-  applyClaudeRowEdits,
-  hasClaudeRow,
-  identifyUnnamedGenerativeContributor,
-  soleUnidentifiedGenerativeContributor,
-  unidentifiedGenerativeContributor,
-  generativeHostKey,
-} from "./authoringProvenance.js";
 import { authoredLinks, authoredLearningLinks } from "./termInfo.js";
 
 export const SAVE_FIELD_CONFIRM = "save-field";
@@ -28,7 +16,7 @@ export const REVERT_FIELD_CONFIRM = "revert-field";
 export const SAVE_CANONICAL_CONFIRM = "save-canonical-form";
 export const WORKING_COPY_FORM_ID = "draft-working-copy";
 
-const SECTIONS = new Set(["puzzle", "cluster", "term", "bridge", "lens", "learning", "provenance"]);
+const SECTIONS = new Set(["puzzle", "cluster", "term", "bridge", "lens", "learning"]);
 
 const INFO_LIST_FIELDS = new Set(["info.links", "info.citations"]);
 const LEARNING_LIST_FIELDS = new Set(["links"]);
@@ -46,8 +34,7 @@ const FIELDS_BY_SECTION = {
     "title", "summary", "content.text",
     "article.url", "article.title", "article.summary", "article.estimatedMinutes",
     "credit", "links"
-  ]),
-  provenance: new Set(["collaboration", "generativeModel", "reasoning", "switch", "editor"])
+  ])
 };
 
 function isListField(field) {
@@ -331,159 +318,7 @@ function parseAddress(form) {
   if (section === "lens" && field === "reason") {
     requireString(term, "term");
   }
-  if (section === "provenance" && (field === "generativeModel" || field === "reasoning" || field === "switch")) {
-    requireString(id, "id");
-  }
   return { section, field, id, term };
-}
-
-// Shared parser for the per-drafting-client host/value array pairs
-// (model, reasoning, switch) -- each row emits one hidden "<field>Host"
-// input alongside its visible "<field>Value" control.
-function parseHostValuePairs(params, hostKey, valueKey) {
-  const hosts = params.getAll(hostKey);
-  const values = params.getAll(valueKey);
-  const count = Math.min(hosts.length, values.length);
-  const pairs = [];
-  for (let i = 0; i < count; i += 1) {
-    const host = hosts[i].trim();
-    if (!host) continue;
-    pairs.push({ host, value: values[i] ?? "" });
-  }
-  return pairs;
-}
-
-function parseProvenanceModels(params) {
-  return parseHostValuePairs(params, "modelHost", "modelValue")
-    .map(({ host, value }) => ({ host, model: value }));
-}
-
-// Each Claude row posts its key; the checkbox posts it again only when
-// checked, since an unchecked box sends nothing.
-function parseClaudeSurfaces(params) {
-  const checked = new Set(params.getAll("claudeCodeHost").map(host => host.trim()));
-  return params.getAll("claudeSurfaceHost")
-    .map(host => host.trim())
-    .filter(Boolean)
-    .map(host => ({ host, claudeCode: checked.has(host) }));
-}
-
-// The blank "another Claude model" row: nothing unless a model is chosen.
-function parseAddedClaudeRow(params) {
-  const model = (params.get("addClaudeModel") || "").trim();
-  return model ? { model, claudeCode: params.has("addClaudeCode") } : null;
-}
-
-function nonEmptyIdentify(value) {
-  return typeof value === "string" && value.trim() !== "";
-}
-
-export function applyProvenanceEditor(document, form, settings = AUTHORING_SETTINGS) {
-  let next = document;
-  try {
-    // Naming the unnamed placeholder runs before anything keyed on a host, so
-    // later model/reasoning/switch rows address the named contributor.
-    // Explicitly naming the blank works whenever a blank exists. Inferring
-    // intent from the add row only makes sense while the blank is the only
-    // agent on record -- with another client already credited, choosing one
-    // there is genuinely adding a second contributor.
-    const placeholder = unidentifiedGenerativeContributor(next.provenance, settings);
-    const solePlaceholder = soleUnidentifiedGenerativeContributor(next.provenance, settings);
-    let namedAs = "";
-    let models = [...(form.models || [])];
-    if (placeholder && nonEmptyIdentify(form.identifyHost)) {
-      namedAs = form.identifyHost.trim();
-      // The placeholder's own row posts its model alongside the chosen client.
-      const own = models.findIndex(({ host }) =>
-        generativeHostKey(host, settings) === generativeHostKey(placeholder.name, settings));
-      const model = own >= 0 ? models.splice(own, 1)[0].model : "";
-      next = identifyUnnamedGenerativeContributor(next, { host: namedAs, model, settings });
-    } else if (solePlaceholder) {
-      // Adding a client through the add row, with the placeholder still the
-      // only agent on record, fills the blank rather than inventing a second
-      // collaborator beside it -- there was one agent, now it has a name.
-      const added = models.findIndex(({ host }) =>
-        host && generativeHostKey(host, settings) !== generativeHostKey(solePlaceholder.name, settings));
-      if (added >= 0) {
-        const { host, model } = models.splice(added, 1)[0];
-        namedAs = host;
-        next = identifyUnnamedGenerativeContributor(next, { host, model, settings });
-      }
-    }
-    // A row still addressed to the placeholder now belongs to the named client.
-    const retarget = host => namedAs &&
-      generativeHostKey(host, settings) === generativeHostKey(placeholder?.name || "", settings)
-      ? namedAs
-      : host;
-
-    // Claude rows post their full name as the host, since one puzzle may
-    // credit Claude with several models; they are edited together by key.
-    // Anything else, including adding Claude where none is credited yet,
-    // takes the host-keyed path.
-    const isClaudeRow = host => hasClaudeRow(next.provenance, retarget(host), settings);
-    const claudeRows = new Map();
-    const claudeRow = host => {
-      const key = retarget(host);
-      if (!claudeRows.has(key)) claudeRows.set(key, { rowKey: key });
-      return claudeRows.get(key);
-    };
-    let reasonings = form.reasonings || [];
-    let switches = form.switches || [];
-    for (const { host, model } of models.filter(({ host }) => isClaudeRow(host))) {
-      claudeRow(host).model = model;
-    }
-    for (const { host, value } of reasonings.filter(({ host }) => isClaudeRow(host))) {
-      claudeRow(host).reasoning = value;
-    }
-    for (const { host, value } of switches.filter(({ host }) => isClaudeRow(host))) {
-      claudeRow(host).switch = value;
-    }
-    for (const { host, claudeCode } of form.claudeSurfaces || []) {
-      if (isClaudeRow(host)) claudeRow(host).claudeCode = claudeCode;
-    }
-    models = models.filter(({ host }) => !isClaudeRow(host));
-    reasonings = reasonings.filter(({ host }) => !isClaudeRow(host));
-    switches = switches.filter(({ host }) => !isClaudeRow(host));
-
-    next = applyClaudeRowEdits(next, {
-      rows: [...claudeRows.values()],
-      added: form.addedClaudeRow || null,
-      settings
-    });
-    for (const { host, model } of models) {
-      next = applyGenerativeContributorModel(next, { host: retarget(host), model, settings });
-    }
-    for (const { host, value } of reasonings) {
-      next = applyProvenanceClientSetting(next, { host: retarget(host), field: "reasoning", value, settings });
-    }
-    for (const { host, value } of switches) {
-      next = applyProvenanceClientSetting(next, { host: retarget(host), field: "switch", value, settings });
-    }
-    const authorName = typeof form.authorName === "string" ? form.authorName.trim() : "";
-    const needsEditor = form.reviewedBySelf ||
-      ["human", "humanPrimary", "aiPrimary"].includes(form.collaboration);
-    if (needsEditor && !authorName) {
-      throw new Error("There is no name to credit you by: sign in with a display name, or set AUTHORING_AUTHOR_NAME on the server.");
-    }
-    if (form.collaboration !== undefined && form.collaboration !== "") {
-      next = applyProvenanceCollaboration(next, {
-        collaboration: form.collaboration,
-        authorName: authorName || null,
-        settings
-      });
-    }
-    // As the reviewer, you take the reviewer slot; the box is for someone else.
-    const reviewedBy = form.reviewedBySelf ? authorName : form.reviewedBy;
-    if (reviewedBy !== undefined && (reviewedBy.trim() || next.provenance)) {
-      next = applyReviewedBy(next, {
-        reviewedBy: typeof reviewedBy === "string" ? reviewedBy : "",
-        settings
-      });
-    }
-  } catch (error) {
-    throw new DraftFieldError(error?.message || "Could not update provenance");
-  }
-  return next;
 }
 
 function publishedAddressValue(published, address) {
@@ -552,15 +387,10 @@ function publishedAddressValue(published, address) {
     if (field === "credit") return intro.credit ?? "";
     if (field === "links") return authoredLearningLinks(intro);
   }
-  if (section === "provenance") {
-    if (field === "collaboration") return published.provenance?.collaboration ?? "";
-  }
   throw new DraftFieldError("There is no published wording for this field");
 }
 
-export function applyDraftFieldValue(document, form, value, { settings = AUTHORING_SETTINGS, authorName } = {}) {
-  // Who "you" is comes from the server (creditedAuthorName), never the post.
-  if (authorName !== undefined) form = { ...form, authorName };
+export function applyDraftFieldValue(document, form, value, { settings = AUTHORING_SETTINGS } = {}) {
   if (!document || typeof document !== "object" || Array.isArray(document)) {
     throw new DraftFieldError("Draft document must be a JSON object");
   }
@@ -634,47 +464,6 @@ export function applyDraftFieldValue(document, form, value, { settings = AUTHORI
     return next;
   }
 
-  if (section === "provenance") {
-    if (field === "editor") {
-      return applyProvenanceEditor(next, form, settings);
-    }
-    if (field === "collaboration") {
-      try {
-        return applyProvenanceCollaboration(next, {
-          collaboration: value,
-          authorName: typeof form.authorName === "string" ? form.authorName : null,
-          settings
-        });
-      } catch (error) {
-        throw new DraftFieldError(error?.message || "Could not set collaboration");
-      }
-    }
-    if (field === "generativeModel") {
-      try {
-        return applyGenerativeContributorModel(next, {
-          host: id,
-          model: typeof value === "string" ? value : "",
-          settings
-        });
-      } catch (error) {
-        throw new DraftFieldError(error?.message || "Could not set generative model");
-      }
-    }
-    if (field === "reasoning" || field === "switch") {
-      try {
-        return applyProvenanceClientSetting(next, {
-          host: id,
-          field,
-          value: typeof value === "string" ? value : "",
-          settings
-        });
-      } catch (error) {
-        throw new DraftFieldError(error?.message || `Could not set ${field}`);
-      }
-    }
-    return next;
-  }
-
   const intro = ensureLearningIntro(next);
   if (field === "title" || field === "summary") {
     // These are optional schema fields. A blank drafts-page control means
@@ -736,8 +525,7 @@ export function applyDraftFieldValue(document, form, value, { settings = AUTHORI
 
 export function applyDraftFieldEdit(document, form, {
   publishedDocument = null,
-  settings = AUTHORING_SETTINGS,
-  authorName
+  settings = AUTHORING_SETTINGS
 } = {}) {
   const address = parseAddress(form);
   if (form.isRevertField || form.isRevert || form.confirm === REVERT_FIELD_CONFIRM) {
@@ -769,42 +557,17 @@ export function applyDraftFieldEdit(document, form, {
       return next;
     }
     const value = publishedAddressValue(publishedDocument, address);
-    return applyDraftFieldValue(document, form, value, { settings, authorName });
+    return applyDraftFieldValue(document, form, value, { settings });
   }
   if (isListField(form.field) && Array.isArray(form.items)) {
-    return applyDraftFieldValue(document, form, form.items, { settings, authorName });
+    return applyDraftFieldValue(document, form, form.items, { settings });
   }
   return applyDraftFieldValue(
     document,
     form,
     typeof form.value === "string" ? form.value : "",
-    { settings, authorName }
+    { settings }
   );
-}
-
-/**
- * The provenance editor's fields (provenanceFields.js), as
- * applyProvenanceEditor takes them. The puzzle page posts them in its
- * working-copy slot; the essay panel posts them bare.
- */
-export function parseProvenanceEditorParams(params) {
-  // "Your part" (provenanceFields.js) is a collaboration mode, or "reviewed":
-  // mode ai with the editor as reviewer.
-  const part = params.has("part") ? (params.get("part") || "") : undefined;
-  return {
-    collaboration: part !== undefined
-      ? (part === "reviewed" ? "ai" : part)
-      : params.has("collaboration") ? (params.get("collaboration") || "") : undefined,
-    reviewedBySelf: part === "reviewed",
-    reviewedBy: params.has("reviewedBy") ? (params.get("reviewedBy") || "") : undefined,
-    models: parseProvenanceModels(params),
-    reasonings: parseHostValuePairs(params, "reasoningHost", "reasoningValue"),
-    switches: parseHostValuePairs(params, "switchHost", "switchValue"),
-    // Naming the unnamed placeholder: the row posts the client chosen for it.
-    identifyHost: params.get("identifyHost") || "",
-    claudeSurfaces: parseClaudeSurfaces(params),
-    addedClaudeRow: parseAddedClaudeRow(params)
-  };
 }
 
 export function parseFieldEditForm(params) {
@@ -821,7 +584,6 @@ export function parseFieldEditForm(params) {
     term: params.get("term") || "",
     field,
     value: params.get("value") ?? "",
-    ...parseProvenanceEditorParams(params),
     items: isListField(field) ? parseListItems(field, params) : null
     ,classification: field === "classification" ? parseClassification(params) : null
   };
@@ -865,7 +627,6 @@ export async function persistDraftFieldEdit({
   publishedDocument = null,
   categoryRegistry = null,
   settings = AUTHORING_SETTINGS,
-  authorName,
   form,
   saveDraft
 }) {
@@ -879,7 +640,7 @@ export async function persistDraftFieldEdit({
   const document = applyDraftFieldEdit(
     documentForEditor(draft.document, { categoryRegistry }),
     form,
-    { publishedDocument, settings, authorName }
+    { publishedDocument, settings }
   );
   return saveDraft({
     document: documentForStorage(document, { categoryRegistry }),
@@ -894,8 +655,11 @@ export async function persistDraftFieldEdit({
  *   params: URLSearchParams | FormData,
  *   expectedRevision: number,
  *   categoryRegistry?: object | null,
+ *   provenance?: { provenance: object | null },
  *   saveDraft: (args: { document: object, expectedRevision: number }) => unknown
  * }} args
+ * `provenance`: the provenance editor's result (provenance-mcp), or
+ * undefined to keep the stored provenance.
  */
 export async function persistDraftWorkingCopy({
   draft,
@@ -903,7 +667,7 @@ export async function persistDraftWorkingCopy({
   expectedRevision,
   categoryRegistry = null,
   settings = AUTHORING_SETTINGS,
-  authorName,
+  provenance,
   saveDraft
 }) {
   if (!Number.isInteger(expectedRevision) || expectedRevision < 1) {
@@ -916,12 +680,19 @@ export async function persistDraftWorkingCopy({
       ...form,
       isSaveField: true,
       isRevertField: false
-    }, { settings, authorName });
+    }, { settings });
   }
   return saveDraft({
-    document: documentForStorage(document, { categoryRegistry }),
+    document: documentForStorage(withProvenance(document, provenance), { categoryRegistry }),
     expectedRevision
   });
+}
+
+/** The document with the provenance editor's result in place (none: remove it); undefined keeps it. */
+export function withProvenance(document, edit) {
+  if (edit === undefined) return document;
+  const { provenance: _stored, ...rest } = document;
+  return edit.provenance ? { ...rest, provenance: edit.provenance } : rest;
 }
 
 /**

@@ -19,7 +19,7 @@
 // remove, assuming the freeze merges.
 
 import { loadEssayPanelSummary } from "./iaspClient.js";
-import { creditedAuthorName } from "./provenanceFieldsSummary.js";
+import { applyProvenanceFields, postedProvenanceFields, provenanceEditClientFromEnv, creditedAuthorName } from "./provenanceEditService.js";
 import { layoutAttention } from "./layoutAttention.js";
 import { createDerivedRowMemo, registryFingerprint, rowMarkers } from "./derivedRowMemo.js";
 import { autoLayoutSettleMs, readAutoLayoutStatuses } from "./autoLayoutWatcher.js";
@@ -40,12 +40,12 @@ import {
   renderPuzzleReviewIssuesPage,
   renderReviewOverlapPage,
   renderPendingCreditPublishPage,
+  PROVENANCE_UNSAVED_NOTICE,
   REPLAY_STAMPS_CONFIRM,
   renderStaleReviewPage,
   renderUndecidedProposalsPage
 } from "./draftReviewPage.js";
 import { AUTHORING_SETTINGS } from "./authoringSettings.js";
-import { loadProvenanceModelOffers } from "./provenanceModelOffers.js";
 import { LocalD1ConfigError } from "./localD1Config.js";
 import { HttpD1Error } from "./httpD1Database.js";
 import { resolveLocalAuthoringWorkspace } from "./localAuthoringWorkspace.js";
@@ -106,6 +106,7 @@ import {
   draftPublicationNoticeFromSearch,
   isDraftConflictError,
   applyDraftFieldEdit,
+  withProvenance,
   parseFieldEditForm,
   parseWorkingCopyEdits,
   persistDraftFieldEdit,
@@ -578,25 +579,27 @@ async function legacyAnchorForEvent(contentDocuments, puzzleId, event, published
   return publishedDocumentAtRevision(contentDocuments, puzzleId, revision, published);
 }
 
-function nextFieldDocument(record, params, { categoryRegistry, settings, publishedDocument, authorName }) {
+function nextFieldDocument(record, params, { categoryRegistry, settings, publishedDocument }) {
   const form = parseFieldEditForm(params);
   const edited = documentForEditor(record.document, { categoryRegistry });
   return documentForStorage(
-    applyDraftFieldEdit(edited, form, { publishedDocument, settings, authorName }),
+    applyDraftFieldEdit(edited, form, { publishedDocument, settings }),
     { categoryRegistry }
   );
 }
 
-function nextWorkingCopyDocument(record, params, { categoryRegistry, settings, authorName }) {
+// `provenance`: { provenance } from the provenance editor (provenance-mcp),
+// or undefined to keep the stored one.
+function nextWorkingCopyDocument(record, params, { categoryRegistry, settings, provenance }) {
   let document = documentForEditor(record.document, { categoryRegistry });
   for (const form of parseWorkingCopyEdits(params)) {
     document = applyDraftFieldEdit(document, {
       ...form,
       isSaveField: true,
       isRevertField: false
-    }, { settings, authorName });
+    }, { settings });
   }
-  return documentForStorage(document, { categoryRegistry });
+  return documentForStorage(withProvenance(document, provenance), { categoryRegistry });
 }
 
 async function interruptForReviewOverlap(res, {
@@ -704,7 +707,10 @@ export function createLocalDraftReviewHandler({
   citationSourceStatus = null,
   // The draft page's Replay now: draftId => replayDraftDeferredStamps
   // outcome (deferredStampSweep.js); null where there is no stamp log.
-  replayDeferredStamps = null
+  replayDeferredStamps = null,
+  // provenance-mcp's editor endpoint, for the provenance editor's fields on
+  // Save (provenanceEditService.js); null: every edit is unavailable.
+  provenanceEdits = provenanceEditClientFromEnv(env)
 }) {
   if (!draftStore) throw new Error("draftStore is required");
 
@@ -1631,9 +1637,23 @@ export function createLocalDraftReviewHandler({
             contentService,
             actor: publicationActor
           });
-          // "You" in the provenance editor: the signed-in editor, never a posted name.
-          const authorName = creditedAuthorName(publicationActor, settings);
-          const nextDocument = nextWorkingCopyDocument(record, params, { categoryRegistry, settings, authorName });
+          // The provenance editor's fields, applied by provenance-mcp to the
+          // provenance stored here, with "you" from sign-in. Saving never
+          // waits on it: no answer keeps the stored provenance and saves the
+          // rest; only a refusal stops the save.
+          const provenanceEdit = await applyProvenanceFields({
+            provenance: record.document?.provenance ?? null,
+            fields: postedProvenanceFields(params),
+            authorName: creditedAuthorName(publicationActor, settings),
+            client: provenanceEdits
+          });
+          if (provenanceEdit.outcome === "refused") {
+            throw new DraftFieldError(`Not saved: ${provenanceEdit.message}`, 422);
+          }
+          const provenance = provenanceEdit.outcome === "applied"
+            ? { provenance: provenanceEdit.provenance }
+            : undefined;
+          const nextDocument = nextWorkingCopyDocument(record, params, { categoryRegistry, settings, provenance });
           if (await interruptForReviewOverlap(res, {
             draftId,
             record,
@@ -1646,7 +1666,7 @@ export function createLocalDraftReviewHandler({
             params,
             expectedRevision,
             settings,
-            authorName,
+            provenance,
             categoryRegistry,
             saveDraft: ({ document, expectedRevision: revision }) =>
               draftStore.replaceDraft({ draftId, document, expectedRevision: revision })
@@ -1656,7 +1676,9 @@ export function createLocalDraftReviewHandler({
             await draftStore.releaseReviewSession(draftId);
           }
           res.writeHead(303, {
-            Location: draftFieldRedirectPath(draftId),
+            Location: provenanceEdit.outcome === "unavailable"
+              ? `${draftFieldRedirectPath(draftId)}?provenance=unsaved`
+              : draftFieldRedirectPath(draftId),
             "Cache-Control": "no-store"
           });
           res.end();
@@ -1693,12 +1715,10 @@ export function createLocalDraftReviewHandler({
             actor: publicationActor
           });
           const publishedDocument = publishedDocumentFromService(contentService, puzzleId);
-          const authorName = creditedAuthorName(publicationActor, settings);
           const nextDocument = nextFieldDocument(record, params, {
             categoryRegistry,
             settings,
-            publishedDocument,
-            authorName
+            publishedDocument
           });
           if (await interruptForReviewOverlap(res, {
             draftId,
@@ -1711,7 +1731,6 @@ export function createLocalDraftReviewHandler({
             draft: record,
             publishedDocument,
             settings,
-            authorName,
             categoryRegistry,
             form: parseFieldEditForm(params),
             saveDraft: ({ document, expectedRevision }) =>
@@ -2659,7 +2678,6 @@ export function createLocalDraftReviewHandler({
         publishedRow,
         draft,
         githubSnapshot,
-        provenanceModelOffers,
         reviewEvents,
         reviewIssues,
         boardLimitWaiverRequests,
@@ -2670,10 +2688,6 @@ export function createLocalDraftReviewHandler({
         publishedRowLoad,
         draftLoad,
         loadOrHydrateGithubProductionManifest({ repositoryRoot }),
-        loadProvenanceModelOffers({ env }).catch(error => {
-          console.warn(`Provenance model offers unavailable: ${error?.message || error}`);
-          return { available: false, labels: [], offersByName: {} };
-        }),
         puzzleId && contentDocuments?.listPuzzleReviewEvents
           ? contentDocuments.listPuzzleReviewEvents({ id: puzzleId })
           : [],
@@ -2733,11 +2747,11 @@ export function createLocalDraftReviewHandler({
         boardLimitWaiverRequests,
         assistanceStamps,
         replayedNotice: replayedNotice(requestUrl.searchParams.get("replayed")),
+        provenanceNotice: requestUrl.searchParams.get("provenance") === "unsaved" ? PROVENANCE_UNSAVED_NOTICE : null,
         inGithubProduction: inGithubProduction(githubSnapshot, puzzleId)
       }, {
         variant: "local",
         actor: publicationActor || null,
-        provenanceModelOffers,
         essayPanel,
         relatedPuzzleOptions: [...(contentService.knownPuzzleIds || [])],
         categoryRegistry,

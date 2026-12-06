@@ -7,15 +7,7 @@
 // renderEssayPanel only formats a summary, so the browser can use it too
 // (catalogueStudio.js). It is loaded by the browser, so it imports only
 // browser-safe modules.
-import {
-  bindProvenancePreview,
-  provenanceEditorAttributes,
-  renderProvenanceClientRows,
-  renderProvenanceClientsIntro,
-  renderProvenanceFacts,
-  renderProvenancePartField,
-  renderProvenanceReviewedByField
-} from "./provenanceFields.js";
+import { renderProvenanceEditor, renderStoredProvenanceLines } from "./provenanceEditorElement.js";
 import { pendingProvenanceSentence } from "./provenancePending.js";
 
 function escapeHtml(value) {
@@ -69,29 +61,24 @@ export function essayCreditPath(target) {
 }
 
 // The credits form: the agent stamped by save_essay, and what only the editor
-// knows. Its fields are the puzzle page's (provenanceFields.js), posted bare
-// and read by the same parser. Its byline is printed after the essay's title,
-// so saving renders the Ghost draft again.
-const CREDIT_FIELDS = { idPrefix: "essay-provenance" };
-
+// knows, in provenance-mcp's <provenance-editor> (provenanceEditorElement.js)
+// as on a puzzle. Its byline is printed after the essay's title, so saving
+// renders the Ghost draft again.
 function renderCreditForm(target, credit) {
-  if (!credit?.fields) return "";
+  if (!credit) return "";
   const path = essayCreditPath(target);
   const formId = `essay-credit-${target.kind}-${target.id}`;
   return `<details class="essay-credit">
       <summary><strong>Credit:</strong> ${credit.byline ? escapeHtml(credit.byline) : "none recorded"}</summary>
-      <form id="${escapeHtml(formId)}" class="provenance-form" data-essay-credit="${escapeHtml(path)}"${provenanceEditorAttributes(credit.fields)}>
-        <p class="meta">${credit.fields.current
+      <form id="${escapeHtml(formId)}" data-essay-credit="${escapeHtml(path)}">
+        <p class="meta">${credit.current
           ? "The agent is credited when it saves the essay; set what only you know here."
           : "No provenance has been recorded for this essay (it was saved before agents were credited). Add a drafting client only when you know one actually wrote it."} The byline is derived from provenance and printed after the essay's title, so saving renders the Ghost draft again; a published essay is unpublished in Ghost first, like any change readers would see.</p>
-        ${renderProvenanceFacts(credit.fields)}
-        <provenance-clients class="provenance-clients" data-form="${escapeHtml(formId)}">
-          ${renderProvenanceClientsIntro(credit.fields, { noun: "essay" })}
-          ${renderProvenanceClientRows(credit.fields, CREDIT_FIELDS)}
-        </provenance-clients>
-        ${renderProvenancePartField(credit.fields, { ...CREDIT_FIELDS, unset: true })}
-        ${renderProvenanceReviewedByField(credit.fields, CREDIT_FIELDS)}
-        <p class="meta">Each part is named by the byline it gives; the byline above previews your changes before you save. "Reviewed by" is for someone other than you: your attribution, not a sign-off they have to click.</p>
+        ${renderProvenanceEditor({
+          provenance: credit.provenance ?? null,
+          notes: `<p class="meta">"Reviewed by" is for someone other than you: your attribution, not a sign-off they have to click.</p>`,
+          unavailable: renderStoredProvenanceLines(credit)
+        })}
         <p><button type="submit">Save credits</button>
           <span class="meta" data-essay-credit-status role="status">${escapeHtml(storedSyncNote(path))}</span></p>
       </form>
@@ -262,8 +249,6 @@ export function bindEssaySync(root, { onSynced = () => {} } = {}) {
     const note = storedSyncNote(form.getAttribute("data-essay-credit"));
     if (status && note) status.textContent = note;
   }
-  // The credits form's byline follows its fields before they are saved.
-  bindProvenancePreview(root);
   root.addEventListener("submit", async event => {
     const form = event.target.closest?.("[data-essay-credit]");
     if (!form) return;
@@ -279,7 +264,8 @@ export function bindEssaySync(root, { onSynced = () => {} } = {}) {
       const saved = response.ok && body.credit === "saved";
       const text = stamped(saved
         ? `Saved; the Ghost draft is rendered again${body.byline ? `: ${body.byline}` : ""}.`
-        : `Failed: ${body.note || `HTTP ${response.status}`}`);
+        : body.credit === "untouched" ? body.note
+          : `Not saved: ${body.note || `HTTP ${response.status}`}`);
       if (status) status.textContent = text;
       storeSyncNote(path, text);
       if (saved) await onSynced(body);

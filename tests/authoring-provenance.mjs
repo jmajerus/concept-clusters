@@ -1,16 +1,10 @@
 import assert from "node:assert/strict";
 import {
   UNIDENTIFIED_GENERATIVE_SYSTEM,
-  applyProvenanceCollaboration,
-  applyGenerativeContributorModel,
-  applyProvenanceClientSetting,
-  applyReviewedBy,
   canonicalizeDocumentProvenance,
   formatGenerativeContributorLabel,
   inferCollaboration,
   inferContributorKind,
-  identifyUnnamedGenerativeContributor,
-  listGenerativeContributorsForEdit,
   normalizeGenerativeContributorDisplayName,
   normalizeAuthoringProvenance,
   normalizeReasoningLevel,
@@ -18,8 +12,6 @@ import {
   renderProvenanceL1,
   renderProvenanceL2,
   resolveLessonByline,
-  soleUnidentifiedGenerativeContributor,
-  unidentifiedGenerativeContributor,
   splitGenerativeContributorLabel,
   upsertGenerativeProvenance,
   upsertHumanProvenance,
@@ -232,17 +224,6 @@ export async function run() {
     ["provenance.reviewedBy must be at most 80 characters"]
   );
 
-  const named = applyReviewedBy({
-    provenance: { collaboration: "ai", contributors: [{ name: "Cursor" }] }
-  }, { reviewedBy: "Jane Expertsmith" });
-  assert.equal(named.provenance.reviewedBy, "Jane Expertsmith");
-  assert.equal(
-    resolveLessonByline({ provenance: named.provenance }),
-    "Drafted with Cursor; reviewed by Jane Expertsmith"
-  );
-  const unnamed = applyReviewedBy(named, { reviewedBy: "  " });
-  assert.equal(unnamed.provenance.reviewedBy, undefined);
-
   const parsedReviewer = SimplifiedPuzzleInputSchema.safeParse({
     id: "demo-puzzle",
     title: "Demo",
@@ -372,37 +353,6 @@ export async function run() {
     "Drafted with Cursor (Grok 4.6)"
   );
 
-  assert.deepEqual(
-    listGenerativeContributorsForEdit({
-      provenance: {
-        collaboration: "ai",
-        contributors: [{ name: "Cursor (Grok 4.6 High Fast)", model: "Grok 4.6 High Fast" }]
-      }
-    }),
-    [{ host: "Cursor", model: "Grok 4.6", reasoning: "", switch: "" }]
-  );
-
-  const strippedModel = applyGenerativeContributorModel({
-    provenance: {
-      collaboration: "ai",
-      contributors: [{ name: "Cursor (Grok 4.6 High Fast)" }]
-    }
-  }, { host: "Cursor", model: "Grok 4.6 High Fast" });
-  assert.deepEqual(strippedModel.provenance.contributors, [{ name: "Cursor (Grok 4.6)" }]);
-
-  const switchChanged = applyProvenanceClientSetting({
-    provenance: {
-      collaboration: "ai",
-      contributors: [{ name: "Cursor (Grok 4.6)", reasoning: "high", switch: "fast" }]
-    }
-  }, { host: "Cursor", field: "switch", value: "thinking" });
-  assert.equal(switchChanged.provenance.contributors[0].switch, "thinking");
-  assert.equal(switchChanged.provenance.contributors[0].speed, undefined);
-  assert.equal(
-    renderProvenanceL1(switchChanged.provenance),
-    "Drafted with Cursor (Grok 4.6 High Thinking)"
-  );
-
   const modelUpdated = upsertGenerativeProvenance(
     { collaboration: "ai", contributors: [{ name: "Cursor" }] },
     { system: "Cursor", model: "auto" }
@@ -420,22 +370,6 @@ export async function run() {
     { system: "Cursor" }
   );
   assert.deepEqual(modelKept.contributors, [{ name: "Cursor (Grok 4.6)" }]);
-
-  const withModel = applyGenerativeContributorModel({
-    provenance: {
-      collaboration: "ai",
-      contributors: [{ name: "Cursor" }]
-    },
-    learningIntroduction: {
-      requirement: "optional",
-      content: { text: "Body." }
-    }
-  }, { host: "Cursor", model: "auto" });
-  assert.deepEqual(withModel.provenance.contributors, [{ name: "Cursor (auto)" }]);
-  assert.equal(
-    resolveLessonByline({ provenance: withModel.provenance }),
-    "Drafted with Cursor (auto)"
-  );
 
   assert.deepEqual(
     normalizeAuthoringProvenance({ contributors: ["Claude"] }),
@@ -463,37 +397,6 @@ export async function run() {
     }
   );
 
-  const overridden = applyProvenanceCollaboration({
-    learningIntroduction: {
-      requirement: "optional",
-      content: { text: "Body." },
-      credit: "Drafted with Codex (GPT-5.6 Sol) and Cursor"
-    },
-    provenance: {
-      collaboration: "aiPrimary",
-      contributors: [
-        { name: "Codex (GPT-5.6 Sol)" },
-        { name: "Cursor" }
-      ]
-    }
-  }, {
-    collaboration: "humanPrimary",
-    authorName: "John Majerus"
-  });
-  assert.equal(overridden.provenance.collaboration, "humanPrimary");
-  assert.deepEqual(overridden.provenance.contributors, [
-    { name: "Codex (GPT-5.6 Sol)" },
-    { name: "Cursor" },
-    { name: "John Majerus" }
-  ]);
-  assert.equal(overridden.learningIntroduction.credit, undefined);
-  assert.equal(
-    resolveLessonByline({
-      introduction: overridden.learningIntroduction,
-      provenance: overridden.provenance
-    }),
-    "By Codex (GPT-5.6 Sol) and Cursor, with editorial direction by John Majerus"
-  );
   const folded = canonicalizeDocumentProvenance({
     id: "fold-me",
     learningIntroduction: {
@@ -654,13 +557,6 @@ export async function run() {
     ['provenance.contributors[0].reasoning must be one of default, light, medium, high, extra, extraHigh, ultra, max, noThinking']
   );
 
-  const clientSet = applyProvenanceClientSetting({
-    provenance: { collaboration: "ai", contributors: [{ name: "Cursor" }] }
-  }, { host: "Cursor", field: "reasoning", value: "Ultra" });
-  assert.equal(clientSet.provenance.contributors[0].reasoning, "ultra");
-  const cleared = applyProvenanceClientSetting(clientSet, { host: "Cursor", field: "reasoning", value: "" });
-  assert.equal(cleared.provenance.contributors[0].reasoning, undefined);
-
   // All four collaboration modes report an impossible choice rather than
   // quietly substituting one that fits. humanPrimary and aiPrimary used to
   // fall past the consistency check and get rewritten by inference, which
@@ -671,222 +567,11 @@ export async function run() {
     id: "mode-fixture",
     provenance: { collaboration: "human", contributors: [{ name: "John Majerus", kind: "human" }] }
   };
-  assert.throws(
-    () => applyProvenanceCollaboration(humanOnly, { collaboration: "aiPrimary" }),
-    /needs a generative contributor/
-  );
-  assert.throws(
-    () => applyProvenanceCollaboration(humanOnly, {
-      collaboration: "aiPrimary",
-      authorName: "John Majerus"
-    }),
-    /needs a generative contributor/,
-    "an author name supplies a human, never the missing generative side"
-  );
-  assert.throws(
-    () => applyProvenanceCollaboration(humanOnly, { collaboration: "ai" }),
-    /needs a generative contributor/
-  );
 
   const generativeOnly = {
     id: "mode-fixture",
     provenance: { collaboration: "ai", contributors: [{ name: "Cursor" }] }
   };
-  assert.throws(
-    () => applyProvenanceCollaboration(generativeOnly, { collaboration: "humanPrimary" }),
-    /needs a human contributor/
-  );
-  // Supplying the missing human is still the sanctioned route, and works.
-  assert.equal(
-    applyProvenanceCollaboration(generativeOnly, {
-      collaboration: "humanPrimary",
-      authorName: "John Majerus"
-    }).provenance.collaboration,
-    "humanPrimary"
-  );
-
-  // An unnamed generative contributor satisfies the AI side exactly as a named
-  // one does, so an MCP-written board whose client was never recognized can
-  // still be set to ai or aiPrimary by hand.
-  assert.equal(
-    applyProvenanceCollaboration({
-      id: "mode-fixture",
-      provenance: {
-        collaboration: "human",
-        contributors: [
-          { name: "John Majerus", kind: "human" },
-          { name: UNIDENTIFIED_GENERATIVE_SYSTEM, kind: "generative" }
-        ]
-      }
-    }, { collaboration: "aiPrimary" }).provenance.collaboration,
-    "aiPrimary"
-  );
-
-  // Naming the unnamed generative placeholder.
-  //
-  // "generative assistance" is not a contributor -- it is an unfilled blank
-  // about an agent that certainly ran, since reaching an authoring tool over
-  // MCP is itself the evidence. So naming it replaces in place rather than
-  // adding a second entry beside it. Suppressing the blank at render time
-  // instead would leave storage genuinely holding two generative contributors,
-  // and every consumer -- L1, L2, JSON-LD -- would have to know to hide one.
-  const unnamedBoard = () => ({
-    id: "unnamed-board",
-    provenance: {
-      collaboration: "ai",
-      contributors: [{ name: UNIDENTIFIED_GENERATIVE_SYSTEM, kind: "generative" }]
-    }
-  });
-
-  const filledIn = identifyUnnamedGenerativeContributor(unnamedBoard(), {
-    host: "Claude",
-    model: "Sonnet 5"
-  });
-  assert.equal(filledIn.provenance.contributors.length, 1);
-  assert.equal(renderProvenanceL1(filledIn.provenance), "Drafted with Claude (Sonnet 5)");
-  // Identical to reaching the same contributor through the model editor.
-  assert.deepEqual(
-    filledIn.provenance.contributors,
-    applyGenerativeContributorModel({ id: "unnamed-board" }, {
-      host: "Claude",
-      model: "Sonnet 5"
-    }).provenance.contributors
-  );
-
-  // Position, mode, and a human editor all survive being filled in.
-  const filledInMixed = identifyUnnamedGenerativeContributor({
-    id: "mixed-board",
-    provenance: {
-      collaboration: "aiPrimary",
-      contributors: [
-        { name: UNIDENTIFIED_GENERATIVE_SYSTEM, kind: "generative" },
-        { name: "John Majerus", kind: "human" }
-      ]
-    }
-  }, { host: "Cursor" });
-  assert.equal(filledInMixed.provenance.collaboration, "aiPrimary");
-  assert.deepEqual(
-    filledInMixed.provenance.contributors.map(entry => entry.name),
-    ["Cursor", "John Majerus"]
-  );
-
-  // Reasoning/switch tuned on the blank describe the run that is now named.
-  assert.equal(
-    identifyUnnamedGenerativeContributor({
-      id: "tuned-board",
-      provenance: {
-        collaboration: "ai",
-        contributors: [
-          { name: UNIDENTIFIED_GENERATIVE_SYSTEM, kind: "generative", reasoning: "high" }
-        ]
-      }
-    }, { host: "Codex" }).provenance.contributors[0].reasoning,
-    "high"
-  );
-
-  // A host a client actually presented is an observation. A human must not be
-  // able to type over one; correcting a stamp is remove-then-add, which
-  // records it as the claim it is.
-  assert.throws(
-    () => identifyUnnamedGenerativeContributor({
-      id: "stamped-board",
-      provenance: { collaboration: "ai", contributors: [{ name: "Claude Code" }] }
-    }, { host: "Cursor" }),
-    /no unnamed generative contributor/
-  );
-
-  // An unrecognized system must never reach a player-facing byline -- the same
-  // rule the MCP boundary applies to a client it cannot name.
-  assert.throws(
-    () => identifyUnnamedGenerativeContributor(unnamedBoard(), { host: "SomeNewBot" }),
-    /not a known drafting client/
-  );
-  assert.throws(
-    () => identifyUnnamedGenerativeContributor(unnamedBoard(), {
-      host: UNIDENTIFIED_GENERATIVE_SYSTEM
-    }),
-    /cannot be named as itself/
-  );
-
-  // Naming a client already credited would duplicate it, not add a collaborator.
-  assert.throws(
-    () => identifyUnnamedGenerativeContributor({
-      id: "dup-board",
-      provenance: {
-        collaboration: "ai",
-        contributors: [
-          { name: UNIDENTIFIED_GENERATIVE_SYSTEM, kind: "generative" },
-          { name: "Codex" }
-        ]
-      }
-    }, { host: "Codex" }),
-    /already a contributor/
-  );
-
-  assert.equal(
-    soleUnidentifiedGenerativeContributor(unnamedBoard().provenance)?.name,
-    UNIDENTIFIED_GENERATIVE_SYSTEM
-  );
-  // Not "sole" once a named agent is on record, so the blank is no longer the
-  // thing an add row should fill.
-  assert.equal(
-    soleUnidentifiedGenerativeContributor({
-      contributors: [{ name: UNIDENTIFIED_GENERATIVE_SYSTEM, kind: "generative" }, { name: "Codex" }]
-    }),
-    null
-  );
-  // ...but the blank is still findable, and still fillable, in that state.
-  assert.equal(
-    unidentifiedGenerativeContributor({
-      contributors: [{ name: UNIDENTIFIED_GENERATIVE_SYSTEM, kind: "generative" }, { name: "Codex" }]
-    })?.name,
-    UNIDENTIFIED_GENERATIVE_SYSTEM
-  );
-  assert.deepEqual(
-    identifyUnnamedGenerativeContributor({
-      id: "two-agent-board",
-      provenance: {
-        collaboration: "ai",
-        contributors: [{ name: "Codex" }, { name: UNIDENTIFIED_GENERATIVE_SYSTEM, kind: "generative" }]
-      }
-    }, { host: "Cursor" }).provenance.contributors.map(entry => entry.name),
-    ["Codex", "Cursor"]
-  );
-
-  // A human contributor whose name matches the agent being named.
-  //
-  // normalizeAuthoringProvenance deduplicates by name across kinds, so naming
-  // the blank "Claude" beside a *human* named "Claude" merged the two and kept
-  // only the human: collaboration fell to "human" and the byline became "By
-  // Claude" -- an AI-drafted puzzle asserting sole human authorship, which is
-  // exactly what the placeholder exists to prevent. Refused, not normalized.
-  assert.throws(
-    () => identifyUnnamedGenerativeContributor({
-      id: "namesake-board",
-      provenance: {
-        collaboration: "aiPrimary",
-        contributors: [
-          { name: UNIDENTIFIED_GENERATIVE_SYSTEM, kind: "generative" },
-          { name: "Claude", kind: "human" }
-        ]
-      }
-    }, { host: "Claude" }),
-    /already has a human contributor named "Claude"/
-  );
-  // The same name with a model suffix does not collide, and is allowed.
-  assert.deepEqual(
-    identifyUnnamedGenerativeContributor({
-      id: "namesake-board",
-      provenance: {
-        collaboration: "aiPrimary",
-        contributors: [
-          { name: UNIDENTIFIED_GENERATIVE_SYSTEM, kind: "generative" },
-          { name: "Claude", kind: "human" }
-        ]
-      }
-    }, { host: "Claude", model: "Sonnet 5" }).provenance.contributors.map(entry => entry.name),
-    ["Claude (Sonnet 5)", "Claude"]
-  );
 
   // Bylines show every Claude-family row as one entry; stored rows stay as
   // recorded, so this display rule can change without touching data.
