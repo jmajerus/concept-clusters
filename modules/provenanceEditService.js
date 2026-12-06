@@ -31,7 +31,9 @@ export const CC_EDIT_OPTIONS = Object.freeze({
   modelForm: "label",
   mixedDefault: "aiPrimary",
   suffixes: true,
-  collapseFamilies: true
+  collapseFamilies: true,
+  // Rows the editor writes carry an explicit kind (human or generative).
+  storeKind: true
 });
 
 /**

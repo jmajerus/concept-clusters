@@ -152,6 +152,8 @@ export function createProvenanceStampService({
         creditWorthy: Boolean(creditWorthy),
         mixedDefault: "aiPrimary",
         modelForm: "label",
+        // Every row the stamp writes carries kind, so CC renders bylines with no lookup.
+        storeKind: true,
         provenance: plainObject(provenance),
         frame
       });

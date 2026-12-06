@@ -294,6 +294,7 @@ export async function run() {
     creditWorthy: true,
     mixedDefault: "aiPrimary",
     modelForm: "label",
+    storeKind: true,
     provenance: null,
     frame: codexFrame
   });
