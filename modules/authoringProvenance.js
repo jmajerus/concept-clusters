@@ -1,23 +1,21 @@
-// Compact two-axis authoring provenance (see docs/dev-briefs/authoring-provenance-shape.md).
-// Model of record: collaboration mode + contributor names, plus each
-// generative contributor's own optional model/reasoning/switch and an
-// author-owned document-level reviewedBy. Kind is derived on read when
-// a name matches authoringHosts.js; provider data is never retained. This is
-// an internal stored-document model, not the MCP agent contract: MCP reads
-// omit it, and writes reject it while the server stamps a recognized client.
-// Player bylines are L1 projections. Dates/roles/scopes stay L3 / unused.
-import {
-  AUTHORING_SETTINGS,
-  fillAuthoringTemplate,
-  isKnownGenerativeSystemName,
-  knownHostLabelForName,
-  preferredCreditTemplateId
-} from "./authoringSettings.js";
-import { canonicalModelLabel } from "./authoringModelSuggestions.js";
-import {
-  formatSystemsList,
-  parseLessonCredit
-} from "./generativeAssistance.js";
+// Stored-document provenance: collaboration mode + contributor rows (see
+// docs/dev-briefs/authoring-provenance-shape.md), plus an author-owned
+// document-level reviewedBy.
+//
+// provenance-mcp owns every rule that needs a lookup: which names are AI
+// systems, their labels, model names, and the canonical stored form. Stamps
+// and the provenance editor write rows through it, already in the form the
+// credit line prints, each with its kind. This module needs no lookup:
+//
+//   - a row with kind "human" is a person; any other row is generative
+//     (the service writes every human row with kind "human");
+//   - the byline prints stored names verbatim, adding only each row's
+//     reasoning/switch labels and showing Claude and Claude Code rows as one
+//     entry (display rules the service applies the same way).
+//
+// The play app renders bylines in the browser, so this file must stay free of
+// server settings and lookups. tools/check-provenance-byline-drift.mjs checks
+// it against the service's own credit line.
 
 export const AUTHORING_PROVENANCE_COLLABORATION = Object.freeze([
   "human",
@@ -31,17 +29,14 @@ export const AUTHORING_PROVENANCE_KINDS = Object.freeze(["human", "generative"])
 /**
  * Byline name for a generative contributor whose client could not be
  * identified. Reaching an authoring tool through MCP is itself the evidence
- * of generative authorship -- a human does not call create_puzzle_draft by
- * hand -- so an unrecognized client is still recorded as AI, just unnamed.
- * Deliberately lowercase and descriptive rather than a product name, so the
- * byline reads "Drafted with generative assistance". It is intentionally not
- * registered in authoringHosts.js: it is the absence of a known host, not a
- * host, and must not appear in the admin host pickers as something
- * selectable. See docs/dev-briefs/shadow-draft-incident-postmortem.md.
+ * of generative authorship, so an unrecognized client is still recorded as
+ * AI, just unnamed. Lowercase and descriptive rather than a product name, so
+ * the byline reads "Drafted with generative assistance".
+ * See docs/dev-briefs/shadow-draft-incident-postmortem.md.
  */
 export const UNIDENTIFIED_GENERATIVE_SYSTEM = "generative assistance";
 
-/** Client reasoning/effort tier used during drafting (L3; optional). */
+/** Client reasoning/effort tier used during drafting (optional). */
 export const AUTHORING_PROVENANCE_REASONING_LEVELS = Object.freeze([
   "default",
   "light",
@@ -54,32 +49,8 @@ export const AUTHORING_PROVENANCE_REASONING_LEVELS = Object.freeze([
   "noThinking"
 ]);
 
-/** Client UI toggle used during drafting (L3; optional). Unset = default/off. */
-export const AUTHORING_PROVENANCE_SWITCHES = Object.freeze([
-  "fast",
-  "thinking"
-]);
-
-export const AUTHORING_PROVENANCE_SWITCH_LABELS = Object.freeze({
-  fast: "Fast",
-  thinking: "Thinking"
-});
-
-/** Author-owned reviewer name on the lesson byline. Not a contributor. */
-export const AUTHORING_PROVENANCE_REVIEWED_BY_MAX = 80;
-
-/** @deprecated Renamed to {@link AUTHORING_PROVENANCE_SWITCHES}. */
-export const AUTHORING_PROVENANCE_SPEED_LEVELS = AUTHORING_PROVENANCE_SWITCHES;
-
-/** @deprecated Renamed to {@link AUTHORING_PROVENANCE_SWITCH_LABELS}. */
-export const AUTHORING_PROVENANCE_SPEED_LABELS = AUTHORING_PROVENANCE_SWITCH_LABELS;
-
-const LEGACY_SPEED_LEVELS = Object.freeze(["normal", "max", "ultracode"]);
-const LEGACY_SPEED_LABELS = Object.freeze({
-  normal: "Normal",
-  max: "Max",
-  ultracode: "Ultracode"
-});
+/** Client UI toggle used during drafting (optional). Unset = default/off. */
+export const AUTHORING_PROVENANCE_SWITCHES = Object.freeze(["fast", "thinking"]);
 
 export const AUTHORING_PROVENANCE_REASONING_LABELS = Object.freeze({
   default: "Default",
@@ -93,41 +64,46 @@ export const AUTHORING_PROVENANCE_REASONING_LABELS = Object.freeze({
   noThinking: "No Thinking"
 });
 
+export const AUTHORING_PROVENANCE_SWITCH_LABELS = Object.freeze({
+  fast: "Fast",
+  thinking: "Thinking"
+});
+
+/** Author-owned reviewer name on the lesson byline. Not a contributor. */
+export const AUTHORING_PROVENANCE_REVIEWED_BY_MAX = 80;
+
+/**
+ * Credit-line wording, the same as provenance-mcp's (GET /api/credit-templates).
+ * Kept here because the play app renders in the browser; the drift check
+ * fails when the service's wording changes.
+ */
+export const CREDIT_TEMPLATES = Object.freeze({
+  directed: "By {hosts}, with editorial direction by {author}",
+  compact: "{hosts}; editor: {author}",
+  draftedOnly: "Drafted with {hosts}",
+  humanOnly: "By {author}",
+  aiPrimary: "Drafted with {hosts}; edited by {author}"
+});
+export const CREDIT_PREFERRED_TEMPLATE = "directed";
+export const CREDIT_MAX_LENGTH = 160;
+/** Concept Clusters' mode for mixed human + AI rows with no stored mode. */
+export const CREDIT_MIXED_DEFAULT = "aiPrimary";
+
+/** Claude and Claude Code: one family, shown as one byline entry. */
+const CLAUDE_FAMILY = Object.freeze({ root: "Claude", members: Object.freeze(["Claude", "Claude Code"]) });
+
 const COLLABORATION_SET = new Set(AUTHORING_PROVENANCE_COLLABORATION);
 const KIND_SET = new Set(AUTHORING_PROVENANCE_KINDS);
 const REASONING_SET = new Set(AUTHORING_PROVENANCE_REASONING_LEVELS);
 const SWITCH_SET = new Set(AUTHORING_PROVENANCE_SWITCHES);
-const LEGACY_SPEED_SET = new Set(LEGACY_SPEED_LEVELS);
-
-const CLIENT_TIER_LABELS = Object.freeze(
-  [
-    ...Object.values(AUTHORING_PROVENANCE_REASONING_LABELS),
-    ...Object.values(AUTHORING_PROVENANCE_SWITCH_LABELS),
-    ...Object.values(LEGACY_SPEED_LABELS)
-  ].sort((a, b) => b.length - a.length)
-);
 
 function nonEmptyString(value) {
   return typeof value === "string" && !!value.trim();
 }
 
-/** Peel trailing reasoning/switch labels off a model string (longest match first). */
-export function stripClientTierLabelsFromModel(model) {
-  let rest = typeof model === "string" ? model.trim() : "";
-  let changed = true;
-  while (changed && rest) {
-    changed = false;
-    for (const label of CLIENT_TIER_LABELS) {
-      if (rest === label) return "";
-      const suffix = ` ${label}`;
-      if (rest.endsWith(suffix)) {
-        rest = rest.slice(0, -suffix.length).trim();
-        changed = true;
-        break;
-      }
-    }
-  }
-  return rest;
+/** Comparison key for names, as the service's N(): trimmed, single-spaced, lowercase. */
+function nameKey(name) {
+  return String(name ?? "").trim().replace(/\s+/g, " ").toLowerCase();
 }
 
 export function normalizeReasoningLevel(value) {
@@ -148,70 +124,9 @@ export function normalizeClientSwitch(value) {
   return match ? match[0] : undefined;
 }
 
-function migrateLegacySpeedField(value) {
-  if (!nonEmptyString(value)) return undefined;
-  const trimmed = value.trim();
-  if (trimmed === "fast" || trimmed.toLowerCase() === "fast") return "fast";
-  if (LEGACY_SPEED_SET.has(trimmed)) return undefined;
-  const legacy = Object.entries(LEGACY_SPEED_LABELS)
-    .find(([, label]) => label.toLowerCase() === trimmed.toLowerCase());
-  if (legacy) return undefined;
-  return undefined;
-}
-
-/** @deprecated Use {@link normalizeClientSwitch}. */
-export function normalizeSpeedLevel(value) {
-  return normalizeClientSwitch(value) || migrateLegacySpeedField(value);
-}
-
-function pickProvenanceReviewerSettings(raw) {
-  const out = {};
-  const reviewedBy = normalizeReviewedBy(raw?.reviewedBy);
-  if (reviewedBy) out.reviewedBy = reviewedBy;
-  return out;
-}
-
-/**
- * Fold legacy document-wide provenance.reasoning/.switch (pre-per-client)
- * onto the sole generative contributor, when there is exactly one -- the
- * only case where "whose reasoning was this" is unambiguous. Zero or
- * multiple generative contributors drop the legacy value rather than guess.
- */
-function foldLegacyClientSettings(provenance, raw, settings = AUTHORING_SETTINGS) {
-  if (!provenance) return provenance;
-  const legacyReasoning = normalizeReasoningLevel(raw?.reasoning);
-  const legacySwitch = normalizeClientSwitch(raw?.switch) || migrateLegacySpeedField(raw?.speed);
-  if (!legacyReasoning && !legacySwitch) return provenance;
-
-  const generative = expandContributors(provenance.contributors, settings)
-    .filter(entry => entry.kind === "generative");
-  if (generative.length !== 1) return provenance;
-  const target = generative[0];
-  const targetKey = generativeHostKey(target.name, settings);
-  if (
-    (legacyReasoning && nonEmptyString(target.reasoning)) &&
-    (legacySwitch && nonEmptyString(target.switch))
-  ) {
-    return provenance;
-  }
-
-  const contributors = provenance.contributors.map(existing => {
-    const expanded = expandProvenanceContributor(existing, settings);
-    if (!expanded || expanded.kind !== "generative" || generativeHostKey(expanded.name, settings) !== targetKey) {
-      return existing;
-    }
-    return compactProvenanceContributor({
-      ...expanded,
-      ...(legacyReasoning && !nonEmptyString(expanded.reasoning) ? { reasoning: legacyReasoning } : {}),
-      ...(legacySwitch && !nonEmptyString(expanded.switch) ? { switch: legacySwitch } : {})
-    }, settings);
-  });
-  return { ...provenance, contributors };
-}
-
 /**
  * Optional reviewer display name. Blank/invalid values omit the field.
- * Not a contributor — it does not change collaboration inference.
+ * Not a contributor: it does not change the collaboration mode.
  */
 export function normalizeReviewedBy(value) {
   if (typeof value !== "string") return "";
@@ -220,342 +135,141 @@ export function normalizeReviewedBy(value) {
   return name;
 }
 
-function appendReviewedBy(line, provenance) {
-  if (!line) return null;
-  const name = normalizeReviewedBy(provenance?.reviewedBy);
-  if (!name) return line;
-  return `${line}; reviewed by ${name}`;
-}
-
-function contributorNameKey(name) {
-  return String(name).trim().toLowerCase();
-}
-
-/**
- * Split a generative contributor label into stable host + optional model.
- * Known hosts use the settings table; unknown names fall back to a trailing
- * parenthetical when present.
- */
-export function splitGenerativeContributorLabel(name, settings = AUTHORING_SETTINGS) {
-  if (!nonEmptyString(name)) return { host: "", model: "" };
-  const trimmed = name.trim();
-  const known = knownHostLabelForName(trimmed, settings);
-  if (known) {
-    const system = known.system;
-    if (trimmed === system) return { host: system, model: "" };
-    const prefix = `${system} (`;
-    if (trimmed.startsWith(prefix) && trimmed.endsWith(")")) {
-      return { host: system, model: trimmed.slice(prefix.length, -1).trim() };
-    }
-    return { host: system, model: "" };
-  }
-  const match = trimmed.match(/^(.+?)\s+\(([^)]+)\)\s*$/);
-  if (match) {
-    return { host: match[1].trim(), model: match[2].trim() };
-  }
-  return { host: trimmed, model: "" };
-}
-
-/** Drop a model string's leading host token when it repeats the host label. */
-export function stripRedundantHostModelPrefix(host, model) {
-  const hostTrim = typeof host === "string" ? host.trim() : "";
-  const modelTrim = typeof model === "string" ? model.trim() : "";
-  if (!hostTrim || !modelTrim) return modelTrim;
-  if (modelTrim.toLowerCase() === hostTrim.toLowerCase()) return "";
-  const prefix = `${hostTrim} `;
-  if (modelTrim.toLowerCase().startsWith(prefix.toLowerCase())) {
-    const rest = modelTrim.slice(prefix.length).trim();
-    return rest || modelTrim;
-  }
-  return modelTrim;
-}
-
-function normalizeModelForContributor(host, model, settings = AUTHORING_SETTINGS) {
-  return canonicalModelLabel(
-    stripRedundantHostModelPrefix(host, model),
-    settings.modelSuggestions
-  );
-}
-
-/** Compose a generative contributor display/storage name from host + model. */
-export function formatGenerativeContributorLabel(host, model, settings = AUTHORING_SETTINGS) {
-  const hostLabel = typeof host === "string" ? host.trim() : "";
-  if (!hostLabel) return "";
-  const modelLabel = normalizeModelForContributor(hostLabel, model, settings);
-  if (!modelLabel) return hostLabel;
-  if (settings.hosts?.includeModelInLabel === false) return hostLabel;
-  return `${hostLabel} (${modelLabel})`;
-}
-
-/** Display labels for stored client reasoning/switch, in byline order. */
-export function formatProvenanceClientTierSuffix(provenance) {
-  const parts = [];
-  const reasoning = normalizeReasoningLevel(provenance?.reasoning);
-  const switchId = normalizeClientSwitch(provenance?.switch) ||
-    migrateLegacySpeedField(provenance?.speed);
-  if (reasoning) parts.push(AUTHORING_PROVENANCE_REASONING_LABELS[reasoning]);
-  if (switchId) parts.push(AUTHORING_PROVENANCE_SWITCH_LABELS[switchId]);
-  return parts.join(" ");
-}
-
-/**
- * L1 generative name: host (model) plus that contributor's own reasoning/
- * switch labels. Both concatenate when present: "Cursor (Grok 4.6 High Fast)".
- * Accepts an expanded contributor ({ name, reasoning?, switch? }) or a bare
- * name string (no suffix).
- */
-export function formatGenerativeBylineName(contributor, settings = AUTHORING_SETTINGS) {
-  const name = typeof contributor === "string" ? contributor : contributor?.name;
-  const display = normalizeGenerativeContributorDisplayName(name, settings);
-  if (!nonEmptyString(display)) return display;
-  const suffix = formatProvenanceClientTierSuffix(contributor);
-  const match = display.match(/^(.*)\s+\(([^)]+)\)\s*$/);
-  if (match) {
-    const host = match[1];
-    const modelCore = stripClientTierLabelsFromModel(match[2].trim());
-    const inner = [modelCore, suffix].filter(Boolean).join(" ");
-    return inner ? `${host} (${inner})` : host;
-  }
-  return suffix ? `${display} (${suffix})` : display;
-}
-
-/**
- * Normalize a stored generative contributor name for display (bylines, admin).
- * Collapses repeats like "Cursor (Cursor Grok 4.6)" → "Cursor (Grok 4.6)".
- */
-export function normalizeGenerativeContributorDisplayName(name, settings = AUTHORING_SETTINGS) {
-  if (!nonEmptyString(name)) return name;
-  const trimmed = name.trim();
-  const { host, model } = splitGenerativeContributorLabel(trimmed, settings);
-  if (!model) return trimmed;
-  return formatGenerativeContributorLabel(host, model, settings) || trimmed;
-}
-
-/** Stable upsert key for generative contributors (host label, not full name). */
-export function generativeHostKey(name, settings = AUTHORING_SETTINGS) {
-  if (!nonEmptyString(name)) return "";
-  const known = knownHostLabelForName(name.trim(), settings);
-  if (known) return known.system.trim().toLowerCase();
-  return contributorNameKey(splitGenerativeContributorLabel(name.trim(), settings).host);
-}
-
-/** Infer kind from the known-host allowlist; unknown names default to human. */
-export function inferContributorKind(name, settings = AUTHORING_SETTINGS) {
-  return isKnownGenerativeSystemName(name, settings) ? "generative" : "human";
-}
-
-/**
- * Expand a stored or loose contributor for mode inference / L1 / L2.
- * Always yields `{ kind, name, model? }` with kind filled in.
- */
-export function expandProvenanceContributor(entry, settings = AUTHORING_SETTINGS) {
-  if (typeof entry === "string" && entry.trim()) {
-    const name = entry.trim();
-    return { kind: inferContributorKind(name, settings), name };
+/** A stored row read as { kind, name, model?, reasoning?, switch? }, or null. */
+function readContributor(entry) {
+  if (typeof entry === "string") {
+    return entry.trim() ? { kind: "generative", name: entry.trim() } : null;
   }
   if (!entry || typeof entry !== "object" || Array.isArray(entry)) return null;
   if (!nonEmptyString(entry.name)) return null;
-  const name = entry.name.trim();
-  const inferred = inferContributorKind(name, settings);
-  const kind = KIND_SET.has(entry.kind) ? entry.kind : inferred;
-  const next = { kind, name };
-  if (nonEmptyString(entry.model)) next.model = entry.model.trim();
-  else {
-    const parsedModel = splitGenerativeContributorLabel(name, settings).model;
-    if (parsedModel) next.model = parsedModel;
-  }
-  if (nonEmptyString(entry.reasoning)) next.reasoning = entry.reasoning.trim();
-  if (nonEmptyString(entry.switch)) next.switch = entry.switch.trim();
-  return next;
+  const row = { kind: entry.kind === "human" ? "human" : "generative", name: entry.name.trim() };
+  if (nonEmptyString(entry.model)) row.model = entry.model.trim();
+  if (nonEmptyString(entry.reasoning)) row.reasoning = entry.reasoning.trim();
+  if (nonEmptyString(entry.switch)) row.switch = entry.switch.trim();
+  return row;
+}
+
+function readContributors(list) {
+  return (Array.isArray(list) ? list : []).map(readContributor).filter(Boolean);
 }
 
 /**
- * Persist only non-derivable fields. Kind is omitted when it matches host
- * inference; provider is never persisted.
- * Explicit kind overrides (e.g. treating a host name as human) are kept.
+ * The lean stored shape of one row: a string stays a string; an object keeps
+ * name, a valid kind, model, and recognised reasoning/switch.
  */
-export function compactProvenanceContributor(entry, settings = AUTHORING_SETTINGS) {
-  const expanded = expandProvenanceContributor(entry, settings);
-  if (!expanded) return null;
-  const inferred = inferContributorKind(expanded.name, settings);
-  const next = { name: expanded.name };
-  if (KIND_SET.has(expanded.kind) && expanded.kind !== inferred) {
-    next.kind = expanded.kind;
-  }
-  if (nonEmptyString(expanded.model)) {
-    const embedded = expanded.name.toLowerCase().includes(
-      `(${expanded.model.trim().toLowerCase()})`
-    );
-    if (!embedded) next.model = expanded.model;
-  }
-  if (nonEmptyString(expanded.reasoning)) next.reasoning = expanded.reasoning;
-  if (nonEmptyString(expanded.switch)) next.switch = expanded.switch;
-  return next;
+function storedContributor(entry) {
+  if (typeof entry === "string") return entry.trim() || null;
+  if (!entry || typeof entry !== "object" || Array.isArray(entry)) return null;
+  if (!nonEmptyString(entry.name)) return null;
+  const row = { name: entry.name.trim() };
+  if (KIND_SET.has(entry.kind)) row.kind = entry.kind;
+  if (nonEmptyString(entry.model)) row.model = entry.model.trim();
+  const reasoning = normalizeReasoningLevel(entry.reasoning);
+  if (reasoning) row.reasoning = reasoning;
+  const clientSwitch = normalizeClientSwitch(entry.switch);
+  if (clientSwitch) row.switch = clientSwitch;
+  return row;
+}
+
+function storedName(entry) {
+  return typeof entry === "string" ? entry : entry.name;
+}
+
+/** The mode the kinds imply: human, ai, or the mixed default. Null with no rows. */
+export function inferCollaboration(contributors, mixedDefault = CREDIT_MIXED_DEFAULT) {
+  const rows = readContributors(contributors);
+  const humans = rows.some(row => row.kind === "human");
+  const generative = rows.some(row => row.kind === "generative");
+  if (humans && !generative) return "human";
+  if (generative && !humans) return "ai";
+  if (humans && generative) return mixedDefault;
+  return null;
 }
 
 /**
- * Coerce a loose agent-friendly contributor into the expanded runtime shape.
- * Prefer compactProvenanceContributor when writing storage.
+ * Keep the mode consistent with the rows' kinds: a sole-kind mode that no
+ * longer fits becomes the inferred one; humanPrimary/aiPrimary is kept while
+ * both kinds remain.
  */
-export function coerceProvenanceContributor(entry, settings = AUTHORING_SETTINGS) {
-  return expandProvenanceContributor(entry, settings);
-}
-
-function normalizeContributor(entry, settings = AUTHORING_SETTINGS) {
-  const expanded = expandProvenanceContributor(entry, settings);
-  if (!expanded) return null;
-  const explicitKind = entry && typeof entry === "object" && !Array.isArray(entry) &&
-    KIND_SET.has(entry.kind) ? entry.kind : null;
-  // A caller may deliberately classify a known host name as human (or an
-  // unknown name as generative). Keep that non-derivable override intact.
-  if (explicitKind && explicitKind !== inferContributorKind(expanded.name, settings)) {
-    return compactProvenanceContributor(entry, settings);
-  }
-
-  const split = splitGenerativeContributorLabel(expanded.name, settings);
-  if (split.model) {
-    const knownHost = knownHostLabelForName(split.host, settings);
-    if (knownHost || expanded.kind === "generative") {
-      const model = expanded.model || split.model;
-      const name = formatGenerativeContributorLabel(
-        knownHost?.system || split.host,
-        model,
-        settings
-      );
-      return compactProvenanceContributor({
-        kind: "generative",
-        name,
-        ...(expanded.model ? { model: canonicalModelLabel(expanded.model, settings.modelSuggestions) } : {}),
-        ...(expanded.reasoning ? { reasoning: expanded.reasoning } : {}),
-        ...(expanded.switch ? { switch: expanded.switch } : {})
-      }, settings);
-    }
-  }
-
-  if (isKnownGenerativeSystemName(expanded.name, settings)) {
-    const known = knownHostLabelForName(expanded.name, settings);
-    return compactProvenanceContributor({
-      kind: "generative",
-      name: known?.system || expanded.name,
-      ...(expanded.model ? { model: canonicalModelLabel(expanded.model, settings.modelSuggestions) } : {}),
-      ...(expanded.reasoning ? { reasoning: expanded.reasoning } : {}),
-      ...(expanded.switch ? { switch: expanded.switch } : {})
-    }, settings);
-  }
-  return compactProvenanceContributor(entry, settings);
-}
-
-function expandContributors(list, settings = AUTHORING_SETTINGS) {
-  return (list || [])
-    .map(entry => expandProvenanceContributor(entry, settings))
-    .filter(Boolean);
+function reconciledCollaboration(collaboration, contributors) {
+  const inferred = inferCollaboration(contributors);
+  if (!inferred) return COLLABORATION_SET.has(collaboration) ? collaboration : undefined;
+  if (!COLLABORATION_SET.has(collaboration)) return inferred;
+  const mixed = mode => mode === "humanPrimary" || mode === "aiPrimary";
+  if (mixed(collaboration)) return mixed(inferred) ? collaboration : inferred;
+  return collaboration === inferred ? collaboration : inferred;
 }
 
 /**
- * Normalize loose provenance (optional collaboration; string contributors)
- * into the lean stored shape. Returns undefined when empty/invalid input.
- * Mixed human+AI defaults to aiPrimary (honest for agent-authored drafts);
- * set collaboration to humanPrimary when a human has taken editorial lead.
+ * Normalize provenance into the lean stored shape, without any lookup:
+ * trims names, drops empty rows, merges rows with the same name, and makes
+ * the mode agree with the rows' kinds. Names are kept as written (the service
+ * writes them in canonical form). Returns undefined for empty/invalid input.
  */
-export function normalizeAuthoringProvenance(raw, settings = AUTHORING_SETTINGS) {
-  if (raw === undefined) return undefined;
+export function normalizeAuthoringProvenance(raw) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return undefined;
-
   const contributors = [];
-  const seen = new Set();
-  for (const entry of raw.contributors || []) {
-    const next = normalizeContributor(entry, settings);
-    if (!next) continue;
-    const key = contributorNameKey(next.name);
-    if (seen.has(key)) {
-      const index = contributors.findIndex(c => contributorNameKey(c.name) === key);
-      if (index >= 0) {
-        contributors[index] = compactProvenanceContributor({
-          ...expandProvenanceContributor(contributors[index], settings),
-          ...expandProvenanceContributor(entry, settings),
-          name: next.name
-        }, settings);
-      }
+  const indexByKey = new Map();
+  for (const entry of Array.isArray(raw.contributors) ? raw.contributors : []) {
+    const row = storedContributor(entry);
+    if (!row) continue;
+    const key = nameKey(storedName(row));
+    if (indexByKey.has(key)) {
+      const index = indexByKey.get(key);
+      const earlier = contributors[index];
+      contributors[index] = typeof row === "string"
+        ? earlier
+        : { ...(typeof earlier === "string" ? { name: earlier } : earlier), ...row };
       continue;
     }
-    seen.add(key);
-    contributors.push(next);
+    indexByKey.set(key, contributors.length);
+    contributors.push(row);
   }
   if (!contributors.length) return undefined;
-
-  const expanded = expandContributors(contributors, settings);
-  let collaboration = COLLABORATION_SET.has(raw.collaboration)
-    ? raw.collaboration
-    : inferCollaboration(expanded);
+  const collaboration = reconciledCollaboration(raw.collaboration, contributors);
   if (!collaboration) return undefined;
-
-  const reconciled = reconcileCollaboration({
-    collaboration,
-    contributors,
-    ...pickProvenanceReviewerSettings(raw)
-  }, settings);
-  return foldLegacyClientSettings(reconciled, raw, settings);
+  const reviewedBy = normalizeReviewedBy(raw.reviewedBy);
+  return { collaboration, contributors, ...(reviewedBy ? { reviewedBy } : {}) };
 }
 
 export function validateAuthoringProvenance(raw, label = "provenance") {
   if (raw === undefined) return [];
-  const normalized = normalizeAuthoringProvenance(raw);
-  if (!normalized) {
-    if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
-      return [`${label} must be an object when present`];
-    }
-    if (!Array.isArray(raw.contributors) || raw.contributors.length === 0) {
-      return [`${label}.contributors must be a non-empty array when provenance is present`];
-    }
-    return [`${label} could not be normalized to a valid collaboration + contributors shape`];
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    return [`${label} must be an object when present`];
   }
-
+  if (!Array.isArray(raw.contributors) || raw.contributors.length === 0) {
+    return [`${label}.contributors must be a non-empty array when provenance is present`];
+  }
   const errors = [];
-  if (!COLLABORATION_SET.has(normalized.collaboration)) {
-    errors.push(
-      `${label}.collaboration must be one of ${AUTHORING_PROVENANCE_COLLABORATION.join(", ")}`
-    );
+  if (raw.collaboration !== undefined && !COLLABORATION_SET.has(raw.collaboration)) {
+    errors.push(`${label}.collaboration must be one of ${AUTHORING_PROVENANCE_COLLABORATION.join(", ")}`);
   }
-  const expanded = expandContributors(normalized.contributors);
   const seen = new Set();
   let humans = 0;
   let generative = 0;
-  expanded.forEach((entry, index) => {
+  raw.contributors.forEach((entry, index) => {
     const entryLabel = `${label}.contributors[${index}]`;
-    if (!KIND_SET.has(entry.kind)) {
-      errors.push(
-        `${entryLabel}.kind must be one of ${AUTHORING_PROVENANCE_KINDS.join(", ")}`
-      );
-    }
-    if (!nonEmptyString(entry.name)) {
+    const row = readContributor(entry);
+    if (!row) {
       errors.push(`${entryLabel}.name must be a non-empty string`);
+      return;
     }
-    const key = contributorNameKey(entry.name);
-    if (seen.has(key)) {
-      errors.push(
-        `${entryLabel} duplicates name "${entry.name}"; upsert in place`
-      );
+    if (entry && typeof entry === "object" && entry.kind !== undefined && !KIND_SET.has(entry.kind)) {
+      errors.push(`${entryLabel}.kind must be one of ${AUTHORING_PROVENANCE_KINDS.join(", ")}`);
     }
+    const key = nameKey(row.name);
+    if (seen.has(key)) errors.push(`${entryLabel} duplicates name "${row.name}"; upsert in place`);
     seen.add(key);
-    if (entry.kind === "human") humans += 1;
-    if (entry.kind === "generative") generative += 1;
-    if (entry.reasoning !== undefined && entry.reasoning !== null && entry.reasoning !== "") {
-      if (!normalizeReasoningLevel(entry.reasoning)) {
-        errors.push(
-          `${entryLabel}.reasoning must be one of ${AUTHORING_PROVENANCE_REASONING_LEVELS.join(", ")}`
-        );
-      }
+    if (row.kind === "human") humans += 1;
+    else generative += 1;
+    if (row.reasoning && !normalizeReasoningLevel(row.reasoning)) {
+      errors.push(`${entryLabel}.reasoning must be one of ${AUTHORING_PROVENANCE_REASONING_LEVELS.join(", ")}`);
     }
-    if (entry.switch !== undefined && entry.switch !== null && entry.switch !== "") {
-      if (!normalizeClientSwitch(entry.switch)) {
-        errors.push(
-          `${entryLabel}.switch must be one of ${AUTHORING_PROVENANCE_SWITCHES.join(", ")}`
-        );
-      }
+    if (row.switch && !normalizeClientSwitch(row.switch)) {
+      errors.push(`${entryLabel}.switch must be one of ${AUTHORING_PROVENANCE_SWITCHES.join(", ")}`);
     }
   });
-
-  const mode = normalized.collaboration;
+  const mode = raw.collaboration;
   if (mode === "human" && generative > 0) {
     errors.push(`${label}: collaboration "human" cannot include generative contributors`);
   }
@@ -563,20 +277,7 @@ export function validateAuthoringProvenance(raw, label = "provenance") {
     errors.push(`${label}: collaboration "ai" cannot include human contributors`);
   }
   if ((mode === "humanPrimary" || mode === "aiPrimary") && (humans < 1 || generative < 1)) {
-    errors.push(
-      `${label}: collaboration "${mode}" requires at least one human and one generative contributor`
-    );
-  }
-
-  // Explicit mode that fights inferred kinds (e.g. agent forced "ai" with a person).
-  if (
-    COLLABORATION_SET.has(raw.collaboration) &&
-    raw.collaboration !== normalized.collaboration &&
-    (raw.collaboration === "human" || raw.collaboration === "ai")
-  ) {
-    errors.push(
-      `${label}: collaboration "${raw.collaboration}" is inconsistent with contributor kinds`
-    );
+    errors.push(`${label}: collaboration "${mode}" requires at least one human and one generative contributor`);
   }
   if (raw.reviewedBy !== undefined && raw.reviewedBy !== null && raw.reviewedBy !== "") {
     if (typeof raw.reviewedBy !== "string") {
@@ -586,466 +287,152 @@ export function validateAuthoringProvenance(raw, label = "provenance") {
       if (!name) {
         errors.push(`${label}.reviewedBy must be a non-empty string when present`);
       } else if (name.length > AUTHORING_PROVENANCE_REVIEWED_BY_MAX) {
-        errors.push(
-          `${label}.reviewedBy must be at most ${AUTHORING_PROVENANCE_REVIEWED_BY_MAX} characters`
-        );
+        errors.push(`${label}.reviewedBy must be at most ${AUTHORING_PROVENANCE_REVIEWED_BY_MAX} characters`);
       }
     }
   }
   return errors;
 }
 
-/** Replace-or-append by name. Does not invent or change collaboration. */
-export function upsertProvenanceContributor(provenance, contributor) {
-  const nextContributor = normalizeContributor(contributor);
-  if (!nextContributor) return provenance;
+/** True when this row is the unnamed generative placeholder. */
+export function isUnidentifiedGenerativeContributor(entry) {
+  const row = readContributor(entry);
+  return Boolean(row && row.kind === "generative" &&
+    nameKey(row.name) === UNIDENTIFIED_GENERATIVE_SYSTEM);
+}
 
-  const base = provenance && typeof provenance === "object" && !Array.isArray(provenance)
-    ? provenance
-    : null;
-  const contributors = Array.isArray(base?.contributors) ? [...base.contributors] : [];
-  const key = contributorNameKey(nextContributor.name);
-  const index = contributors.findIndex(existing =>
-    existing &&
-    nonEmptyString(existing.name) &&
-    contributorNameKey(existing.name) === key
-  );
-  if (index < 0) contributors.push(nextContributor);
-  else {
-    contributors[index] = compactProvenanceContributor({
-      ...expandProvenanceContributor(contributors[index]),
-      ...expandProvenanceContributor(nextContributor),
-      name: nextContributor.name
-    });
+/** "Label (tail)" → { label, tail }; a name without a trailing parenthetical has no tail. */
+function splitTail(name) {
+  const match = name.match(/^(.+?)\s+\(([^)]+)\)\s*$/);
+  return match ? { label: match[1].trim(), tail: match[2].trim() } : { label: name, tail: "" };
+}
+
+/** Reasoning then switch, as labels: "High Fast". */
+function tierSuffix({ reasoning, switch: clientSwitch } = {}) {
+  return [
+    AUTHORING_PROVENANCE_REASONING_LABELS[normalizeReasoningLevel(reasoning)] || "",
+    AUTHORING_PROVENANCE_SWITCH_LABELS[normalizeClientSwitch(clientSwitch)] || ""
+  ].filter(Boolean).join(" ");
+}
+
+function withInner(label, parts) {
+  const inner = parts.filter(Boolean).join(" ");
+  return inner ? `${label} (${inner})` : label;
+}
+
+/** A generative row's byline name: its stored name, with its reasoning/switch inside the parentheses. */
+function generativeBylineName(row) {
+  if (nameKey(row.name) === UNIDENTIFIED_GENERATIVE_SYSTEM) return UNIDENTIFIED_GENERATIVE_SYSTEM;
+  const { label, tail } = splitTail(row.name);
+  return withInner(label, [tail, tierSuffix(row)]);
+}
+
+function claudeFamilyLabel(row) {
+  const { label } = splitTail(row.name);
+  return CLAUDE_FAMILY.members.find(member => nameKey(member) === nameKey(label)) || null;
+}
+
+/**
+ * Generative byline names in order. Two or more Claude-family rows become one
+ * entry where the first stood: "Claude Code" when every row is Claude Code,
+ * else "Claude"; distinct models in order; reasoning and switch only when
+ * every row agrees. Display only: stored rows stay as recorded.
+ */
+function generativeBylineNames(rows) {
+  const family = rows.filter(claudeFamilyLabel);
+  if (family.length < 2) return rows.map(generativeBylineName);
+  const labels = new Set(family.map(claudeFamilyLabel));
+  const label = labels.size === 1 ? [...labels][0] : CLAUDE_FAMILY.root;
+  const models = [];
+  for (const row of family) {
+    const { tail } = splitTail(row.name);
+    if (tail && !models.some(model => nameKey(model) === nameKey(tail))) models.push(tail);
   }
-
-  return {
-    ...(base || {}),
-    ...(base?.collaboration ? { collaboration: base.collaboration } : {}),
-    contributors
+  const agreed = field => {
+    const values = new Set(family.map(row => row[field] || ""));
+    return values.size === 1 ? [...values][0] : "";
   };
-}
-
-/**
- * Infer a consistent collaboration mode from contributor kinds when seeding.
- * Accepts lean or expanded contributor entries.
- */
-export function inferCollaboration(contributors, settings = AUTHORING_SETTINGS) {
-  const list = expandContributors(contributors, settings);
-  let humans = 0;
-  let generative = 0;
-  for (const entry of list) {
-    if (entry.kind === "human") humans += 1;
-    if (entry.kind === "generative") generative += 1;
-  }
-  if (humans && !generative) return "human";
-  if (generative && !humans) return "ai";
-  if (humans && generative) return "aiPrimary";
-  return null;
-}
-
-/**
- * Keep collaboration consistent after adding a contributor. Never invent people.
- * Sole-kind modes upgrade to aiPrimary when the other kind appears; explicit
- * humanPrimary / aiPrimary is preserved while both kinds remain.
- */
-export function reconcileCollaboration(provenance, settings = AUTHORING_SETTINGS) {
-  if (!provenance || typeof provenance !== "object") return provenance;
-  const contributors = Array.isArray(provenance.contributors)
-    ? provenance.contributors.map(entry =>
-      compactProvenanceContributor(entry, settings)
-    ).filter(Boolean)
-    : [];
-  const inferred = inferCollaboration(contributors, settings);
-  const clientSettings = pickProvenanceReviewerSettings(provenance);
-  if (!inferred) {
-    const collaboration = COLLABORATION_SET.has(provenance.collaboration)
-      ? provenance.collaboration
-      : undefined;
-    if (collaboration) return { collaboration, contributors, ...clientSettings };
-    if (contributors.length) return { contributors, ...clientSettings };
-    return provenance;
-  }
-
-  let collaboration = provenance.collaboration;
-  if (!COLLABORATION_SET.has(collaboration)) {
-    collaboration = inferred;
-  } else if (collaboration === "human" && inferred !== "human") {
-    collaboration = inferred;
-  } else if (collaboration === "ai" && inferred !== "ai") {
-    collaboration = inferred;
-  } else if (
-    (collaboration === "humanPrimary" || collaboration === "aiPrimary") &&
-    inferred !== "humanPrimary" &&
-    inferred !== "aiPrimary"
-  ) {
-    collaboration = inferred;
-  }
-
-  const next = { collaboration, contributors, ...pickProvenanceReviewerSettings(provenance) };
-  return next;
-}
-
-/**
- * Upsert a generative system into provenance and reconcile mode.
- * model/reasoning/switch each follow "provided wins, else preserve what's
- * already stored for this host" -- a host-only stamp (typical Cursor MCP)
- * must not wipe a stored model or reasoning/switch just by omitting them.
- * Pass "" explicitly to clear a field.
- */
-export function upsertGenerativeProvenance(
-  provenance,
-  { system, model, reasoning, switch: switchValue } = {},
-  settings = AUTHORING_SETTINGS
-) {
-  if (!nonEmptyString(system)) return provenance;
-
-  const trimmedSystem = system.trim();
-  const { host, model: parsedModel } = splitGenerativeContributorLabel(trimmedSystem, settings);
-  const hostLabel = knownHostLabelForName(trimmedSystem, settings)?.system || host;
-  const modelProvided = model !== undefined;
-  let resolvedModel = modelProvided
-    ? (typeof model === "string" ? model.trim() : "")
-    : (parsedModel || "");
-  const reasoningProvided = reasoning !== undefined;
-  const resolvedReasoning = reasoningProvided && typeof reasoning === "string" ? reasoning.trim() : "";
-  const switchProvided = switchValue !== undefined;
-  const resolvedSwitch = switchProvided && typeof switchValue === "string" ? switchValue.trim() : "";
-
-  const base = provenance && typeof provenance === "object" && !Array.isArray(provenance)
-    ? provenance
-    : null;
-  const contributors = Array.isArray(base?.contributors) ? [...base.contributors] : [];
-  const targetKey = generativeHostKey(hostLabel, settings);
-  const index = contributors.findIndex(existing => {
-    if (!existing || !nonEmptyString(existing.name)) return false;
-    const expanded = expandProvenanceContributor(existing, settings);
-    if (expanded?.kind !== "generative") return false;
-    return generativeHostKey(expanded.name, settings) === targetKey;
+  const collapsed = withInner(label, [
+    models.join(", "),
+    tierSuffix({ reasoning: agreed("reasoning"), switch: agreed("switch") })
+  ]);
+  return rows.flatMap(row => {
+    if (row === family[0]) return [collapsed];
+    return family.includes(row) ? [] : [generativeBylineName(row)];
   });
-  const existingExpanded = index >= 0 ? expandProvenanceContributor(contributors[index], settings) : null;
-
-  // Explicit model: "" still clears.
-  if (index >= 0 && !modelProvided && !parsedModel) {
-    const existingSplit = splitGenerativeContributorLabel(existingExpanded.name, settings);
-    resolvedModel = existingExpanded.model || existingSplit.model || "";
-  }
-  resolvedModel = canonicalModelLabel(resolvedModel, settings.modelSuggestions);
-  const finalReasoning = reasoningProvided ? resolvedReasoning : (existingExpanded?.reasoning || "");
-  const finalSwitch = switchProvided ? resolvedSwitch : (existingExpanded?.switch || "");
-
-  const name = formatGenerativeContributorLabel(hostLabel, resolvedModel, settings);
-
-  const nextContributor = compactProvenanceContributor({
-    kind: "generative",
-    name,
-    ...(resolvedModel ? { model: resolvedModel } : {}),
-    ...(finalReasoning ? { reasoning: finalReasoning } : {}),
-    ...(finalSwitch ? { switch: finalSwitch } : {})
-  }, settings);
-  if (!nextContributor) return provenance;
-
-  if (index < 0) contributors.push(nextContributor);
-  else contributors[index] = nextContributor;
-
-  const next = {
-    ...(base || {}),
-    ...(base?.collaboration ? { collaboration: base.collaboration } : {}),
-    contributors
-  };
-  return reconcileCollaboration(next, settings);
 }
 
-/** Upsert a human into provenance and reconcile mode. */
-export function upsertHumanProvenance(provenance, { name } = {}) {
-  if (!nonEmptyString(name)) return provenance;
-  const next = upsertProvenanceContributor(provenance, {
-    kind: "human",
-    name: name.trim()
-  });
-  return reconcileCollaboration(next);
-}
-
-export function contributorsByKind(provenance, kind, settings = AUTHORING_SETTINGS) {
-  return expandContributors(provenance?.contributors, settings)
-    .filter(entry => entry.kind === kind)
-    .map(entry => entry.name);
-}
-
-/** L2 agent/admin summary — mode + names; no dates/roles/scopes. */
-export function renderProvenanceL2(provenance, settings = AUTHORING_SETTINGS) {
-  if (!provenance || !COLLABORATION_SET.has(provenance.collaboration)) return null;
-  const contributors = collapseClaudeFamilyEntries(
-    expandContributors(provenance.contributors, settings), settings);
-  if (!contributors.length) return null;
-  const parts = contributors.map(entry => {
-    const name = entry.collapsed
-      ? entry.name
-      : entry.kind === "generative"
-      ? normalizeGenerativeContributorDisplayName(entry.name, settings)
-      : entry.name;
-    return `${name} (${entry.kind})`;
-  });
-  return appendReviewedBy(`${provenance.collaboration}: ${parts.join("; ")}`, provenance);
+/** "A", "A and B", "A, B, and C". */
+export function joinNames(names) {
+  const list = (names || []).map(name => String(name).trim()).filter(Boolean);
+  if (list.length <= 1) return list[0] ?? "";
+  if (list.length === 2) return `${list[0]} and ${list[1]}`;
+  return `${list.slice(0, -1).join(", ")}, and ${list.at(-1)}`;
 }
 
 /**
- * L1 player byline from mode + names. Product-side; not the agent contract.
- * Uses AUTHORING_SETTINGS.credit templates where they fit.
+ * Player byline (L1), the same line provenance-mcp's /api/credit prints for
+ * stored rows with Concept Clusters' options. Null when nothing fits.
+ * Options mirror the service's credit params; the defaults are Concept
+ * Clusters'.
  */
-export function renderProvenanceL1(provenance, settings = AUTHORING_SETTINGS) {
-  if (!provenance || !COLLABORATION_SET.has(provenance.collaboration)) return null;
-  const humans = contributorsByKind(provenance, "human", settings);
-  const generativeEntries = collapseClaudeFamilyEntries(
-    expandContributors(provenance.contributors, settings), settings)
-    .filter(entry => entry.kind === "generative");
-  const namedGenerative = generativeEntries.filter(entry =>
-    !isUnidentifiedGenerativeContributor(entry, settings)
-  );
-  // The unnamed placeholder records an original draft whose client was never
-  // identified. Once a named client is also credited, "generative assistance"
-  // adds nothing a reader can use, so the player byline leaves it out. The
-  // stored contributor and the admin summary still keep it.
-  const generative = (namedGenerative.length ? namedGenerative : generativeEntries)
-    .map(entry => entry.bylineName || formatGenerativeBylineName(entry, settings));
-  const templates = settings.credit?.templates || {};
-  const humanList = formatSystemsList(humans);
-  const genList = formatSystemsList(generative);
-
-  let line = null;
-  switch (provenance.collaboration) {
-    case "human":
-      line = humanList
-        ? fillAuthoringTemplate(templates.humanOnly || "By {author}", { author: humanList })
-        : null;
-      break;
-    case "ai":
-      line = genList
-        ? fillAuthoringTemplate(templates.draftedOnly || "Drafted with {hosts}", { hosts: genList })
-        : null;
-      break;
-    case "humanPrimary": {
-      if (!genList && !humanList) break;
-      if (!genList) {
-        line = fillAuthoringTemplate(templates.humanOnly || "By {author}", { author: humanList });
-        break;
-      }
-      if (!humanList) {
-        line = fillAuthoringTemplate(templates.draftedOnly || "Drafted with {hosts}", { hosts: genList });
-        break;
-      }
-      const preferredId = preferredCreditTemplateId(settings);
-      const template = templates[preferredId] || templates.directed;
-      line = fillAuthoringTemplate(template, { hosts: genList, author: humanList });
-      break;
-    }
-    case "aiPrimary": {
-      if (!genList && !humanList) break;
-      if (!humanList) {
-        line = fillAuthoringTemplate(templates.draftedOnly || "Drafted with {hosts}", { hosts: genList });
-        break;
-      }
-      if (!genList) {
-        line = fillAuthoringTemplate(templates.humanOnly || "By {author}", { author: humanList });
-        break;
-      }
-      line = `Drafted with ${genList}; edited by ${humanList}`;
-      break;
-    }
-    default:
-      break;
-  }
-  return appendReviewedBy(line, provenance);
-}
-
-function applyCreditMax(line, settings = AUTHORING_SETTINGS) {
-  if (!line) return null;
-  const max = settings.credit?.maxLength || 160;
-  if (line.length <= max) return line;
-  const withoutReviewer = line.replace(/; reviewed by [^;]+$/, "");
-  if (withoutReviewer !== line && withoutReviewer.length <= max) return withoutReviewer;
-  return null;
-}
-
-/**
- * Normalize current provenance and parseable lesson credits. When L1 can
- * render, drop the duplicated stored credit so the byline stays derived.
- * Opaque freeform credits remain author-owned text.
- */
-export function canonicalizeDocumentProvenance(document, {
-  settings = AUTHORING_SETTINGS
+export function renderProvenanceL1(provenance, {
+  mixedDefault = CREDIT_MIXED_DEFAULT,
+  preferred = CREDIT_PREFERRED_TEMPLATE,
+  maxLength = CREDIT_MAX_LENGTH,
+  templates = CREDIT_TEMPLATES
 } = {}) {
-  if (!document || typeof document !== "object" || Array.isArray(document)) {
-    return document;
-  }
+  if (!provenance || typeof provenance !== "object" || Array.isArray(provenance)) return null;
+  const rows = readContributors(provenance.contributors);
+  const mode = provenance.collaboration ?? inferCollaboration(rows, mixedDefault);
+  if (!COLLABORATION_SET.has(mode)) return null;
+  const author = joinNames(rows.filter(row => row.kind === "human").map(row => row.name));
+  let generative = rows.filter(row => row.kind === "generative");
+  // The unnamed placeholder adds nothing once a named client is credited.
+  const named = generative.filter(row => nameKey(row.name) !== UNIDENTIFIED_GENERATIVE_SYSTEM);
+  if (named.length) generative = named;
+  const hosts = joinNames(generativeBylineNames(generative));
+  const all = { ...CREDIT_TEMPLATES, ...templates };
+  const fill = id => (all[id] ?? "").replace("{hosts}", () => hosts).replace("{author}", () => author);
+  let line = null;
+  if (mode === "human") line = author ? fill("humanOnly") : null;
+  else if (mode === "ai") line = hosts ? fill("draftedOnly") : null;
+  else if (hosts && author) line = fill(mode === "humanPrimary" ? preferred : "aiPrimary");
+  else if (hosts) line = fill("draftedOnly");
+  else if (author) line = fill("humanOnly");
+  if (line === null) return null;
+  const reviewer = normalizeReviewedBy(provenance.reviewedBy);
+  const full = reviewer ? `${line}; reviewed by ${reviewer}` : line;
+  if (full.length <= maxLength) return full;
+  return line.length <= maxLength ? line : null;
+}
+
+/** Admin summary (L2): mode, then each stored row with its kind. */
+export function renderProvenanceL2(provenance) {
+  if (!provenance || !COLLABORATION_SET.has(provenance.collaboration)) return null;
+  const rows = readContributors(provenance.contributors);
+  if (!rows.length) return null;
+  const line = `${provenance.collaboration}: ${rows.map(row => `${row.name} (${row.kind})`).join("; ")}`;
+  const reviewer = normalizeReviewedBy(provenance.reviewedBy);
+  return reviewer ? `${line}; reviewed by ${reviewer}` : line;
+}
+
+/** A copy of the document with its provenance in the lean stored shape; invalid provenance is left for validation to report. */
+export function canonicalizeDocumentProvenance(document) {
+  if (!document || typeof document !== "object" || Array.isArray(document)) return document;
   const next = structuredClone(document);
-  let provenance = next.provenance && typeof next.provenance === "object"
-    ? next.provenance
-    : undefined;
-
-  const intro = next.learningIntroduction;
-  if (intro && typeof intro === "object" && !Array.isArray(intro)) {
-    const credit = typeof intro.credit === "string" ? intro.credit.trim() : "";
-    const parsed = credit ? parseLessonCredit(credit, settings) : null;
-
-    if (parsed?.author) {
-      if (isKnownGenerativeSystemName(parsed.author, settings)) {
-        const known = knownHostLabelForName(parsed.author, settings);
-        provenance = upsertGenerativeProvenance(provenance, {
-          system: known?.system || parsed.author
-        }, settings);
-      } else {
-        provenance = upsertHumanProvenance(provenance, { name: parsed.author });
-      }
-    }
-    for (const host of parsed?.hosts || []) {
-      provenance = upsertGenerativeProvenance(provenance, { system: host });
-    }
-    // Bylines that name editorial direction imply humanPrimary, not the
-    // automatic mixed-contributor default (aiPrimary).
-    const editorialByline = parsed &&
-      ["directed", "compact", "legacyAssist"].includes(parsed.acceptId);
-    if (editorialByline && provenance) {
-      provenance = reconcileCollaboration({
-        ...provenance,
-        collaboration: "humanPrimary"
-      }, settings);
-    }
-
-    if (provenance) {
-      provenance = normalizeAuthoringProvenance(provenance, settings) || provenance;
-      next.provenance = provenance;
-      const l1 = applyCreditMax(renderProvenanceL1(provenance, settings), settings);
-      // Drop stored credit when absent or parseable — byline becomes derived.
-      // Keep opaque freeform credits as a legacy escape hatch.
-      if (l1 && (!credit || parsed)) delete intro.credit;
-    }
-  } else if (provenance) {
-    next.provenance = normalizeAuthoringProvenance(provenance, settings) || provenance;
-  }
-
+  const provenance = next.provenance ? normalizeAuthoringProvenance(next.provenance) : undefined;
+  if (provenance) next.provenance = provenance;
   if (!next.provenance) delete next.provenance;
   return next;
 }
 
-/** True when this contributor is the unnamed generative placeholder. */
-export function isUnidentifiedGenerativeContributor(entry, settings = AUTHORING_SETTINGS) {
-  const expanded = expandProvenanceContributor(entry, settings);
-  if (!expanded || expanded.kind !== "generative") return false;
-  return generativeHostKey(expanded.name, settings) ===
-    generativeHostKey(UNIDENTIFIED_GENERATIVE_SYSTEM, settings);
-}
-
-function claudeFamilySystems(settings = AUTHORING_SETTINGS) {
-  const labels = settings?.hosts?.labels || {};
-  return {
-    claude: labels.claude?.system || "Claude",
-    claudeCode: labels["claude-code"]?.system || "Claude Code"
-  };
-}
-
 /**
- * True for a Claude or Claude Code contributor. The MCP call frame cannot
- * tell those two surfaces apart (claude.ai web reports itself as claude-code),
- * so the server always credits "Claude" and the editor alone may say
- * "Claude Code".
+ * Lesson byline: a hand-written learningIntroduction.credit wins; otherwise
+ * the provenance byline.
  */
-export function isClaudeFamilyContributor(name, settings = AUTHORING_SETTINGS) {
-  const { claude, claudeCode } = claudeFamilySystems(settings);
-  const key = generativeHostKey(name, settings);
-  return key === generativeHostKey(claude, settings) ||
-    key === generativeHostKey(claudeCode, settings);
-}
-
-/**
- * The Claude-family name an MCP stamp should update: the editor's "Claude
- * Code" when that is the only Claude-family row, otherwise "Claude". Keeps a
- * later stamp from adding "Claude" beside a row the editor already marked.
- */
-export function claudeFamilyStampSystem(provenance, settings = AUTHORING_SETTINGS) {
-  const { claude, claudeCode } = claudeFamilySystems(settings);
-  const hosts = new Set(contributorsByKind(provenance, "generative", settings)
-    .map(name => generativeHostKey(name, settings)));
-  return hosts.has(generativeHostKey(claudeCode, settings)) &&
-    !hosts.has(generativeHostKey(claude, settings))
-    ? claudeCode
-    : claude;
-}
-
-/**
- * Bylines show every Claude-family row as one entry. Stored rows stay as
- * recorded; this is display policy only, so it can change without touching
- * data. One row renders as before. Several: "Claude Code" only when every row
- * is Claude Code, otherwise "Claude"; distinct models in recorded order
- * ("Claude (Sonnet 5, Sonnet 5.5)"); reasoning and switch only when every
- * row agrees.
- */
-function collapseClaudeFamilyEntries(entries, settings = AUTHORING_SETTINGS) {
-  const isFamily = entry => entry.kind === "generative" &&
-    isClaudeFamilyContributor(entry.name, settings);
-  const family = entries.filter(isFamily);
-  if (family.length < 2) return entries;
-
-  const systems = claudeFamilySystems(settings);
-  const claudeCodeKey = generativeHostKey(systems.claudeCode, settings);
-  const host = family.every(entry => generativeHostKey(entry.name, settings) === claudeCodeKey)
-    ? systems.claudeCode
-    : systems.claude;
-  const models = [];
-  for (const entry of family) {
-    const raw = entry.model || splitGenerativeContributorLabel(entry.name, settings).model || "";
-    const model = normalizeModelForContributor(
-      host,
-      stripClientTierLabelsFromModel(raw),
-      settings
-    );
-    if (model && !models.some(existing => contributorNameKey(existing) === contributorNameKey(model))) {
-      models.push(model);
-    }
-  }
-  const agreed = field => {
-    const values = new Set(family.map(entry => entry[field] || ""));
-    return values.size === 1 ? [...values][0] : "";
-  };
-  const settingsAgreed = {
-    ...(agreed("reasoning") ? { reasoning: agreed("reasoning") } : {}),
-    ...(agreed("switch") ? { switch: agreed("switch") } : {})
-  };
-  // Composed here, not by the single-model name normalizer, which would read
-  // the model list as one model.
-  const inner = [models.join(", "), formatProvenanceClientTierSuffix(settingsAgreed)]
-    .filter(Boolean).join(" ");
-  const collapsed = {
-    kind: "generative",
-    name: models.length ? `${host} (${models.join(", ")})` : host,
-    ...settingsAgreed,
-    collapsed: true,
-    bylineName: inner ? `${host} (${inner})` : host
-  };
-  const first = entries.indexOf(family[0]);
-  return entries.flatMap((entry, index) => {
-    if (index === first) return [collapsed];
-    return isFamily(entry) ? [] : [entry];
-  });
-}
-
-/**
- * Player/admin byline: opaque credit wins; otherwise prefer the derived L1
- * provenance line.
- */
-export function resolveLessonByline({
-  introduction = null,
-  provenance = null,
-  settings = AUTHORING_SETTINGS
-} = {}) {
-  const authored = typeof introduction?.credit === "string"
-    ? introduction.credit.trim()
-    : "";
-  const parsed = authored ? parseLessonCredit(authored, settings) : null;
-  if (authored && !parsed) return authored;
-
-  const fromProvenance = applyCreditMax(renderProvenanceL1(provenance, settings), settings);
-  if (fromProvenance) return fromProvenance;
+export function resolveLessonByline({ introduction = null, provenance = null } = {}) {
+  const authored = typeof introduction?.credit === "string" ? introduction.credit.trim() : "";
   if (authored) return authored;
-  return null;
+  return renderProvenanceL1(provenance) || null;
 }

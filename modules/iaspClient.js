@@ -10,7 +10,6 @@ import { isSameOriginRequest } from "./draftReviewSubmit.js";
 import { syncEssayFromGhost } from "./ghostEssayLinks.js";
 import { essayPanelSummary } from "./essayPanel.js";
 import { authoringDatabaseUrl } from "./postgresPool.js";
-import { AUTHORING_SETTINGS } from "./authoringSettings.js";
 import { renderProvenanceL1, renderProvenanceL2 } from "./authoringProvenance.js";
 import {
   applyProvenanceFields,
@@ -90,12 +89,12 @@ export async function loadEssayPanelSummary({ contentDocuments, target, actor, e
  * <provenance-editor> edits, and the lines Concept Clusters derives from it
  * (the byline, and what shows while provenance-mcp is down).
  */
-export function essayCreditSummary(document, { settings = AUTHORING_SETTINGS } = {}) {
+export function essayCreditSummary(document) {
   const provenance = document?.provenance || null;
   return {
     provenance,
-    current: renderProvenanceL2(provenance, settings) || null,
-    byline: renderProvenanceL1(provenance, settings) || null
+    current: renderProvenanceL2(provenance) || null,
+    byline: renderProvenanceL1(provenance) || null
   };
 }
 
@@ -165,7 +164,7 @@ export async function handleEssayAdminRequest(req, res, {
       });
       console.log(`[essay] credits for ${essay.id} saved; Ghost draft rendered again`);
       send(200, "application/json; charset=utf-8", JSON.stringify({
-        credit: "saved", byline: renderProvenanceL1(provenance, AUTHORING_SETTINGS) || null, revision: essay.revision
+        credit: "saved", byline: renderProvenanceL1(provenance) || null, revision: essay.revision
       }));
       return true;
     }

@@ -1,491 +1,199 @@
 import assert from "node:assert/strict";
 import {
+  CREDIT_MAX_LENGTH,
   UNIDENTIFIED_GENERATIVE_SYSTEM,
   canonicalizeDocumentProvenance,
-  formatGenerativeContributorLabel,
   inferCollaboration,
-  inferContributorKind,
-  normalizeGenerativeContributorDisplayName,
+  isUnidentifiedGenerativeContributor,
   normalizeAuthoringProvenance,
   normalizeReasoningLevel,
-  reconcileCollaboration,
   renderProvenanceL1,
   renderProvenanceL2,
   resolveLessonByline,
-  splitGenerativeContributorLabel,
-  upsertGenerativeProvenance,
-  upsertHumanProvenance,
   validateAuthoringProvenance
 } from "../modules/authoringProvenance.js";
-import {
-  canonicalModelLabel,
-  modelToHostSlug
-} from "../modules/authoringModelSuggestions.js";
 import { canonicalizeAuthoredDocumentFields } from "../modules/authoredPuzzleDocument.js";
 import { SimplifiedPuzzleInputSchema } from "../modules/simplifiedPuzzleSchema.js";
 
-export const name = "Authoring provenance (two-axis)";
+export const name = "Authoring provenance (lookup-free byline)";
+
+const jane = { name: "Jane Doe", kind: "human" };
+const board = provenance => ({
+  id: "demo-puzzle",
+  title: "Demo",
+  category: "computer-science",
+  clusters: [
+    { name: "A", fact: "Fact A", seeds: ["one", "two"], floatingTerms: ["three"] },
+    { name: "B", fact: "Fact B", seeds: ["four", "five"], floatingTerms: ["six"] }
+  ],
+  provenance
+});
 
 export async function run() {
-  assert.equal(modelToHostSlug("GPT-5.6 Sol"), "gpt-5.6-sol");
-  assert.equal(modelToHostSlug("Claude Opus 5"), "claude-opus-5");
-  assert.equal(canonicalModelLabel("gpt-5.6-sol"), "GPT-5.6 Sol");
-  assert.equal(canonicalModelLabel("GPT-5.6 Sol"), "GPT-5.6 Sol");
   assert.equal(normalizeReasoningLevel("Default"), "default");
-  assert.equal(normalizeReasoningLevel("max"), "max");
+  assert.equal(normalizeReasoningLevel("Extra High"), "extraHigh");
+  assert.equal(normalizeReasoningLevel("nope"), undefined);
 
-  assert.deepEqual(
-    validateAuthoringProvenance({
-      collaboration: "ai",
-      contributors: [{ kind: "generative", name: "Cursor" }]
-    }),
-    []
-  );
-  assert.ok(
-    validateAuthoringProvenance({
-      collaboration: "human",
-      contributors: [{ kind: "generative", name: "Cursor" }]
-    }).some(msg => /inconsistent/.test(msg))
-  );
-  // Incomplete mixed modes heal to the sole-kind mode rather than failing.
-  assert.deepEqual(
-    validateAuthoringProvenance({
-      collaboration: "humanPrimary",
-      contributors: [{ kind: "generative", name: "Cursor" }]
-    }),
-    []
-  );
-  assert.equal(
-    normalizeAuthoringProvenance({
-      collaboration: "humanPrimary",
-      contributors: [{ kind: "generative", name: "Cursor" }]
-    }).collaboration,
-    "ai"
-  );
+  // Kind: a row is human only when it says so. No name lookup: a product
+  // name marked human is a person, an unmarked name is AI.
+  assert.equal(inferCollaboration([jane]), "human");
+  assert.equal(inferCollaboration(["Jane Doe"]), "ai");
+  assert.equal(inferCollaboration([{ name: "Cursor", kind: "human" }]), "human");
+  assert.equal(inferCollaboration([jane, "Cursor"]), "aiPrimary");
+  assert.equal(inferCollaboration([jane, "Cursor"], "humanPrimary"), "humanPrimary");
+  assert.equal(inferCollaboration([]), null);
 
-  const seeded = upsertGenerativeProvenance(undefined, {
-    system: "Cursor",
-    provider: "Cursor"
-  });
-  assert.deepEqual(seeded, {
-    collaboration: "ai",
-    contributors: [{ name: "Cursor" }]
-  });
+  // Normalize: shape only. Names stay as written; strings stay strings;
+  // provider and unknown values drop; same-name rows merge; the mode
+  // follows the kinds.
   assert.deepEqual(
     normalizeAuthoringProvenance({
-      contributors: [{ kind: "generative", name: "Unlisted Assistant", provider: "Example Provider" }]
+      contributors: [
+        "  Claude  ",
+        { name: "Codex (gpt-6-sol)", provider: "OpenAI", reasoning: "High", switch: "bogus" },
+        { name: " Jane Doe ", kind: "human" },
+        { name: "codex (GPT-6-SOL)", model: "gpt-6-sol" }
+      ],
+      reviewedBy: "  Jane   Expertsmith "
     }),
     {
-      collaboration: "ai",
-      contributors: [{ kind: "generative", name: "Unlisted Assistant" }]
-    },
-    "provider must be discarded rather than persisted for unknown hosts"
-  );
-
-  const mixed = upsertHumanProvenance(seeded, { name: "Jane Doe" });
-  assert.equal(mixed.collaboration, "aiPrimary");
-  assert.deepEqual(mixed.contributors, [
-    { name: "Cursor" },
-    { name: "Jane Doe" }
-  ]);
-  assert.equal(renderProvenanceL2(mixed), "aiPrimary: Cursor (generative); Jane Doe (human)");
-  assert.equal(
-    renderProvenanceL1(mixed),
-    "Drafted with Cursor; edited by Jane Doe"
-  );
-  // A later named client does not make the unnamed original draft a second
-  // product in the player byline. Storage and the admin summary still hold it.
-  assert.equal(
-    renderProvenanceL1({
-      collaboration: "ai",
-      contributors: [
-        { name: UNIDENTIFIED_GENERATIVE_SYSTEM, kind: "generative" },
-        { name: "Claude Code", kind: "generative" },
-        { name: "Codex (GPT-5.6 Luna Max)", kind: "generative" }
-      ]
-    }),
-    "Drafted with Claude Code and Codex (GPT-5.6 Luna)"
-  );
-  assert.equal(
-    renderProvenanceL2({
-      collaboration: "ai",
-      contributors: [
-        { name: UNIDENTIFIED_GENERATIVE_SYSTEM, kind: "generative" },
-        { name: "Claude Code", kind: "generative" }
-      ]
-    }),
-    "ai: generative assistance (generative); Claude Code (generative)"
-  );
-  // The exact client surface remains visible in both L1 (byline) and L2
-  // (admin/review).
-  assert.equal(
-    renderProvenanceL1({
       collaboration: "aiPrimary",
       contributors: [
-        { name: "Claude Code (Claude Sonnet 5)", reasoning: "high" },
-        { name: "John Majerus" }
+        "Claude",
+        { name: "codex (GPT-6-SOL)", reasoning: "high", model: "gpt-6-sol" },
+        { name: "Jane Doe", kind: "human" }
       ],
       reviewedBy: "Jane Expertsmith"
-    }),
-    "Drafted with Claude Code (Claude Sonnet 5 High); edited by John Majerus; reviewed by Jane Expertsmith"
-  );
-  assert.equal(
-    renderProvenanceL2({
-      collaboration: "aiPrimary",
-      contributors: [
-        { name: "Claude Code (Claude Sonnet 5)" },
-        { name: "John Majerus" }
-      ],
-      reviewedBy: "Jane Expertsmith"
-    }),
-    "aiPrimary: Claude Code (Claude Sonnet 5) (generative); John Majerus (human); reviewed by Jane Expertsmith"
-  );
-  assert.equal(
-    renderProvenanceL1({
-      collaboration: "aiPrimary",
-      contributors: [
-        { name: "Claude" },
-        { name: "Jane Doe" }
-      ]
-    }),
-    "Drafted with Claude; edited by Jane Doe"
-  );
-
-  assert.equal(inferCollaboration([{ name: "A" }]), "human");
-  assert.equal(
-    reconcileCollaboration({
-      collaboration: "human",
-      contributors: [
-        { name: "A" },
-        { name: "Cursor" }
-      ]
-    }).collaboration,
-    "aiPrimary"
-  );
-
-  const parsed = SimplifiedPuzzleInputSchema.safeParse({
-    id: "demo-puzzle",
-    title: "Demo",
-    category: "computer-science",
-    clusters: [
-      {
-        name: "A",
-        fact: "Fact A",
-        seeds: ["one", "two"],
-        floatingTerms: ["three"]
-      },
-      {
-        name: "B",
-        fact: "Fact B",
-        seeds: ["four", "five"],
-        floatingTerms: ["six"]
-      }
-    ],
-    provenance: {
-      contributors: ["Cursor", "Jane Doe"]
     }
-  });
+  );
+  assert.equal(normalizeAuthoringProvenance({ collaboration: "humanPrimary", contributors: ["Cursor"] }).collaboration, "ai");
+  assert.equal(normalizeAuthoringProvenance({ collaboration: "human", contributors: [jane, "Cursor"] }).collaboration, "aiPrimary");
+  assert.equal(normalizeAuthoringProvenance({ collaboration: "humanPrimary", contributors: [jane, "Cursor"] }).collaboration, "humanPrimary");
+  assert.equal(normalizeAuthoringProvenance({ contributors: [] }), undefined);
+  assert.equal(normalizeAuthoringProvenance(["Claude"]), undefined);
+  assert.deepEqual(
+    normalizeAuthoringProvenance({ collaboration: "ai", contributors: ["Cursor"], reviewedBy: "" }),
+    { collaboration: "ai", contributors: ["Cursor"] }
+  );
+
+  // Validate.
+  assert.deepEqual(validateAuthoringProvenance({ collaboration: "ai", contributors: ["Cursor"] }), []);
+  assert.deepEqual(validateAuthoringProvenance(undefined), []);
+  assert.deepEqual(validateAuthoringProvenance("Claude"), ["provenance must be an object when present"]);
+  assert.deepEqual(validateAuthoringProvenance({ contributors: [] }),
+    ["provenance.contributors must be a non-empty array when provenance is present"]);
+  assert.deepEqual(validateAuthoringProvenance({ collaboration: "human", contributors: ["Cursor"] }),
+    ['provenance: collaboration "human" cannot include generative contributors']);
+  assert.deepEqual(validateAuthoringProvenance({ collaboration: "ai", contributors: [jane] }),
+    ['provenance: collaboration "ai" cannot include human contributors']);
+  assert.deepEqual(validateAuthoringProvenance({ collaboration: "aiPrimary", contributors: ["Cursor"] }),
+    ['provenance: collaboration "aiPrimary" requires at least one human and one generative contributor']);
+  assert.deepEqual(validateAuthoringProvenance({ collaboration: "ai", contributors: ["Cursor", " cursor "] }),
+    ['provenance.contributors[1] duplicates name "cursor"; upsert in place']);
+  assert.deepEqual(validateAuthoringProvenance({ collaboration: "ai", contributors: [{ name: "Cursor", reasoning: "nope" }] }),
+    ["provenance.contributors[0].reasoning must be one of default, light, medium, high, extra, extraHigh, ultra, max, noThinking"]);
+  assert.deepEqual(validateAuthoringProvenance({ collaboration: "ai", contributors: [{ name: "Cursor", kind: "robot" }] }),
+    ["provenance.contributors[0].kind must be one of human, generative"]);
+  assert.deepEqual(validateAuthoringProvenance({ collaboration: "ai", contributors: ["Cursor"], reviewedBy: "x".repeat(81) }),
+    ["provenance.reviewedBy must be at most 80 characters"]);
+
+  // Byline wording: every mode and its fallbacks.
+  const l1 = (collaboration, contributors, extra = {}) => renderProvenanceL1({ collaboration, contributors, ...extra });
+  assert.equal(l1("human", [jane, { name: "John Roe", kind: "human" }]), "By Jane Doe and John Roe");
+  assert.equal(l1("ai", ["Claude", "Codex", "Cursor"]), "Drafted with Claude, Codex, and Cursor");
+  assert.equal(l1("humanPrimary", [jane, "Claude"]), "By Claude, with editorial direction by Jane Doe");
+  assert.equal(l1("aiPrimary", ["Claude", jane]), "Drafted with Claude; edited by Jane Doe");
+  assert.equal(l1("humanPrimary", ["Claude"]), "Drafted with Claude");
+  assert.equal(l1("aiPrimary", [jane]), "By Jane Doe");
+  assert.equal(l1("human", ["Claude"]), null);
+  assert.equal(l1("mixed", [jane, "Claude"]), null);
+  assert.equal(renderProvenanceL1({ contributors: [jane, "Claude"] }), "Drafted with Claude; edited by Jane Doe");
+  assert.equal(renderProvenanceL1({ contributors: [jane, "Claude"] }, { mixedDefault: "humanPrimary" }),
+    "By Claude, with editorial direction by Jane Doe");
+  assert.equal(renderProvenanceL1({ collaboration: "humanPrimary", contributors: [jane, "Claude"] }, { preferred: "compact" }),
+    "Claude; editor: Jane Doe");
+  assert.equal(renderProvenanceL1(null), null);
+
+  // Reviewer, and the length cap (the reviewer goes first).
+  assert.equal(l1("aiPrimary", ["Claude", jane], { reviewedBy: "  Jane   Expertsmith " }),
+    "Drafted with Claude; edited by Jane Doe; reviewed by Jane Expertsmith");
+  assert.equal(renderProvenanceL1({ collaboration: "humanPrimary", contributors: [jane, "Claude"], reviewedBy: "Jane Editor" }, { maxLength: 47 }),
+    "By Claude, with editorial direction by Jane Doe");
+  assert.equal(renderProvenanceL1({ collaboration: "humanPrimary", contributors: [jane, "Claude"] }, { maxLength: 46 }), null);
+  assert.equal(CREDIT_MAX_LENGTH, 160);
+
+  // Names print as stored, with each row's reasoning/switch inside the parentheses.
+  assert.equal(l1("ai", [{ name: "Codex (gpt-6-sol)" }]), "Drafted with Codex (gpt-6-sol)");
+  assert.equal(l1("ai", [{ name: "Cursor (Grok 4.6)", reasoning: "high", switch: "fast" }]), "Drafted with Cursor (Grok 4.6 High Fast)");
+  assert.equal(l1("ai", [{ name: "Cursor", reasoning: "extraHigh" }]), "Drafted with Cursor (Extra High)");
+  assert.equal(l1("ai", [{ name: "Gemini 1.5 Pro", model: "Gemini 1.5 Pro" }]), "Drafted with Gemini 1.5 Pro");
+
+  // The unnamed placeholder: shown alone, dropped beside a named client.
+  const unnamed = { name: UNIDENTIFIED_GENERATIVE_SYSTEM, kind: "generative" };
+  assert.equal(isUnidentifiedGenerativeContributor(unnamed), true);
+  assert.equal(isUnidentifiedGenerativeContributor({ ...unnamed, kind: "human" }), false);
+  assert.equal(isUnidentifiedGenerativeContributor("Claude"), false);
+  assert.equal(l1("ai", [unnamed]), "Drafted with generative assistance");
+  assert.equal(l1("ai", [unnamed, "Claude Code", { name: "Codex (GPT-5.6 Luna)", reasoning: "max" }]),
+    "Drafted with Claude Code and Codex (GPT-5.6 Luna Max)");
+  assert.equal(l1("aiPrimary", [{ ...unnamed, reasoning: "high" }, jane]), "Drafted with generative assistance; edited by Jane Doe");
+
+  // Claude and Claude Code rows show as one entry where the first stood.
+  assert.equal(l1("ai", ["Claude", "Claude Code"]), "Drafted with Claude");
+  assert.equal(l1("ai", ["Claude Code (Opus 5.5)", "Claude Code (Sonnet 5.5)"]), "Drafted with Claude Code (Opus 5.5, Sonnet 5.5)");
+  assert.equal(l1("ai", [
+    { name: "Claude (Opus 5.5)", reasoning: "high" },
+    { name: "Claude Code (Opus 5.5)", reasoning: "high" }
+  ]), "Drafted with Claude (Opus 5.5 High)");
+  assert.equal(l1("ai", [
+    { name: "Claude (Sonnet 5)" },
+    { name: "Claude Code (Sonnet 5.5)", reasoning: "high" }
+  ]), "Drafted with Claude (Sonnet 5, Sonnet 5.5)");
+  assert.equal(l1("ai", ["Claude Code (Opus 5.5)", "Cursor", "Claude Code (Sonnet 5.5)"]),
+    "Drafted with Claude Code (Opus 5.5, Sonnet 5.5) and Cursor");
+  assert.equal(l1("ai", [{ name: "Claude (Opus 5.5)", reasoning: "medium" }]), "Drafted with Claude (Opus 5.5 Medium)");
+
+  // Admin summary: stored rows with their kinds, not collapsed.
+  assert.equal(
+    renderProvenanceL2({ collaboration: "aiPrimary", contributors: [unnamed, "Claude (Sonnet 5)", "Claude Code", jane], reviewedBy: "Jane Expertsmith" }),
+    "aiPrimary: generative assistance (generative); Claude (Sonnet 5) (generative); Claude Code (generative); Jane Doe (human); reviewed by Jane Expertsmith"
+  );
+  assert.equal(renderProvenanceL2({ contributors: ["Claude"] }), null);
+
+  // Schema parse normalizes provenance.
+  const parsed = SimplifiedPuzzleInputSchema.safeParse(board({ contributors: ["Cursor", jane], reviewedBy: "Jane Expertsmith" }));
   assert.equal(parsed.success, true, parsed.error?.message);
-  assert.equal(parsed.data.provenance.collaboration, "aiPrimary");
-  assert.deepEqual(
-    parsed.data.provenance.contributors,
-    [{ name: "Cursor" }, { name: "Jane Doe" }]
-  );
-
-  const withReviewer = normalizeAuthoringProvenance({
-    collaboration: "aiPrimary",
-    contributors: [{ name: "Cursor" }, { name: "Jane Doe" }],
-    reviewedBy: "  Jane Expertsmith  "
+  assert.deepEqual(parsed.data.provenance, {
+    collaboration: "aiPrimary", contributors: ["Cursor", jane], reviewedBy: "Jane Expertsmith"
   });
-  assert.equal(withReviewer.reviewedBy, "Jane Expertsmith");
-  assert.equal(withReviewer.collaboration, "aiPrimary");
-  assert.equal(
-    reconcileCollaboration({
-      collaboration: "aiPrimary",
-      contributors: withReviewer.contributors,
-      reviewedBy: "Jane Expertsmith"
-    }).reviewedBy,
-    "Jane Expertsmith"
-  );
-  assert.deepEqual(
-    normalizeAuthoringProvenance({
-      collaboration: "ai",
-      contributors: [{ name: "Cursor" }],
-      reviewedBy: ""
-    }),
-    { collaboration: "ai", contributors: [{ name: "Cursor" }] }
-  );
-  assert.deepEqual(
-    validateAuthoringProvenance({
-      collaboration: "ai",
-      contributors: [{ name: "Cursor" }],
-      reviewedBy: "x".repeat(81)
-    }),
-    ["provenance.reviewedBy must be at most 80 characters"]
-  );
 
-  const parsedReviewer = SimplifiedPuzzleInputSchema.safeParse({
-    id: "demo-puzzle",
-    title: "Demo",
-    category: "computer-science",
-    clusters: [
-      {
-        name: "A",
-        fact: "Fact A",
-        seeds: ["one", "two"],
-        floatingTerms: ["three"]
-      },
-      {
-        name: "B",
-        fact: "Fact B",
-        seeds: ["four", "five"],
-        floatingTerms: ["six"]
-      }
-    ],
-    provenance: {
-      contributors: ["Cursor", "Jane Doe"],
-      reviewedBy: "Jane Expertsmith"
-    }
-  });
-  assert.equal(parsedReviewer.success, true, parsedReviewer.error?.message);
-  assert.equal(parsedReviewer.data.provenance.reviewedBy, "Jane Expertsmith");
-
-  assert.equal(inferContributorKind("Codex (gpt-5.6-sol)"), "generative");
-  assert.equal(inferContributorKind("Muse Code (Spark 1.3)"), "generative");
-  assert.equal(inferContributorKind("Gemini"), "generative");
-  assert.equal(inferContributorKind("Gemini AI"), "generative");
-  assert.equal(inferContributorKind("Jane Doe"), "human");
-  assert.deepEqual(
-    splitGenerativeContributorLabel("Codex (gpt-5.6-sol)"),
-    { host: "Codex", model: "gpt-5.6-sol" }
-  );
-  assert.deepEqual(splitGenerativeContributorLabel("Cursor"), { host: "Cursor", model: "" });
-  assert.equal(
-    formatGenerativeContributorLabel("Cursor", "auto"),
-    "Cursor (auto)"
-  );
-  assert.equal(formatGenerativeContributorLabel("Cursor", ""), "Cursor");
-  assert.equal(
-    formatGenerativeContributorLabel("Cursor", "Cursor Grok 4.6"),
-    "Cursor (Grok 4.6)"
-  );
-  assert.equal(
-    formatGenerativeContributorLabel("Codex", "gpt-5.6-sol"),
-    "Codex (GPT-5.6 Sol)"
-  );
-  assert.equal(
-    formatGenerativeContributorLabel("Cursor", "GPT-5.6 Sol"),
-    "Cursor (GPT-5.6 Sol)"
-  );
-  assert.equal(
-    formatGenerativeContributorLabel("Cursor", "claude-opus-5"),
-    "Cursor (Claude Opus 5)"
-  );
-  assert.equal(
-    formatGenerativeContributorLabel("Claude", "Claude Opus 5"),
-    "Claude (Opus 5)"
-  );
-  assert.equal(
-    normalizeGenerativeContributorDisplayName("Cursor (Cursor Grok 4.6)"),
-    "Cursor (Grok 4.6)"
-  );
-  assert.equal(
-    normalizeGenerativeContributorDisplayName("Codex (gpt-5.6-sol)"),
-    "Codex (GPT-5.6 Sol)"
-  );
-  assert.equal(
-    renderProvenanceL1({
-      collaboration: "ai",
-      contributors: [
-        { name: "Codex (GPT-5.6 Sol)" },
-        { name: "Cursor (GPT-5.6 Sol)" }
-      ]
-    }),
-    "Drafted with Codex (GPT-5.6 Sol) and Cursor (GPT-5.6 Sol)"
-  );
-  assert.equal(
-    renderProvenanceL1({
-      collaboration: "ai",
-      contributors: [{ name: "Cursor (Cursor Grok 4.6)" }]
-    }),
-    "Drafted with Cursor (Grok 4.6)"
-  );
-  assert.equal(
-    renderProvenanceL1({
-      collaboration: "ai",
-      contributors: [{ name: "Cursor (Grok 4.6)", reasoning: "high", switch: "fast" }]
-    }),
-    "Drafted with Cursor (Grok 4.6 High Fast)"
-  );
-  assert.equal(
-    renderProvenanceL1({
-      collaboration: "ai",
-      contributors: [{ name: "Cursor", reasoning: "high" }]
-    }),
-    "Drafted with Cursor (High)"
-  );
-  assert.equal(
-    renderProvenanceL1({
-      collaboration: "ai",
-      contributors: [{ name: "Cursor (Grok 4.6 High Fast)", reasoning: "high", switch: "fast" }]
-    }),
-    "Drafted with Cursor (Grok 4.6 High Fast)"
-  );
-  assert.equal(
-    renderProvenanceL1({
-      collaboration: "ai",
-      contributors: [{ name: "Cursor (Grok 4.6 High Fast)", reasoning: "high", switch: "thinking" }]
-    }),
-    "Drafted with Cursor (Grok 4.6 High Thinking)"
-  );
-  assert.equal(
-    renderProvenanceL1({
-      collaboration: "ai",
-      contributors: [{ name: "Cursor (Grok 4.6 Extra High Fast)", reasoning: "extraHigh", switch: "fast" }]
-    }),
-    "Drafted with Cursor (Grok 4.6 Extra High Fast)"
-  );
-  assert.equal(
-    renderProvenanceL1({
-      collaboration: "ai",
-      contributors: [{ name: "Cursor (Grok 4.6 High Fast)" }]
-    }),
-    "Drafted with Cursor (Grok 4.6)"
-  );
-
-  const modelUpdated = upsertGenerativeProvenance(
-    { collaboration: "ai", contributors: [{ name: "Cursor" }] },
-    { system: "Cursor", model: "auto" }
-  );
-  assert.deepEqual(modelUpdated.contributors, [{ name: "Cursor (auto)" }]);
-  assert.equal(
-    renderProvenanceL1(modelUpdated),
-    "Drafted with Cursor (auto)"
-  );
-
-  const modelCleared = upsertGenerativeProvenance(modelUpdated, { system: "Cursor", model: "" });
-  assert.deepEqual(modelCleared.contributors, [{ name: "Cursor" }]);
-  const modelKept = upsertGenerativeProvenance(
-    { collaboration: "ai", contributors: [{ name: "Cursor (Grok 4.6)" }] },
-    { system: "Cursor" }
-  );
-  assert.deepEqual(modelKept.contributors, [{ name: "Cursor (Grok 4.6)" }]);
-
-  assert.deepEqual(
-    normalizeAuthoringProvenance({ contributors: ["Claude"] }),
-    {
-      collaboration: "ai",
-      contributors: [{ name: "Claude" }]
-    }
-  );
-  assert.equal(
-    normalizeAuthoringProvenance({
-      contributors: ["Cursor", "Jane Doe"],
-      collaboration: "humanPrimary"
-    }).collaboration,
-    "humanPrimary"
-  );
-
-  // Explicit kind override survives when it disagrees with host inference.
-  assert.deepEqual(
-    normalizeAuthoringProvenance({
-      contributors: [{ name: "Cursor", kind: "human" }]
-    }),
-    {
-      collaboration: "human",
-      contributors: [{ name: "Cursor", kind: "human" }]
-    }
-  );
-
-  const folded = canonicalizeDocumentProvenance({
-    id: "fold-me",
-    learningIntroduction: {
-      requirement: "optional",
-      content: { text: "Hello." },
-      credit: "By Cursor, with editorial direction by Jane Doe"
-    }
-  });
-  assert.equal(folded.provenance.collaboration, "humanPrimary");
-  assert.ok(folded.provenance.contributors.some(c => c.name === "Jane Doe" && !c.kind));
-  assert.equal(folded.learningIntroduction.credit, undefined);
-  assert.equal(
-    resolveLessonByline({ provenance: folded.provenance }),
-    "By Cursor, with editorial direction by Jane Doe"
-  );
-
-  const keptReviewer = canonicalizeDocumentProvenance({
-    id: "keep-reviewer",
-    provenance: {
-      collaboration: "aiPrimary",
-      contributors: [{ name: "Cursor" }, { name: "Jane Doe" }],
-      reviewedBy: "Jane Expertsmith"
-    }
-  });
-  assert.equal(keptReviewer.provenance.reviewedBy, "Jane Expertsmith");
-  assert.equal(
-    resolveLessonByline({ provenance: keptReviewer.provenance }),
-    "Drafted with Cursor; edited by Jane Doe; reviewed by Jane Expertsmith"
-  );
-
-  const filled = canonicalizeDocumentProvenance({
-    id: "fill-credit",
-    provenance: {
-      collaboration: "ai",
-      contributors: [{ name: "Claude" }]
-    },
-    learningIntroduction: {
-      requirement: "optional",
-      content: { text: "Body." }
-    }
-  });
-  assert.equal(filled.provenance.collaboration, "ai");
-  assert.equal(filled.learningIntroduction.credit, undefined);
-  assert.equal(
-    resolveLessonByline({ provenance: filled.provenance }),
-    "Drafted with Claude"
-  );
-
-  const geminiCredit = canonicalizeDocumentProvenance({
-    id: "how-art-represents-space",
-    learningIntroduction: {
-      requirement: "recommended",
-      content: { text: "Body." },
-      credit: "by Gemini AI"
-    }
-  });
-  assert.equal(geminiCredit.provenance.collaboration, "ai");
-  assert.deepEqual(geminiCredit.provenance.contributors, [{ name: "Gemini" }]);
-  assert.equal(geminiCredit.learningIntroduction.credit, undefined);
-  assert.equal(
-    resolveLessonByline({ provenance: geminiCredit.provenance }),
-    "Drafted with Gemini"
-  );
-
-  const healed = normalizeAuthoringProvenance({
-    collaboration: "human",
-    contributors: [{ name: "Gemini AI" }]
-  });
-  assert.equal(healed.collaboration, "ai");
-  assert.deepEqual(healed.contributors, [{ name: "Gemini" }]);
-  assert.equal(
-    renderProvenanceL2(healed),
-    "ai: Gemini (generative)"
-  );
-
-  const opaque = canonicalizeDocumentProvenance({
-    id: "opaque-credit",
-    provenance: {
-      collaboration: "ai",
-      contributors: [{ name: "Cursor" }]
-    },
-    learningIntroduction: {
-      requirement: "optional",
-      content: { text: "Body." },
-      credit: "Custom freeform credit line"
-    }
-  });
-  assert.equal(opaque.learningIntroduction.credit, "Custom freeform credit line");
-  assert.equal(opaque.provenance.collaboration, "ai");
+  // Canonicalize returns a copy with lean provenance; a hand-written lesson
+  // credit is left alone and wins the byline.
+  const original = {
+    id: "credit",
+    provenance: { contributors: [" Cursor ", jane] },
+    learningIntroduction: { requirement: "optional", content: { text: "Body." }, credit: "Custom freeform credit line" }
+  };
+  const canonical = canonicalizeDocumentProvenance(original);
+  assert.notEqual(canonical, original);
+  assert.deepEqual(canonical.provenance, { collaboration: "aiPrimary", contributors: ["Cursor", jane] });
+  assert.equal(original.provenance.contributors[0], " Cursor ");
+  assert.equal(canonical.learningIntroduction.credit, "Custom freeform credit line");
+  assert.equal(resolveLessonByline({ introduction: canonical.learningIntroduction, provenance: canonical.provenance }),
+    "Custom freeform credit line");
+  assert.equal(resolveLessonByline({ introduction: { credit: "  " }, provenance: canonical.provenance }),
+    "Drafted with Cursor; edited by Jane Doe");
+  assert.equal(resolveLessonByline({}), null);
+  assert.deepEqual(canonicalizeDocumentProvenance({ id: "none" }), { id: "none" });
+  const invalid = canonicalizeDocumentProvenance({ id: "bad", provenance: { contributors: [] } });
+  assert.deepEqual(invalid.provenance, { contributors: [] }, "invalid provenance is left for validation to report");
+  for (const contributors of [{}, "Claude", 3]) {
+    assert.equal(normalizeAuthoringProvenance({ contributors }), undefined);
+    assert.deepEqual(canonicalizeDocumentProvenance({ id: "bad", provenance: { contributors } }).provenance, { contributors },
+      "a non-array contributors value is left for validation to report");
+    assert.deepEqual(validateAuthoringProvenance({ contributors }),
+      ["provenance.contributors must be a non-empty array when provenance is present"]);
+  }
 
   const composed = canonicalizeAuthoredDocumentFields({
     id: "compose",
@@ -493,7 +201,6 @@ export async function run() {
     provenance: { collaboration: "ai", contributors: [{ name: "Cursor" }] }
   });
   assert.deepEqual(composed.info.links, [{ href: "wiki:Note" }]);
-  assert.equal(composed.info.link, undefined);
   assert.equal(composed.provenance.collaboration, "ai");
 
   const { puzzleForCanonicalPublication } = await import("../modules/puzzleSimplified.js");
@@ -501,107 +208,12 @@ export async function run() {
     id: "publish-strip",
     title: "Publish strip",
     category: "Science",
-    provenance: {
-      collaboration: "ai",
-      contributors: [{ name: "Cursor" }]
-    },
+    provenance: { collaboration: "ai", contributors: [{ name: "Cursor" }] },
     clusters: [
-      {
-        name: "A",
-        fact: "F",
-        seeds: ["a", "b"],
-        floatingTerms: ["c"],
-        terms: ["a", "b", "c"]
-      },
-      {
-        name: "B",
-        fact: "G",
-        seeds: ["d", "e"],
-        floatingTerms: ["f"],
-        terms: ["d", "e", "f"]
-      }
+      { name: "A", fact: "F", seeds: ["a", "b"], floatingTerms: ["c"], terms: ["a", "b", "c"] },
+      { name: "B", fact: "G", seeds: ["d", "e"], floatingTerms: ["f"], terms: ["d", "e", "f"] }
     ],
     bridges: []
   });
   assert.equal(published.simplified.provenance?.collaboration, "ai");
-
-  // Legacy document-wide reasoning/switch (pre-per-client) fold onto the
-  // sole generative contributor -- the only case where "whose was this" is
-  // unambiguous -- and the top-level fields do not survive normalize.
-  const withClientSettings = normalizeAuthoringProvenance({
-    collaboration: "ai",
-    contributors: [{ name: "Cursor" }],
-    reasoning: "high",
-    switch: "fast"
-  });
-  assert.equal(withClientSettings.contributors[0].reasoning, "high");
-  assert.equal(withClientSettings.contributors[0].switch, "fast");
-  assert.equal(withClientSettings.reasoning, undefined);
-  assert.equal(withClientSettings.switch, undefined);
-  assert.deepEqual(
-    normalizeAuthoringProvenance({
-      collaboration: "ai",
-      contributors: [{ name: "Cursor" }],
-      speed: "fast"
-    }),
-    {
-      collaboration: "ai",
-      contributors: [{ name: "Cursor", switch: "fast" }]
-    }
-  );
-  assert.deepEqual(
-    validateAuthoringProvenance({
-      collaboration: "ai",
-      contributors: [{ name: "Cursor", reasoning: "nope" }]
-    }),
-    ['provenance.contributors[0].reasoning must be one of default, light, medium, high, extra, extraHigh, ultra, max, noThinking']
-  );
-
-  // All four collaboration modes report an impossible choice rather than
-  // quietly substituting one that fits. humanPrimary and aiPrimary used to
-  // fall past the consistency check and get rewritten by inference, which
-  // silently replaced an editor's explicit statement about how a board was
-  // made -- and, for aiPrimary, replaced it with the claim of human
-  // authorship, which is the claim that most needs evidence.
-  const humanOnly = {
-    id: "mode-fixture",
-    provenance: { collaboration: "human", contributors: [{ name: "John Majerus", kind: "human" }] }
-  };
-
-  const generativeOnly = {
-    id: "mode-fixture",
-    provenance: { collaboration: "ai", contributors: [{ name: "Cursor" }] }
-  };
-
-  // Bylines show every Claude-family row as one entry; stored rows stay as
-  // recorded, so this display rule can change without touching data.
-  const byline = contributors => renderProvenanceL1({ collaboration: "ai", contributors });
-  assert.equal(
-    byline([{ name: "Claude (Opus 5.5)", model: "Claude Opus 5.5", reasoning: "medium" }]),
-    "Drafted with Claude (Opus 5.5 Medium)"
-  );
-  assert.equal(byline([{ name: "Claude" }, { name: "Claude Code" }]), "Drafted with Claude");
-  assert.equal(
-    byline([{ name: "Claude (Opus 5.5)", reasoning: "high" }, { name: "Claude Code (Claude Opus 5.5)", reasoning: "high" }]),
-    "Drafted with Claude (Opus 5.5 High)"
-  );
-  assert.equal(
-    byline([{ name: "Claude (Sonnet 5)" }, { name: "Claude Code (Claude Sonnet 5.5)", reasoning: "high" }]),
-    "Drafted with Claude (Sonnet 5, Sonnet 5.5)"
-  );
-  assert.equal(
-    byline([
-      { name: "Claude Code (Claude Opus 5.5)" },
-      { name: "Cursor" },
-      { name: "Claude Code (Claude Sonnet 5.5)" }
-    ]),
-    "Drafted with Claude Code (Claude Opus 5.5, Claude Sonnet 5.5) and Cursor"
-  );
-  assert.equal(
-    renderProvenanceL2({
-      collaboration: "ai",
-      contributors: [{ name: "Claude (Sonnet 5)" }, { name: "Claude Code (Claude Sonnet 5.5)" }]
-    }),
-    "ai: Claude (Sonnet 5, Sonnet 5.5) (generative)"
-  );
 }

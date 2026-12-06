@@ -1,10 +1,7 @@
 import assert from "node:assert/strict";
 import fromEvidenceToAction from "../puzzles/public-health/from-evidence-to-action.js";
 import { validatePuzzleContent } from "../modules/contentValidation.js";
-import {
-  formatHostCredit,
-  lessonCredit
-} from "../modules/generativeAssistance.js";
+import { resolveLessonByline } from "../modules/authoringProvenance.js";
 import {
   decodeAuthoredEscapedNewlines,
   learningIntroductionGate,
@@ -85,24 +82,15 @@ export async function run() {
   );
   assert.deepEqual(await validateLearningIntroduction(packagedPuzzle), []);
   assert.equal(
-    formatHostCredit(fromEvidenceToAction.provenance?.contributors),
+    resolveLessonByline({ introduction: {}, provenance: fromEvidenceToAction.provenance }),
     "Drafted with Claude"
   );
   assert.equal(
-    formatHostCredit([{ name: "Jane Doe" }, { name: "Codex" }]),
-    "Drafted with Codex"
-  );
-  assert.equal(formatHostCredit([{ name: "Jane Doe" }]), null);
-  assert.equal(
-    lessonCredit(
-      { credit: "By Jane Doe, with assistance from Gemini 3.1 Pro" },
-      fromEvidenceToAction.provenance?.contributors
-    ),
+    resolveLessonByline({
+      introduction: { credit: "By Jane Doe, with assistance from Gemini 3.1 Pro" },
+      provenance: fromEvidenceToAction.provenance
+    }),
     "By Jane Doe, with assistance from Gemini 3.1 Pro"
-  );
-  assert.equal(
-    lessonCredit({}, fromEvidenceToAction.provenance?.contributors),
-    "Drafted with Claude"
   );
   assert.deepEqual(validatePuzzleContent(fromEvidenceToAction), []);
 

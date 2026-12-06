@@ -64,7 +64,6 @@ import {
   pendingDeferredStamps,
   stampDocumentAssistanceFromMcp
 } from "./mcpClientIdentity.js";
-import { authoringHostLabel } from "./authoringHosts.js";
 import {
   documentKeepingProvenance,
   samePlayablePuzzle
@@ -91,7 +90,6 @@ import {
   toolCatalogIdFromRegistry,
   toolCatalogReport
 } from "./mcpToolCatalog.js";
-import { AUTHORING_SETTINGS } from "./authoringSettings.js";
 import {
   ontologyCounts,
   ownedDataset,
@@ -509,8 +507,7 @@ function clipClientLabel(value) {
 async function reviewClientStamp(ctx, mcpServer, {
   actor = null,
   stampService = null,
-  tool = "record_agent_puzzle_review",
-  settings = AUTHORING_SETTINGS
+  tool = "record_agent_puzzle_review"
 } = {}) {
   const client = await identifyMcpClientViaService({
     ctx,
@@ -520,7 +517,7 @@ async function reviewClientStamp(ctx, mcpServer, {
     stampService
   });
   const system = client?.system
-    ? authoringHostLabel(client.system, settings)?.system || client.system
+    ? client.label || client.system
     : null;
   return {
     clientSystem: clipClientLabel(system),
@@ -762,10 +759,6 @@ export function createAuthoringMcpServer({
   if (!draftRepository) throw new Error("draftRepository is required");
   if (!contentService) throw new Error("contentService is required");
   if (!actor?.subject) throw new Error("authenticated actor is required");
-
-  async function provenanceSettings() {
-    return AUTHORING_SETTINGS;
-  }
 
   function requireD1ContentDocuments(operation = "read") {
     if (contentDocumentsConfigured === false ||
@@ -1611,13 +1604,11 @@ export function createAuthoringMcpServer({
       await assertPuzzleIdIsUnpublished(candidate);
     }
     const settled = settleAgentPresentationColors(document, null);
-    const modelSettings = await provenanceSettings();
     const { document: stamped, stampRecords } = await stampDocumentAssistanceFromMcp(settled, {
       ctx,
       server,
       actor,
       role: "drafted",
-      settings: modelSettings,
       stampService,
       log: stampLog("create_puzzle_draft", args.draft_id || settled?.id, settled)
     });
@@ -1845,7 +1836,6 @@ export function createAuthoringMcpServer({
       retainMcpExcludedMetadata(stored, previousDocument),
       previousDocument
     );
-    const modelSettings = await provenanceSettings();
     const { document: stamped, stampRecords } = await stampDocumentAssistanceFromMcp(retained, {
       ctx,
       server,
@@ -1853,7 +1843,6 @@ export function createAuthoringMcpServer({
       role: "edited",
       substantial,
       domain,
-      settings: modelSettings,
       stampService,
       pendingStamps: await pendingStampsFor(draft_id),
       log: stampLog("save_puzzle_draft", draft_id, stored)
@@ -1958,7 +1947,6 @@ export function createAuthoringMcpServer({
         const nextDocument = applyAuthoredDomain(previousDocument, "classification", projection);
         // A reshelving is never authorship (CREDITED_WRITE_DOMAINS).
         const substantial = isSubstantialChange(creditableChangeScore(previousDocument, nextDocument));
-        const modelSettings = await provenanceSettings();
         const { document: stamped, stampRecords } = await stampDocumentAssistanceFromMcp(
           nextDocument,
           {
@@ -1968,7 +1956,6 @@ export function createAuthoringMcpServer({
             role: "edited",
             substantial,
             domain: "classification",
-            settings: modelSettings,
             stampService,
             pendingStamps: await pendingStampsFor(draftId),
             log: stampLog("reassign_puzzle_classifications", draftId, nextDocument)
@@ -2727,7 +2714,6 @@ export function createAuthoringMcpServer({
         role: drafted ? "drafted" : "edited",
         substantial: true,
         domain: "content",
-        settings: await provenanceSettings(),
         stampService,
         log: stampLog("save_essay", essayId, { id: essayId }),
         pendingStamps: await pendingStampsFor(essayId, { essay: true })

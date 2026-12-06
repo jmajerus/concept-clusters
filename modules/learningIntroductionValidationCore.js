@@ -1,5 +1,5 @@
 import { validateCitations, validateLinkList } from "./contentValidation.js";
-import { MAX_LESSON_CREDIT_LENGTH } from "./generativeAssistance.js";
+import { CREDIT_MAX_LENGTH as MAX_LESSON_CREDIT_LENGTH } from "./authoringProvenance.js";
 import {
   articleIssues,
   LEARNING_MEDIA_TYPE,

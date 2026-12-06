@@ -9,11 +9,6 @@
 // major when existing puzzles should be re-checked, minor for clarifications
 // that do not change the bar, nothing for typos.
 import {
-  AUTHORING_SETTINGS,
-  fillAuthoringTemplate,
-  preferredLessonCreditExample
-} from "./authoringSettings.js";
-import {
   authoringProfileDescriptor,
   TRIVIA_QUIZ_PROFILE,
   VOCABULARY_CONTEXT_PROFILE
@@ -22,12 +17,6 @@ import { boardLimit, describeBoardLimits } from "./boardLimitWaivers.js";
 
 const CLUSTER_TERMS = boardLimit("cluster-term-count");
 const BOARD_LIMITS = describeBoardLimits();
-
-const CREDIT_PREFERRED_EXAMPLE = preferredLessonCreditExample(AUTHORING_SETTINGS);
-const CREDIT_HUMAN_EXAMPLE = fillAuthoringTemplate(
-  AUTHORING_SETTINGS.credit.templates.humanOnly,
-  { author: AUTHORING_SETTINGS.credit.exampleAuthor }
-);
 
 export const AUTHORING_FORMAT_GUIDANCE = `# Concept Clusters authoring workflow
 

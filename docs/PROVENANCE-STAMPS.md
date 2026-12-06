@@ -116,9 +116,9 @@ Three rules keep that honest:
   system is already credited, the board already says an AI made it, and a
   second entry would invent a collaborator — most likely a phantom of the
   same system reconnecting through a frame we did not recognize.
-- It is deliberately **not** registered in `authoringHosts.js`. It is the
-  absence of a known host, not a host, and must not appear in the admin host
-  pickers as something selectable.
+- It is deliberately **not** a system in provenance-mcp's match table. It
+  is the absence of a known host, not a host, and must not appear in the
+  editor's system picker as something selectable.
 
 Until the shadow-draft incident this path wrote nothing at all: an
 unrecognized client's board carried no stamp and no provenance, which left it

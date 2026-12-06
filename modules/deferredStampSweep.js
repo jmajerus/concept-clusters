@@ -9,7 +9,6 @@
 // server, at startup and then hourly. An unidentified row is only re-asked
 // about, without counting as a sighting, until a rule or reviewer names its
 // client.
-import { AUTHORING_SETTINGS } from "./authoringSettings.js";
 import { canonicalizeDocumentProvenance } from "./authoringProvenance.js";
 import { buildAssistanceStampRecord } from "./authoringAssistanceLog.js";
 import { projectAuthoredDocument } from "./authoringDomains.js";
@@ -37,8 +36,7 @@ export async function replayDraftDeferredStamps({
   draftRepository,
   stampService,
   draftId,
-  ownerSubject,
-  settings = AUTHORING_SETTINGS
+  ownerSubject
 }) {
   const actor = { subject: ownerSubject };
   const pending = pendingDeferredStamps(stampsOfKind(
@@ -48,10 +46,9 @@ export async function replayDraftDeferredStamps({
     return { pending: pending.length, replayed: 0, updated: false, reachable: Boolean(stampService) };
   }
   const draft = await draftRepository.get({ draftId, actor });
-  const base = canonicalizeDocumentProvenance(draft.document, { settings });
+  const base = canonicalizeDocumentProvenance(draft.document);
   const replayed = await replayDeferredStamps(base.provenance, pending, {
     stampService,
-    settings,
     recordFor: fields => buildAssistanceStampRecord({
       draftId,
       puzzleId: typeof base.id === "string" ? base.id : null,
@@ -96,8 +93,7 @@ export async function replayEssayDeferredStamps({
   essays,
   contentDocuments,
   essayId,
-  ownerSubject,
-  settings = AUTHORING_SETTINGS
+  ownerSubject
 }) {
   const actor = { subject: ownerSubject };
   const pending = pendingDeferredStamps(stampsOfKind(
@@ -110,12 +106,10 @@ export async function replayEssayDeferredStamps({
   const latest = read?.document;
   if (!latest?.for) return { pending: pending.length, replayed: 0, updated: false, reachable: true, missing: true };
   const base = canonicalizeDocumentProvenance(
-    { id: essayId, ...(latest.provenance ? { provenance: latest.provenance } : {}) },
-    { settings }
+    { id: essayId, ...(latest.provenance ? { provenance: latest.provenance } : {}) }
   );
   const replayed = await replayDeferredStamps(base.provenance, pending, {
     stampService,
-    settings,
     recordFor: fields => buildAssistanceStampRecord({
       draftId: essayId,
       puzzleId: null,
@@ -169,8 +163,7 @@ export async function sweepDeferredStamps({
   draftRepository,
   stampService,
   essays = null,
-  contentDocuments = null,
-  settings = AUTHORING_SETTINGS
+  contentDocuments = null
 } = {}) {
   const summary = { drafts: 0, essays: 0, replayed: 0, updated: 0, skipped: 0 };
   if (!stampService || typeof draftRepository?.listDraftsWithDeferredStamps !== "function") {
@@ -181,7 +174,7 @@ export async function sweepDeferredStamps({
     summary.drafts += 1;
     try {
       const outcome = await replayDraftDeferredStamps({
-        draftRepository, stampService, draftId, ownerSubject, settings
+        draftRepository, stampService, draftId, ownerSubject
       });
       if (outcome.updated) summary.updated += 1;
       summary.replayed += outcome.replayed;
@@ -207,7 +200,7 @@ export async function sweepDeferredStamps({
     summary.essays += 1;
     try {
       const outcome = await replayEssayDeferredStamps({
-        draftRepository, stampService, essays, contentDocuments, essayId, ownerSubject, settings
+        draftRepository, stampService, essays, contentDocuments, essayId, ownerSubject
       });
       if (outcome.updated) summary.updated += 1;
       summary.replayed += outcome.replayed;

@@ -60,7 +60,6 @@ import {
   renderProvenanceL1,
   renderProvenanceL2
 } from "./authoringProvenance.js";
-import { AUTHORING_SETTINGS } from "./authoringSettings.js";
 import { REPEATABLE_LIST_ELEMENT_SCRIPT } from "./repeatableListElement.js";
 import { CLASSIFICATION_EDITOR_SCRIPT } from "./classificationEditorElement.js";
 import {
@@ -2675,7 +2674,7 @@ export function renderPuzzleReviewIssuesPage({
   return pageShell(`Review issues: ${draft.document?.title || draft.title || draftId}`, body);
 }
 
-function renderPuzzleMeta(document, provenanceSettings = AUTHORING_SETTINGS) {
+function renderPuzzleMeta(document) {
   const parts = [];
   if (document.preSolve) parts.push(badge("pre-solve", "accent"));
   if (document.lensMode) parts.push(badge(`lens: ${document.lensMode}`));
@@ -2689,7 +2688,7 @@ function renderPuzzleMeta(document, provenanceSettings = AUTHORING_SETTINGS) {
   for (const [label, value] of provenance) {
     parts.push(labeledLine(label, escapeHtml(value)));
   }
-  const provenanceL2 = renderProvenanceL2(document.provenance, provenanceSettings);
+  const provenanceL2 = renderProvenanceL2(document.provenance);
   if (provenanceL2) {
     parts.push(labeledLine("provenance", escapeHtml(provenanceL2)));
   }
@@ -2934,11 +2933,10 @@ function renderProvenanceOverride({
 }) {
   if (!edit?.draftId) return "";
 
-  const settings = AUTHORING_SETTINGS;
   const provenance = document?.provenance || null;
   const stored = {
-    current: renderProvenanceL2(provenance, settings) || "",
-    byline: renderProvenanceL1(provenance, settings) || ""
+    current: renderProvenanceL2(provenance) || "",
+    byline: renderProvenanceL1(provenance) || ""
   };
   const hasUnnamed = (provenance?.contributors || []).some(entry =>
     (typeof entry === "string" ? entry : entry?.name) === UNIDENTIFIED_GENERATIVE_SYSTEM);
@@ -2973,13 +2971,12 @@ function renderProvenanceOverride({
   </aside>`;
 }
 
-function renderCreditsSection({ edit, intro, document, diff, provenanceSettings = AUTHORING_SETTINGS, essayPanel = null }) {
+function renderCreditsSection({ edit, intro, document, diff, essayPanel = null }) {
   const derived = resolveLessonByline({
     introduction: intro,
-    provenance: document?.provenance,
-    settings: provenanceSettings
+    provenance: document?.provenance
   });
-  const hasDerivedProvenance = Boolean(renderProvenanceL1(document?.provenance, provenanceSettings));
+  const hasDerivedProvenance = Boolean(renderProvenanceL1(document?.provenance));
   if (intro) {
     const lessonLink = edit?.draftId
       ? ` <a class="meta" href="${escapeHtml(lessonReviewHref(edit.draftId))}" target="_blank" rel="noopener" title="Opens the saved working copy; save first to see unsaved edits">Read as players see it ↗</a>`
@@ -3188,7 +3185,6 @@ export function renderDraftPage(draft, {
     );
   }
   const document = draft.document || {};
-  const provenanceSettings = AUTHORING_SETTINGS;
   const clusters = document.clusters || [];
   const bridges = document.bridges || [];
   const clusterNameById = new Map(clusters.map(cluster => [cluster.id, cluster.name]));
@@ -3243,7 +3239,7 @@ export function renderDraftPage(draft, {
     ${renderSubcategoriesWas(diff?.fields?.subcategories, categoryRegistry)}
     ${renderWas(diff?.fields?.tags)}
     ${renderWas(diff?.fields?.level)}
-    ${renderPuzzleMeta(document, provenanceSettings)}
+    ${renderPuzzleMeta(document)}
     ${renderClassificationEditor({ edit, document, relatedPuzzleOptions, categoryRegistry })}
     ${renderProvenanceOverride({
       edit,
@@ -3295,7 +3291,7 @@ export function renderDraftPage(draft, {
       ).join("")}</ul>
       ${renderWas(diff?.fields?.relatedPuzzles)}` : ""}
 
-    ${renderCreditsSection({ edit, intro, document, diff, provenanceSettings, essayPanel })}
+    ${renderCreditsSection({ edit, intro, document, diff, essayPanel })}
     ${intro && essayPanel?.state && essayPanel.state !== "none"
       ? `<script type="module">import { bindEssaySync } from "/modules/essayPanel.js"; bindEssaySync(document, { onSynced: () => location.reload() });</script>`
       : ""}

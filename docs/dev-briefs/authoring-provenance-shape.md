@@ -42,20 +42,18 @@ the internal document model, but MCP agents neither receive nor author it.
 
 ### Axis 1 — contributors
 
-Human/editorial workflows may enter **bare names** (cheapest):
+Rows are bare names or objects `{ name, kind?, model?, reasoning?, switch? }`:
 
 ```js
-contributors: ["Cursor", "Jane Doe"]
+contributors: ["Cursor", { name: "Jane Doe", kind: "human" }]
 ```
 
-Or objects `{ name, kind?, model? }`. Legacy `provider` input is discarded.
-When `kind` is omitted, it is
-inferred: names matching known AI hosts in
-[`authoringHosts.js`](../../modules/authoringHosts.js)
-(`Cursor`, `Claude`, `Claude Code`, `GitHub Copilot`, `Gemini`, `Gemini CLI`,
-`Codex`, `ChatGPT`, `Muse`, `Muse Code`, including `Codex (model…)` forms) are
-**generative**; everything else is **human**. Grow that host list when a real
-new system appears.
+Legacy `provider` input is discarded. **A row is human only when it says
+`kind: "human"`; any other row is generative.** Concept Clusters looks no
+names up. provenance-mcp decides which names are AI systems: stamps and the
+drafts-page editor write rows through it (`storeKind`), every row with its
+kind and its name in the form the byline prints. A bare string is therefore
+always generative.
 
 **Client surfaces are canonical.** Apart from Claude (below), the client that touched the draft remains
 the contributor identity everywhere: Gemini and
@@ -123,8 +121,11 @@ always choose a render level; sparse data yields thinner output.
 
 ### L1 mode → byline sketch (product-side)
 
-Uses the same template families as today’s
-[`AUTHORING_SETTINGS.credit`](../../modules/authoringSettings.js) wording:
+Uses provenance-mcp's credit templates (`GET /api/credit-templates`), which
+[`authoringProvenance.js`](../../modules/authoringProvenance.js) repeats as
+`CREDIT_TEMPLATES` because the play app renders bylines in the browser.
+`npm run check:provenance-drift` compares that renderer with the service's
+credit line over the conformance cases and the whole stored corpus:
 
 | Mode | Typical L1 |
 |---|---|
@@ -252,5 +253,6 @@ through the explicit interchange boundary.
    array is removed from active simplified/MCP and JSON-LD contracts. Current
    authoring accepts simplified documents only; JSON-LD is a separately
    invoked interchange boundary and uses `provenance` directly. The separate
-   `learningIntroduction.credit` read/display fallback can be retired later
-   after existing opaque credits have been reviewed.
+   `learningIntroduction.credit` field is a hand-written override only: no
+   stored document carries one, nothing parses it, and when set it replaces
+   the derived byline.
