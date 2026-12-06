@@ -187,6 +187,13 @@ export async function run() {
   assert.deepEqual(canonicalizeDocumentProvenance({ id: "none" }), { id: "none" });
   const invalid = canonicalizeDocumentProvenance({ id: "bad", provenance: { contributors: [] } });
   assert.deepEqual(invalid.provenance, { contributors: [] }, "invalid provenance is left for validation to report");
+  for (const contributors of [{}, "Claude", 3]) {
+    assert.equal(normalizeAuthoringProvenance({ contributors }), undefined);
+    assert.deepEqual(canonicalizeDocumentProvenance({ id: "bad", provenance: { contributors } }).provenance, { contributors },
+      "a non-array contributors value is left for validation to report");
+    assert.deepEqual(validateAuthoringProvenance({ contributors }),
+      ["provenance.contributors must be a non-empty array when provenance is present"]);
+  }
 
   const composed = canonicalizeAuthoredDocumentFields({
     id: "compose",

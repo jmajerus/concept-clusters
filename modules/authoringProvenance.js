@@ -210,7 +210,7 @@ export function normalizeAuthoringProvenance(raw) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return undefined;
   const contributors = [];
   const indexByKey = new Map();
-  for (const entry of raw.contributors || []) {
+  for (const entry of Array.isArray(raw.contributors) ? raw.contributors : []) {
     const row = storedContributor(entry);
     if (!row) continue;
     const key = nameKey(storedName(row));
