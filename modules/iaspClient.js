@@ -6,7 +6,7 @@ import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/
 import { EssaysUnavailableError, createEssayService, essayIdFor } from "./essays.js";
 import { pendingDeferredStamps } from "./mcpClientIdentity.js";
 import { stampsOfKind, summarizePendingStamps } from "./provenancePending.js";
-import { isSameOriginRequest, readNodeUrlEncoded } from "./draftReviewSubmit.js";
+import { isSameOriginRequest } from "./draftReviewSubmit.js";
 import { syncEssayFromGhost } from "./ghostEssayLinks.js";
 import { essayPanelSummary } from "./essayPanel.js";
 import { authoringDatabaseUrl } from "./postgresPool.js";
@@ -16,7 +16,9 @@ import {
   applyProvenanceFields,
   creditedAuthorName,
   postedProvenanceFields,
-  provenanceEditClientFromEnv
+  provenanceEditClientFromEnv,
+  readBoundedForm,
+  RequestTooLargeError
 } from "./provenanceEditService.js";
 
 function toolJson(result, name) {
@@ -129,7 +131,7 @@ export async function handleEssayAdminRequest(req, res, {
       return true;
     }
     if (match[3] === "credit") {
-      const params = await readNodeUrlEncoded(req);
+      const params = await readBoundedForm(req);
       const workspace = await loadWorkspace();
       const essays = essayServiceFor(workspace, env);
       if (!essays) throw new EssaysUnavailableError();
@@ -205,7 +207,7 @@ export async function handleEssayAdminRequest(req, res, {
       // JSON, so the panel can show why; essays without iasp-mcp are unavailable, not broken.
       // Credits saved meanwhile (the essay changed since it was read) are a conflict, not a failure.
       const unavailable = error instanceof EssaysUnavailableError;
-      send(unavailable ? 503 : error?.name === "DraftConflictError" ? 409 : 500, "application/json; charset=utf-8",
+      send(unavailable ? 503 : error?.name === "DraftConflictError" ? 409 : error instanceof RequestTooLargeError ? 413 : 500, "application/json; charset=utf-8",
         JSON.stringify({ [match[3]]: unavailable ? "unavailable" : "failed", note: error.message }));
     } else {
       send(500, "text/plain; charset=utf-8", `${error.message}\n`);

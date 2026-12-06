@@ -45,7 +45,13 @@ export function creditedAuthorName(actor, settings = AUTHORING_SETTINGS) {
 
 function serviceRoot(env) {
   const configured = typeof env?.PROVENANCE_MCP_URL === "string" ? env.PROVENANCE_MCP_URL.trim() : "";
-  return configured && configured !== "off" ? configured : null;
+  if (!configured || configured === "off") return null;
+  try {
+    return new URL(configured).href;
+  } catch {
+    // A malformed setting reads as no service: edits are unavailable, saves go on.
+    return null;
+  }
 }
 
 /**
@@ -82,6 +88,10 @@ export function provenanceEditClientFromEnv(env = process.env, { fetch: fetchImp
   };
 }
 
+function isPlainObject(value) {
+  return Boolean(value) && typeof value === "object" && !Array.isArray(value);
+}
+
 /** The editor's posted fields, or undefined when it was left untouched. */
 export function postedProvenanceFields(params, name = PROVENANCE_EDITOR_FIELD) {
   const raw = params.get(name);
@@ -112,7 +122,7 @@ export async function applyProvenanceFields({ provenance = null, fields, authorN
   } catch {
     return { outcome: "unavailable" };
   }
-  if (answer.status === 200 && answer.body && "provenance" in answer.body) {
+  if (answer.status === 200 && isPlainObject(answer.body) && "provenance" in answer.body) {
     return { outcome: "applied", provenance: answer.body.provenance ?? null, changed: answer.body.changed === true };
   }
   if (answer.status === 422 || answer.status === 400) {
@@ -121,15 +131,31 @@ export async function applyProvenanceFields({ provenance = null, fields, authorN
   return { outcome: "unavailable" };
 }
 
-async function readJsonBody(req) {
+/** A URL-encoded form body, refused past `limit` bytes (the essay credit form). */
+export async function readBoundedForm(req, limit = BODY_LIMIT) {
+  return new URLSearchParams((await readBoundedBody(req, limit)).toString("utf8"));
+}
+
+async function readBoundedBody(req, limit) {
   const chunks = [];
   let size = 0;
   for await (const chunk of req) {
     size += chunk.length;
-    if (size > BODY_LIMIT) throw new Error("Request is too large.");
+    if (size > limit) throw new RequestTooLargeError();
     chunks.push(Buffer.from(chunk));
   }
-  return JSON.parse(Buffer.concat(chunks).toString("utf8") || "null");
+  return Buffer.concat(chunks);
+}
+
+export class RequestTooLargeError extends Error {
+  constructor() {
+    super("Request is too large.");
+    this.name = "RequestTooLargeError";
+  }
+}
+
+async function readJsonBody(req) {
+  return JSON.parse((await readBoundedBody(req, BODY_LIMIT)).toString("utf8") || "null");
 }
 
 /**

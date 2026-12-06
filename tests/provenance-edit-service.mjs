@@ -7,7 +7,9 @@ import {
   applyProvenanceFields,
   createProvenanceEditorHandler,
   postedProvenanceFields,
-  provenanceEditClientFromEnv
+  provenanceEditClientFromEnv,
+  readBoundedForm,
+  RequestTooLargeError
 } from "../modules/provenanceEditService.js";
 import { createContentInterchangeService } from "../modules/contentInterchangeService.js";
 import { createMemoryContentDocumentRepository } from "../modules/contentDocumentRepository.js";
@@ -66,6 +68,18 @@ export async function run() {
   // No service configured: no client, so every edit is unavailable.
   assert.equal(provenanceEditClientFromEnv({}), null);
   assert.equal(provenanceEditClientFromEnv({ PROVENANCE_MCP_URL: "off" }), null);
+  // A malformed setting is no service, not a thrown request.
+  assert.equal(provenanceEditClientFromEnv({ PROVENANCE_MCP_URL: "not a url" }), null);
+  {
+    const res = response();
+    const handle = createProvenanceEditorHandler({ env: { PROVENANCE_MCP_URL: "not a url" }, loadWorkspace: async () => ({}) });
+    assert.equal(await handle(request("POST", "/admin/provenance/edit", JSON.stringify({ fields: {} })), res), true);
+    assert.equal(res.status, 503);
+  }
+
+  // Forms are read up to a cap.
+  assert.equal((await readBoundedForm(request("POST", "/", "a=1&b=2"))).get("b"), "2");
+  await assert.rejects(readBoundedForm(request("POST", "/", "a=".padEnd(65, "x")), 64), RequestTooLargeError);
 
   // The posted field: absent or blank is untouched; unreadable is refused.
   assert.equal(postedProvenanceFields(new URLSearchParams()), undefined);
@@ -99,6 +113,11 @@ export async function run() {
   assert.deepEqual(await applyProvenanceFields({ provenance: stored, fields: { part: "ai" }, client }), { outcome: "unavailable" });
   service.answer = { status: 200, body: "<html>" };
   assert.deepEqual(await applyProvenanceFields({ provenance: stored, fields: { part: "ai" }, client }), { outcome: "unavailable" });
+  // JSON that isn't an /api/edit answer (a scalar, an array) is no answer, not a crash.
+  for (const body of [42, "ok", [{ provenance: null }]]) {
+    service.answer = { status: 200, body: JSON.stringify(body) };
+    assert.deepEqual(await applyProvenanceFields({ provenance: stored, fields: { part: "ai" }, client }), { outcome: "unavailable" });
+  }
   service.down = true;
   assert.deepEqual(await applyProvenanceFields({ provenance: stored, fields: { part: "ai" }, client }), { outcome: "unavailable" });
   assert.deepEqual(await applyProvenanceFields({ provenance: stored, fields: { part: "ai" }, client: null }), { outcome: "unavailable" });

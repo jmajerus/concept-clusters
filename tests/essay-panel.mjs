@@ -240,6 +240,9 @@ export async function run() {
     assert.match(html, /<provenance-editor name="provenance_fields" endpoint="\/admin\/provenance\/edit" provenance="\{&quot;contributors&quot;:\[\{&quot;name&quot;:&quot;Claude&quot;\}\],&quot;collaboration&quot;:&quot;ai&quot;\}"/);
     assert.doesNotMatch(html, /<provenance-editor[^>]*\bform=/, "the essay's own form holds it");
     assert.match(html, /<div slot="unavailable"><p class="meta"><strong>current:<\/strong>[^<]*<\/p><p class="meta"><strong>byline \(derived\):<\/strong> Drafted with Claude<\/p><\/div>/);
+    // Until the element loads (or if its script never does), the unslotted line says so; the element
+    // has no default slot, so once it upgrades that line never renders. Slots follow its unavailable view.
+    assert.match(html, /<p class="meta" role="status">The provenance editor hasn&#39;t loaded[^<]*<\/p><div slot="unavailable">/);
     assert.doesNotMatch(renderEssayPanel(draft), /data-essay-credit=/, "no credits form without a summary's credit");
     assert.match(renderEssayPanel({ ...draft, credit: essayCreditSummary({}) }), /No provenance has been recorded for this essay/);
     // A stored provenance can't break out of its attribute.
@@ -266,5 +269,7 @@ export async function run() {
     const off = await post({ origin: "http://authoring.example.org", host: "authoring.example.org" });
     assert.equal(off.status, 503);
     assert.equal(JSON.parse(off.body).credit, "unavailable");
+    // The credit form is read up to a cap.
+    assert.equal((await post({ origin: "http://authoring.example.org", host: "authoring.example.org" }, "x=".padEnd(300_000, "y"))).status, 413);
   }
 }

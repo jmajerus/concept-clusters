@@ -13,6 +13,10 @@ export const PROVENANCE_EDIT_PATH = "/admin/provenance/edit";
 /** The form field the element posts its edit under. */
 export const PROVENANCE_EDITOR_FIELD = "provenance_fields";
 
+/** Shown only until the element loads: it has no default slot, so once upgraded this never renders. */
+export const PROVENANCE_EDITOR_NOT_LOADED =
+  "The provenance editor hasn't loaded, so provenance can't be edited right now.";
+
 export const PROVENANCE_NO_NAME_MESSAGE =
   "No name to credit you by: sign in with a display name, or set AUTHORING_AUTHOR_NAME on the server.";
 
@@ -27,7 +31,10 @@ function escapeHtml(value) {
  * when it sits outside it (the puzzle page). Slots, as the element defines
  * them: `intro` above the rows, `notes` below, `unavailable` in place of the
  * editor while the service is down (the read-only lines, say). Each is HTML
- * the caller has escaped.
+ * the caller has escaped. They're emitted in the element's unavailable-view
+ * order, so a page whose script never loads (an outage on first load) reads
+ * the same as the element's own unavailable state, with the unslotted
+ * not-loaded line standing in for its message.
  */
 export function renderProvenanceEditor({
   provenance = null,
@@ -43,7 +50,8 @@ export function renderProvenanceEditor({
     form ? ` form="${escapeHtml(form)}"` : ""} provenance="${escapeHtml(JSON.stringify(provenance ?? null))}"
     no-name-message="${escapeHtml(PROVENANCE_NO_NAME_MESSAGE)}"${
     unavailableMessage ? ` unavailable-message="${escapeHtml(unavailableMessage)}"` : ""}>
-    ${slot("intro", intro)}${slot("notes", notes)}${slot("unavailable", unavailable)}
+    ${slot("intro", intro)}<p class="meta" role="status">${escapeHtml(PROVENANCE_EDITOR_NOT_LOADED)}</p>${
+    slot("unavailable", unavailable)}${slot("notes", notes)}
   </provenance-editor>`;
 }
 
