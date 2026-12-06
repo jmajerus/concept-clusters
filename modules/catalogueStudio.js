@@ -9,8 +9,7 @@ import {
   setCatalogueTitle
 } from "./catalogueAuthorEngine.js";
 import { bindEssaySync, renderEssayPanel } from "./essayPanel.js";
-import { PROVENANCE_CLIENTS_TAG, PROVENANCE_LAST_USED_SCRIPT } from "./provenanceLastUsedElement.js";
-import { PROVENANCE_FIELDS_STYLE } from "./provenanceFields.js";
+import { loadProvenanceEditor } from "./provenanceEditorElement.js";
 
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -109,7 +108,9 @@ export function createCatalogueStudio({
           <label>title <input data-article-field="title" value="${escapeHtml(article.title || "")}"></label>
           <label>summary <textarea data-article-field="summary">${escapeHtml(article.summary || "")}</textarea></label>
           <label>minutes <input type="number" min="1" max="120" step="1" data-article-field="estimatedMinutes" value="${escapeHtml(article.estimatedMinutes ?? "")}"></label>
-          ${renderEssayPanel(essaySummary, { hasArticle: Boolean(article.url) })}
+          ${renderEssayPanel(essaySummary, { hasArticle: Boolean(article.url) })}${
+            // Its credits form is provenance-mcp's element: load it once, when shown.
+            essaySummary?.credit ? (loadProvenanceEditor(), "") : ""}
         </fieldset>
         <label class="authoring-check"><input type="checkbox" data-field="ordered"${
           document.ordered === false ? "" : " checked"
@@ -283,15 +284,6 @@ export function createCatalogueStudio({
   }
 
   // After a sync, show the essay's new state (the link fields come with the next load).
-  // The essay's credits form is the puzzle page's provenance editor: the play
-  // app adds its look and its "use last" element here, once.
-  if (root && globalThis.customElements && !customElements.get(PROVENANCE_CLIENTS_TAG)) {
-    const style = globalThis.document.createElement("style");
-    style.textContent = PROVENANCE_FIELDS_STYLE;
-    const script = globalThis.document.createElement("script");
-    script.textContent = PROVENANCE_LAST_USED_SCRIPT;
-    globalThis.document.head.append(style, script);
-  }
   if (root) bindEssaySync(root, {
     onSynced: body => catalogueId && load(catalogueId, { message: body?.credit === "saved" ? "Essay credits saved." : "Synced from Ghost." })
   });

@@ -13,7 +13,6 @@ import {
 } from "../modules/authoringAdminIndex.js";
 import { createLocalDevDraftHandler } from "../modules/localDevHttp.js";
 import { startServer, serverURL } from "./lib/server.mjs";
-import { loadProvenanceModelOffers } from "../modules/provenanceModelOffers.js";
 
 export const name = "authoring admin index: directory of drafts, catalogues, categories";
 
@@ -67,35 +66,6 @@ export async function run(page) {
   assert.match(pageHtml, /href="\/admin\/categories"/);
   assert.match(pageHtml, /href="\/admin\/link-health"/);
 
-  const down = await loadProvenanceModelOffers({
-    env: { PROVENANCE_MCP_URL: "http://provenance.test" },
-    fetch: async () => {
-      throw new Error("down");
-    },
-    timeoutMs: 20
-  });
-  assert.equal(down.available, false);
-  assert.deepEqual(down.labels, []);
-  assert.deepEqual(down.offersByName, {});
-
-  const mapped = await loadProvenanceModelOffers({
-    env: { PROVENANCE_MCP_URL: "http://provenance.test" },
-    fetch: async url => Response.json(
-      String(url).endsWith("/api/systems")
-        ? { systems: [
-          { slug: "copilot", label: "GitHub Copilot" },
-          { slug: "codex", label: "Codex" }
-        ] }
-        : { entries: [
-          { label: "Claude Sonnet 5", offeredTo: ["copilot"] },
-          { label: "GPT-5.6 Sol", offeredTo: ["codex"] }
-        ] }
-    )
-  });
-  assert.deepEqual(mapped.offersByName, {
-    "github copilot": ["Claude Sonnet 5"],
-    codex: ["GPT-5.6 Sol"]
-  });
   assert.doesNotMatch(pageHtml, /href="\/\?admin"/);
   assert.match(pageHtml, /Play this server/);
   assert.match(pageHtml, /Publish writes the shared live/);

@@ -98,7 +98,6 @@ import * as githubProductionManifest from "./github-production-manifest.mjs";
 import * as authoringDeployGuards from "./authoring-deploy-guards.mjs";
 import * as authorEngine from "./author-engine.mjs";
 import * as draftReviewPage from "./draft-review-page.mjs";
-import * as provenanceLastUsed from "./provenance-last-used.mjs";
 import * as layoutWorkPending from "./layout-work-pending.mjs";
 import * as draftReviewDiff from "./draft-review-diff.mjs";
 import * as reviewPatch from "./review-patch.mjs";
@@ -107,6 +106,7 @@ import * as localDraftReview from "./local-draft-review.mjs";
 import * as draftIdRename from "./draft-id-rename.mjs";
 import * as adminLessonBulkPublish from "./admin-lesson-bulk-publish.mjs";
 import * as provenancePending from "./provenance-pending.mjs";
+import * as provenanceEditService from "./provenance-edit-service.mjs";
 import * as mcpAuthoring from "./mcp-authoring.mjs";
 import * as mcpAuthoringDomains from "./mcp-authoring-domains.mjs";
 import * as mcpAuthoringContract from "./mcp-authoring-contract.mjs";
@@ -196,7 +196,7 @@ const allTests = [
   circlePrettyPrint, graphPrettyPrint, disconnectedLayoutQuality,
   conceptLenses, lensEngine, lensFlowTrace, lensRevealCue, lensAssignment, lensQuiz, catalogues, catalogueNavigation, metaCatalogues,
   learningIntroductionEngine, learningIntroduction, learningLessonSection,
-  jsonLdEngine, jsonLdCli, simplifiedPuzzleSchema, puzzleSymmetryFlags, nodeCaseAudit, learningLevel, contentServices, authoringBoard, authorEngine, catalogueAuthorEngine, catalogueArticle, ghostEssayLinks, essays, essayPanel, catalogueReviewPage, authoringAdminIndex, draftReviewPage, provenanceLastUsed, layoutWorkPending, draftReviewDiff, reviewPatch, draftReviewEdit, localDraftReview, draftIdRename, adminLessonBulkPublish, provenancePending, localCatalogueReview, contentDocuments, playerFacingRevision, contentDocumentCitations, categoryRenamePreviousTitles, categoryRenamePropagation, contentFreezePlan, contentFreezeApply, freezePublication, githubProductionManifest, authoringDeployGuards,   mcpAuthoring, mcpAuthoringContract, mcpAuthoringAnalytics, mcpTaxonomy, mcpClientIdentity, mcpCallInvocation, authoringProvenance, authoringPuzzleSearch, authoringInventoryCompleteness, authoringFitCompleteness, authoringIntegratedCompleteness, authoringPlanBoards, puzzleBoardSize, authoringSplitBoardPlanner, authoringRecordSplitPlan, authoringAssistanceLog, authoringChangeScore, authoringDomains, authoringFieldOwnership, draftDomainColumns, localGitHubConfig, localD1Workspace, loadProjectEnv, authoringWorkspace, saveWorkingDraft, stagingPlayLinks, localDevHttp, localDevHousekeep, boot, puzzleManifest, playCorpus, boardAdministration, publicPlay, publicPlayBrowser,
+  jsonLdEngine, jsonLdCli, simplifiedPuzzleSchema, puzzleSymmetryFlags, nodeCaseAudit, learningLevel, contentServices, authoringBoard, authorEngine, catalogueAuthorEngine, catalogueArticle, ghostEssayLinks, essays, essayPanel, catalogueReviewPage, authoringAdminIndex, draftReviewPage, layoutWorkPending, draftReviewDiff, reviewPatch, draftReviewEdit, localDraftReview, draftIdRename, adminLessonBulkPublish, provenancePending, provenanceEditService, localCatalogueReview, contentDocuments, playerFacingRevision, contentDocumentCitations, categoryRenamePreviousTitles, categoryRenamePropagation, contentFreezePlan, contentFreezeApply, freezePublication, githubProductionManifest, authoringDeployGuards,   mcpAuthoring, mcpAuthoringContract, mcpAuthoringAnalytics, mcpTaxonomy, mcpClientIdentity, mcpCallInvocation, authoringProvenance, authoringPuzzleSearch, authoringInventoryCompleteness, authoringFitCompleteness, authoringIntegratedCompleteness, authoringPlanBoards, puzzleBoardSize, authoringSplitBoardPlanner, authoringRecordSplitPlan, authoringAssistanceLog, authoringChangeScore, authoringDomains, authoringFieldOwnership, draftDomainColumns, localGitHubConfig, localD1Workspace, loadProjectEnv, authoringWorkspace, saveWorkingDraft, stagingPlayLinks, localDevHttp, localDevHousekeep, boot, puzzleManifest, playCorpus, boardAdministration, publicPlay, publicPlayBrowser,
   multiCategory, subcategories, domains, infoLinks, librarySearch, librarySearchEngine,
   categoryReferenceMigration,
   contentCanonicalization,
@@ -215,7 +215,7 @@ const allTests = [
 const quickTests = [
   mcpAuthoringDomains, boardLimitWaivers, mcpWaiverChatApproval, lensEngine, lensFlowTrace, lensRevealCue, learningIntroductionEngine, simplifiedPuzzleSchema,
   puzzleSymmetryFlags, nodeCaseAudit, learningLevel, domainCatalogues, contentServices, authoringBoard, authorEngine,
-  catalogueAuthorEngine, catalogueArticle, ghostEssayLinks, essays, essayPanel, catalogueReviewPage, draftReviewPage, draftReviewDiff, reviewPatch, draftReviewEdit, localDraftReview, draftIdRename, adminLessonBulkPublish, provenancePending,
+  catalogueAuthorEngine, catalogueArticle, ghostEssayLinks, essays, essayPanel, catalogueReviewPage, draftReviewPage, draftReviewDiff, reviewPatch, draftReviewEdit, localDraftReview, draftIdRename, adminLessonBulkPublish, provenancePending, provenanceEditService,
   contentDocuments, playerFacingRevision, contentDocumentCitations, categoryRenamePreviousTitles, categoryRenamePropagation, contentFreezePlan, contentFreezeApply,
   freezePublication, githubProductionManifest, authoringDeployGuards, mcpAuthoring, mcpAuthoringContract, mcpAuthoringAnalytics, mcpTaxonomy,
   mcpClientIdentity, mcpCallInvocation, authoringProvenance, authoringPuzzleSearch, authoringInventoryCompleteness,
@@ -230,7 +230,7 @@ const quickTests = [
 
 const standardTests = [
   ...quickTests,
-  provenanceLastUsed, layoutWorkPending,
+  layoutWorkPending,
   tableMode, tableSorting, tableFeedback, tableInfo, tablePanels, tableLensEffects,
   mobileLayout, clusterLabelConnect, clusterMenu, bridgeOptional, nAryBridges, bridgeDirection, canonicalBridgeEndpoints, starFreeStrip, starBridgePreconnect, layoutKeepBest,
   learningLessonSection,
@@ -260,8 +260,8 @@ const sideTests = {
     mcpAuthoringDomains, starLayoutAuthoring, layoutAuthoringModes,
     starFreeStrip, starBridgePreconnect, puzzleSymmetryFlags, nodeCaseAudit, contentServices,
     authoringBoard, authorEngine, catalogueAuthorEngine, catalogueReviewPage,
-    authoringAdminIndex, draftReviewPage, provenanceLastUsed, layoutWorkPending, draftReviewDiff, reviewPatch, draftReviewEdit,
-    localDraftReview, draftIdRename, adminLessonBulkPublish, provenancePending, localCatalogueReview, contentDocuments,
+    authoringAdminIndex, draftReviewPage, layoutWorkPending, draftReviewDiff, reviewPatch, draftReviewEdit,
+    localDraftReview, draftIdRename, adminLessonBulkPublish, provenancePending, provenanceEditService, localCatalogueReview, contentDocuments,
     playerFacingRevision,
     contentDocumentCitations, categoryRenamePreviousTitles,
     categoryRenamePropagation, contentFreezePlan, contentFreezeApply,
