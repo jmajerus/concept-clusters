@@ -80,10 +80,13 @@ for (const row of await contentDocuments.listPublished({ kind: "puzzle" })) {
   const document = published?.document;
   if (!document?.provenance) continue;
   const step = await plan(`published puzzle:${row.id}`, document.provenance);
-  if (step) work.push({ ...step, write: () => contentDocuments.publish({
-    kind: "puzzle", id: row.id, document: { ...document, provenance: step.provenance }, actor,
-    expectedRevision: Number(published.revision)
-  }).then(() => contentDocuments.setFreezeCue({ kind: "puzzle", id: row.id, actor, cued: true })) });
+  if (step) work.push({ ...step,
+    write: () => contentDocuments.publish({
+      kind: "puzzle", id: row.id, document: { ...document, provenance: step.provenance }, actor,
+      expectedRevision: Number(published.revision)
+    }),
+    // Separate from the publish: once published, a rerun no longer plans the row, so a failed cue is reported on its own.
+    after: () => contentDocuments.setFreezeCue({ kind: "puzzle", id: row.id, actor, cued: true }) });
 }
 for (const draft of await draftRepository.list({ actor, includeDocument: true })) {
   if (!draft.document?.provenance) continue;
@@ -95,6 +98,7 @@ for (const draft of await draftRepository.list({ actor, includeDocument: true })
 }
 
 let written = 0, skipped = 0;
+const uncued = [];
 for (const step of work) {
   console.log(`${step.label}${step.problem ? `  SKIP: ${step.problem}` : ""}`);
   for (const [before, after] of step.changes) console.log(`  ${before}  →  ${after}`);
@@ -107,7 +111,16 @@ for (const step of work) {
   } catch (error) {
     skipped++;
     console.log(`  NOT WRITTEN: ${error.message}`);
+    continue;
+  }
+  if (!step.after) continue;
+  try {
+    await step.after();
+  } catch (error) {
+    uncued.push(step.label);
+    console.log(`  WRITTEN, BUT NOT CUED FOR FREEZE: ${error.message}`);
   }
 }
 console.log(`\n${work.length} to fix, ${skipped} skipped${apply ? `, ${written} written` : " (report only: pass --apply to write)"}.`);
+if (uncued.length) console.log(`Written but not cued for Freeze (cue these by hand on the admin page): ${uncued.join(", ")}`);
 process.exit(0);
