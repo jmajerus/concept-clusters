@@ -251,7 +251,7 @@ const puzzle = definePuzzle(import.meta.url, {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Codex (gpt-6-luna)",
+        "name": "Codex (GPT-6 Luna)",
         "reasoning": "max"
       }
     ]

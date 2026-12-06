@@ -2,12 +2,38 @@
   "id": "psychology-schools",
   "title": "Schools of psychology",
   "category": "psychology",
+  "info": {
+    "citations": [
+      {
+        "title": "History of Psychology",
+        "author": "OpenStax",
+        "publisher": "Psychology 2e",
+        "year": "2020",
+        "url": "https://openstax.org/books/psychology-2e/pages/1-2-history-of-psychology"
+      },
+      {
+        "title": "Operant Conditioning",
+        "author": "OpenStax",
+        "publisher": "Psychology 2e",
+        "year": "2020",
+        "url": "https://openstax.org/books/psychology-2e/pages/6-3-operant-conditioning"
+      },
+      {
+        "title": "A Theory of Human Motivation",
+        "author": "Maslow, Abraham H.",
+        "publisher": "Psychological Review",
+        "year": "1943",
+        "pages": "370–396",
+        "url": "https://doi.org/10.1037/h0054346"
+      }
+    ]
+  },
   "clusters": [
     {
       "id": "behaviorism",
       "name": "Behaviorism",
       "color": "teal",
-      "fact": "Behaviorism studies only observable behavior, explaining it through conditioning and reinforcement rather than inner mental states.",
+      "fact": "Behaviorist approaches explain learned behavior through links between stimuli and responses and through the consequences of actions. Behaviorists differed over how to treat private events such as thoughts and feelings.",
       "termInfo": {
         "conditioning": {
           "text": "Learning to associate a neutral stimulus with one that already triggers a response — Pavlov's dogs learning to salivate at a bell.",
@@ -184,7 +210,7 @@
         "behaviorism",
         "psychoanalysis"
       ],
-      "fact": "Determinism bridges the two: behaviorism explains action as shaped by external conditioning, and psychoanalysis explains it as driven by unconscious forces — both deny that people simply choose freely.",
+      "fact": "Behaviorism and psychoanalysis both explain actions that may feel freely chosen by tracing influences on them. Behaviorists emphasize learning history, while psychoanalytic accounts emphasize unconscious wishes and conflicts.",
       "info": {
         "links": [
           {
@@ -205,7 +231,7 @@
         "psychoanalysis",
         "humanistic-psychology"
       ],
-      "fact": "The unconscious bridges the two: psychoanalysis built its entire model on hidden unconscious drives, while humanistic psychology arose specifically to reject that determinism in favor of conscious self-direction.",
+      "fact": "Freudian psychoanalysis puts unconscious processes at the center of explanation. Humanistic psychology gives more attention to lived experience, agency, and the conditions that support growth.",
       "info": {
         "links": [
           {
@@ -219,11 +245,24 @@
       }
     }
   ],
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "Three ways to ask why people act",
+    "summary": "Compare the kinds of explanation behaviorism, psychoanalysis, and humanistic psychology look for.",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "Suppose a student repeatedly avoids speaking in class, even when they have something to say. A behaviorist, a psychoanalyst, and a humanistic psychologist would notice different things and ask different questions about the pattern.\n\nA **behaviorist** would look at what the student has learned from experience. Ivan Pavlov’s experiments illustrate **classical conditioning**, in which a previously neutral cue comes to elicit a learned response after being paired with another stimulus. The setting itself could come to evoke anxiety after embarrassing experiences. **Operant conditioning** concerns how consequences change the frequency of a behavior. If staying silent brings immediate relief and makes silence more likely next time, that relief can function as **reinforcement**.\n\nA **psychoanalyst** in the Freudian tradition would ask whether unconscious wishes, fears, or conflicts help sustain the pattern. **Repression** is Freud’s proposed process by which disturbing material is kept out of awareness. In his later model, the **id** names the demands of the drives and the **ego** helps negotiate those demands, external reality, and other constraints. Much of the ego’s activity can also be unconscious. These are concepts from a historical theory of mind.\n\n**Humanistic psychology** would attend to the student’s experience and capacity for growth. Abraham Maslow used **self-actualization** for realizing one’s potential and placed it in a **hierarchy of needs** that also includes safety, belonging, and esteem. A student who feels secure and accepted may be better able to speak in a way they find meaningful. The three traditions emphasize different sources of explanation: learning history, unconscious conflict, and a person’s experience of growth and choice."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "Claude (Sonnet 5)"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

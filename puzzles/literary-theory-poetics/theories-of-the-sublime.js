@@ -3,11 +3,10 @@
 
 import { definePuzzle } from "../../modules/puzzleManifest.js";
 
-export default definePuzzle(import.meta.url, {
+const puzzle = definePuzzle(import.meta.url, {
   "id": "theories-of-the-sublime",
   "title": "Theories of the sublime",
   "category": "literary-theory-poetics",
-  "large": true,
   "info": {
     "text": "Longinus treated the sublime as rhetorical height that transports a hearer beyond persuasion; Burke relocated it in terror and obscurity; Kant split it into mathematical and dynamical encounters in which reason outruns imagination.",
     "links": [
@@ -412,8 +411,332 @@ export default definePuzzle(import.meta.url, {
         "name": "Cursor"
       },
       {
-        "name": "jmajerus"
+        "name": "John Majerus"
       }
     ]
   }
 });
+puzzle.layout = {
+  "schemaVersion": 1,
+  "modes": {
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "theories-of-the-sublime",
+      "puzzleRevision": "fnv1a32:024a857d",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:transport": {
+          "x": 770.06,
+          "y": 261.7,
+          "pinned": false
+        },
+        "term:great conceptions": {
+          "x": 864.35,
+          "y": 172.37,
+          "pinned": false
+        },
+        "term:vehement passion": {
+          "x": 756.23,
+          "y": 387.68,
+          "pinned": false
+        },
+        "term:noble diction": {
+          "x": 874.8,
+          "y": 314.48,
+          "pinned": false
+        },
+        "term:dignified composition": {
+          "x": 700.34,
+          "y": 137.43,
+          "pinned": false
+        },
+        "term:amplification": {
+          "x": 655.27,
+          "y": 285.83,
+          "pinned": false
+        },
+        "term:terror": {
+          "x": 504,
+          "y": 506.21,
+          "pinned": false
+        },
+        "term:obscurity": {
+          "x": 539.41,
+          "y": 594.62,
+          "pinned": false
+        },
+        "term:privation": {
+          "x": 436.82,
+          "y": 573.73,
+          "pinned": false
+        },
+        "term:vastness": {
+          "x": 510.74,
+          "y": 414.36,
+          "pinned": false
+        },
+        "term:delight": {
+          "x": 592.75,
+          "y": 511.94,
+          "pinned": false
+        },
+        "term:mathematical sublime": {
+          "x": 363.38,
+          "y": 314.71,
+          "pinned": false
+        },
+        "term:dynamical sublime": {
+          "x": 264.53,
+          "y": 446.25,
+          "pinned": false
+        },
+        "term:negative pleasure": {
+          "x": 302.51,
+          "y": 161.83,
+          "pinned": false
+        },
+        "term:inadequacy of imagination": {
+          "x": 175.31,
+          "y": 289.59,
+          "pinned": false
+        },
+        "term:supersensible vocation": {
+          "x": 473.07,
+          "y": 171.63,
+          "pinned": false
+        },
+        "term:astonishment": {
+          "x": 621.56,
+          "y": 408.01,
+          "pinned": false
+        },
+        "term:infinity": {
+          "x": 499.58,
+          "y": 316.59,
+          "pinned": false
+        },
+        "term:the beautiful": {
+          "x": 406.32,
+          "y": 460.47,
+          "pinned": false
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 2950.08,
+        "score": 2950.082238018331
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T01:42:16.394Z"
+    },
+    "sets": {
+      "schemaVersion": 1,
+      "puzzleId": "theories-of-the-sublime",
+      "puzzleRevision": "fnv1a32:024a857d",
+      "board": {
+        "width": 1050,
+        "height": 780
+      },
+      "stripHeight": 16,
+      "circles": {
+        "cluster:0": {
+          "x": 278.45,
+          "y": 314.5,
+          "pinned": false
+        },
+        "cluster:1": {
+          "x": 525,
+          "y": 564.99,
+          "pinned": false
+        },
+        "cluster:2": {
+          "x": 771.55,
+          "y": 314.5,
+          "pinned": false
+        }
+      },
+      "bridges": {
+        "term:astonishment": {
+          "x": 346.57,
+          "y": 494.9,
+          "pinned": false
+        },
+        "term:infinity": {
+          "x": 685.04,
+          "y": 476.52,
+          "pinned": false
+        },
+        "term:the beautiful": {
+          "x": 576.21,
+          "y": 409.9,
+          "pinned": false
+        }
+      },
+      "clusterTerms": {
+        "cluster:0": [
+          "transport",
+          "great conceptions",
+          "vehement passion",
+          "noble diction",
+          "dignified composition",
+          "amplification"
+        ],
+        "cluster:1": [
+          "terror",
+          "obscurity",
+          "privation",
+          "vastness",
+          "delight"
+        ],
+        "cluster:2": [
+          "mathematical sublime",
+          "dynamical sublime",
+          "negative pleasure",
+          "inadequacy of imagination",
+          "supersensible vocation"
+        ]
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "circleOverlaps": 0,
+        "headingOverlaps": 0,
+        "bridgeCircleOverlaps": 0,
+        "bridgeHeadingOverlaps": 0,
+        "bridgeBridgeOverlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "lineHeadingIntersections": 0,
+        "lineCircleIntersections": 0,
+        "totalLength": 309.2462197452912
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T01:42:19.250Z"
+    },
+    "star": {
+      "schemaVersion": 1,
+      "puzzleId": "theories-of-the-sublime",
+      "puzzleRevision": "fnv1a32:024a857d",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:transport": {
+          "x": 493.01,
+          "y": 429.25
+        },
+        "term:great conceptions": {
+          "x": 754.48,
+          "y": 285.8
+        },
+        "term:vehement passion": {
+          "x": 889.6,
+          "y": 362.47
+        },
+        "term:noble diction": {
+          "x": 772.19,
+          "y": 443.16
+        },
+        "term:dignified composition": {
+          "x": 737.59,
+          "y": 598
+        },
+        "term:amplification": {
+          "x": 589.46,
+          "y": 540.36
+        },
+        "term:terror": {
+          "x": 395.19,
+          "y": 413.01
+        },
+        "term:obscurity": {
+          "x": 263.39,
+          "y": 565.71
+        },
+        "term:privation": {
+          "x": 163.45,
+          "y": 490.96
+        },
+        "term:vastness": {
+          "x": 332.79,
+          "y": 326.73
+        },
+        "term:delight": {
+          "x": 165.98,
+          "y": 376.03
+        },
+        "term:mathematical sublime": {
+          "x": 359.34,
+          "y": 189.17
+        },
+        "term:dynamical sublime": {
+          "x": 217.83,
+          "y": 44.56
+        },
+        "term:negative pleasure": {
+          "x": 375.03,
+          "y": 22
+        },
+        "term:inadequacy of imagination": {
+          "x": 559.31,
+          "y": 22
+        },
+        "term:supersensible vocation": {
+          "x": 737.64,
+          "y": 111.81
+        },
+        "term:astonishment": {
+          "x": 417.08,
+          "y": 519.42
+        },
+        "term:infinity": {
+          "x": 246.26,
+          "y": 272
+        },
+        "term:the beautiful": {
+          "x": 450.35,
+          "y": 315.82
+        },
+        "cluster:0": {
+          "x": 628.06,
+          "y": 392.5
+        },
+        "cluster:1": {
+          "x": 280.05,
+          "y": 439.26
+        },
+        "cluster:2": {
+          "x": 521.51,
+          "y": 195.03
+        }
+      },
+      "metrics": {
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "overlaps": 0
+      },
+      "source": "auto",
+      "savedAt": "2026-10-08T01:42:22.055Z"
+    }
+  },
+  "board": {
+    "sizeFactor": 1,
+    "source": "auto",
+    "savedAt": "2026-10-08T01:42:13.538Z"
+  }
+};
+puzzle.starLayout = puzzle.layout?.modes?.star || null;
+export default puzzle;

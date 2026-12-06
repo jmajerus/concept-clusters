@@ -5,7 +5,6 @@
   "subcategories": {
     "biology": "foundations"
   },
-  "large": true,
   "info": {
     "text": "The two processes at the centre of a cell's energy budget — building sugar from light, and taking it apart again — and the molecules that carry energy between them.",
     "citations": [
@@ -345,7 +344,7 @@
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Claude Code (Claude Opus 5)",
+        "name": "Claude Code (Opus 5)",
         "reasoning": "high"
       }
     ]

@@ -3,7 +3,7 @@
 
 import { definePuzzle } from "../../modules/puzzleManifest.js";
 
-export default definePuzzle(import.meta.url, {
+const puzzle = definePuzzle(import.meta.url, {
   "id": "lymphatic-system",
   "title": "The Lymphatic System: Drainage, Surveillance, and Return",
   "category": "physiology-medicine",
@@ -309,9 +309,350 @@ export default definePuzzle(import.meta.url, {
         "name": "Muse Code (Spark 1.3)"
       },
       {
-        "name": "Claude Code (Claude Sonnet 5.5)",
+        "name": "Claude Code (Sonnet 5.5)",
         "reasoning": "high"
       }
     ]
   }
 });
+puzzle.layout = {
+  "schemaVersion": 1,
+  "modes": {
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "lymphatic-system",
+      "puzzleRevision": "fnv1a32:3745b877",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:lymph nodes": {
+          "x": 400.6,
+          "y": 124.61,
+          "pinned": false
+        },
+        "term:spleen": {
+          "x": 308.68,
+          "y": 81.43,
+          "pinned": false
+        },
+        "term:thymus": {
+          "x": 430.52,
+          "y": 221.65,
+          "pinned": false
+        },
+        "term:tonsils": {
+          "x": 375.67,
+          "y": 23,
+          "pinned": false
+        },
+        "term:Peyer's patches": {
+          "x": 525.88,
+          "y": 158.91,
+          "pinned": false
+        },
+        "term:bone marrow": {
+          "x": 479.33,
+          "y": 37.65,
+          "pinned": false
+        },
+        "term:thoracic duct": {
+          "x": 649.46,
+          "y": 304.09,
+          "pinned": false
+        },
+        "term:lymphatic vessels": {
+          "x": 790.76,
+          "y": 285.57,
+          "pinned": false
+        },
+        "term:right lymphatic duct": {
+          "x": 724.53,
+          "y": 436.19,
+          "pinned": false
+        },
+        "term:lymphatic capillaries": {
+          "x": 687.2,
+          "y": 153.67,
+          "pinned": false
+        },
+        "term:lymph": {
+          "x": 518.5,
+          "y": 519.03,
+          "pinned": false
+        },
+        "term:interstitial fluid": {
+          "x": 414.64,
+          "y": 580.02,
+          "pinned": false
+        },
+        "term:edema": {
+          "x": 533.88,
+          "y": 597,
+          "pinned": false
+        },
+        "term:lacteals": {
+          "x": 447.55,
+          "y": 454.36,
+          "pinned": false
+        },
+        "term:chylomicrons": {
+          "x": 617.86,
+          "y": 539.95,
+          "pinned": false
+        },
+        "term:lymphocytes": {
+          "x": 254.73,
+          "y": 363.93,
+          "pinned": false
+        },
+        "term:macrophages": {
+          "x": 152.44,
+          "y": 421.35,
+          "pinned": false
+        },
+        "term:dendritic cells": {
+          "x": 146.84,
+          "y": 291.57,
+          "pinned": false
+        },
+        "term:subclavian veins": {
+          "x": 564.58,
+          "y": 414.6,
+          "pinned": false
+        },
+        "term:antigen presentation": {
+          "x": 281.51,
+          "y": 208.45,
+          "pinned": false
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 2647.35,
+        "score": 2647.352827713049
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T01:51:05.447Z"
+    },
+    "sets": {
+      "schemaVersion": 1,
+      "puzzleId": "lymphatic-system",
+      "puzzleRevision": "fnv1a32:3745b877",
+      "board": {
+        "width": 1050,
+        "height": 780
+      },
+      "stripHeight": 16,
+      "circles": {
+        "cluster:0": {
+          "x": 796.27,
+          "y": 557.6,
+          "pinned": false
+        },
+        "cluster:1": {
+          "x": 253.73,
+          "y": 238.4,
+          "pinned": false
+        },
+        "cluster:2": {
+          "x": 253.73,
+          "y": 557.6,
+          "pinned": false
+        },
+        "cluster:3": {
+          "x": 796.27,
+          "y": 238.4,
+          "pinned": false
+        }
+      },
+      "bridges": {
+        "term:subclavian veins": {
+          "x": 253.73,
+          "y": 398,
+          "pinned": false
+        },
+        "term:antigen presentation": {
+          "x": 796.27,
+          "y": 370,
+          "pinned": false
+        }
+      },
+      "clusterTerms": {
+        "cluster:0": [
+          "lymph nodes",
+          "spleen",
+          "thymus",
+          "tonsils",
+          "Peyer's patches",
+          "bone marrow"
+        ],
+        "cluster:1": [
+          "thoracic duct",
+          "lymphatic vessels",
+          "right lymphatic duct",
+          "lymphatic capillaries"
+        ],
+        "cluster:2": [
+          "lymph",
+          "interstitial fluid",
+          "edema",
+          "lacteals",
+          "chylomicrons"
+        ],
+        "cluster:3": [
+          "lymphocytes",
+          "macrophages",
+          "dendritic cells"
+        ]
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "circleOverlaps": 0,
+        "headingOverlaps": 0,
+        "bridgeCircleOverlaps": 0,
+        "bridgeHeadingOverlaps": 0,
+        "bridgeBridgeOverlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "lineHeadingIntersections": 0,
+        "lineCircleIntersections": 0,
+        "totalLength": 134.14024403346576
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T01:51:07.749Z"
+    },
+    "star": {
+      "schemaVersion": 1,
+      "puzzleId": "lymphatic-system",
+      "puzzleRevision": "fnv1a32:3745b877",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:lymph nodes": {
+          "x": 412.14,
+          "y": 124.59
+        },
+        "term:spleen": {
+          "x": 395.57,
+          "y": 22
+        },
+        "term:thymus": {
+          "x": 484.68,
+          "y": 31.27
+        },
+        "term:tonsils": {
+          "x": 577.08,
+          "y": 22
+        },
+        "term:Peyer's patches": {
+          "x": 698.38,
+          "y": 22
+        },
+        "term:bone marrow": {
+          "x": 678.02,
+          "y": 154.13
+        },
+        "term:thoracic duct": {
+          "x": 667.53,
+          "y": 445.05
+        },
+        "term:lymphatic vessels": {
+          "x": 816.43,
+          "y": 175.67
+        },
+        "term:right lymphatic duct": {
+          "x": 877,
+          "y": 332.94
+        },
+        "term:lymphatic capillaries": {
+          "x": 815.49,
+          "y": 503.32
+        },
+        "term:lymph": {
+          "x": 498.98,
+          "y": 465.85
+        },
+        "term:interstitial fluid": {
+          "x": 657.96,
+          "y": 598
+        },
+        "term:edema": {
+          "x": 574.86,
+          "y": 501.13
+        },
+        "term:lacteals": {
+          "x": 382.08,
+          "y": 496.84
+        },
+        "term:chylomicrons": {
+          "x": 327.14,
+          "y": 598
+        },
+        "term:lymphocytes": {
+          "x": 54.65,
+          "y": 303.72
+        },
+        "term:macrophages": {
+          "x": 87.5,
+          "y": 186.95
+        },
+        "term:dendritic cells": {
+          "x": 282.35,
+          "y": 157.13
+        },
+        "term:subclavian veins": {
+          "x": 552.01,
+          "y": 360.27
+        },
+        "term:antigen presentation": {
+          "x": 395.77,
+          "y": 273.3
+        },
+        "cluster:0": {
+          "x": 545.14,
+          "y": 138.56
+        },
+        "cluster:1": {
+          "x": 704.8,
+          "y": 300.23
+        },
+        "cluster:2": {
+          "x": 483.09,
+          "y": 598
+        },
+        "cluster:3": {
+          "x": 197.02,
+          "y": 287.66
+        }
+      },
+      "metrics": {
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "overlaps": 0
+      },
+      "source": "auto",
+      "savedAt": "2026-10-08T01:51:10.325Z"
+    }
+  },
+  "board": {
+    "sizeFactor": 1,
+    "source": "auto",
+    "savedAt": "2026-10-08T01:51:03.092Z"
+  }
+};
+puzzle.starLayout = puzzle.layout?.modes?.star || null;
+export default puzzle;

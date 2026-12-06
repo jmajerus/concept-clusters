@@ -2,12 +2,44 @@
   "id": "states-of-matter",
   "title": "States of matter",
   "category": "science",
+  "info": {
+    "citations": [
+      {
+        "title": "Properties of Liquids",
+        "author": "Paul Flowers et al.",
+        "publisher": "OpenStax",
+        "year": "2019",
+        "url": "https://openstax.org/books/chemistry-2e/pages/10-2-properties-of-liquids"
+      },
+      {
+        "title": "Phase Transitions",
+        "author": "Paul Flowers et al.",
+        "publisher": "OpenStax",
+        "year": "2019",
+        "url": "https://openstax.org/books/chemistry-2e/pages/10-3-phase-transitions"
+      },
+      {
+        "title": "The Kinetic-Molecular Theory",
+        "author": "Paul Flowers et al.",
+        "publisher": "OpenStax",
+        "year": "2019",
+        "url": "https://openstax.org/books/chemistry-2e/pages/9-5-the-kinetic-molecular-theory"
+      },
+      {
+        "title": "The Solid State of Matter",
+        "author": "Paul Flowers et al.",
+        "publisher": "OpenStax",
+        "year": "2019",
+        "url": "https://openstax.org/books/chemistry-2e/pages/10-5-the-solid-state-of-matter"
+      }
+    ]
+  },
   "clusters": [
     {
       "id": "solid",
       "name": "Solid",
       "color": "teal",
-      "fact": "Solids have a fixed shape and volume because particles are packed tightly and can only vibrate.",
+      "fact": "Particles in a solid usually move around relatively fixed positions, giving it a definite shape and nearly fixed volume under ordinary conditions.",
       "termInfo": {
         "fixed shape": {
           "text": "A solid's particles are packed too tightly to move past one another, so the material holds its shape without a container.",
@@ -57,7 +89,7 @@
       "id": "liquid",
       "name": "Liquid",
       "color": "blue",
-      "fact": "Liquids take the shape of their container while keeping a fixed volume.",
+      "fact": "The nearby particles in a liquid can move past one another, letting it flow and take the shape of its container while keeping nearly the same volume.",
       "termInfo": {
         "surface tension": {
           "links": [
@@ -106,7 +138,7 @@
       "id": "gas",
       "name": "Gas",
       "color": "amber",
-      "fact": "Gases expand to fill any container because their particles move freely and far apart.",
+      "fact": "Gas particles move between collisions and are usually much farther apart than particles in liquids or solids. A gas spreads to fill the available space and is readily compressed.",
       "termInfo": {
         "pressure": {
           "links": [
@@ -170,7 +202,7 @@
         "solid",
         "liquid"
       ],
-      "fact": "Melting point bridges the two: it is the exact temperature where solid and liquid coexist — the same boundary in both directions.",
+      "fact": "For a pure substance at a specified pressure, the melting point is the temperature at which its solid and liquid phases can coexist in equilibrium.",
       "info": {
         "links": [
           {
@@ -187,7 +219,7 @@
         "liquid",
         "gas"
       ],
-      "fact": "Boiling point bridges the two: it marks where liquid and gas are in equilibrium, and pressure shifts where that line falls.",
+      "fact": "A liquid boils when its vapor pressure equals the external pressure and vapor bubbles can persist within it. Lower external pressure lowers the boiling point.",
       "info": {
         "links": [
           {
@@ -201,12 +233,25 @@
       }
     }
   ],
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "Why ice holds its shape and steam spreads out",
+    "summary": "Explain the familiar states through particle motion, and see how temperature and pressure set phase boundaries.",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "Ice, liquid water, and water vapor contain the same kind of molecule. Their different properties come from the way molecules move and interact.\n\nIn a **solid**, nearby particles stay around relatively fixed positions. They can vibrate while the solid keeps its shape and roughly the same volume. In a **crystal**, such as ordinary ice, these positions follow a repeating pattern. Other solids, such as glass, can be rigid without that long-range order.\n\nIn a **liquid**, the particles stay close but can move past one another. The liquid **flows** and takes the shape of its container while keeping roughly the same volume. Its **viscosity** describes resistance to flow. **Surface tension** helps explain why drops of water tend to pull into rounded shapes.\n\nIn a **gas**, molecules are typically much farther apart and move between collisions. A gas spreads through the space available and is readily **compressible**. Its **pressure** comes from particles transferring momentum as they collide with surfaces. **Diffusion** gradually spreads a gas from regions of higher concentration into regions of lower concentration.\n\nFor a pure substance at a given pressure, the **melting point** is the temperature where the solid and liquid can coexist in equilibrium. At normal atmospheric pressure this is about 0 °C for water. At the **boiling point**, the liquid’s vapor pressure matches the external pressure, allowing vapor bubbles to persist in the liquid. Water boils at a lower temperature when the surrounding pressure is lower. Water can also evaporate from its surface below the boiling point."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "generative assistance",
         "kind": "generative"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

@@ -2,7 +2,6 @@
   "id": "light-wave-and-particle-evidence",
   "title": "Light: wave and particle evidence",
   "category": "physics",
-  "large": true,
   "info": {
     "text": "Classical wave and particle models make different predictions. Light needs both descriptions: interference and diffraction reveal phase-sensitive wave behavior, while photoelectric and Compton experiments reveal discrete transfers of energy and momentum.",
     "links": [
@@ -46,24 +45,6 @@
       "name": "Wave patterns",
       "color": "teal",
       "fact": "A classical wave is described by frequency and amplitude, while phase and superposition determine whether overlapping waves reinforce, cancel, or form interference and diffraction patterns.",
-      "seeds": [
-        "frequency",
-        "amplitude"
-      ],
-      "floatingTerms": [
-        "phase",
-        "superposition",
-        "interference",
-        "diffraction"
-      ],
-      "terms": [
-        "frequency",
-        "amplitude",
-        "phase",
-        "superposition",
-        "interference",
-        "diffraction"
-      ],
       "termInfo": {
         "frequency": {
           "text": "The number of wave cycles passing a point per unit time, measured in hertz."
@@ -92,27 +73,31 @@
             "label": "OpenStax wave interference"
           }
         ]
-      }
+      },
+      "seeds": [
+        "frequency",
+        "amplitude"
+      ],
+      "floatingTerms": [
+        "phase",
+        "superposition",
+        "interference",
+        "diffraction"
+      ],
+      "terms": [
+        "frequency",
+        "amplitude",
+        "phase",
+        "superposition",
+        "interference",
+        "diffraction"
+      ]
     },
     {
       "id": "particle-model",
       "name": "Particle model",
       "color": "blue",
       "fact": "A classical point particle occupies a position, follows a trajectory, and changes its motion through localized interactions such as collisions.",
-      "seeds": [
-        "position",
-        "collision"
-      ],
-      "floatingTerms": [
-        "trajectory",
-        "point particle"
-      ],
-      "terms": [
-        "position",
-        "collision",
-        "trajectory",
-        "point particle"
-      ],
       "termInfo": {
         "position": {
           "text": "The coordinates locating a particle at a particular time in a classical description."
@@ -129,31 +114,27 @@
       },
       "info": {
         "text": "The classical ideal of a localized object following a definite path through interactions."
-      }
+      },
+      "seeds": [
+        "position",
+        "collision"
+      ],
+      "floatingTerms": [
+        "trajectory",
+        "point particle"
+      ],
+      "terms": [
+        "position",
+        "collision",
+        "trajectory",
+        "point particle"
+      ]
     },
     {
       "id": "light-evidence",
       "name": "Evidence from light",
       "color": "amber",
       "fact": "Young’s double-slit experiment and Maxwell’s electromagnetic wave theory establish light’s wave behavior, while the photoelectric effect, its threshold frequency, and Compton scattering require energy and momentum carried by photons.",
-      "seeds": [
-        "photon",
-        "photoelectric effect"
-      ],
-      "floatingTerms": [
-        "electromagnetic wave",
-        "Young double-slit experiment",
-        "threshold frequency",
-        "Compton scattering"
-      ],
-      "terms": [
-        "photon",
-        "photoelectric effect",
-        "electromagnetic wave",
-        "Young double-slit experiment",
-        "threshold frequency",
-        "Compton scattering"
-      ],
       "termInfo": {
         "photon": {
           "text": "A quantum of electromagnetic radiation with energy E = hf and momentum p = h/λ."
@@ -182,7 +163,25 @@
             "label": "OpenStax wave-particle duality"
           }
         ]
-      }
+      },
+      "seeds": [
+        "photon",
+        "photoelectric effect"
+      ],
+      "floatingTerms": [
+        "electromagnetic wave",
+        "Young double-slit experiment",
+        "threshold frequency",
+        "Compton scattering"
+      ],
+      "terms": [
+        "photon",
+        "photoelectric effect",
+        "electromagnetic wave",
+        "Young double-slit experiment",
+        "threshold frequency",
+        "Compton scattering"
+      ]
     }
   ],
   "bridges": [

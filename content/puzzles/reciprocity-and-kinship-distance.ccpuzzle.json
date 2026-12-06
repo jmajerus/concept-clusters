@@ -15,13 +15,16 @@
         "author": "Marshall Sahlins",
         "publisher": "Aldine-Atherton",
         "year": "1972",
-        "pages": "185–204"
+        "pages": "185–204",
+        "url": "https://files.libcom.org/files/Sahlins%20-%20Stone%20Age%20Economics.pdf#page=209"
       },
       {
         "title": "Argonauts of the Western Pacific",
         "author": "Bronisław Malinowski",
-        "publisher": "Routledge & Kegan Paul",
-        "year": "1922"
+        "publisher": "George Routledge & Sons",
+        "year": "1922",
+        "pages": "Chapter III",
+        "url": "https://www.gutenberg.org/ebooks/55822"
       }
     ]
   },
@@ -53,7 +56,7 @@
       "id": "balanced-reciprocity",
       "name": "Balanced Reciprocity",
       "color": "blue",
-      "fact": "Balanced reciprocity is exchange between parties who remain distinct and expect a customary equivalent: the material match is reckoned, and the classic ethnographic case is the Kula ring, in which a partner is owed a counterpart valuable of matching rank.",
+      "fact": "In balanced reciprocity, a return of roughly equivalent value is expected within a socially understood period. In the Kula, ceremonial gifts create obligations to give a counterpart over the course of a continuing partnership.",
       "termInfo": {
         "Kula ring": {
           "text": "A ceremonial circuit of shell necklaces and armbands among island communities of the Massim archipelago, recorded by Malinowski, in which a partner is owed a counterpart valuable rather than an open-ended favor.",
@@ -115,7 +118,7 @@
         "balanced-reciprocity",
         "negative-reciprocity"
       ],
-      "fact": "Sahlins argued that the three modes are a continuum of kinship distance, not a random typology: generalized reciprocity inside the household-kin group, balanced reciprocity among more distant community partners, and negative reciprocity with strangers and enemies.",
+      "fact": "Sahlins treats reciprocity as a continuum that tends to vary with social distance. Giving can be open-ended among close kin, more explicitly balanced across partnerships, and more competitive outside the circle of continuing obligation.",
       "info": {
         "text": "In societies organized primarily by kinship, moral obligation tracks how close someone stands in that field: near kin are not supposed to keep accounts; strangers sit outside the ethic of matching gifts.",
         "links": [
@@ -152,12 +155,25 @@
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "How relationships shape an exchange",
+    "summary": "Compare open-ended giving, expected return, and bargaining through Sahlins’s account of reciprocity.",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "A meal shared within a household, an exchange of ceremonial valuables, and a bargain with a stranger can all involve something passing from one person to another. Marshall Sahlins asks what sort of return is expected and what the relationship permits.\n\nIn **generalized reciprocity**, both the amount and the timing of a return remain open. In household food sharing, a person who has more may provide for another who needs it without keeping a running balance. There can still be a broad obligation to help when circumstances change. Sahlins uses **vague obligation** to capture this openness.\n\nIn **balanced reciprocity**, a return of roughly equivalent value is expected within a socially understood period. In the **Kula**, described by Bronisław Malinowski in the Massim region, partners circulate shell necklaces in one direction and shell armbands in the other. A gift calls for a counterpart, and the relationship continues beyond each individual exchange. The expected return concerns the standing of the valuable and the terms of the partnership.\n\nIn **negative reciprocity**, a party seeks the largest gain at the other’s expense. Sahlins’s examples run from hard **haggling** to taking without return. His use of *negative* identifies an orientation toward the exchange. The same economic gain might be judged differently in a setting where hard bargaining is customary.\n\n**Kinship distance** is Sahlins’s way of explaining why these patterns can vary with social distance. Open-ended giving is more likely where obligations of care are already strong. Equivalent return is easier to insist on across more distinct partnerships, and hard bargaining may be tolerated farther outside the circle. These are tendencies in his model. The terms of a particular exchange depend on its setting and the relationship people recognize."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "Grok (Cursor Grok 4.6)",
         "kind": "generative",
+        "reasoning": "high"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
         "reasoning": "high"
       }
     ]

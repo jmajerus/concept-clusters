@@ -2,7 +2,6 @@
   "id": "intermolecular-forces-and-properties",
   "title": "Intermolecular forces and physical properties",
   "category": "chemistry",
-  "large": true,
   "tags": [
     "chemistry",
     "intermolecular forces",
@@ -11,6 +10,11 @@
   ],
   "info": {
     "text": "Molecular structure determines which attractions act between particles, and the strength of those attractions helps explain boiling point, vapor pressure, viscosity, and surface tension.",
+    "links": [
+      {
+        "href": "https://openstax.org/books/chemistry-2e/pages/10-1-intermolecular-forces"
+      }
+    ],
     "citations": [
       {
         "title": "Intermolecular Forces",
@@ -32,6 +36,14 @@
         "publisher": "OpenStax",
         "year": "2019",
         "url": "https://openstax.org/books/chemistry-2e/pages/10-3-phase-transitions"
+      },
+      {
+        "title": "Definition of the Hydrogen Bond (IUPAC Recommendations 2011)",
+        "author": "Arunan, E., et al.",
+        "publisher": "Pure and Applied Chemistry",
+        "year": "2011",
+        "pages": "1637–1641",
+        "url": "https://publications.iupac.org/pac/83/8/1637/index.html"
       }
     ]
   },
@@ -41,6 +53,13 @@
       "name": "Temporary dipoles",
       "color": "teal",
       "fact": "Momentary asymmetry in an electron cloud creates a temporary dipole that can distort a neighboring cloud; larger, more easily distorted clouds are more polarizable.",
+      "info": {
+        "links": [
+          {
+            "href": "https://openstax.org/books/chemistry-2e/pages/10-1-intermolecular-forces"
+          }
+        ]
+      },
       "seeds": [
         "electron cloud",
         "temporary dipole"
@@ -56,20 +75,20 @@
         "induced dipole",
         "polarizability",
         "molecular size"
-      ],
-      "info": {
-        "links": [
-          {
-            "href": "https://openstax.org/books/chemistry-2e/pages/10-1-intermolecular-forces"
-          }
-        ]
-      }
+      ]
     },
     {
       "id": "cluster-permanent-dipoles",
       "name": "Permanent molecular dipoles",
       "color": "blue",
       "fact": "Electronegativity creates polar bonds with partial charges, but molecular geometry determines whether the bond dipoles cancel or combine into a polar molecule.",
+      "info": {
+        "links": [
+          {
+            "href": "https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity"
+          }
+        ]
+      },
       "seeds": [
         "polar molecule",
         "electronegativity"
@@ -85,20 +104,20 @@
         "bond dipole",
         "partial charge",
         "molecular geometry"
-      ],
-      "info": {
-        "links": [
-          {
-            "href": "https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity"
-          }
-        ]
-      }
+      ]
     },
     {
       "id": "cluster-hydrogen-bonding-requirements",
       "name": "Hydrogen-bonding requirements",
       "color": "amber",
-      "fact": "A hydrogen-bond donor has H covalently bonded to N, O, or F; an acceptor supplies a lone pair on an electronegative atom to attract that partially positive H.",
+      "fact": "Common hydrogen-bond donors contain an O–H, N–H, or H–F bond. An acceptor is an electron-rich site, often an atom with a lone pair that attracts the partially positive hydrogen.",
+      "info": {
+        "links": [
+          {
+            "href": "https://openstax.org/books/chemistry-2e/pages/10-1-intermolecular-forces"
+          }
+        ]
+      },
       "seeds": [
         "hydrogen-bond donor",
         "hydrogen-bond acceptor"
@@ -114,20 +133,20 @@
         "O–H bond",
         "N–H bond",
         "lone pair"
-      ],
-      "info": {
-        "links": [
-          {
-            "href": "https://openstax.org/books/chemistry-2e/pages/10-1-intermolecular-forces"
-          }
-        ]
-      }
+      ]
     },
     {
       "id": "cluster-bulk-liquid-properties",
       "name": "Bulk liquid properties",
       "color": "magenta",
       "fact": "Stronger attractions between particles generally raise boiling point, viscosity, and surface tension while lowering equilibrium vapor pressure at a given temperature.",
+      "info": {
+        "links": [
+          {
+            "href": "https://openstax.org/books/chemistry-2e/pages/10-2-properties-of-liquids"
+          }
+        ]
+      },
       "seeds": [
         "boiling point",
         "vapor pressure"
@@ -141,14 +160,7 @@
         "vapor pressure",
         "viscosity",
         "surface tension"
-      ],
-      "info": {
-        "links": [
-          {
-            "href": "https://openstax.org/books/chemistry-2e/pages/10-2-properties-of-liquids"
-          }
-        ]
-      }
+      ]
     }
   ],
   "bridges": [
@@ -201,7 +213,7 @@
         "cluster-hydrogen-bonding-requirements",
         "cluster-bulk-liquid-properties"
       ],
-      "fact": "Hydrogen bonding is an especially strong dipole–dipole attraction; when present, it can strongly affect boiling point, viscosity, surface tension, and vapor pressure.",
+      "fact": "A hydrogen bond is a directional attraction between a donor’s bound hydrogen and an acceptor. Networks of hydrogen bonds help explain properties such as water’s high surface tension and boiling point.",
       "info": {
         "links": [
           {
@@ -261,11 +273,21 @@
       }
     ]
   },
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "How attractions give a liquid its properties",
+    "summary": "Connect temporary dipoles, permanent polarity, and hydrogen bonding to the behavior of liquids.",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "Water forms droplets and flows differently from syrup. To explain properties like these, look at what happens between neighboring molecules. Their attractions depend on how charge is distributed and how readily that distribution can change.\n\nAn **electron cloud** can become uneven for a moment, giving it a **temporary dipole**. This uneven charge can distort a neighboring cloud, creating an **induced dipole**. Their attraction is called a **London dispersion force**. All atoms and molecules experience dispersion. **Polarizability** is how easily a cloud distorts. Larger electron clouds are often more polarizable, although molecular shape can also affect how strongly molecules attract.\n\nSome molecules have a **permanent dipole**. When bonded atoms attract electrons unequally, the resulting **bond dipole** has a partially negative end and a partially positive end. **Molecular geometry** determines whether these effects cancel. The two bond dipoles in straight carbon dioxide cancel, while those in bent water do not. Neighboring polar molecules can attract through their opposite partial charges.\n\nA **hydrogen bond** is a directional attraction involving a hydrogen attached to a donor atom and an acceptor, often an atom with a lone pair. In familiar examples, the donor contains an O–H, N–H, or H–F bond. Water can make hydrogen bonds through its O–H bonds and accept them through lone pairs on oxygen.\n\nIn otherwise comparable liquids, stronger attractions generally make molecules harder to separate. They tend to lower **vapor pressure** at a fixed temperature and raise the **boiling point** at a fixed external pressure. They also influence **viscosity**, resistance to flow, and **surface tension**, the resistance of a liquid surface to being stretched."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Codex"
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

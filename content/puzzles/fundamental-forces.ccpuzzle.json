@@ -2,13 +2,35 @@
   "id": "fundamental-forces",
   "title": "Fundamental forces of physics",
   "category": "science",
-  "large": true,
+  "info": {
+    "citations": [
+      {
+        "title": "The Standard Model",
+        "author": "CERN",
+        "url": "https://home.web.cern.ch/science/physics/standard-model"
+      },
+      {
+        "title": "What Is the Electroweak Force?",
+        "author": "CMS Collaboration",
+        "publisher": "CERN",
+        "url": "https://cms.cern/news/what-is-the-electroweak-force/"
+      },
+      {
+        "title": "An Introduction to Particle Physics and the Standard Model",
+        "author": "Mann, Robert",
+        "publisher": "CRC Press",
+        "year": "2021",
+        "pages": "Chapter 23",
+        "url": "https://doi.org/10.1201/9781420083002"
+      }
+    ]
+  },
   "clusters": [
     {
       "id": "gravity",
       "name": "Gravity",
       "color": "teal",
-      "fact": "Gravity is the weakest fundamental force, yet it dominates at cosmic scale because mass is never negative — its pull always adds up.",
+      "fact": "Gravity is very weak between individual particles. Its long range and the combined effect of large amounts of matter make it dominant in many astronomical systems.",
       "termInfo": {
         "mass": {
           "links": [
@@ -66,7 +88,7 @@
       "id": "electromagnetism",
       "name": "Electromagnetism",
       "color": "blue",
-      "fact": "Electromagnetism governs every interaction between charged particles, from lightning to the chemical bonds holding molecules together.",
+      "fact": "Electromagnetism acts on electric charge and describes light and other electromagnetic radiation. It helps explain phenomena from lightning to chemical bonding.",
       "termInfo": {
         "electric charge": {
           "links": [
@@ -124,7 +146,7 @@
       "id": "strong-nuclear-force",
       "name": "Strong nuclear force",
       "color": "amber",
-      "fact": "The strong force binds quarks into protons and neutrons, and holds the nucleus together against the electric repulsion of its own protons.",
+      "fact": "The strong interaction binds quarks into protons and neutrons. A residual strong attraction between nucleons helps bind nuclei despite the electric repulsion between protons.",
       "termInfo": {
         "quarks": {
           "links": [
@@ -182,7 +204,7 @@
       "id": "weak-nuclear-force",
       "name": "Weak nuclear force",
       "color": "magenta",
-      "fact": "The weak force lets one type of particle transform into another, making it the force responsible for radioactive decay.",
+      "fact": "The weak interaction can change particle flavor. It governs beta decay, one kind of radioactive decay, and can also act on particles outside a nucleus.",
       "termInfo": {
         "beta decay": {
           "links": [
@@ -245,7 +267,7 @@
         "gravity",
         "electromagnetism"
       ],
-      "fact": "Field bridges the two: gravity and electromagnetism are both classically described as continuous fields reaching across all of space, unlike the short-range strong and weak forces confined to the nucleus.",
+      "fact": "Gravity and electromagnetism can both be described by classical fields with long-range effects. The weak interaction and the residual strong attraction between nucleons act over much shorter distances.",
       "info": {
         "text": "A quantity with a value at every point in space — how forces like gravity and electromagnetism are classically described as reaching across distance.",
         "links": [
@@ -267,7 +289,7 @@
         "strong-nuclear-force",
         "weak-nuclear-force"
       ],
-      "fact": "The atomic nucleus bridges the two: both forces act only within it — the strong force binds it together, and the weak force can transform particles inside it, triggering radioactive decay.",
+      "fact": "In a nucleus, the residual strong attraction helps bind nucleons. In beta decay, the weak interaction can change a neutron or proton and thereby change the composition of the nucleus.",
       "info": {
         "text": "The dense core of protons and neutrons at the center of an atom.",
         "links": [
@@ -289,7 +311,7 @@
         "electromagnetism",
         "weak-nuclear-force"
       ],
-      "fact": "Electroweak unification bridges the two: at extremely high energies, the electromagnetic and weak forces merge into a single force, as shown by the Standard Model of particle physics.",
+      "fact": "The Standard Model describes electromagnetism and the weak interaction within a common electroweak theory. Symmetry breaking helps explain their very different behavior at ordinary energies.",
       "info": {
         "links": [
           {
@@ -304,11 +326,24 @@
       }
     }
   ],
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "Four interactions at different scales",
+    "summary": "Follow gravity, electromagnetism, and the nuclear interactions from planets to particle transformations.",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "A satellite stays in orbit, an atom holds on to its electrons, a nucleus binds together, and an unstable particle changes identity. Each example brings a different fundamental interaction into view.\r\n\r\n**Gravity** governs the motion of planets and satellites. In Newton’s description, the attraction of ordinary masses extends to great distances. General relativity describes gravity through **spacetime curvature**. A body’s **escape velocity** is the minimum launch speed needed to escape its gravitational pull in an idealized case with no further propulsion or drag.\r\n\r\n**Electromagnetism** acts on electric charge. **Coulomb’s law** describes the electric force between stationary point charges. Charges of the same sign repel and opposite signs attract. Electric and magnetic fields are related aspects of electromagnetism. The **photon** is its quantum. Electromagnetic interactions help account for the structure of atoms and chemical bonds.\r\n\r\nThe **strong interaction** binds quarks into protons and neutrons. **Gluons** mediate it, and **confinement** describes why free quarks are absent under ordinary conditions. A residual strong interaction between protons and neutrons helps bind the nucleus despite repulsion between protons. **Nuclear binding energy** is the energy needed to separate a bound nucleus into its nucleons.\r\n\r\nThe **weak interaction** can change particle identity, or **flavor**. In one form of **beta decay**, a neutron becomes a proton and emits an electron and an electron antineutrino. This can happen to a free neutron as well as in some nuclei. Electromagnetism and the weak interaction share an underlying **electroweak** theory. At ordinary energies the weak interaction has very short range, while electromagnetic fields can extend over much larger distances."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "Claude (Sonnet 5)"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

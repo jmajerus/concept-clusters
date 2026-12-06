@@ -3,11 +3,10 @@
 
 import { definePuzzle } from "../../modules/puzzleManifest.js";
 
-export default definePuzzle(import.meta.url, {
+const puzzle = definePuzzle(import.meta.url, {
   "id": "dissonance-and-its-treatment",
   "title": "Dissonance and its treatment",
   "category": "music",
-  "large": true,
   "info": {
     "text": "Dissonance is classified by common-practice interval theory, handled by two different contrapuntal families (the suspension figure and embellishing tones), and separately explained by scale-degree tendency within harmonic function -- three different frameworks for one word.",
     "links": [
@@ -377,9 +376,382 @@ export default definePuzzle(import.meta.url, {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Claude Code (Claude Sonnet 5)",
+        "name": "Claude Code (Sonnet 5)",
         "reasoning": "high"
       }
     ]
   }
 });
+puzzle.layout = {
+  "schemaVersion": 1,
+  "modes": {
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "dissonance-and-its-treatment",
+      "puzzleRevision": "fnv1a32:d497d722",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:tritone": {
+          "x": 473.55,
+          "y": 188.36,
+          "pinned": false
+        },
+        "term:minor second": {
+          "x": 578.72,
+          "y": 212.22,
+          "pinned": false
+        },
+        "term:major second": {
+          "x": 372.47,
+          "y": 225.93,
+          "pinned": false
+        },
+        "term:minor seventh": {
+          "x": 532.39,
+          "y": 94.24,
+          "pinned": false
+        },
+        "term:major seventh": {
+          "x": 402.78,
+          "y": 102.86,
+          "pinned": false
+        },
+        "term:suspension": {
+          "x": 540.22,
+          "y": 581.54,
+          "pinned": false
+        },
+        "term:resolution": {
+          "x": 508.33,
+          "y": 475.22,
+          "pinned": false
+        },
+        "term:preparation": {
+          "x": 428.74,
+          "y": 557.03,
+          "pinned": false
+        },
+        "term:passing tone": {
+          "x": 237.9,
+          "y": 274.17,
+          "pinned": false
+        },
+        "term:neighbor tone": {
+          "x": 209.44,
+          "y": 397.68,
+          "pinned": false
+        },
+        "term:appoggiatura": {
+          "x": 148.68,
+          "y": 188.64,
+          "pinned": false
+        },
+        "term:anticipation": {
+          "x": 119.2,
+          "y": 308.67,
+          "pinned": false
+        },
+        "term:tendency tone": {
+          "x": 764.68,
+          "y": 230.23,
+          "pinned": false
+        },
+        "term:leading tone": {
+          "x": 815.2,
+          "y": 114,
+          "pinned": false
+        },
+        "term:lowered sixth": {
+          "x": 893.52,
+          "y": 213.65,
+          "pinned": false
+        },
+        "term:step inertia": {
+          "x": 843,
+          "y": 329.89,
+          "pinned": false
+        },
+        "term:dissonance transfer": {
+          "x": 701.65,
+          "y": 365.02,
+          "pinned": false
+        },
+        "term:resolution tendency": {
+          "x": 488.61,
+          "y": 326.74,
+          "pinned": false
+        },
+        "term:stepwise fill": {
+          "x": 269.87,
+          "y": 151.52,
+          "pinned": false
+        },
+        "term:unprepared entry": {
+          "x": 313.8,
+          "y": 490.02,
+          "pinned": false
+        },
+        "term:shared half step": {
+          "x": 679.15,
+          "y": 120.22,
+          "pinned": false
+        },
+        "term:resolution site": {
+          "x": 644.22,
+          "y": 509.09,
+          "pinned": false
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 3410.37,
+        "score": 3410.373701313998
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T01:46:45.759Z"
+    },
+    "sets": {
+      "schemaVersion": 1,
+      "puzzleId": "dissonance-and-its-treatment",
+      "puzzleRevision": "fnv1a32:d497d722",
+      "board": {
+        "width": 1050,
+        "height": 780
+      },
+      "stripHeight": 16,
+      "circles": {
+        "cluster:0": {
+          "x": 525,
+          "y": 559.88,
+          "pinned": false
+        },
+        "cluster:1": {
+          "x": 525,
+          "y": 236.12,
+          "pinned": false
+        },
+        "cluster:2": {
+          "x": 254.83,
+          "y": 398,
+          "pinned": false
+        },
+        "cluster:3": {
+          "x": 795.17,
+          "y": 398,
+          "pinned": false
+        }
+      },
+      "bridges": {
+        "term:resolution tendency": {
+          "x": 525,
+          "y": 370,
+          "pinned": false
+        },
+        "term:stepwise fill": {
+          "x": 316.37,
+          "y": 552.48,
+          "pinned": false
+        },
+        "term:unprepared entry": {
+          "x": 316.37,
+          "y": 243.52,
+          "pinned": false
+        },
+        "term:shared half step": {
+          "x": 756.25,
+          "y": 575.11,
+          "pinned": false
+        },
+        "term:resolution site": {
+          "x": 756.25,
+          "y": 220.89,
+          "pinned": false
+        }
+      },
+      "clusterTerms": {
+        "cluster:0": [
+          "tritone",
+          "minor second",
+          "major second",
+          "minor seventh",
+          "major seventh"
+        ],
+        "cluster:1": [
+          "suspension",
+          "resolution",
+          "preparation"
+        ],
+        "cluster:2": [
+          "passing tone",
+          "neighbor tone",
+          "appoggiatura",
+          "anticipation"
+        ],
+        "cluster:3": [
+          "tendency tone",
+          "leading tone",
+          "lowered sixth",
+          "step inertia",
+          "dissonance transfer"
+        ]
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "circleOverlaps": 0,
+        "headingOverlaps": 0,
+        "bridgeCircleOverlaps": 0,
+        "bridgeHeadingOverlaps": 0,
+        "bridgeBridgeOverlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "lineHeadingIntersections": 0,
+        "lineCircleIntersections": 0,
+        "totalLength": 605.225745701343
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T01:46:48.995Z"
+    },
+    "star": {
+      "schemaVersion": 1,
+      "puzzleId": "dissonance-and-its-treatment",
+      "puzzleRevision": "fnv1a32:d497d722",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:tritone": {
+          "x": 559.87,
+          "y": 265.88
+        },
+        "term:minor second": {
+          "x": 791.74,
+          "y": 139.12
+        },
+        "term:major second": {
+          "x": 803.41,
+          "y": 481.57
+        },
+        "term:minor seventh": {
+          "x": 870.47,
+          "y": 243.47
+        },
+        "term:major seventh": {
+          "x": 899.05,
+          "y": 381.12
+        },
+        "term:suspension": {
+          "x": 208.89,
+          "y": 176.91
+        },
+        "term:resolution": {
+          "x": 286.25,
+          "y": 392.67
+        },
+        "term:preparation": {
+          "x": 197.06,
+          "y": 469.32
+        },
+        "term:passing tone": {
+          "x": 675.89,
+          "y": 480.73
+        },
+        "term:neighbor tone": {
+          "x": 375.96,
+          "y": 477.72
+        },
+        "term:appoggiatura": {
+          "x": 630.45,
+          "y": 598
+        },
+        "term:anticipation": {
+          "x": 419.07,
+          "y": 598
+        },
+        "term:tendency tone": {
+          "x": 209.39,
+          "y": 22
+        },
+        "term:leading tone": {
+          "x": 471.76,
+          "y": 197.43
+        },
+        "term:lowered sixth": {
+          "x": 456.31,
+          "y": 22
+        },
+        "term:step inertia": {
+          "x": 672.33,
+          "y": 22
+        },
+        "term:dissonance transfer": {
+          "x": 334.55,
+          "y": 108.46
+        },
+        "term:resolution tendency": {
+          "x": 452.97,
+          "y": 345.9
+        },
+        "term:stepwise fill": {
+          "x": 603.22,
+          "y": 372.12
+        },
+        "term:unprepared entry": {
+          "x": 276.84,
+          "y": 580.79
+        },
+        "term:shared half step": {
+          "x": 667.37,
+          "y": 203.6
+        },
+        "term:resolution site": {
+          "x": 315.39,
+          "y": 266.35
+        },
+        "cluster:0": {
+          "x": 752.84,
+          "y": 340.98
+        },
+        "cluster:1": {
+          "x": 158.04,
+          "y": 317.32
+        },
+        "cluster:2": {
+          "x": 524.23,
+          "y": 499.02
+        },
+        "cluster:3": {
+          "x": 563.97,
+          "y": 100.42
+        }
+      },
+      "metrics": {
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "overlaps": 0
+      },
+      "source": "auto",
+      "savedAt": "2026-10-08T01:46:52.177Z"
+    }
+  },
+  "board": {
+    "sizeFactor": 1,
+    "source": "auto",
+    "savedAt": "2026-10-08T01:46:42.444Z"
+  }
+};
+puzzle.starLayout = puzzle.layout?.modes?.star || null;
+export default puzzle;

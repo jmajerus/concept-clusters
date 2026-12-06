@@ -7,7 +7,6 @@
     "physiology-medicine",
     "business-organizations"
   ],
-  "large": true,
   "info": {
     "text": "A hospital vendor's bedside debt-collection tactics exploited patient vulnerability to corrupt informed consent — the legal protections meant to prevent exactly that, the accountability that followed, and the harm that outlasted the bill.",
     "citations": [
@@ -107,24 +106,6 @@
       "name": "Point-of-Care Coercion",
       "color": "teal",
       "fact": "Accretive Health's collectors weren't a separate department the company failed to rein in — pressuring patients for payment mid-treatment was the designed operating model from the start. The company's own internal materials, exposed in Attorney General Swanson's court filing, branded the tactic the \"Accretive Secret Sauce,\" with a tagline touting \"you've never seen ASS like ours\"; a separate internal email called the patients themselves \"deadbeats.\" It worked by turning Belmont's own conditions for corrupted consent — situational vulnerability and undue influence — into a business model. What eventually stopped it wasn't self-correction; it was Minnesota's settlement banning the model outright.",
-      "seeds": [
-        "bedside payment demand",
-        "Accretive Secret Sauce"
-      ],
-      "floatingTerms": [
-        "embedded collectors",
-        "'deadbeats' internal culture",
-        "situational vulnerability",
-        "undue influence"
-      ],
-      "terms": [
-        "bedside payment demand",
-        "Accretive Secret Sauce",
-        "embedded collectors",
-        "'deadbeats' internal culture",
-        "situational vulnerability",
-        "undue influence"
-      ],
       "termInfo": {
         "bedside payment demand": {
           "text": "A billing agent walked into Deb Waldin's ER bay and demanded $750 while she was curled in pain from a kidney stone, alone, waiting for a doctor.",
@@ -156,25 +137,31 @@
       },
       "info": {
         "text": "The business model Accretive Health built to collect payment from patients at the point of care, and the psychological dynamic that made it work."
-      }
+      },
+      "seeds": [
+        "bedside payment demand",
+        "Accretive Secret Sauce"
+      ],
+      "floatingTerms": [
+        "embedded collectors",
+        "'deadbeats' internal culture",
+        "situational vulnerability",
+        "undue influence"
+      ],
+      "terms": [
+        "bedside payment demand",
+        "Accretive Secret Sauce",
+        "embedded collectors",
+        "'deadbeats' internal culture",
+        "situational vulnerability",
+        "undue influence"
+      ]
     },
     {
       "id": "laws-implicated",
       "name": "Laws the Conduct Implicated",
       "color": "blue",
       "fact": "One act — demanding payment from a patient before treating them — implicated three separate legal protections at once: EMTALA's guarantee of emergency care regardless of ability to pay, HIPAA's data-privacy rules (extended to Accretive by the HITECH Act's business-associate liability, since it held patient data as a hospital's vendor), and Minnesota's own debt-collection and consumer-protection statutes.",
-      "seeds": [
-        "EMTALA",
-        "HIPAA business associate"
-      ],
-      "floatingTerms": [
-        "Minnesota debt-collection"
-      ],
-      "terms": [
-        "EMTALA",
-        "HIPAA business associate",
-        "Minnesota debt-collection"
-      ],
       "termInfo": {
         "EMTALA": {
           "text": "The Emergency Medical Treatment and Labor Act requires hospitals to provide stabilizing emergency care regardless of a patient's ability to pay — the federal guarantee bedside payment demands put pressure on.",
@@ -194,25 +181,25 @@
       },
       "info": {
         "text": "The separate federal and state legal protections one act of bedside collection ran into at once."
-      }
+      },
+      "seeds": [
+        "EMTALA",
+        "HIPAA business associate"
+      ],
+      "floatingTerms": [
+        "Minnesota debt-collection"
+      ],
+      "terms": [
+        "EMTALA",
+        "HIPAA business associate",
+        "Minnesota debt-collection"
+      ]
     },
     {
       "id": "accountability",
       "name": "How Far the Reckoning Reached",
       "color": "amber",
       "fact": "The AG's report, the Senate's hearing, and the state settlement all address the same underlying conduct against patients — but only one of them had power to compel anything. Swanson's report and the Senate hearing built the public record; the settlement is what actually banned the practice.",
-      "seeds": [
-        "state settlement",
-        "Senate HELP hearing"
-      ],
-      "floatingTerms": [
-        "Swanson's AG report"
-      ],
-      "terms": [
-        "state settlement",
-        "Senate HELP hearing",
-        "Swanson's AG report"
-      ],
       "termInfo": {
         "state settlement": {
           "text": "Minnesota's $2.5 million settlement with Accretive, resolving the state's case on behalf of patients — it also barred the company's embedded-collector operating model from the state for two years. A separate, unrelated shareholder lawsuit over securities-fraud claims also settled in 2013, for $14 million — a different harm entirely, borne by investors rather than patients.",
@@ -233,29 +220,25 @@
       },
       "info": {
         "text": "The public record built about Accretive's conduct, and the one consequence that was actually enforceable."
-      }
+      },
+      "seeds": [
+        "state settlement",
+        "Senate HELP hearing"
+      ],
+      "floatingTerms": [
+        "Swanson's AG report"
+      ],
+      "terms": [
+        "state settlement",
+        "Senate HELP hearing",
+        "Swanson's AG report"
+      ]
     },
     {
       "id": "outlasting-harm",
       "name": "The Harm That Outlasts the Bill",
       "color": "magenta",
       "fact": "A hospital is supposed to be exactly the place you can safely be vulnerable in. \"I'm worried that if patients know they'll be asked for pre-payment of services, that they'll stop going to the emergency room when they're sick,\" Senator Franken said at the hearing — naming the actual risk. Trauma researchers, health economists, and psychologists each have their own name for a piece of the same mechanism: a coercive payment experience doesn't end when the encounter does.",
-      "seeds": [
-        "care avoidance",
-        "financial toxicity"
-      ],
-      "floatingTerms": [
-        "delayed emergency care",
-        "sanctuary trauma",
-        "institutional betrayal"
-      ],
-      "terms": [
-        "care avoidance",
-        "financial toxicity",
-        "delayed emergency care",
-        "sanctuary trauma",
-        "institutional betrayal"
-      ],
       "termInfo": {
         "care avoidance": {
           "text": "Delaying or skipping needed medical care to avoid cost or a bad billing experience — KFF's national debt survey found roughly 2 in 5 people with medical debt do this, and 1 in 5 specifically avoid the provider they owe money to.",
@@ -278,7 +261,23 @@
       },
       "info": {
         "text": "Why a coercive payment encounter doesn't end when the bill does — the psychological and economic vocabulary for the harm it leaves behind."
-      }
+      },
+      "seeds": [
+        "care avoidance",
+        "financial toxicity"
+      ],
+      "floatingTerms": [
+        "delayed emergency care",
+        "sanctuary trauma",
+        "institutional betrayal"
+      ],
+      "terms": [
+        "care avoidance",
+        "financial toxicity",
+        "delayed emergency care",
+        "sanctuary trauma",
+        "institutional betrayal"
+      ]
     }
   ],
   "bridges": [
@@ -411,7 +410,7 @@
     "collaboration": "aiPrimary",
     "contributors": [
       {
-        "name": "Claude Code (Claude Sonnet 5)",
+        "name": "Claude Code (Sonnet 5)",
         "reasoning": "high"
       },
       {

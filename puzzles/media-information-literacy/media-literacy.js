@@ -3,7 +3,7 @@
 
 import { definePuzzle } from "../../modules/puzzleManifest.js";
 
-export default definePuzzle(import.meta.url, {
+const puzzle = definePuzzle(import.meta.url, {
   "id": "media-literacy",
   "title": "Misinformation & media literacy",
   "category": "media-information-literacy",
@@ -411,9 +411,364 @@ export default definePuzzle(import.meta.url, {
         "name": "Claude (Sonnet 5)"
       },
       {
-        "name": "Claude Code (Claude Sonnet 5.5)",
+        "name": "Claude Code (Sonnet 5.5)",
         "reasoning": "high"
       }
     ]
   }
 });
+puzzle.layout = {
+  "schemaVersion": 1,
+  "modes": {
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "media-literacy",
+      "puzzleRevision": "fnv1a32:fe34f127",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:misinformation": {
+          "x": 687.01,
+          "y": 134.97,
+          "pinned": false
+        },
+        "term:disinformation": {
+          "x": 765.06,
+          "y": 23.35,
+          "pinned": false
+        },
+        "term:malinformation": {
+          "x": 738.81,
+          "y": 260.93,
+          "pinned": false
+        },
+        "term:imposter content": {
+          "x": 829.06,
+          "y": 150.66,
+          "pinned": false
+        },
+        "term:deepfake": {
+          "x": 647.77,
+          "y": 24.43,
+          "pinned": false
+        },
+        "term:fact-checking": {
+          "x": 292.73,
+          "y": 365.59,
+          "pinned": false
+        },
+        "term:lateral reading": {
+          "x": 335.19,
+          "y": 495,
+          "pinned": false
+        },
+        "term:primary source": {
+          "x": 200.05,
+          "y": 461.07,
+          "pinned": false
+        },
+        "term:reverse image search": {
+          "x": 149.66,
+          "y": 314.39,
+          "pinned": false
+        },
+        "term:confirmation bias": {
+          "x": 654.95,
+          "y": 380.01,
+          "pinned": false
+        },
+        "term:echo chamber": {
+          "x": 606.92,
+          "y": 249.2,
+          "pinned": false
+        },
+        "term:conspiracy theory": {
+          "x": 809.55,
+          "y": 392.22,
+          "pinned": false
+        },
+        "term:illusory truth effect": {
+          "x": 720.53,
+          "y": 534.34,
+          "pinned": false
+        },
+        "term:continued influence effect": {
+          "x": 525.95,
+          "y": 510.44,
+          "pinned": false
+        },
+        "term:algorithmic amplification": {
+          "x": 455.71,
+          "y": 184.19,
+          "pinned": false
+        },
+        "term:content moderation": {
+          "x": 321.84,
+          "y": 58.76,
+          "pinned": false
+        },
+        "term:gatekeeping": {
+          "x": 456.47,
+          "y": 23,
+          "pinned": false
+        },
+        "term:attention economy": {
+          "x": 277.37,
+          "y": 210.63,
+          "pinned": false
+        },
+        "term:virality": {
+          "x": 577.4,
+          "y": 93.2,
+          "pinned": false
+        },
+        "term:filter bubble": {
+          "x": 518.26,
+          "y": 339.79,
+          "pinned": false
+        },
+        "term:prebunking": {
+          "x": 410.07,
+          "y": 392.74,
+          "pinned": false
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 3565.7,
+        "score": 3565.698908888522
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T00:26:07.386Z"
+    },
+    "sets": {
+      "schemaVersion": 1,
+      "puzzleId": "media-literacy",
+      "puzzleRevision": "fnv1a32:fe34f127",
+      "board": {
+        "width": 1050,
+        "height": 780
+      },
+      "stripHeight": 16,
+      "circles": {
+        "cluster:0": {
+          "x": 814.89,
+          "y": 398,
+          "pinned": false
+        },
+        "cluster:1": {
+          "x": 235.11,
+          "y": 398,
+          "pinned": false
+        },
+        "cluster:2": {
+          "x": 525,
+          "y": 220.62,
+          "pinned": false
+        },
+        "cluster:3": {
+          "x": 525,
+          "y": 575.38,
+          "pinned": false
+        }
+      },
+      "bridges": {
+        "term:virality": {
+          "x": 725.1,
+          "y": 541.84,
+          "pinned": false
+        },
+        "term:filter bubble": {
+          "x": 550.87,
+          "y": 408.72,
+          "pinned": false
+        },
+        "term:prebunking": {
+          "x": 306.51,
+          "y": 235.77,
+          "pinned": false
+        }
+      },
+      "clusterTerms": {
+        "cluster:0": [
+          "misinformation",
+          "disinformation",
+          "malinformation",
+          "imposter content",
+          "deepfake"
+        ],
+        "cluster:1": [
+          "fact-checking",
+          "lateral reading",
+          "primary source",
+          "reverse image search"
+        ],
+        "cluster:2": [
+          "confirmation bias",
+          "echo chamber",
+          "conspiracy theory",
+          "illusory truth effect",
+          "continued influence effect"
+        ],
+        "cluster:3": [
+          "algorithmic amplification",
+          "content moderation",
+          "gatekeeping",
+          "attention economy"
+        ]
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "circleOverlaps": 0,
+        "headingOverlaps": 0,
+        "bridgeCircleOverlaps": 0,
+        "bridgeHeadingOverlaps": 0,
+        "bridgeBridgeOverlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "lineHeadingIntersections": 0,
+        "lineCircleIntersections": 0,
+        "totalLength": 278.91993534574397
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T00:26:10.306Z"
+    },
+    "star": {
+      "schemaVersion": 1,
+      "puzzleId": "media-literacy",
+      "puzzleRevision": "fnv1a32:fe34f127",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:misinformation": {
+          "x": 187.07,
+          "y": 502.18
+        },
+        "term:disinformation": {
+          "x": 64.1,
+          "y": 443.17
+        },
+        "term:malinformation": {
+          "x": 64.1,
+          "y": 302.92
+        },
+        "term:imposter content": {
+          "x": 98.1,
+          "y": 162.26
+        },
+        "term:deepfake": {
+          "x": 224.77,
+          "y": 148.2
+        },
+        "term:fact-checking": {
+          "x": 182.41,
+          "y": 35.58
+        },
+        "term:lateral reading": {
+          "x": 321.22,
+          "y": 22
+        },
+        "term:primary source": {
+          "x": 464.15,
+          "y": 28.3
+        },
+        "term:reverse image search": {
+          "x": 622.36,
+          "y": 22
+        },
+        "term:confirmation bias": {
+          "x": 791.28,
+          "y": 22
+        },
+        "term:echo chamber": {
+          "x": 613.53,
+          "y": 371.31
+        },
+        "term:conspiracy theory": {
+          "x": 886.45,
+          "y": 139.61
+        },
+        "term:illusory truth effect": {
+          "x": 873.85,
+          "y": 462.25
+        },
+        "term:continued influence effect": {
+          "x": 568.84,
+          "y": 205.12
+        },
+        "term:algorithmic amplification": {
+          "x": 440.36,
+          "y": 374.28
+        },
+        "term:content moderation": {
+          "x": 731.97,
+          "y": 598
+        },
+        "term:gatekeeping": {
+          "x": 437.22,
+          "y": 598
+        },
+        "term:attention economy": {
+          "x": 297.82,
+          "y": 598
+        },
+        "term:virality": {
+          "x": 317.58,
+          "y": 470.79
+        },
+        "term:filter bubble": {
+          "x": 715.67,
+          "y": 454.83
+        },
+        "term:prebunking": {
+          "x": 715.11,
+          "y": 128.36
+        },
+        "cluster:0": {
+          "x": 232.45,
+          "y": 330.62
+        },
+        "cluster:1": {
+          "x": 367.78,
+          "y": 179.05
+        },
+        "cluster:2": {
+          "x": 771.77,
+          "y": 287.1
+        },
+        "cluster:3": {
+          "x": 570.94,
+          "y": 525.5
+        }
+      },
+      "metrics": {
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "overlaps": 0
+      },
+      "source": "auto",
+      "savedAt": "2026-10-08T00:26:12.647Z"
+    }
+  },
+  "board": {
+    "sizeFactor": 1,
+    "source": "auto",
+    "savedAt": "2026-10-08T00:26:04.939Z"
+  }
+};
+puzzle.starLayout = puzzle.layout?.modes?.star || null;
+export default puzzle;

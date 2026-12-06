@@ -3,7 +3,7 @@
 
 import { definePuzzle } from "../../modules/puzzleManifest.js";
 
-export default definePuzzle(import.meta.url, {
+const puzzle = definePuzzle(import.meta.url, {
   "id": "accretive-health-scandal",
   "title": "The Accretive Health Scandal",
   "category": "bioethics",
@@ -12,7 +12,6 @@ export default definePuzzle(import.meta.url, {
     "physiology-medicine",
     "business-organizations"
   ],
-  "large": true,
   "info": {
     "text": "A hospital vendor's bedside debt-collection tactics exploited patient vulnerability to corrupt informed consent — the legal protections meant to prevent exactly that, the accountability that followed, and the harm that outlasted the bill.",
     "citations": [
@@ -400,7 +399,7 @@ export default definePuzzle(import.meta.url, {
     "collaboration": "aiPrimary",
     "contributors": [
       {
-        "name": "Claude Code (Claude Sonnet 5)",
+        "name": "Claude Code (Sonnet 5)",
         "reasoning": "high"
       },
       {
@@ -409,3 +408,376 @@ export default definePuzzle(import.meta.url, {
     ]
   }
 });
+puzzle.layout = {
+  "schemaVersion": 1,
+  "modes": {
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "accretive-health-scandal",
+      "puzzleRevision": "fnv1a32:be837dbe",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:bedside payment demand": {
+          "x": 596.82,
+          "y": 170.64,
+          "pinned": false
+        },
+        "term:Accretive Secret Sauce": {
+          "x": 571.2,
+          "y": 355.44,
+          "pinned": false
+        },
+        "term:embedded collectors": {
+          "x": 431.24,
+          "y": 233.44,
+          "pinned": false
+        },
+        "term:'deadbeats' internal culture": {
+          "x": 454.49,
+          "y": 23,
+          "pinned": false
+        },
+        "term:situational vulnerability": {
+          "x": 831.11,
+          "y": 85,
+          "pinned": false
+        },
+        "term:undue influence": {
+          "x": 668.69,
+          "y": 23,
+          "pinned": false
+        },
+        "term:EMTALA": {
+          "x": 40.9,
+          "y": 155.61,
+          "pinned": false
+        },
+        "term:HIPAA business associate": {
+          "x": 122.39,
+          "y": 272.32,
+          "pinned": false
+        },
+        "term:Minnesota debt-collection": {
+          "x": 100.75,
+          "y": 23,
+          "pinned": false
+        },
+        "term:state settlement": {
+          "x": 250.32,
+          "y": 432.12,
+          "pinned": false
+        },
+        "term:Senate HELP hearing": {
+          "x": 408.39,
+          "y": 425.26,
+          "pinned": false
+        },
+        "term:Swanson's AG report": {
+          "x": 213.68,
+          "y": 586.04,
+          "pinned": false
+        },
+        "term:care avoidance": {
+          "x": 737.17,
+          "y": 459.17,
+          "pinned": false
+        },
+        "term:financial toxicity": {
+          "x": 881.3,
+          "y": 424.36,
+          "pinned": false
+        },
+        "term:delayed emergency care": {
+          "x": 543.38,
+          "y": 539.96,
+          "pinned": false
+        },
+        "term:sanctuary trauma": {
+          "x": 701.04,
+          "y": 597,
+          "pinned": false
+        },
+        "term:institutional betrayal": {
+          "x": 868.7,
+          "y": 597,
+          "pinned": false
+        },
+        "term:business-associate status": {
+          "x": 272.02,
+          "y": 136.1,
+          "pinned": false
+        },
+        "term:enforcement precedent": {
+          "x": 88.15,
+          "y": 458.93,
+          "pinned": false
+        },
+        "term:operating ban": {
+          "x": 299,
+          "y": 301.62,
+          "pinned": false
+        },
+        "term:coercive payment encounter": {
+          "x": 761.9,
+          "y": 281.8,
+          "pinned": false
+        },
+        "term:the hearing's fear": {
+          "x": 378.02,
+          "y": 594.08,
+          "pinned": false
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 4668.05,
+        "score": 4668.052117687479
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T01:47:34.315Z"
+    },
+    "sets": {
+      "schemaVersion": 1,
+      "puzzleId": "accretive-health-scandal",
+      "puzzleRevision": "fnv1a32:be837dbe",
+      "board": {
+        "width": 1050,
+        "height": 780
+      },
+      "stripHeight": 16,
+      "circles": {
+        "cluster:0": {
+          "x": 525,
+          "y": 597.29,
+          "pinned": false
+        },
+        "cluster:1": {
+          "x": 880.82,
+          "y": 398,
+          "pinned": false
+        },
+        "cluster:2": {
+          "x": 525,
+          "y": 198.71,
+          "pinned": false
+        },
+        "cluster:3": {
+          "x": 169.18,
+          "y": 398,
+          "pinned": false
+        }
+      },
+      "bridges": {
+        "term:business-associate status": {
+          "x": 799.08,
+          "y": 593.81,
+          "pinned": false
+        },
+        "term:enforcement precedent": {
+          "x": 666.14,
+          "y": 335.13,
+          "pinned": false
+        },
+        "term:operating ban": {
+          "x": 610,
+          "y": 398,
+          "pinned": false
+        },
+        "term:coercive payment encounter": {
+          "x": 443.25,
+          "y": 401.48,
+          "pinned": false
+        },
+        "term:the hearing's fear": {
+          "x": 402.24,
+          "y": 353.51,
+          "pinned": false
+        }
+      },
+      "clusterTerms": {
+        "cluster:0": [
+          "bedside payment demand",
+          "Accretive Secret Sauce",
+          "embedded collectors",
+          "'deadbeats' internal culture",
+          "situational vulnerability",
+          "undue influence"
+        ],
+        "cluster:1": [
+          "EMTALA",
+          "HIPAA business associate",
+          "Minnesota debt-collection"
+        ],
+        "cluster:2": [
+          "state settlement",
+          "Senate HELP hearing",
+          "Swanson's AG report"
+        ],
+        "cluster:3": [
+          "care avoidance",
+          "financial toxicity",
+          "delayed emergency care",
+          "sanctuary trauma",
+          "institutional betrayal"
+        ]
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "circleOverlaps": 0,
+        "headingOverlaps": 0,
+        "bridgeCircleOverlaps": 0,
+        "bridgeHeadingOverlaps": 0,
+        "bridgeBridgeOverlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "lineHeadingIntersections": 0,
+        "lineCircleIntersections": 0,
+        "totalLength": 825.0476519834904
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T01:47:36.421Z"
+    },
+    "star": {
+      "schemaVersion": 1,
+      "puzzleId": "accretive-health-scandal",
+      "puzzleRevision": "fnv1a32:be837dbe",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:bedside payment demand": {
+          "x": 209.5,
+          "y": 218.59
+        },
+        "term:Accretive Secret Sauce": {
+          "x": 370.39,
+          "y": 22
+        },
+        "term:embedded collectors": {
+          "x": 493.04,
+          "y": 143.4
+        },
+        "term:'deadbeats' internal culture": {
+          "x": 138.6,
+          "y": 22
+        },
+        "term:situational vulnerability": {
+          "x": 701.63,
+          "y": 22
+        },
+        "term:undue influence": {
+          "x": 287.31,
+          "y": 126.27
+        },
+        "term:EMTALA": {
+          "x": 752.88,
+          "y": 438.07
+        },
+        "term:HIPAA business associate": {
+          "x": 864.4,
+          "y": 111
+        },
+        "term:Minnesota debt-collection": {
+          "x": 661.12,
+          "y": 241.45
+        },
+        "term:state settlement": {
+          "x": 789.43,
+          "y": 598
+        },
+        "term:Senate HELP hearing": {
+          "x": 431.34,
+          "y": 461.57
+        },
+        "term:Swanson's AG report": {
+          "x": 636.19,
+          "y": 598
+        },
+        "term:care avoidance": {
+          "x": 289.44,
+          "y": 376.66
+        },
+        "term:financial toxicity": {
+          "x": 474.67,
+          "y": 411.12
+        },
+        "term:delayed emergency care": {
+          "x": 320.51,
+          "y": 500.12
+        },
+        "term:sanctuary trauma": {
+          "x": 84.18,
+          "y": 367.52
+        },
+        "term:institutional betrayal": {
+          "x": 89.3,
+          "y": 487.99
+        },
+        "term:business-associate status": {
+          "x": 606.86,
+          "y": 192.34
+        },
+        "term:enforcement precedent": {
+          "x": 873.85,
+          "y": 344.03
+        },
+        "term:operating ban": {
+          "x": 533.48,
+          "y": 345.67
+        },
+        "term:coercive payment encounter": {
+          "x": 400.94,
+          "y": 278.72
+        },
+        "term:the hearing's fear": {
+          "x": 479.89,
+          "y": 598
+        },
+        "cluster:0": {
+          "x": 482.66,
+          "y": 90.11
+        },
+        "cluster:1": {
+          "x": 756.03,
+          "y": 297.07
+        },
+        "cluster:2": {
+          "x": 586.24,
+          "y": 528.59
+        },
+        "cluster:3": {
+          "x": 213.61,
+          "y": 420.87
+        }
+      },
+      "metrics": {
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "overlaps": 0
+      },
+      "source": "auto",
+      "savedAt": "2026-10-08T01:47:38.583Z"
+    }
+  },
+  "board": {
+    "sizeFactor": 1,
+    "source": "auto",
+    "savedAt": "2026-10-08T01:47:31.879Z"
+  }
+};
+puzzle.starLayout = puzzle.layout?.modes?.star || null;
+export default puzzle;

@@ -3,7 +3,7 @@
 
 import { definePuzzle } from "../../modules/puzzleManifest.js";
 
-export default definePuzzle(import.meta.url, {
+const puzzle = definePuzzle(import.meta.url, {
   "id": "consonance",
   "title": "Consonance",
   "category": "music",
@@ -231,9 +231,269 @@ export default definePuzzle(import.meta.url, {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Claude Code (Claude Sonnet 5)",
+        "name": "Claude Code (Sonnet 5)",
         "reasoning": "high"
       }
     ]
   }
 });
+puzzle.layout = {
+  "schemaVersion": 1,
+  "modes": {
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "consonance",
+      "puzzleRevision": "fnv1a32:24253eaf",
+      "board": {
+        "width": 640,
+        "height": 460
+      },
+      "nodes": {
+        "term:beating": {
+          "x": 239.49,
+          "y": 111.28,
+          "pinned": false
+        },
+        "term:roughness": {
+          "x": 165.65,
+          "y": 46.25,
+          "pinned": false
+        },
+        "term:harmonicity": {
+          "x": 295.74,
+          "y": 23,
+          "pinned": false
+        },
+        "term:critical bandwidth": {
+          "x": 129.53,
+          "y": 174.3,
+          "pinned": false
+        },
+        "term:octave": {
+          "x": 599.1,
+          "y": 184.43,
+          "pinned": false
+        },
+        "term:perfect fifth": {
+          "x": 512.41,
+          "y": 120.29,
+          "pinned": false
+        },
+        "term:unison": {
+          "x": 524.85,
+          "y": 227.41,
+          "pinned": false
+        },
+        "term:major third": {
+          "x": 387.89,
+          "y": 320.07,
+          "pinned": false
+        },
+        "term:major sixth": {
+          "x": 484.52,
+          "y": 386.55,
+          "pinned": false
+        },
+        "term:minor third": {
+          "x": 281.99,
+          "y": 370.52,
+          "pinned": false
+        },
+        "term:minor sixth": {
+          "x": 378.63,
+          "y": 437,
+          "pinned": false
+        },
+        "term:simple ratio": {
+          "x": 387.06,
+          "y": 101.52,
+          "pinned": false
+        },
+        "term:tempered mistuning": {
+          "x": 280.58,
+          "y": 231.18,
+          "pinned": false
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 1712.12,
+        "score": 1712.124303952767
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T01:45:49.370Z"
+    },
+    "sets": {
+      "schemaVersion": 1,
+      "puzzleId": "consonance",
+      "puzzleRevision": "fnv1a32:24253eaf",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "stripHeight": 16,
+      "circles": {
+        "cluster:0": {
+          "x": 480,
+          "y": 445.55,
+          "pinned": false
+        },
+        "cluster:1": {
+          "x": 702.81,
+          "y": 254.22,
+          "pinned": false
+        },
+        "cluster:2": {
+          "x": 257.19,
+          "y": 254.22,
+          "pinned": false
+        }
+      },
+      "bridges": {
+        "term:simple ratio": {
+          "x": 536.25,
+          "y": 294.73,
+          "pinned": false
+        },
+        "term:tempered mistuning": {
+          "x": 272.51,
+          "y": 389.69,
+          "pinned": false
+        }
+      },
+      "clusterTerms": {
+        "cluster:0": [
+          "beating",
+          "roughness",
+          "harmonicity",
+          "critical bandwidth"
+        ],
+        "cluster:1": [
+          "octave",
+          "perfect fifth",
+          "unison"
+        ],
+        "cluster:2": [
+          "major third",
+          "major sixth",
+          "minor third",
+          "minor sixth"
+        ]
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "circleOverlaps": 0,
+        "headingOverlaps": 0,
+        "bridgeCircleOverlaps": 0,
+        "bridgeHeadingOverlaps": 0,
+        "bridgeBridgeOverlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "lineHeadingIntersections": 0,
+        "lineCircleIntersections": 0,
+        "totalLength": 232.1543490869093
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T01:45:52.067Z"
+    },
+    "star": {
+      "schemaVersion": 1,
+      "puzzleId": "consonance",
+      "puzzleRevision": "fnv1a32:24253eaf",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:beating": {
+          "x": 597.22,
+          "y": 334.06
+        },
+        "term:roughness": {
+          "x": 803.89,
+          "y": 416.63
+        },
+        "term:harmonicity": {
+          "x": 572.21,
+          "y": 473.55
+        },
+        "term:critical bandwidth": {
+          "x": 745.55,
+          "y": 540.67
+        },
+        "term:octave": {
+          "x": 216.94,
+          "y": 524.33
+        },
+        "term:perfect fifth": {
+          "x": 418.7,
+          "y": 483.75
+        },
+        "term:unison": {
+          "x": 158.44,
+          "y": 431.69
+        },
+        "term:major third": {
+          "x": 392.33,
+          "y": 305.17
+        },
+        "term:major sixth": {
+          "x": 178.46,
+          "y": 148.22
+        },
+        "term:minor third": {
+          "x": 240.35,
+          "y": 42.03
+        },
+        "term:minor sixth": {
+          "x": 380.83,
+          "y": 22
+        },
+        "term:simple ratio": {
+          "x": 493.95,
+          "y": 376.84
+        },
+        "term:tempered mistuning": {
+          "x": 515.66,
+          "y": 231.96
+        },
+        "cluster:0": {
+          "x": 679.23,
+          "y": 410.04
+        },
+        "cluster:1": {
+          "x": 286.76,
+          "y": 406.68
+        },
+        "cluster:2": {
+          "x": 330.26,
+          "y": 165.61
+        }
+      },
+      "metrics": {
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "overlaps": 0
+      },
+      "source": "auto",
+      "savedAt": "2026-10-08T01:45:54.646Z"
+    }
+  },
+  "board": {
+    "sizeFactor": 1,
+    "source": "auto",
+    "savedAt": "2026-10-08T01:45:46.736Z"
+  }
+};
+puzzle.starLayout = puzzle.layout?.modes?.star || null;
+export default puzzle;

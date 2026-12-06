@@ -2,7 +2,6 @@
   "id": "dissonance-and-its-treatment",
   "title": "Dissonance and its treatment",
   "category": "music",
-  "large": true,
   "info": {
     "text": "Dissonance is classified by common-practice interval theory, handled by two different contrapuntal families (the suspension figure and embellishing tones), and separately explained by scale-degree tendency within harmonic function -- three different frameworks for one word.",
     "links": [
@@ -56,22 +55,6 @@
       "name": "Dissonant intervals",
       "color": "amber",
       "fact": "In common-practice tonal theory, seconds, sevenths, and the tritone are dissonant interval classes: each requires resolution or restricted use as a harmonic simultaneity, though stepwise melodic motion built from seconds is unrestricted.",
-      "seeds": [
-        "tritone",
-        "minor second"
-      ],
-      "floatingTerms": [
-        "major second",
-        "minor seventh",
-        "major seventh"
-      ],
-      "terms": [
-        "tritone",
-        "minor second",
-        "major second",
-        "minor seventh",
-        "major seventh"
-      ],
       "termInfo": {
         "tritone": {
           "text": "A six-semitone span, written as an augmented fourth or diminished fifth; both spellings are dissonant in common-practice theory."
@@ -97,25 +80,29 @@
             "label": "Interval classification"
           }
         ]
-      }
+      },
+      "seeds": [
+        "tritone",
+        "minor second"
+      ],
+      "floatingTerms": [
+        "major second",
+        "minor seventh",
+        "major seventh"
+      ],
+      "terms": [
+        "tritone",
+        "minor second",
+        "major second",
+        "minor seventh",
+        "major seventh"
+      ]
     },
     {
       "id": "suspension-figure",
       "name": "The suspension figure",
       "color": "magenta",
       "fact": "A suspension is a three-stage figure: a note first sounds consonantly (preparation), is held over into a new harmony where it becomes dissonant (suspension), then resolves by step down into a consonance (resolution).",
-      "seeds": [
-        "suspension",
-        "resolution"
-      ],
-      "floatingTerms": [
-        "preparation"
-      ],
-      "terms": [
-        "suspension",
-        "resolution",
-        "preparation"
-      ],
       "termInfo": {
         "suspension": {
           "text": "A prepared note held or tied into a stronger beat, where the other voice changes and turns it into an accented dissonance."
@@ -135,27 +122,25 @@
             "label": "Suspensions in counterpoint"
           }
         ]
-      }
+      },
+      "seeds": [
+        "suspension",
+        "resolution"
+      ],
+      "floatingTerms": [
+        "preparation"
+      ],
+      "terms": [
+        "suspension",
+        "resolution",
+        "preparation"
+      ]
     },
     {
       "id": "embellishing-tones",
       "name": "Embellishing tones",
       "color": "cyan",
       "fact": "Passing tones, neighbor tones, appoggiaturas, and anticipations are melodic dissonances entered and left by step (or, for the appoggiatura, approached by leap) -- none of them needs the preparation a suspension requires.",
-      "seeds": [
-        "passing tone",
-        "neighbor tone"
-      ],
-      "floatingTerms": [
-        "appoggiatura",
-        "anticipation"
-      ],
-      "terms": [
-        "passing tone",
-        "neighbor tone",
-        "appoggiatura",
-        "anticipation"
-      ],
       "termInfo": {
         "passing tone": {
           "text": "A non-chord tone approached and left by step in the same direction, filling the space between two chord tones a third apart."
@@ -178,29 +163,27 @@
             "label": "Embellishing tones"
           }
         ]
-      }
+      },
+      "seeds": [
+        "passing tone",
+        "neighbor tone"
+      ],
+      "floatingTerms": [
+        "appoggiatura",
+        "anticipation"
+      ],
+      "terms": [
+        "passing tone",
+        "neighbor tone",
+        "appoggiatura",
+        "anticipation"
+      ]
     },
     {
       "id": "tendency-tones",
       "name": "Tendency tones",
       "color": "brown",
       "fact": "Tendency tones lean toward specific resolutions based on scale-degree identity and harmonic function, not interval classification alone: the leading tone characteristically rises to the tonic and the lowered sixth characteristically falls to the dominant, though voice-leading can complicate or transfer that pull.",
-      "seeds": [
-        "tendency tone",
-        "leading tone"
-      ],
-      "floatingTerms": [
-        "lowered sixth",
-        "step inertia",
-        "dissonance transfer"
-      ],
-      "terms": [
-        "tendency tone",
-        "leading tone",
-        "lowered sixth",
-        "step inertia",
-        "dissonance transfer"
-      ],
       "termInfo": {
         "tendency tone": {
           "text": "A pitch class that leans toward resolving to a particular neighboring pitch class more than others, independent of whether the interval itself is classified consonant or dissonant."
@@ -226,7 +209,23 @@
             "label": "Tendency tones and functional dissonances"
           }
         ]
-      }
+      },
+      "seeds": [
+        "tendency tone",
+        "leading tone"
+      ],
+      "floatingTerms": [
+        "lowered sixth",
+        "step inertia",
+        "dissonance transfer"
+      ],
+      "terms": [
+        "tendency tone",
+        "leading tone",
+        "lowered sixth",
+        "step inertia",
+        "dissonance transfer"
+      ]
     }
   ],
   "bridges": [
@@ -388,7 +387,7 @@
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Claude Code (Claude Sonnet 5)",
+        "name": "Claude Code (Sonnet 5)",
         "reasoning": "high"
       }
     ]

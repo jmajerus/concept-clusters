@@ -30,7 +30,23 @@ const puzzle = definePuzzle(import.meta.url, {
         "title": "Power: A Radical View",
         "author": "Steven Lukes",
         "publisher": "Palgrave Macmillan",
-        "year": "2005"
+        "year": "2005",
+        "pages": "Chapter 1",
+        "url": "https://stevenlukes.net/political-sociology-power/"
+      },
+      {
+        "title": "Who Governs? Democracy and Power in an American City",
+        "author": "Dahl, Robert A.",
+        "publisher": "Yale University Press",
+        "year": "1961"
+      },
+      {
+        "title": "Two Faces of Power",
+        "author": "Peter Bachrach and Morton S. Baratz",
+        "publisher": "American Political Science Review",
+        "year": "1962",
+        "pages": "947–952",
+        "url": "https://www.cambridge.org/core/journals/american-political-science-review/article/abs/two-faces-of-power1/0642CFB6AFD6EBF4312DF34CF1556671"
       }
     ]
   },
@@ -39,7 +55,7 @@ const puzzle = definePuzzle(import.meta.url, {
       "id": "decision-making-power",
       "name": "The First Face: Decision-Making",
       "color": "teal",
-      "fact": "Robert Dahl's pluralist starting point: study power by watching concrete decisions where people's preferences visibly conflict, then simply ask who prevails. If there is no observable conflict, on this view, there is little reason to think anyone has power at all.",
+      "fact": "Dahl used concrete decisions with conflicting policy preferences to study influence. He asked which actors prevail and whether the same actors prevail across different issues.",
       "terms": [
         "decision-making",
         "observable conflict",
@@ -79,7 +95,7 @@ const puzzle = definePuzzle(import.meta.url, {
       "id": "shaping-wants",
       "name": "The Third Face: Shaping Wants",
       "color": "magenta",
-      "fact": "Lukes' own radical addition: the most effective form of power prevents conflict from arising in the first place, by shaping what people believe, want, or think is even possible -- so thoroughly that they may actively consent to arrangements that work against their own real interests, the same ideological mechanism Gramsci had already described.",
+      "fact": "Lukes argues that power can shape beliefs, wants, and perceived possibilities. This can keep a clash between people’s interests and the arrangements governing them from becoming an open dispute.",
       "terms": [
         "shaping preferences",
         "latent conflict",
@@ -100,7 +116,7 @@ const puzzle = definePuzzle(import.meta.url, {
         1,
         0
       ],
-      "fact": "The two views share a decision-centered core: both still look for a conflict of interest, whether at the moment of decision itself or earlier, when non-decision-making determines which issues arrive on the agenda at all. Lukes calls this the second view's chief limitation -- it is only a qualified critique of the first, since it still requires a conflict someone could, in principle, observe.",
+      "fact": "Dahl looks at conflicts that reach a decision. Bachrach and Baratz also examine how rules and norms keep challenges off the agenda. Lukes argues that their approach still relies on conflict that researchers can in principle observe.",
       "relationKind": "dynamic",
       "idealTerms": [
         "non-decision-making",
@@ -119,7 +135,7 @@ const puzzle = definePuzzle(import.meta.url, {
         1,
         2
       ],
-      "fact": "Lukes' third dimension absorbs and radicalizes the second: mobilization of bias does not just keep issues off the agenda, it can shape people's very perceptions and preferences so effectively that the grievance never becomes a latent conflict in the first place -- the same ideological mechanism Gramsci had already described as manufacturing consent.",
+      "fact": "Values and procedures can keep an issue off the agenda. In Lukes’s account, prevailing ideas can also shape what people regard as possible or worth asking for, leaving a conflict of interests latent.",
       "relationKind": "dynamic",
       "idealTerms": [
         "mobilization of bias",
@@ -138,7 +154,7 @@ const puzzle = definePuzzle(import.meta.url, {
         0,
         2
       ],
-      "fact": "Here is the sharpest disagreement in the whole debate: the one-dimensional view assumes that if there is no observable conflict, there is no reason to think power is at work, while Lukes insists the most complete form of power leaves no observable conflict whatsoever -- and may not even require the dominated party's own awareness that it exists.",
+      "fact": "Dahl uses observable conflict to study decision-making power. Lukes argues that power may also shape preferences in circumstances where people express no opposition.",
       "relationKind": "contrast"
     }
   ],
@@ -174,11 +190,25 @@ const puzzle = definePuzzle(import.meta.url, {
       }
     }
   ],
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "Three places to look for power",
+    "summary": "Follow a local dispute from the visible decision to the agenda and the expectations that shape what people ask for.",
+    "estimatedMinutes": 2,
+    "content": {
+      "mediaType": "text/markdown",
+      "text": "Imagine a city considering whether to remove a bus route. At a council meeting, neighborhood residents ask to save it, while other groups call for the money to be spent elsewhere. You can learn something about power from the vote. You can learn more by asking how the question reached the council and whether residents came to see any alternatives as possible.\n\n**Robert Dahl’s decision-making approach** looks for cases in which participants have conflicting policy preferences. Who wanted what, who prevailed, and through whose intervention? Comparing several decisions can show whether influence is concentrated or varies by issue. Visible disagreement gives researchers something they can investigate.\n\n**Peter Bachrach and Morton Baratz** ask how issues get kept off the agenda. A proposal to expand the bus network might never receive a hearing because the procedures permit only cuts within a fixed budget. They call the pattern of rules and values that favors certain issues the **mobilization of bias**. A **non-decision** can preserve a policy by preventing a challenge from reaching the point of a vote.\n\n**Steven Lukes** asks how power can shape the beliefs and expectations people bring to politics. If residents have learned to regard frequent public transit as something they could never reasonably ask for, opposition may remain unexpressed. Lukes calls the underlying clash of interests a **latent conflict**. His language of **real interests** raises a difficult question: what evidence would let an observer say that people’s expressed wishes diverge from what would benefit them? Silence alone cannot settle it.\n\nThe three approaches direct attention to different evidence: a decision and its participants, an issue excluded by rules or norms, and the formation of preferences themselves."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "Claude"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }

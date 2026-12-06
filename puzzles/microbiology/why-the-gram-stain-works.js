@@ -380,7 +380,7 @@ const puzzle = definePuzzle(import.meta.url, {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Claude Code (Claude Opus 5)",
+        "name": "Claude Code (Opus 5)",
         "reasoning": "extraHigh"
       }
     ]

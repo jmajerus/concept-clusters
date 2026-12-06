@@ -2,7 +2,6 @@
   "id": "sense-and-reference",
   "title": "Sense and Reference",
   "category": "linguistics",
-  "large": true,
   "info": {
     "text": "Frege's 1892 distinction between the sign, its sense, and its reference.",
     "links": [
@@ -25,18 +24,6 @@
       "name": "Sense",
       "color": "teal",
       "fact": "The objective conceptual meaning or mode of presentation of a linguistic sign, which is shareable and determines what the expression refers to.",
-      "seeds": [
-        "intension",
-        "Sinn"
-      ],
-      "floatingTerms": [
-        "cognitive significance"
-      ],
-      "terms": [
-        "intension",
-        "Sinn",
-        "cognitive significance"
-      ],
       "termInfo": {
         "Sinn": {
           "text": "The original German term for 'Sense', introduced by Gottlob Frege in 1892 to refer to the objective, shareable meaning of a linguistic expression.",
@@ -69,29 +56,25 @@
             "href": "wiki:Sense and reference"
           }
         ]
-      }
+      },
+      "seeds": [
+        "intension",
+        "Sinn"
+      ],
+      "floatingTerms": [
+        "cognitive significance"
+      ],
+      "terms": [
+        "intension",
+        "Sinn",
+        "cognitive significance"
+      ]
     },
     {
       "id": "reference",
       "name": "Reference",
       "color": "blue",
       "fact": "The actual object, denotation, or truth-value in the real world designated by a linguistic sign.",
-      "seeds": [
-        "extension",
-        "Bedeutung"
-      ],
-      "floatingTerms": [
-        "truth-value",
-        "The True",
-        "The False"
-      ],
-      "terms": [
-        "extension",
-        "Bedeutung",
-        "truth-value",
-        "The True",
-        "The False"
-      ],
       "termInfo": {
         "Bedeutung": {
           "text": "The original German term for 'Reference' or 'meaning' in Frege's essay, pointing to the real-world referent that a term designates.",
@@ -140,25 +123,29 @@
             "href": "wiki:Sense and reference"
           }
         ]
-      }
+      },
+      "seeds": [
+        "extension",
+        "Bedeutung"
+      ],
+      "floatingTerms": [
+        "truth-value",
+        "The True",
+        "The False"
+      ],
+      "terms": [
+        "extension",
+        "Bedeutung",
+        "truth-value",
+        "The True",
+        "The False"
+      ]
     },
     {
       "id": "representation",
       "name": "Subjective representation",
       "color": "amber",
       "fact": "The private psychological mental images and personal ideas associated with an expression, which are entirely subjective and vary by individual.",
-      "seeds": [
-        "mental image",
-        "Vorstellung"
-      ],
-      "floatingTerms": [
-        "subjective association"
-      ],
-      "terms": [
-        "mental image",
-        "Vorstellung",
-        "subjective association"
-      ],
       "termInfo": {
         "Vorstellung": {
           "text": "The original German term for 'Representation' or 'subjective idea'. Frege strongly warns against confusing this private psychological image with objective shareable Sense.",
@@ -186,25 +173,25 @@
             "href": "wiki:Mental image"
           }
         ]
-      }
+      },
+      "seeds": [
+        "mental image",
+        "Vorstellung"
+      ],
+      "floatingTerms": [
+        "subjective association"
+      ],
+      "terms": [
+        "mental image",
+        "Vorstellung",
+        "subjective association"
+      ]
     },
     {
       "id": "sign",
       "name": "Linguistic sign",
       "color": "magenta",
       "fact": "The physical or symbolic linguistic expression (such as a word, proper name, or sentence) that carries a sense and designates a reference.",
-      "seeds": [
-        "proper name",
-        "Zeichen"
-      ],
-      "floatingTerms": [
-        "declarative sentence"
-      ],
-      "terms": [
-        "proper name",
-        "Zeichen",
-        "declarative sentence"
-      ],
       "termInfo": {
         "Zeichen": {
           "text": "The original German term for 'Sign' or 'expression' used by Frege to designate the primary written or spoken linguistic symbol.",
@@ -232,7 +219,19 @@
             "href": "wiki:Sense and reference"
           }
         ]
-      }
+      },
+      "seeds": [
+        "proper name",
+        "Zeichen"
+      ],
+      "floatingTerms": [
+        "declarative sentence"
+      ],
+      "terms": [
+        "proper name",
+        "Zeichen",
+        "declarative sentence"
+      ]
     }
   ],
   "bridges": [

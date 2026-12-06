@@ -37,20 +37,6 @@
       "name": "Sensory cues",
       "color": "teal",
       "fact": "Sensory consonance tracks properties of interacting sound: harmonic alignment and separation beyond a critical bandwidth reduce interference, while nearby components that fall inside it can still beat or create roughness.",
-      "seeds": [
-        "beating",
-        "roughness"
-      ],
-      "floatingTerms": [
-        "harmonicity",
-        "critical bandwidth"
-      ],
-      "terms": [
-        "beating",
-        "roughness",
-        "harmonicity",
-        "critical bandwidth"
-      ],
       "termInfo": {
         "beating": {
           "text": "A periodic swelling and fading heard when two close frequencies alternately reinforce and cancel one another."
@@ -73,25 +59,27 @@
             "label": "Perceptual consonance research"
           }
         ]
-      }
+      },
+      "seeds": [
+        "beating",
+        "roughness"
+      ],
+      "floatingTerms": [
+        "harmonicity",
+        "critical bandwidth"
+      ],
+      "terms": [
+        "beating",
+        "roughness",
+        "harmonicity",
+        "critical bandwidth"
+      ]
     },
     {
       "id": "perfect-consonances",
       "name": "Perfect consonances",
       "color": "blue",
       "fact": "In common-practice classification, the unison, octave, and perfect fifth are the perfect consonances: maximally stable and freely repeated, but restricted in parallel motion -- a run of parallel fifths or octaves is forbidden in strict voice-leading.",
-      "seeds": [
-        "octave",
-        "perfect fifth"
-      ],
-      "floatingTerms": [
-        "unison"
-      ],
-      "terms": [
-        "octave",
-        "perfect fifth",
-        "unison"
-      ],
       "termInfo": {
         "octave": {
           "text": "A perfect interval spanning twelve semitones; in just intonation its upper frequency is twice the lower one."
@@ -111,27 +99,25 @@
             "label": "Interval classification"
           }
         ]
-      }
+      },
+      "seeds": [
+        "octave",
+        "perfect fifth"
+      ],
+      "floatingTerms": [
+        "unison"
+      ],
+      "terms": [
+        "octave",
+        "perfect fifth",
+        "unison"
+      ]
     },
     {
       "id": "imperfect-consonances",
       "name": "Imperfect consonances",
       "color": "olive",
       "fact": "Major and minor thirds and sixths are the imperfect consonances: consonant like perfect intervals, but treated more freely -- they may be doubled and repeated in succession, giving triads their characteristic sonority.",
-      "seeds": [
-        "major third",
-        "major sixth"
-      ],
-      "floatingTerms": [
-        "minor third",
-        "minor sixth"
-      ],
-      "terms": [
-        "major third",
-        "major sixth",
-        "minor third",
-        "minor sixth"
-      ],
       "termInfo": {
         "major third": {
           "text": "A four-semitone imperfect consonance, used more freely than perfect consonances in strict harmonic voice-leading."
@@ -154,7 +140,21 @@
             "label": "Interval classification"
           }
         ]
-      }
+      },
+      "seeds": [
+        "major third",
+        "major sixth"
+      ],
+      "floatingTerms": [
+        "minor third",
+        "minor sixth"
+      ],
+      "terms": [
+        "major third",
+        "major sixth",
+        "minor third",
+        "minor sixth"
+      ]
     }
   ],
   "bridges": [
@@ -236,7 +236,7 @@
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Claude Code (Claude Sonnet 5)",
+        "name": "Claude Code (Sonnet 5)",
         "reasoning": "high"
       }
     ]

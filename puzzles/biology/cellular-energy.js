@@ -3,14 +3,13 @@
 
 import { definePuzzle } from "../../modules/puzzleManifest.js";
 
-export default definePuzzle(import.meta.url, {
+const puzzle = definePuzzle(import.meta.url, {
   "id": "cellular-energy",
   "title": "How a cell captures and spends energy",
   "category": "biology",
   "subcategories": {
     "biology": "foundations"
   },
-  "large": true,
   "info": {
     "text": "The two processes at the centre of a cell's energy budget — building sugar from light, and taking it apart again — and the molecules that carry energy between them.",
     "citations": [
@@ -336,9 +335,357 @@ export default definePuzzle(import.meta.url, {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Claude Code (Claude Opus 5)",
+        "name": "Claude Code (Opus 5)",
         "reasoning": "high"
       }
     ]
   }
 });
+puzzle.layout = {
+  "schemaVersion": 1,
+  "modes": {
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "cellular-energy",
+      "puzzleRevision": "fnv1a32:6ce1bb02",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:sunlight": {
+          "x": 530.36,
+          "y": 329.8,
+          "pinned": false
+        },
+        "term:chlorophyll": {
+          "x": 621.31,
+          "y": 271.81,
+          "pinned": false
+        },
+        "term:chloroplast": {
+          "x": 735.33,
+          "y": 299.31,
+          "pinned": false
+        },
+        "term:thylakoid": {
+          "x": 519.51,
+          "y": 227.6,
+          "pinned": false
+        },
+        "term:light-dependent reactions": {
+          "x": 661.06,
+          "y": 431.73,
+          "pinned": false
+        },
+        "term:Calvin cycle": {
+          "x": 506.47,
+          "y": 523.48,
+          "pinned": false
+        },
+        "term:stomata": {
+          "x": 601.43,
+          "y": 574.58,
+          "pinned": false
+        },
+        "term:mitochondria": {
+          "x": 369.89,
+          "y": 368.93,
+          "pinned": false
+        },
+        "term:fermentation": {
+          "x": 307.03,
+          "y": 475.36,
+          "pinned": false
+        },
+        "term:glycolysis": {
+          "x": 252.64,
+          "y": 371.45,
+          "pinned": false
+        },
+        "term:citric acid cycle": {
+          "x": 138.89,
+          "y": 302.44,
+          "pinned": false
+        },
+        "term:oxidative phosphorylation": {
+          "x": 299.38,
+          "y": 220.27,
+          "pinned": false
+        },
+        "term:aerobic": {
+          "x": 432.56,
+          "y": 467.08,
+          "pinned": false
+        },
+        "term:anaerobic": {
+          "x": 193.69,
+          "y": 461.76,
+          "pinned": false
+        },
+        "term:ADP": {
+          "x": 535.09,
+          "y": 143.23,
+          "pinned": false
+        },
+        "term:redox reaction": {
+          "x": 636.6,
+          "y": 145.98,
+          "pinned": false
+        },
+        "term:electron carrier": {
+          "x": 546.06,
+          "y": 35.95,
+          "pinned": false
+        },
+        "term:glucose": {
+          "x": 443.69,
+          "y": 308.29,
+          "pinned": false
+        },
+        "term:oxygen": {
+          "x": 480.15,
+          "y": 407,
+          "pinned": false
+        },
+        "term:carbon dioxide": {
+          "x": 386.89,
+          "y": 577.82,
+          "pinned": false
+        },
+        "term:ATP": {
+          "x": 435.28,
+          "y": 211.24,
+          "pinned": false
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 3675.41,
+        "score": 3675.406123675213
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T02:10:04.337Z"
+    },
+    "sets": {
+      "schemaVersion": 1,
+      "puzzleId": "cellular-energy",
+      "puzzleRevision": "fnv1a32:6ce1bb02",
+      "board": {
+        "width": 1050,
+        "height": 780
+      },
+      "stripHeight": 16,
+      "circles": {
+        "cluster:0": {
+          "x": 738.2,
+          "y": 320.5,
+          "pinned": false
+        },
+        "cluster:1": {
+          "x": 311.8,
+          "y": 320.5,
+          "pinned": false
+        },
+        "cluster:2": {
+          "x": 525,
+          "y": 553,
+          "pinned": false
+        }
+      },
+      "bridges": {
+        "term:glucose": {
+          "x": 525,
+          "y": 320.5,
+          "pinned": false
+        },
+        "term:oxygen": {
+          "x": 525,
+          "y": 269.5,
+          "pinned": false
+        },
+        "term:carbon dioxide": {
+          "x": 525,
+          "y": 216.5,
+          "pinned": false
+        },
+        "term:ATP": {
+          "x": 525,
+          "y": 426,
+          "pinned": false
+        }
+      },
+      "clusterTerms": {
+        "cluster:0": [
+          "sunlight",
+          "chlorophyll",
+          "chloroplast",
+          "thylakoid",
+          "light-dependent reactions",
+          "Calvin cycle",
+          "stomata"
+        ],
+        "cluster:1": [
+          "mitochondria",
+          "fermentation",
+          "glycolysis",
+          "citric acid cycle",
+          "oxidative phosphorylation",
+          "aerobic",
+          "anaerobic"
+        ],
+        "cluster:2": [
+          "ADP",
+          "redox reaction",
+          "electron carrier"
+        ]
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "circleOverlaps": 0,
+        "headingOverlaps": 0,
+        "bridgeCircleOverlaps": 0,
+        "bridgeHeadingOverlaps": 0,
+        "bridgeBridgeOverlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "lineHeadingIntersections": 0,
+        "lineCircleIntersections": 0,
+        "totalLength": 564.52375886387
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T02:10:06.683Z"
+    },
+    "star": {
+      "schemaVersion": 1,
+      "puzzleId": "cellular-energy",
+      "puzzleRevision": "fnv1a32:6ce1bb02",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:sunlight": {
+          "x": 746.56,
+          "y": 285.38
+        },
+        "term:chlorophyll": {
+          "x": 844.99,
+          "y": 338.46
+        },
+        "term:chloroplast": {
+          "x": 812.87,
+          "y": 455.44
+        },
+        "term:thylakoid": {
+          "x": 857.3,
+          "y": 561.48
+        },
+        "term:light-dependent reactions": {
+          "x": 698.8,
+          "y": 575.24
+        },
+        "term:Calvin cycle": {
+          "x": 555.83,
+          "y": 408.95
+        },
+        "term:stomata": {
+          "x": 556.03,
+          "y": 520.79
+        },
+        "term:mitochondria": {
+          "x": 226.17,
+          "y": 429.19
+        },
+        "term:fermentation": {
+          "x": 84.73,
+          "y": 426.96
+        },
+        "term:glycolysis": {
+          "x": 149.55,
+          "y": 281.23
+        },
+        "term:citric acid cycle": {
+          "x": 73.55,
+          "y": 221.38
+        },
+        "term:oxidative phosphorylation": {
+          "x": 196.36,
+          "y": 84.44
+        },
+        "term:aerobic": {
+          "x": 309.38,
+          "y": 372.28
+        },
+        "term:anaerobic": {
+          "x": 351.77,
+          "y": 118.74
+        },
+        "term:ADP": {
+          "x": 321.76,
+          "y": 22
+        },
+        "term:redox reaction": {
+          "x": 427.27,
+          "y": 22
+        },
+        "term:electron carrier": {
+          "x": 615.43,
+          "y": 22
+        },
+        "term:glucose": {
+          "x": 448.4,
+          "y": 439.77
+        },
+        "term:oxygen": {
+          "x": 367.79,
+          "y": 485.93
+        },
+        "term:carbon dioxide": {
+          "x": 454.23,
+          "y": 321.87
+        },
+        "term:ATP": {
+          "x": 555.49,
+          "y": 291.89
+        },
+        "cluster:0": {
+          "x": 657.31,
+          "y": 457.96
+        },
+        "cluster:1": {
+          "x": 296.92,
+          "y": 261.36
+        },
+        "cluster:2": {
+          "x": 514.44,
+          "y": 164.44
+        }
+      },
+      "metrics": {
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "overlaps": 0
+      },
+      "source": "auto",
+      "savedAt": "2026-10-08T02:10:09.329Z"
+    }
+  },
+  "board": {
+    "sizeFactor": 1,
+    "source": "auto",
+    "savedAt": "2026-10-08T02:10:02.080Z"
+  }
+};
+puzzle.starLayout = puzzle.layout?.modes?.star || null;
+export default puzzle;

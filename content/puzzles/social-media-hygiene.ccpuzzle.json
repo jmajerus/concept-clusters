@@ -412,7 +412,7 @@
         "kind": "generative"
       },
       {
-        "name": "Claude Code (Claude Sonnet 5.5)",
+        "name": "Claude Code (Sonnet 5.5)",
         "reasoning": "high"
       }
     ]

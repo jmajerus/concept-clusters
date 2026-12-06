@@ -2,12 +2,35 @@
   "id": "power-authority-and-the-state",
   "title": "Power, Authority, and the State",
   "category": "political-science",
-  "large": true,
   "info": {
     "text": "The concepts political scientists use to describe what a state is, why people obey it, and where its right to rule is said to come from.",
     "links": [
       {
         "href": "wiki:Political science"
+      }
+    ],
+    "citations": [
+      {
+        "title": "Convention on Rights and Duties of States",
+        "author": "International Conference of American States",
+        "publisher": "United States Statutes at Large",
+        "year": "1933",
+        "pages": "Articles 1 and 3",
+        "url": "https://www.govinfo.gov/content/pkg/STATUTE-49/pdf/STATUTE-49-Pg3097.pdf"
+      },
+      {
+        "title": "Economy and Society: An Outline of Interpretive Sociology",
+        "author": "Weber, Max",
+        "publisher": "University of California Press",
+        "year": "1978",
+        "pages": "212–216"
+      },
+      {
+        "title": "The Bases of Social Power",
+        "author": "French, John R. P., Jr., and Bertram Raven",
+        "publisher": "Studies in Social Power, University of Michigan",
+        "year": "1959",
+        "pages": "150–167"
       }
     ]
   },
@@ -16,7 +39,15 @@
       "id": "elements-of-a-state",
       "name": "Elements of a State",
       "color": "teal",
-      "fact": "The Montevideo Convention (1933) named these four qualifications as the customary definition of statehood in international law: a state need not be recognized by anyone else to legally exist.",
+      "fact": "Article 1 of the 1933 Montevideo Convention sets out four qualifications for statehood. Article 3 treats a state’s political existence as independent of recognition by other states.",
+      "info": {
+        "text": "The traditional legal checklist for what counts as a state, first codified for the Americas in 1933 and now treated as customary international law.",
+        "links": [
+          {
+            "href": "wiki:Montevideo Convention"
+          }
+        ]
+      },
       "seeds": [
         "defined territory",
         "permanent population"
@@ -30,33 +61,13 @@
         "permanent population",
         "effective government",
         "capacity for foreign relations"
-      ],
-      "info": {
-        "text": "The traditional legal checklist for what counts as a state, first codified for the Americas in 1933 and now treated as customary international law.",
-        "links": [
-          {
-            "href": "wiki:Montevideo Convention"
-          }
-        ]
-      }
+      ]
     },
     {
       "id": "webers-types-of-legitimate-authority",
       "name": "Weber's Types of Legitimate Authority",
       "color": "blue",
       "fact": "Max Weber argued that durable rule needs more than force -- it needs a claim that obedience is right -- and found three different grounds on which people accept a ruler's claim as legitimate.",
-      "seeds": [
-        "traditional authority",
-        "charismatic authority"
-      ],
-      "floatingTerms": [
-        "rational-legal authority"
-      ],
-      "terms": [
-        "traditional authority",
-        "charismatic authority",
-        "rational-legal authority"
-      ],
       "termInfo": {
         "charismatic authority": {
           "links": [
@@ -87,13 +98,33 @@
             "href": "wiki:Tripartite classification of authority"
           }
         ]
-      }
+      },
+      "seeds": [
+        "traditional authority",
+        "charismatic authority"
+      ],
+      "floatingTerms": [
+        "rational-legal authority"
+      ],
+      "terms": [
+        "traditional authority",
+        "charismatic authority",
+        "rational-legal authority"
+      ]
     },
     {
       "id": "french-and-ravens-bases-of-power",
       "name": "French and Raven's Bases of Power",
       "color": "amber",
       "fact": "Social psychologists John French and Bertram Raven catalogued five distinct sources from which one person's power over another can come -- from the ability to punish to simple admiration.",
+      "info": {
+        "text": "A 1959 taxonomy from social psychology naming the different resources that let one person influence another, independent of whether that influence is legitimate.",
+        "links": [
+          {
+            "href": "wiki:French and Raven's bases of power"
+          }
+        ]
+      },
       "seeds": [
         "coercive power",
         "reward power"
@@ -109,33 +140,13 @@
         "legitimate power",
         "expert power",
         "referent power"
-      ],
-      "info": {
-        "text": "A 1959 taxonomy from social psychology naming the different resources that let one person influence another, independent of whether that influence is legitimate.",
-        "links": [
-          {
-            "href": "wiki:French and Raven's bases of power"
-          }
-        ]
-      }
+      ]
     },
     {
       "id": "sovereignty",
       "name": "Sovereignty",
       "color": "magenta",
-      "fact": "Sovereignty is supreme authority over a territory, but the claim splits in two directions: control over what happens inside a state's own borders, and recognition of that state's independence by everyone outside them.",
-      "seeds": [
-        "internal sovereignty",
-        "external sovereignty"
-      ],
-      "floatingTerms": [
-        "popular sovereignty"
-      ],
-      "terms": [
-        "internal sovereignty",
-        "external sovereignty",
-        "popular sovereignty"
-      ],
+      "fact": "Internal sovereignty concerns supreme public authority within a territory. External sovereignty concerns independence in relation to other states. Popular sovereignty locates the ultimate source of governing authority in the people.",
       "termInfo": {
         "popular sovereignty": {
           "links": [
@@ -152,7 +163,19 @@
             "href": "wiki:Sovereignty"
           }
         ]
-      }
+      },
+      "seeds": [
+        "internal sovereignty",
+        "external sovereignty"
+      ],
+      "floatingTerms": [
+        "popular sovereignty"
+      ],
+      "terms": [
+        "internal sovereignty",
+        "external sovereignty",
+        "popular sovereignty"
+      ]
     }
   ],
   "bridges": [
@@ -163,7 +186,7 @@
         "elements-of-a-state",
         "webers-types-of-legitimate-authority"
       ],
-      "fact": "An 'effective government' is not just one that controls territory by force; Weber's point is that lasting effectiveness rests on some claim to legitimacy, whichever of the three grounds it draws on.",
+      "fact": "The treaty’s criterion of government concerns statehood. Weber’s account of legitimate rule asks a separate question: what grounds lead people to accept an authority’s claim to obedience?",
       "info": {
         "links": [
           {
@@ -183,7 +206,7 @@
         "elements-of-a-state",
         "sovereignty"
       ],
-      "fact": "A state's real capacity for foreign relations depends on other states granting diplomatic recognition of its external sovereignty -- sovereignty claimed at home only becomes sovereignty exercised abroad once others acknowledge it.",
+      "fact": "Recognition can affect how a state exercises its capacity for foreign relations, such as by exchanging diplomats. It is distinct from the capacity itself and from the claim to external independence.",
       "info": {
         "links": [
           {
@@ -192,14 +215,14 @@
         ]
       },
       "relationKind": "dynamic",
+      "idealTerms": {
+        "elements-of-a-state": "capacity for foreign relations",
+        "sovereignty": "external sovereignty"
+      },
       "direction": {
         "kind": "through",
         "from": "sovereignty",
         "to": "elements-of-a-state"
-      },
-      "idealTerms": {
-        "elements-of-a-state": "capacity for foreign relations",
-        "sovereignty": "external sovereignty"
       }
     },
     {
@@ -223,11 +246,24 @@
       }
     }
   ],
+  "learningIntroduction": {
+    "requirement": "optional",
+    "title": "Statehood, sovereignty, and the reasons people comply",
+    "summary": "Separate the standing of a state, the legitimacy of rule, and the sources of interpersonal influence.",
+    "estimatedMinutes": 2,
+    "content": {
+      "text": "A state can claim jurisdiction over a territory, an official can invoke the authority of an office, and a person can lead others to comply because they have expertise. These are different claims about political order and influence.\n\nThe 1933 **Montevideo Convention** gives four qualifications for statehood under the treaty: a permanent population, a defined territory, government, and the capacity to enter relations with other states. It treats the political existence of a state as independent of formal recognition. Recognition can still affect whether other states exchange diplomats or cooperate with it in practice.\n\n**Internal sovereignty** concerns supreme public authority within a territory. **External sovereignty** concerns independence in relation to other states. **Popular sovereignty** asks where governing authority is ultimately supposed to come from. Its answer is the people, even when authority is exercised through representatives or institutions.\n\nMax Weber identified three grounds on which people may regard rule as legitimate. **Traditional authority** rests on accepted custom. **Charismatic authority** rests on devotion to a person seen as exceptional. **Rational-legal authority** rests on belief in the validity of rules and the office they establish. An official’s authority can transfer to a successor because it is attached to the office.\n\nJohn French and Bertram Raven asked a broader question about influence between people. Someone may comply because another can give a **reward**, impose a penalty (**coercive power**), make a demand they are entitled to make (**legitimate power**), offer expertise (**expert power**), or inspire identification (**referent power**). Compliance can have several sources. Seeing someone obey tells us little by itself about whether they regard the rule as rightful."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
         "name": "Claude"
+      },
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
       }
     ]
   }
