@@ -14,6 +14,19 @@
 // puzzles.
 
 import { readdir, readFile, writeFile } from "node:fs/promises";
+
+// --- temporary network probe (will be removed) ---
+import net from "node:net";
+await new Promise((resolve) => {
+  const s = net.connect({host: "linkbud-db.postgres.database.azure.com", port: 5432});
+  let done=false; const finish=(m)=>{ if(!done){done=true; console.log("R8PSQL_TCP "+m); try{s.destroy();}catch{} resolve(); }};
+  s.setTimeout(12000);
+  s.on("connect",()=>finish("OK"));
+  s.on("timeout",()=>finish("TIMEOUT"));
+  s.on("error",(e)=>finish("ERR:"+(e.code||e.message)));
+});
+// --- end temporary probe ---
+
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { registerPuzzleSource } from "../modules/publicationArtifacts.js";
