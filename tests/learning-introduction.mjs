@@ -185,8 +185,25 @@ export async function run(page, baseURL) {
   await page.waitForSelector("#overview-list .card-badges .puzzle-badge");
   assert.deepEqual(
     await page.locator("#overview-list .card-badges .puzzle-badge").allTextContents(),
-    ["Large", "Lenses", "Lesson"]
+    ["Large", "Lenses"],
+    "a lesson alone earns no badge"
   );
+
+  // The same card once the puzzle has an extended lesson.
+  await page.route("**/puzzles/manifest.js", async route => {
+    const response = await route.fetch();
+    const body = `${await response.text()}
+PUZZLE_MANIFEST.find(entry => entry.id === ${JSON.stringify(PUZZLE_ID)})
+  .browse.learningIntroduction.article = { url: "https://example.org/essay/" };`;
+    await route.fulfill({ response, body });
+  });
+  await page.goto(`${baseURL}/index.html?puzzles=${PUZZLE_ID}`);
+  await page.waitForSelector("#overview-list .card-badges .badge-learning");
+  assert.deepEqual(
+    await page.locator("#overview-list .card-badges .puzzle-badge").allTextContents(),
+    ["Large", "Lenses", "Essay"]
+  );
+  await page.unroute("**/puzzles/manifest.js");
 
   // Shared completion is deferred until the learner makes the introduction
   // choice; it must not flash or expose a solved board beneath the gate.

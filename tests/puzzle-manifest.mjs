@@ -18,6 +18,24 @@ export async function run() {
   const browse = puzzleBrowseFromFull(sample);
   assert.deepEqual(browse._searchTerms, ["A", "alpha", "beta", "bridge-term"]);
 
+  // Cards show an Essay badge from the browse record, so it keeps the link
+  // (and only the link) of an extended lesson.
+  const lesson = { requirement: "recommended", title: "Lesson", content: { text: "Hello." } };
+  assert.equal(
+    puzzleBrowseFromFull({ ...sample, learningIntroduction: lesson }).learningIntroduction.article,
+    undefined
+  );
+  assert.deepEqual(
+    puzzleBrowseFromFull({
+      ...sample,
+      learningIntroduction: {
+        ...lesson,
+        article: { url: "https://example.org/essay/", title: "Essay", summary: "Long." }
+      }
+    }).learningIntroduction.article,
+    { url: "https://example.org/essay/" }
+  );
+
   const built = await buildPuzzleManifest({ write: false });
   assert.ok(built.entries.length > 0, "manifest should include puzzles");
   assert.equal(built.entries.length, built.entries.filter(e => e.id && e.module).length);

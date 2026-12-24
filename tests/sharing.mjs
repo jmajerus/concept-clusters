@@ -342,7 +342,7 @@ export async function run(page, baseURL) {
         badges: [
           ...(large ? ["Large"] : []),
           ...(lenses ? ["Lenses"] : []),
-          ...(puzzle.learningIntroduction ? ["Lesson"] : [])
+          ...(puzzle.learningIntroduction?.article ? ["Essay"] : [])
         ]
       };
     });

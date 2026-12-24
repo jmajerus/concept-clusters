@@ -2,6 +2,7 @@
 // and structured search. It is intentionally not a gameplay contract;
 // boards always arrive through a puzzle loader.
 
+import { normalizedLearningArticle } from "./learningIntroduction.js";
 import { derivedLarge, puzzleNodeCount } from "./puzzleBoardSize.js";
 import {
   CATEGORIES,
@@ -26,6 +27,7 @@ export function puzzleSearchTerms(puzzle) {
 
 export function puzzleBrowseFromFull(puzzle, { categoryRegistry = CATEGORIES } = {}) {
   const intro = puzzle.learningIntroduction;
+  const article = normalizedLearningArticle(intro);
   const categories = Array.isArray(puzzle.categories)
     ? [...new Set(puzzle.categories.map(value => categoryTitleFor(value, categoryRegistry)).filter(Boolean))]
     : undefined;
@@ -51,6 +53,8 @@ export function puzzleBrowseFromFull(puzzle, { categoryRegistry = CATEGORIES } =
     learningIntroduction: intro
       ? {
         requirement: intro.requirement,
+        // Only the link: enough for a card's Essay badge.
+        ...(article ? { article: { url: article.url } } : {}),
         citations: citationList(intro)
       }
       : undefined,

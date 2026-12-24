@@ -289,8 +289,14 @@ export function createOverviewRenderer({
       }
       if (target.large) appendBadge(badges, "Large", "badge-large");
       if (target.lenses?.length) appendBadge(badges, "Lenses", "badge-lenses");
-      if (target.learningIntroduction) {
-        appendBadge(badges, "Lesson", "badge-learning", "Includes a learning introduction");
+      // Nearly every puzzle has a lesson, so only an essay earns a badge.
+      if (normalizedLearningArticle(target.learningIntroduction)) {
+        appendBadge(
+          badges,
+          "Essay",
+          "badge-learning",
+          "Includes an extended lesson: a longer companion essay"
+        );
       }
 
       if (showMemberships) {
