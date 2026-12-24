@@ -1,5 +1,4 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
 import { createMemoryContentDocumentRepository } from "../modules/contentDocumentRepository.js";
 import { createPublicPuzzleLoader, loadPublicPlayIndex } from "../modules/publicPlayClient.js";
 import { newCatalogues } from "../modules/catalogueRegistry.js";
@@ -11,24 +10,30 @@ import {
   handleCachedPublicPlayRequest,
   htmlWithPublicPlayMeta
 } from "../modules/publicPlayService.js";
-import { PUZZLE_MANIFEST } from "../puzzles/manifest.js";
-import frozenPuzzle from "../puzzles/science/energy-flow.js";
+import { puzzleBrowseFromFull } from "../modules/puzzleBrowse.js";
+import { puzzleContentFingerprint, puzzleLayoutFingerprint } from "../modules/publicPlayVersion.js";
+import frozenPuzzle, { document, layout as frozenLayout } from "./fixtures/public-play-puzzle.js";
 import { createMemorySiteSettingsStore } from "../modules/siteSettings.js";
 
 export const name = "public D1 priority with frozen-module reuse";
 const actor = { subject: "test-publisher" };
 const request = path => new Request(`https://example.test${path}`);
-const document = JSON.parse(await readFile(new URL("../content/puzzles/energy-flow.ccpuzzle.json", import.meta.url)));
+// The manifest entry the build would write for the fixture's module.
+const frozen = {
+  id: frozenPuzzle.id,
+  module: "../tests/fixtures/public-play-puzzle.js",
+  contentFingerprint: puzzleContentFingerprint(frozenPuzzle),
+  layoutFingerprint: puzzleLayoutFingerprint(frozenPuzzle.layout),
+  browse: puzzleBrowseFromFull(frozenPuzzle)
+};
 
 export async function run() {
   const repository = createMemoryContentDocumentRepository();
   await repository.publish({ kind: "category", id: "science", document: {
     id: "science", title: "Science", domain: "sciences-mathematics"
   }, actor });
-  // Published with the layout its frozen module carries, so the two match.
-  await repository.publish({ kind: "puzzle", id: document.id, document, layout: frozenPuzzle.layout, actor });
+  await repository.publish({ kind: "puzzle", id: document.id, document, layout: frozenLayout, actor });
   const initial = await buildPublicPlayIndex(repository);
-  const frozen = PUZZLE_MANIFEST.find(entry => entry.id === document.id);
   const initialLoader = createPublicPuzzleLoader([frozen], initial);
   assert.equal(initialLoader.entries[0].source, "static");
   assert.ok(initialLoader.entries[0].firstPublishedAt);
@@ -83,20 +88,20 @@ export async function run() {
   assert.equal(htmlResponse.headers.has("ETag"), false);
   assert.equal(htmlResponse.headers.has("Last-Modified"), false);
 
-  const corrected = { ...document, title: "Energy flow corrected" };
+  const corrected = { ...document, title: "Fixture kitchen corrected" };
   await repository.publish({ kind: "puzzle", id: document.id, document: corrected, actor });
   assert.equal((await repository.getPublished({ kind: "puzzle", id: document.id })).firstPublishedAt, firstPublishedAt);
   const changed = await buildPublicPlayIndex(repository);
   const changedLoader = createPublicPuzzleLoader([frozen], changed);
   assert.equal(changedLoader.entries[0].source, "d1");
-  assert.equal(changedLoader.browsePuzzles[0].title, "Energy flow corrected");
+  assert.equal(changedLoader.browsePuzzles[0].title, "Fixture kitchen corrected");
 
   const entry = changed.puzzles[0];
   const boardUrl = publicPuzzleUrl(entry.id, entry.contentFingerprint, entry.layoutFingerprint);
   const board = await handlePublicPlayRequest(request(boardUrl), {}, { repository });
   assert.equal(board.status, 200);
   assert.match(board.headers.get("Cache-Control"), /s-maxage=30/);
-  assert.equal((await board.json()).puzzle.title, "Energy flow corrected");
+  assert.equal((await board.json()).puzzle.title, "Fixture kitchen corrected");
   const staleVersion = await handlePublicPlayRequest(request(`/api/puzzles/${entry.id}.json?v=stale`), {}, { repository });
   assert.equal(staleVersion.headers.get("Cache-Control"), "no-store");
 

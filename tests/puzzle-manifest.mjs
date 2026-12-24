@@ -1,9 +1,39 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { isDeepStrictEqual } from "node:util";
+import { puzzleForCanonicalPublication } from "../modules/puzzleSimplified.js";
 import { puzzleBrowseFromFull } from "../modules/puzzleBrowse.js";
 import { createPuzzleLoader, PuzzleLoadError } from "../modules/puzzleLoader.js";
 import { buildPuzzleManifest } from "../tools/build-puzzle-manifest.mjs";
 
 export const name = "puzzle manifest and lazy loader";
+
+// Puzzles whose two git files are known to disagree. Take an id out once a
+// Freeze has written both of its files again.
+const KNOWN_MISMATCHES = new Set([
+  // The Austin citation was added to the content file alone.
+  "excusable-not-justifiable"
+]);
+
+// Freeze writes each puzzle twice: the content file and the module players
+// load. Repeating its content step on every module must give the content file
+// back, so an edit made to only one of them is caught, by name.
+async function assertModulesMatchSources(entries) {
+  // `large` is a legacy display hint that only some content files carry.
+  const comparable = ({ large, ...document }) => JSON.parse(JSON.stringify(document));
+  const mismatched = [];
+  for (const { id, module } of entries) {
+    const source = JSON.parse(
+      await readFile(new URL(`../content/puzzles/${id}.ccpuzzle.json`, import.meta.url), "utf8")
+    );
+    const { default: puzzle } = await import(new URL(module, new URL("../puzzles/", import.meta.url)));
+    const { simplified } = puzzleForCanonicalPublication(puzzle);
+    if (!isDeepStrictEqual(comparable(simplified), comparable(source)) && !KNOWN_MISMATCHES.has(id)) {
+      mismatched.push(id);
+    }
+  }
+  assert.deepEqual(mismatched, [], "these puzzles' content files and modules disagree");
+}
 
 export async function run() {
   const sample = {
@@ -81,6 +111,8 @@ export async function run() {
   const check = spawnSync(process.execPath, ["--check", tempPath], { encoding: "utf8" });
   await unlink(tempPath);
   assert.equal(check.status, 0, check.stderr || "manifest output must be valid JS");
+
+  await assertModulesMatchSources(built.entries);
 
   const loader = createPuzzleLoader(built.entries);
   assert.equal(loader.browsePuzzles.length, built.entries.length);
