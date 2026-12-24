@@ -12,6 +12,7 @@ import {
   htmlWithPublicPlayMeta
 } from "../modules/publicPlayService.js";
 import { PUZZLE_MANIFEST } from "../puzzles/manifest.js";
+import frozenPuzzle from "../puzzles/science/energy-flow.js";
 import { createMemorySiteSettingsStore } from "../modules/siteSettings.js";
 
 export const name = "public D1 priority with frozen-module reuse";
@@ -24,7 +25,8 @@ export async function run() {
   await repository.publish({ kind: "category", id: "science", document: {
     id: "science", title: "Science", domain: "sciences-mathematics"
   }, actor });
-  await repository.publish({ kind: "puzzle", id: document.id, document, actor });
+  // Published with the layout its frozen module carries, so the two match.
+  await repository.publish({ kind: "puzzle", id: document.id, document, layout: frozenPuzzle.layout, actor });
   const initial = await buildPublicPlayIndex(repository);
   const frozen = PUZZLE_MANIFEST.find(entry => entry.id === document.id);
   const initialLoader = createPublicPuzzleLoader([frozen], initial);
