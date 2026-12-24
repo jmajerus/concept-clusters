@@ -1,0 +1,115 @@
+// A small made-up puzzle catalog for browser tests of how the game behaves,
+// so that editing a real puzzle can never break them. Call it before the
+// first page.goto: the page then boots, reloads, and follows links against
+// these puzzles alone, through the same loader as the real ones.
+import { compilePublishedPuzzle } from "../../modules/playCorpus.js";
+import { puzzleBrowseFromFull } from "../../modules/puzzleBrowse.js";
+
+const COLORS = ["teal", "amber", "blue"];
+
+// Three clusters of six make a large board; two of four make a small one.
+function board({ large = false, lenses = 0 } = {}) {
+  const [clusterCount, termCount] = large ? [3, 6] : [2, 4];
+  const clusters = Array.from({ length: clusterCount }, (_, c) => {
+    const letter = "ABC"[c];
+    const terms = Array.from({ length: termCount }, (_, t) => `${letter} term ${t + 1}`);
+    return {
+      id: `cluster-${letter.toLowerCase()}`,
+      name: `Cluster ${letter}`,
+      color: COLORS[c],
+      fact: `What the ${letter} terms share.`,
+      seeds: terms.slice(0, 2),
+      floatingTerms: terms.slice(2)
+    };
+  });
+  return {
+    clusters,
+    bridges: [{ id: "link", term: "link", clusters: ["cluster-a", "cluster-b"], fact: "It joins A and B." }],
+    ...(lenses ? {
+      lenses: Array.from({ length: lenses }, (_, index) => ({
+        id: `lens-${index + 1}`,
+        prompt: `Which are A terms ${index + 1} and ${index + 2}?`,
+        explanation: "Their names say so.",
+        targets: [`A term ${index + 1}`, `A term ${index + 2}`]
+      }))
+    } : {})
+  };
+}
+
+const LESSON = {
+  requirement: "recommended",
+  title: "Fixture lesson",
+  summary: "What to know before the board.",
+  estimatedMinutes: 2,
+  content: { text: "# Before the board\n\nA fixture is not a puzzle.\n\n> What would a real one teach?" }
+};
+
+export const FIXTURES = {
+  // Opens straight onto its board; has related puzzles; no lenses.
+  plain: {
+    id: "fixture-plain",
+    title: "Plain fixture",
+    category: "science",
+    ...board(),
+    relatedPuzzles: { entries: [
+      { id: "fixture-lesson", reason: "It has a lesson." },
+      { id: "fixture-large", reason: "It is larger." }
+    ] }
+  },
+  // Its recommended lesson puts a prompt in front of the board.
+  lesson: {
+    id: "fixture-lesson",
+    title: "Lesson fixture",
+    category: "science",
+    ...board({ large: true, lenses: 4 }),
+    learningIntroduction: LESSON,
+    provenance: { collaboration: "ai", contributors: [{ name: "Claude" }] }
+  },
+  essay: {
+    id: "fixture-essay",
+    title: "Essay fixture",
+    category: "science",
+    ...board(),
+    learningIntroduction: { ...LESSON, article: { url: "https://example.org/essay/", title: "Fixture essay" } }
+  },
+  large: { id: "fixture-large", title: "Large fixture", category: "science", ...board({ large: true }) },
+  // No lesson, but an info.text: the "About" card.
+  lens: {
+    id: "fixture-lens",
+    title: "Lens fixture",
+    category: "science",
+    info: "A made-up board with one lens.",
+    ...board({ lenses: 1 })
+  },
+  // The only showcase puzzle, and the only one outside Science.
+  showcase: { id: "fixture-showcase", title: "Showcase fixture", category: "mathematics", ...board() }
+};
+
+const script = body => ({ contentType: "text/javascript; charset=utf-8", body });
+
+export async function useFixtureCatalog(page) {
+  const puzzles = Object.values(FIXTURES).map(document => {
+    const { puzzle, errors } = compilePublishedPuzzle(document);
+    if (!puzzle) throw new Error(`Fixture "${document.id}" does not compile: ${errors.join("; ")}`);
+    return puzzle;
+  });
+  const manifest = puzzles.map(puzzle => ({
+    id: puzzle.id,
+    module: `./fixtures/${puzzle.id}.js`,
+    browse: puzzleBrowseFromFull(puzzle)
+  }));
+  await page.route("**/puzzles/manifest.js", route => route.fulfill(script(
+    `export const PUZZLE_MANIFEST = ${JSON.stringify(manifest)};\nexport const PUZZLE_MANIFEST_FAILURES = [];\n`
+  )));
+  await page.route("**/puzzles/showcase.js", route => route.fulfill(script(
+    `export const SHOWCASE_PUZZLE_IDS = new Set(["${FIXTURES.showcase.id}"]);\nexport default SHOWCASE_PUZZLE_IDS;\n`
+  )));
+  await page.route("**/catalogues/index.js", route => route.fulfill(script(
+    "export const CATALOGUES = [];\nexport default CATALOGUES;\n"
+  )));
+  for (const puzzle of puzzles) {
+    await page.route(`**/puzzles/fixtures/${puzzle.id}.js`, route => route.fulfill(script(
+      `export default ${JSON.stringify(puzzle)};\n`
+    )));
+  }
+}

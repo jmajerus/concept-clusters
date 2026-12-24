@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
+import { FIXTURES, useFixtureCatalog } from "./lib/fixture-catalog.mjs";
 
 export const name = "learning introduction: lazy lesson, entry choice, and persistence";
 
-const PUZZLE_ID = "from-evidence-to-action";
+const PUZZLE_ID = FIXTURES.lesson.id;
+const NO_LESSON = FIXTURES.lens;
 
 // game.js awaits its manifest import at top level, so `load` can fire
 // before window.CC exists.
@@ -16,11 +18,12 @@ export async function run(page, baseURL) {
     if (message.type() === "error") errors.push(message.text());
   });
   page.on("request", request => {
-    if (request.url().endsWith("from-evidence-to-action.intro.md")) {
+    if (request.url().endsWith(".intro.md")) {
       lessonRequests.push(request.url());
     }
   });
   await page.emulateMedia({ reducedMotion: "reduce" });
+  await useFixtureCatalog(page);
   await page.goto(`${baseURL}/index.html`);
   await page.evaluate(() => localStorage.clear());
   await page.goto(`${baseURL}/index.html?puzzle=${PUZZLE_ID}&mode=graph`);
@@ -45,11 +48,11 @@ export async function run(page, baseURL) {
   assert.equal(lessonRequests.length, 0);
   assert.match(
     await page.textContent("#learning-introduction #lesson"),
-    /A signal is not yet a cause/i
+    /A fixture is not a puzzle/
   );
   assert.match(
     await page.textContent("#learning-introduction #lesson blockquote"),
-    /When should changing a public recommendation/i
+    /What would a real one teach/
   );
   assert.match(
     await page.textContent("#learning-introduction #assistance"),
@@ -181,29 +184,15 @@ export async function run(page, baseURL) {
     "Read the learning introduction"
   );
 
-  await page.goto(`${baseURL}/index.html?puzzles=${PUZZLE_ID}`);
+  // A lesson alone earns no badge; an essay does.
+  await page.goto(`${baseURL}/index.html?puzzles=${PUZZLE_ID},${FIXTURES.essay.id}`);
   await page.waitForSelector("#overview-list .card-badges .puzzle-badge");
   assert.deepEqual(
-    await page.locator("#overview-list .card-badges .puzzle-badge").allTextContents(),
-    ["Large", "4 lenses"],
-    "a lesson alone earns no badge"
+    await page.locator("#overview-list .related-card").evaluateAll(cards => cards.map(card =>
+      [...card.querySelectorAll(".card-badges .puzzle-badge")].map(badge => badge.textContent)
+    )),
+    [["Large", "4 lenses"], ["Essay"]]
   );
-
-  // The same card once the puzzle has an extended lesson.
-  await page.route("**/puzzles/manifest.js", async route => {
-    const response = await route.fetch();
-    const body = `${await response.text()}
-PUZZLE_MANIFEST.find(entry => entry.id === ${JSON.stringify(PUZZLE_ID)})
-  .browse.learningIntroduction.article = { url: "https://example.org/essay/" };`;
-    await route.fulfill({ response, body });
-  });
-  await page.goto(`${baseURL}/index.html?puzzles=${PUZZLE_ID}`);
-  await page.waitForSelector("#overview-list .card-badges .badge-learning");
-  assert.deepEqual(
-    await page.locator("#overview-list .card-badges .puzzle-badge").allTextContents(),
-    ["Large", "4 lenses", "Essay"]
-  );
-  await page.unroute("**/puzzles/manifest.js");
 
   // Shared completion is deferred until the learner makes the introduction
   // choice; it must not flash or expose a solved board beneath the gate.
@@ -220,18 +209,10 @@ PUZZLE_MANIFEST.find(entry => entry.id === ${JSON.stringify(PUZZLE_ID)})
   // No authored lesson: the same slot reads "About", never gates, and opens
   // a catalogue card -- info.text summary and provenance byline, with no
   // publication line unless the play index supplied row stamps -- and no
-  // lesson fetch. The lesson is stripped here rather than relying on a
-  // puzzle that has none: any puzzle can gain one.
-  await page.route("**/puzzles/science/energy-flow.js", async route => {
-    const response = await route.fetch();
-    await route.fulfill({
-      response,
-      body: `${await response.text()}\ndelete puzzle.learningIntroduction;\n`
-    });
-  });
+  // lesson fetch.
   const lessonFetches = lessonRequests.length;
-  await page.goto(`${baseURL}/index.html?puzzle=energy-flow&mode=graph`);
-  await page.waitForFunction(() => window.CC?.state?.puzzle?.id === "energy-flow");
+  await page.goto(`${baseURL}/index.html?puzzle=${NO_LESSON.id}&mode=graph`);
+  await page.waitForFunction(id => window.CC?.state?.puzzle?.id === id, NO_LESSON.id);
   assert.equal(await page.evaluate(() => CC.state.learningGated), false);
   assert.equal(await page.isVisible("#board"), true);
   assert.equal(await page.isVisible("#learning-introduction #offer"), false);
@@ -241,7 +222,7 @@ PUZZLE_MANIFEST.find(entry => entry.id === ${JSON.stringify(PUZZLE_ID)})
   assert.equal(await page.isVisible("#learning-introduction #dialog"), true);
   assert.equal(
     await page.textContent("#learning-introduction #dialog-title"),
-    "Energy flow in living systems"
+    NO_LESSON.title
   );
   assert.match(await page.textContent("#learning-introduction #dialog-meta"), /^Science/);
   assert.ok(
@@ -257,12 +238,11 @@ PUZZLE_MANIFEST.find(entry => entry.id === ${JSON.stringify(PUZZLE_ID)})
   await page.click("#learning-introduction #finish");
   assert.equal(await page.isVisible("#learning-introduction #dialog"), false);
   assert.equal(
-    await page.evaluate(() => Object.keys(localStorage)
-      .some(key => key.startsWith("ccLearningIntroduction:") && key.endsWith(":energy-flow"))),
+    await page.evaluate(id => Object.keys(localStorage)
+      .some(key => key.startsWith("ccLearningIntroduction:") && key.endsWith(`:${id}`)), NO_LESSON.id),
     false,
     "About mode must not record an introduction status"
   );
-  await page.unroute("**/puzzles/science/energy-flow.js");
 
   // Standalone Ghost article lesson: offer card links straight out without a
   // lesson fetch, Lesson modal shows the summary + Full essay card, and

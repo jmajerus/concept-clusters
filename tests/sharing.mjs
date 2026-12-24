@@ -13,6 +13,7 @@
 // module now, so its own top-level scope no longer leaks onto window
 // the way a classic <script> did.
 import assert from "node:assert/strict";
+import { FIXTURES, useFixtureCatalog } from "./lib/fixture-catalog.mjs";
 
 export const name = "sharing: ?puzzle=/&moves=/&solved links encode and replay correctly";
 
@@ -55,6 +56,7 @@ export async function run(page, baseURL) {
 
   const context = page.context();
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await useFixtureCatalog(page);
 
   // ---- a genuinely fresh visit (nothing in localStorage yet) opens the
   // main Library landing page. ----
@@ -66,12 +68,9 @@ export async function run(page, baseURL) {
     document.getElementById("overview-title")?.textContent === "Library"
   );
   assert.equal(await page.locator("#puzzle-view").isVisible(), false, "a fresh visit should land on the Library");
-  // A puzzle that opens straight onto its board: a recommended lesson's
-  // prompt holds shared progress back (covered on its own below).
-  const puzzleId = await page.evaluate(() => CC.PUZZLES.find(p =>
-    !["recommended", "required"].includes(p.learningIntroduction?.requirement)
-  )?.id);
-  assert.ok(puzzleId, "catalog should contain a puzzle that opens without a lesson prompt");
+  // Opens straight onto its board: a lesson prompt holds shared progress back
+  // (covered on its own below).
+  const puzzleId = FIXTURES.plain.id;
   await page.goto(`${baseURL}/index.html?puzzle=${encodeURIComponent(puzzleId)}`);
   await page.waitForSelector("#puzzle-title:not(:empty)");
   assert.equal(
@@ -82,43 +81,29 @@ export async function run(page, baseURL) {
 
   // ---- goToDefaultLanding's two branches, exercised directly: a
   // remembered puzzle that lists a relatedPuzzles entry advances to that
-  // entry -- the one deliberately-authored "what's next" signal this
+  // entry -- the one deliberately-authored "what's next" signal a
   // catalog has -- rather than reloading itself or picking randomly;
-  // one with no relatedPuzzles falls back to a random pick, where only
-  // "some real puzzle" is checkable, not which one. Both branches are
-  // driven independently via explicit ?puzzle= links, so neither branch
-  // depends on the Library root or on the catalog's current random draw.
+  // one with no relatedPuzzles falls back to a random pick from the
+  // showcase pool, which holds one fixture here. Both branches are driven
+  // independently via explicit ?puzzle= links.
   // ----
-  const puzzleWithNext = await page.evaluate(() => {
-    const p = CC.PUZZLES.find(x => x.relatedPuzzles?.entries?.length);
-    return p ? { id: p.id, nextId: p.relatedPuzzles.entries[0].id } : null;
-  });
-  if (puzzleWithNext) {
-    await page.goto(`${baseURL}/index.html?puzzle=${encodeURIComponent(puzzleWithNext.id)}`);
-    await page.waitForSelector("#puzzle-title:not(:empty)");
-    await page.goto(`${baseURL}/index.html?puzzle=not-a-real-puzzle-id`);
-    await page.waitForSelector("#puzzle-title:not(:empty)");
-    assert.equal(
-      await page.evaluate(() => CC.state.puzzle.id),
-      puzzleWithNext.nextId,
-      "a remembered puzzle with a relatedPuzzles entry should advance to that entry"
-    );
-  }
-
-  const puzzleWithoutNext = await page.evaluate(() =>
-    CC.PUZZLES.find(x => !x.relatedPuzzles?.entries?.length)?.id
+  await page.goto(`${baseURL}/index.html?puzzle=not-a-real-puzzle-id`);
+  await page.waitForSelector("#puzzle-title:not(:empty)");
+  assert.equal(
+    await page.evaluate(() => CC.state.puzzle.id),
+    FIXTURES.plain.relatedPuzzles.entries[0].id,
+    "a remembered puzzle with a relatedPuzzles entry should advance to that entry"
   );
-  if (puzzleWithoutNext) {
-    await page.goto(`${baseURL}/index.html?puzzle=${encodeURIComponent(puzzleWithoutNext)}`);
-    await page.waitForSelector("#puzzle-title:not(:empty)");
-    await page.goto(`${baseURL}/index.html?puzzle=not-a-real-puzzle-id`);
-    await page.waitForSelector("#puzzle-title:not(:empty)");
-    const landedId = await page.evaluate(() => CC.state.puzzle.id);
-    assert.ok(
-      await page.evaluate(id => CC.SHOWCASE_PUZZLE_IDS.has(id), landedId),
-      "a remembered puzzle with no relatedPuzzles should fall back to a random pick from the showcase pool"
-    );
-  }
+
+  await page.goto(`${baseURL}/index.html?puzzle=${FIXTURES.lens.id}`);
+  await page.waitForSelector("#puzzle-title:not(:empty)");
+  await page.goto(`${baseURL}/index.html?puzzle=not-a-real-puzzle-id`);
+  await page.waitForSelector("#puzzle-title:not(:empty)");
+  assert.equal(
+    await page.evaluate(() => CC.state.puzzle.id),
+    FIXTURES.showcase.id,
+    "a remembered puzzle with no relatedPuzzles should fall back to a pick from the showcase pool"
+  );
 
   // Reload the known puzzle so the rest of this test builds on a remembered
   // `puzzleId` again.
@@ -215,11 +200,7 @@ export async function run(page, baseURL) {
   assert.deepEqual(connectedAfter, connectedBefore, "moves link reconstructed a different set of connections");
 
   // ---- a lesson prompt holds shared progress back, then restores it ----
-  const promptedId = await page.evaluate(() => CC.PUZZLES.find(p =>
-    p.learningIntroduction?.requirement === "recommended"
-  )?.id);
-  assert.ok(promptedId, "catalog should contain a puzzle with a recommended lesson");
-  const promptedUrl = `${baseURL}/index.html?puzzle=${encodeURIComponent(promptedId)}`;
+  const promptedUrl = `${baseURL}/index.html?puzzle=${FIXTURES.lesson.id}`;
   await page.goto(promptedUrl);
   await page.waitForSelector("#puzzle-title:not(:empty)");
   await page.click("#learning-introduction #skip");
@@ -255,12 +236,8 @@ export async function run(page, baseURL) {
   await page.goto(movesUrl.toString());
   await page.waitForSelector("#puzzle-title:not(:empty)");
   await page.waitForTimeout(150);
-  const currentIndex = await page.evaluate(() =>
-    CC.PUZZLES.findIndex(puzzle => puzzle.id === CC.state.puzzle.id)
-  );
-  const otherId = await page.evaluate(index =>
-    CC.PUZZLES[(index + 1) % CC.PUZZLES.length].id,
-  currentIndex);
+  // One not played yet, so it has no saved progress of its own.
+  const otherId = FIXTURES.large.id;
   await page.evaluate(id => {
     document.getElementById("puzzle-picker").focus();
     CC.openPuzzle(CC.PUZZLES.findIndex(puzzle => puzzle.id === id));
@@ -364,33 +341,16 @@ export async function run(page, baseURL) {
   );
   assert.equal(await page.locator("#puzzle-overview").isVisible(), false, "overview should not show for an unrecognized category");
 
-  // Puzzle cards use real styled badges. Cover all four combinations so a
-  // missing badge never gets hidden by a homogeneous category.
-  const featureCases = await page.evaluate(() => {
-    const combinations = [
-      [false, false],
-      [true, false],
-      [false, true],
-      [true, true]
-    ];
-    return combinations.map(([large, lenses]) => {
-      const puzzle = CC.PUZZLES.find(p =>
-        !!p.large === large && !!p.lensCount === lenses
-      );
-      return puzzle && {
-        id: puzzle.id,
-        title: puzzle.title,
-        badges: [
-          ...(large ? ["Large"] : []),
-          ...(lenses ? [`${puzzle.lensCount} ${puzzle.lensCount === 1 ? "lens" : "lenses"}`] : []),
-          ...(puzzle.learningIntroduction?.article ? ["Essay"] : [])
-        ]
-      };
-    });
-  });
-  assert.equal(featureCases.every(Boolean), true, "catalog should contain all Large/Lenses badge combinations");
+  // Puzzle cards use real styled badges: each on its own, and together.
+  const expectedBadges = [
+    [FIXTURES.plain, []],
+    [FIXTURES.large, ["Large"]],
+    [FIXTURES.lens, ["1 lens"]],
+    [FIXTURES.lesson, ["Large", "4 lenses"]],
+    [FIXTURES.essay, ["Essay"]]
+  ];
   await page.goto(
-    `${baseURL}/index.html?puzzles=${featureCases.map(p => p.id).join(",")}`
+    `${baseURL}/index.html?puzzles=${expectedBadges.map(([puzzle]) => puzzle.id).join(",")}`
   );
   await page.waitForSelector("#overview-list .related-card");
   const featureCards = await page.evaluate(() =>
@@ -404,7 +364,7 @@ export async function run(page, baseURL) {
   );
   assert.deepEqual(
     featureCards,
-    featureCases.map(({ title, badges }) => ({ title, badges })),
+    expectedBadges.map(([{ title }, badges]) => ({ title, badges })),
     "overview cards should show the correct feature badges"
   );
 
@@ -516,14 +476,9 @@ export async function run(page, baseURL) {
   // related set when it has one (reuses the completion-screen section
   // covered more directly in the completion-screen's own feature, this
   // just confirms the share link it produces actually round-trips) ----
-  const relatedPuzzleId = await page.evaluate(() => {
-    // Show Solution must lead straight to the related set: no lesson prompt
-    // before the board, and no lenses to answer after it.
-    const p = CC.PUZZLES.find(x => x.relatedPuzzles?.entries?.length && !x.lensCount &&
-      !["recommended", "required"].includes(x.learningIntroduction?.requirement));
-    return p ? p.id : null;
-  });
-  assert.ok(relatedPuzzleId, "catalog should contain a puzzle with related puzzles and no lesson prompt or lenses");
+  // Show Solution must lead straight to the related set: no lesson prompt
+  // before the board, and no lenses to answer after it.
+  const relatedPuzzleId = FIXTURES.plain.id;
   await page.goto(`${baseURL}/index.html?puzzle=${encodeURIComponent(relatedPuzzleId)}`);
   await page.waitForSelector("#puzzle-title:not(:empty)");
   await page.click("#show-solution");
