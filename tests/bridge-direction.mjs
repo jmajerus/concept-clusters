@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import programmerBargain from "../puzzles/computer-science/the-programmers-bargain.js";
+import { compileFixture, useFixtureCatalog } from "./lib/fixture-catalog.mjs";
 import {
   AWAY_FROM_BRIDGE,
   TOWARD_BRIDGE,
@@ -15,13 +15,51 @@ function pointPairs(points) {
   return points.split(" ").map(pair => pair.split(",").map(Number));
 }
 
+const cluster = (id, name, color, terms) => ({
+  id, name, color, fact: `About ${name}.`, seeds: terms.slice(0, 2), floatingTerms: terms.slice(2)
+});
+
+// One bridge that runs through from one side to the other, one outward.
+const DIRECTED_DOCUMENT = {
+  id: "fixture-directed-bridges",
+  title: "Directed bridges fixture",
+  category: "science",
+  clusters: [
+    cluster("mature", "Mature application leverage", "teal", ["visual form designer", "component palette", "property inspector"]),
+    cluster("craft", "Object-oriented craft", "amber", ["domain model", "encapsulation", "inheritance"]),
+    cluster("web", "Web reconstruction work", "blue", ["hand-coded controls", "session state", "request plumbing"]),
+    cluster("competence", "New measures of competence", "magenta", ["cross-browser compatibility", "stack integration", "framework fluency"])
+  ],
+  bridges: [
+    { id: "lost-leverage", term: "lost leverage", clusters: ["mature", "web"], fact: "It ran from one to the other.", direction: { kind: "through", from: "mature", to: "web" } },
+    { id: "frameworks", term: "frameworks", clusters: ["web", "competence"], fact: "They changed both.", direction: { kind: "outward" } }
+  ]
+};
+const DIRECTED = compileFixture(DIRECTED_DOCUMENT);
+
+// A directed bridge with a canonical term on each side.
+const CANONICAL_DOCUMENT = {
+  id: "fixture-directed-canonical",
+  title: "Directed canonical fixture",
+  category: "science",
+  clusters: [
+    cluster("light", "Catch the light", "teal", ["highlight", "midtone", "rim light"]),
+    cluster("shadow", "Place the shadows", "amber", ["core shadow", "cast shadow", "contact shadow"])
+  ],
+  bridges: [{
+    id: "reflected-light", term: "reflected light", clusters: ["light", "shadow"], fact: "Light that reaches a shadow.",
+    direction: { kind: "through", from: "light", to: "shadow" },
+    idealTerms: { light: "midtone", shadow: "core shadow" }
+  }]
+};
+
 export async function run(page, baseURL) {
-  const authoredBridge = programmerBargain.bridges.find(bridge => bridge.term === "lost leverage");
+  const authoredBridge = DIRECTED.bridges.find(bridge => bridge.term === "lost leverage");
   assert.deepEqual(bridgeArmDirections(authoredBridge, 0), [TOWARD_BRIDGE]);
   assert.deepEqual(bridgeArmDirections(authoredBridge, 2), [AWAY_FROM_BRIDGE]);
   assert.deepEqual(bridgeArmDirections(authoredBridge, 1), []);
   assert.equal(
-    bridgeDirectionText(authoredBridge, programmerBargain),
+    bridgeDirectionText(authoredBridge, DIRECTED),
     "Mature application leverage → lost leverage → Web reconstruction work"
   );
 
@@ -50,7 +88,7 @@ export async function run(page, baseURL) {
   topologyCases.forEach(({ bridge, arms, text }) => {
     assert.deepEqual(bridgeArmDirections(bridge, 0), arms);
     assert.deepEqual(bridgeArmDirections(bridge, 2), arms);
-    assert.equal(bridgeDirectionText(bridge, programmerBargain), text);
+    assert.equal(bridgeDirectionText(bridge, DIRECTED), text);
   });
   assert.deepEqual(
     bridgeArmArrows(topologyCases[0].bridge, 0).map(arrow => arrow.centerOffset),
@@ -78,8 +116,9 @@ export async function run(page, baseURL) {
     if (message.type() === "error") errors.push(message.text());
   });
 
+  await useFixtureCatalog(page, [DIRECTED_DOCUMENT, CANONICAL_DOCUMENT]);
   for (const mode of ["graph", "star", "sets"]) {
-    await page.goto(`${baseURL}/index.html?puzzle=the-programmers-bargain&mode=${mode}&moves=`);
+    await page.goto(`${baseURL}/index.html?puzzle=${DIRECTED.id}&mode=${mode}&moves=`);
     await page.waitForSelector("#puzzle-title:not(:empty)");
 
     await page.evaluate(() => {
@@ -248,7 +287,7 @@ export async function run(page, baseURL) {
 
   // A canonical arm is drawn to the term inside the circle. Its arrow has
   // to sit on that line, not on the radius from the circle's center.
-  await page.goto(`${baseURL}/index.html?puzzle=how-light-makes-form&mode=sets&moves=`);
+  await page.goto(`${baseURL}/index.html?puzzle=${CANONICAL_DOCUMENT.id}&mode=sets&moves=`);
   await page.waitForSelector("#puzzle-title:not(:empty)");
   await page.evaluate(() => {
     const bridge = CC.state.nodes.find(node => node.word === "reflected light");

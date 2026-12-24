@@ -1,6 +1,26 @@
 import assert from "node:assert/strict";
+import { useFixtureCatalog } from "./lib/fixture-catalog.mjs";
 
 export const name = "canonical bridge endpoints: cluster taps always resolve to the authored graph";
+
+// An oxygen bridge with a canonical term on both sides: one placed from the
+// start (chlorophyll), one the player has to place (aerobic).
+const ENERGY = {
+  id: "fixture-canonical-endpoints",
+  title: "Canonical endpoints fixture",
+  category: "science",
+  clusters: [
+    { id: "photosynthesis", name: "Photosynthesis", color: "teal", fact: "Plants store light.", seeds: ["sunlight", "chlorophyll"], floatingTerms: ["carbon dioxide"] },
+    { id: "respiration", name: "Cellular respiration", color: "amber", fact: "Cells release energy.", seeds: ["mitochondria", "ATP"], floatingTerms: ["aerobic"] }
+  ],
+  bridges: [{
+    id: "oxygen",
+    term: "oxygen",
+    clusters: ["photosynthesis", "respiration"],
+    fact: "One makes it; the other uses it.",
+    idealTerms: { photosynthesis: "chlorophyll", respiration: "aerobic" }
+  }]
+};
 
 export async function run(page, baseURL) {
   const errors = [];
@@ -9,24 +29,10 @@ export async function run(page, baseURL) {
     if (message.type() === "error") errors.push(message.text());
   });
 
-  // Pin the fixture shape this test exercises -- an oxygen bridge with a
-  // canonical term on both sides -- so editorial changes to the live
-  // energy-flow puzzle cannot silently remove the case under test.
-  await page.route("**/puzzles/science/energy-flow.js", async route => {
-    const response = await route.fetch();
-    const source = (await response.text())
-      .replace("export default definePuzzle(", "const puzzle = definePuzzle(");
-    await route.fulfill({
-      response,
-      body: `${source}
-puzzle.bridges.find(bridge => bridge.term === "oxygen").idealTerms = ["chlorophyll", "aerobic"];
-export default puzzle;
-`
-    });
-  });
+  await useFixtureCatalog(page, [ENERGY]);
 
   for (const mode of ["graph", "star", "sets"]) {
-    await page.goto(`${baseURL}/index.html?puzzle=energy-flow&mode=${mode}&moves=`);
+    await page.goto(`${baseURL}/index.html?puzzle=${ENERGY.id}&mode=${mode}&moves=`);
     await page.waitForSelector("#puzzle-title:not(:empty)");
 
     const immediate = await page.evaluate(() => {
@@ -149,7 +155,7 @@ export default puzzle;
   }
 
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto(`${baseURL}/index.html?puzzle=energy-flow&mode=graph&moves=`);
+  await page.goto(`${baseURL}/index.html?puzzle=${ENERGY.id}&mode=graph&moves=`);
   await page.waitForSelector("#puzzle-title:not(:empty)");
   const reduced = await page.evaluate(() => {
     const node = word => CC.state.nodes.find(candidate => candidate.word === word);

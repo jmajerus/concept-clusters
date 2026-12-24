@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { createMemoryContentDocumentRepository } from "../modules/contentDocumentRepository.js";
 import { handlePublicPlayRequest, htmlWithPublicPlayMeta } from "../modules/publicPlayService.js";
 import { startServer, serverURL } from "./lib/server.mjs";
+import { FIXTURES, useFixtureCatalog } from "./lib/fixture-catalog.mjs";
 
 export const name = "public D1 deep links and static fallback in browser";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -18,7 +19,8 @@ async function waitForTitle(page, title) {
 
 export async function run(page) {
   const repository = createMemoryContentDocumentRepository();
-  const source = JSON.parse(await readFile(join(root, "content/puzzles/energy-flow.ccpuzzle.json")));
+  const source = FIXTURES.lens;
+  await useFixtureCatalog(page);
   await repository.publish({ kind: "category", id: "science", document: {
     id: "science", title: "Science", domain: "sciences-mathematics"
   }, actor });
@@ -54,8 +56,8 @@ export async function run(page) {
   } });
   try {
     const base = serverURL(server);
-    await page.goto(`${base}/?puzzle=energy-flow`);
-    await waitForTitle(page, "Energy flow in living systems");
+    await page.goto(`${base}/?puzzle=${source.id}`);
+    await waitForTitle(page, source.title);
     assert.equal(boardRequests, 0, "matching frozen puzzle should load its static module");
     assert.match(
       await page.textContent("#learning-introduction #published"),
@@ -75,12 +77,12 @@ export async function run(page) {
     });
     await Promise.all([page.waitForEvent("load"), page.locator("#browse-puzzles").click()]);
     await page.waitForFunction(() => window.CC?.PUZZLES?.some(puzzle => puzzle.title === "Corrected in D1"));
-    await page.goto(`${base}/?puzzle=energy-flow`);
+    await page.goto(`${base}/?puzzle=${source.id}`);
     await waitForTitle(page, "Corrected in D1");
     assert.equal(boardRequests, 2, "corrected frozen puzzle should load its D1 board");
 
     await repository.unpublish({ kind: "puzzle", id: source.id, actor });
-    await page.goto(`${base}/?puzzle=energy-flow`);
+    await page.goto(`${base}/?puzzle=${source.id}`);
     await page.waitForFunction(() => !document.body.classList.contains("booting"));
     assert.notEqual(await page.locator("#puzzle-title").textContent(), "Corrected in D1");
 
@@ -96,8 +98,8 @@ export async function run(page) {
     await page.locator("#snapshot-notice").waitFor({ state: "visible" });
     assert.match(await page.textContent("#snapshot-notice"), /last site update/);
     assert.equal(await page.locator("#boot-failure").isHidden(), true);
-    await page.goto(`${base}/?puzzle=energy-flow`);
-    await waitForTitle(page, "Energy flow in living systems");
+    await page.goto(`${base}/?puzzle=${source.id}`);
+    await waitForTitle(page, source.title);
     assert.equal(await page.evaluate(() => window.CC.PUZZLES.some(puzzle => puzzle.id === "new-from-d1")), false,
       "the snapshot carries only frozen puzzles");
 

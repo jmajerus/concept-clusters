@@ -4,6 +4,7 @@
 // these puzzles alone, through the same loader as the real ones.
 import { compilePublishedPuzzle } from "../../modules/playCorpus.js";
 import { puzzleBrowseFromFull } from "../../modules/puzzleBrowse.js";
+import { puzzleContentFingerprint, puzzleLayoutFingerprint } from "../../modules/publicPlayVersion.js";
 
 const COLORS = ["teal", "amber", "blue"];
 
@@ -87,15 +88,21 @@ export const FIXTURES = {
 
 const script = body => ({ contentType: "text/javascript; charset=utf-8", body });
 
-export async function useFixtureCatalog(page) {
-  const puzzles = Object.values(FIXTURES).map(document => {
-    const { puzzle, errors } = compilePublishedPuzzle(document);
-    if (!puzzle) throw new Error(`Fixture "${document.id}" does not compile: ${errors.join("; ")}`);
-    return puzzle;
-  });
+/** The puzzle the game plays, from the document an author writes. */
+export function compileFixture(document) {
+  const { puzzle, errors } = compilePublishedPuzzle(document);
+  if (!puzzle) throw new Error(`Fixture "${document.id}" does not compile: ${errors.join("; ")}`);
+  return puzzle;
+}
+
+/** `extra` adds a test's own documents, for a board only it needs. */
+export async function useFixtureCatalog(page, extra = []) {
+  const puzzles = [...Object.values(FIXTURES), ...extra].map(compileFixture);
   const manifest = puzzles.map(puzzle => ({
     id: puzzle.id,
     module: `./fixtures/${puzzle.id}.js`,
+    contentFingerprint: puzzleContentFingerprint(puzzle),
+    layoutFingerprint: puzzleLayoutFingerprint(puzzle.layout),
     browse: puzzleBrowseFromFull(puzzle)
   }));
   await page.route("**/puzzles/manifest.js", route => route.fulfill(script(
