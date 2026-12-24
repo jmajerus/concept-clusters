@@ -220,7 +220,15 @@ PUZZLE_MANIFEST.find(entry => entry.id === ${JSON.stringify(PUZZLE_ID)})
   // No authored lesson: the same slot reads "About", never gates, and opens
   // a catalogue card -- info.text summary and provenance byline, with no
   // publication line unless the play index supplied row stamps -- and no
-  // lesson fetch.
+  // lesson fetch. The lesson is stripped here rather than relying on a
+  // puzzle that has none: any puzzle can gain one.
+  await page.route("**/puzzles/science/energy-flow.js", async route => {
+    const response = await route.fetch();
+    await route.fulfill({
+      response,
+      body: `${await response.text()}\ndelete puzzle.learningIntroduction;\n`
+    });
+  });
   const lessonFetches = lessonRequests.length;
   await page.goto(`${baseURL}/index.html?puzzle=energy-flow&mode=graph`);
   await page.waitForFunction(() => window.CC?.state?.puzzle?.id === "energy-flow");
@@ -254,6 +262,7 @@ PUZZLE_MANIFEST.find(entry => entry.id === ${JSON.stringify(PUZZLE_ID)})
     false,
     "About mode must not record an introduction status"
   );
+  await page.unroute("**/puzzles/science/energy-flow.js");
 
   // Standalone Ghost article lesson: offer card links straight out without a
   // lesson fetch, Lesson modal shows the summary + Full essay card, and

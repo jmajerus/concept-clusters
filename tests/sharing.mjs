@@ -37,6 +37,11 @@ async function makeOneCorrectMove(page) {
   });
 }
 
+// The category title cards show; a loaded puzzle itself holds the stable id.
+async function currentCategory(page) {
+  return page.evaluate(() => CC.PUZZLES.find(p => p.id === CC.state.puzzle.id).category);
+}
+
 async function shareCurrentPuzzle(page) {
   await page.click("#share-puzzle");
   await page.waitForFunction(() => document.getElementById("share-status").textContent.length > 0);
@@ -61,7 +66,12 @@ export async function run(page, baseURL) {
     document.getElementById("overview-title")?.textContent === "Library"
   );
   assert.equal(await page.locator("#puzzle-view").isVisible(), false, "a fresh visit should land on the Library");
-  const puzzleId = await page.evaluate(() => CC.PUZZLES[0].id);
+  // A puzzle that opens straight onto its board: a recommended lesson's
+  // prompt holds shared progress back (covered on its own below).
+  const puzzleId = await page.evaluate(() => CC.PUZZLES.find(p =>
+    !["recommended", "required"].includes(p.learningIntroduction?.requirement)
+  )?.id);
+  assert.ok(puzzleId, "catalog should contain a puzzle that opens without a lesson prompt");
   await page.goto(`${baseURL}/index.html?puzzle=${encodeURIComponent(puzzleId)}`);
   await page.waitForSelector("#puzzle-title:not(:empty)");
   assert.equal(
@@ -204,6 +214,37 @@ export async function run(page, baseURL) {
   const connectedAfter = await page.evaluate(() => CC.state.nodes.filter(n => CC.isDone(n)).map(n => n.word).sort());
   assert.deepEqual(connectedAfter, connectedBefore, "moves link reconstructed a different set of connections");
 
+  // ---- a lesson prompt holds shared progress back, then restores it ----
+  const promptedId = await page.evaluate(() => CC.PUZZLES.find(p =>
+    p.learningIntroduction?.requirement === "recommended"
+  )?.id);
+  assert.ok(promptedId, "catalog should contain a puzzle with a recommended lesson");
+  const promptedUrl = `${baseURL}/index.html?puzzle=${encodeURIComponent(promptedId)}`;
+  await page.goto(promptedUrl);
+  await page.waitForSelector("#puzzle-title:not(:empty)");
+  await page.click("#learning-introduction #skip");
+  assert.ok(await makeOneCorrectMove(page), "couldn't make a move on the puzzle with a lesson");
+  const heldMade = await page.evaluate(() => CC.state.made);
+  const heldConnected = await page.evaluate(() => CC.state.nodes.filter(n => CC.isDone(n)).map(n => n.word).sort());
+  const heldUrl = await shareCurrentPuzzle(page);
+  // The recipient has never seen this puzzle.
+  await page.evaluate(() => localStorage.clear());
+  await page.goto(heldUrl);
+  await page.waitForSelector("#puzzle-title:not(:empty)");
+  assert.equal(await page.evaluate(() => CC.state.learningGated), true, "a first visit should show the lesson prompt");
+  assert.equal(await page.evaluate(() => CC.state.made), 0, "shared progress should wait for the lesson prompt");
+  await page.click("#learning-introduction #skip");
+  assert.equal(await page.evaluate(() => CC.state.made), heldMade, "answering the lesson prompt should restore the shared progress");
+  assert.deepEqual(
+    await page.evaluate(() => CC.state.nodes.filter(n => CC.isDone(n)).map(n => n.word).sort()),
+    heldConnected,
+    "the restored progress should be the connections that were shared"
+  );
+
+  await page.goto(movesUrl.toString());
+  await page.waitForSelector("#puzzle-title:not(:empty)");
+  await page.waitForTimeout(150);
+
   // Start Over must not re-apply the URL's moves on a later loadPuzzle call.
   await page.click("#reset");
   await page.waitForTimeout(150);
@@ -306,7 +347,7 @@ export async function run(page, baseURL) {
   // Picking a card enters that puzzle directly and hides the overview.
   await page.locator("#overview-list .related-card").first().click();
   await page.waitForSelector("#puzzle-title:not(:empty)");
-  assert.equal(await page.evaluate(() => CC.state.puzzle.category), someCategory, "clicking an overview card loaded the wrong puzzle");
+  assert.equal(await currentCategory(page), someCategory, "clicking an overview card loaded the wrong puzzle");
   assert.equal(await page.locator("#puzzle-overview").isVisible(), false, "overview should hide once a puzzle is entered");
   assert.equal(await page.locator("#puzzle-view").isVisible(), true, "puzzle-view should show once a puzzle is entered");
 
@@ -351,6 +392,7 @@ export async function run(page, baseURL) {
   await page.goto(
     `${baseURL}/index.html?puzzles=${featureCases.map(p => p.id).join(",")}`
   );
+  await page.waitForSelector("#overview-list .related-card");
   const featureCards = await page.evaluate(() =>
     Array.from(document.querySelectorAll("#overview-list .related-card")).map(card => ({
       title: card.querySelector("strong").textContent,
@@ -410,7 +452,7 @@ export async function run(page, baseURL) {
   // while any overview is showing. ----
   await page.goto(`${baseURL}/index.html?puzzle=${encodeURIComponent(puzzleId)}`);
   await page.waitForSelector("#puzzle-title:not(:empty)");
-  const puzzleCategory = await page.evaluate(() => CC.state.puzzle.category);
+  const puzzleCategory = await currentCategory(page);
   await page.click("#browse-puzzles");
   await page.waitForSelector("#overview-title");
   assert.equal(await page.textContent("#overview-title"), "Library", "Library should open the catalogue list");
@@ -475,21 +517,23 @@ export async function run(page, baseURL) {
   // covered more directly in the completion-screen's own feature, this
   // just confirms the share link it produces actually round-trips) ----
   const relatedPuzzleId = await page.evaluate(() => {
-    const p = CC.PUZZLES.find(x => x.relatedPuzzles?.entries?.length);
+    // Show Solution must lead straight to the related set: no lesson prompt
+    // before the board, and no lenses to answer after it.
+    const p = CC.PUZZLES.find(x => x.relatedPuzzles?.entries?.length && !x.lensCount &&
+      !["recommended", "required"].includes(x.learningIntroduction?.requirement));
     return p ? p.id : null;
   });
-  if (relatedPuzzleId) {
-    await page.goto(`${baseURL}/index.html?puzzle=${encodeURIComponent(relatedPuzzleId)}`);
-    await page.waitForSelector("#puzzle-title:not(:empty)");
-    await page.click("#show-solution");
-    await page.waitForTimeout(150);
-    await page.click(".related-share-link");
-    await page.waitForFunction(() => document.querySelector(".related-share-link + [role=status]")?.textContent.length > 0);
-    const relatedShareUrl = new URL(await page.evaluate(() => navigator.clipboard.readText()));
-    const sharedIds = relatedShareUrl.searchParams.get("puzzles").split(",");
-    assert.ok(sharedIds.includes(relatedPuzzleId), "sharing related puzzles should include the just-finished puzzle itself");
-    assert.ok(sharedIds.length > 1, "sharing related puzzles should include at least one related puzzle too");
-  }
+  assert.ok(relatedPuzzleId, "catalog should contain a puzzle with related puzzles and no lesson prompt or lenses");
+  await page.goto(`${baseURL}/index.html?puzzle=${encodeURIComponent(relatedPuzzleId)}`);
+  await page.waitForSelector("#puzzle-title:not(:empty)");
+  await page.click("#show-solution");
+  await page.waitForTimeout(150);
+  await page.click(".related-share-link");
+  await page.waitForFunction(() => document.querySelector(".related-share-link + [role=status]")?.textContent.length > 0);
+  const relatedShareUrl = new URL(await page.evaluate(() => navigator.clipboard.readText()));
+  const sharedIds = relatedShareUrl.searchParams.get("puzzles").split(",");
+  assert.ok(sharedIds.includes(relatedPuzzleId), "sharing related puzzles should include the just-finished puzzle itself");
+  assert.ok(sharedIds.length > 1, "sharing related puzzles should include at least one related puzzle too");
 
   assert.equal(errors.length, 0, `console errors:\n${errors.join("\n")}`);
 }
