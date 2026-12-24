@@ -334,14 +334,14 @@ export async function run(page, baseURL) {
     ];
     return combinations.map(([large, lenses]) => {
       const puzzle = CC.PUZZLES.find(p =>
-        !!p.large === large && !!p.lenses?.length === lenses
+        !!p.large === large && !!p.lensCount === lenses
       );
       return puzzle && {
         id: puzzle.id,
         title: puzzle.title,
         badges: [
           ...(large ? ["Large"] : []),
-          ...(lenses ? ["Lenses"] : []),
+          ...(lenses ? [`${puzzle.lensCount} ${puzzle.lensCount === 1 ? "lens" : "lenses"}`] : []),
           ...(puzzle.learningIntroduction?.article ? ["Essay"] : [])
         ]
       };

@@ -288,7 +288,17 @@ export function createOverviewRenderer({
         appendBadge(badges, "✓ Completed", "badge-completed");
       }
       if (target.large) appendBadge(badges, "Large", "badge-large");
-      if (target.lenses?.length) appendBadge(badges, "Lenses", "badge-lenses");
+      // Browse records carry the count; authoring records carry the lenses.
+      const lensCount = target.lensCount ?? target.lenses?.length ?? 0;
+      if (lensCount > 0) {
+        const plural = lensCount === 1 ? "" : "s";
+        appendBadge(
+          badges,
+          `${lensCount} lens${lensCount === 1 ? "" : "es"}`,
+          "badge-lenses",
+          `${lensCount} question${plural} to explore on the finished board`
+        );
+      }
       // Nearly every puzzle has a lesson, so only an essay earns a badge.
       if (normalizedLearningArticle(target.learningIntroduction)) {
         appendBadge(
@@ -1146,6 +1156,7 @@ export function createOverviewRenderer({
           draftId: puzzle._draftId || null,
           searchSource: puzzle._searchSource || null,
           large: puzzle.large,
+          lensCount: puzzle.lensCount,
           lenses: puzzle.lenses,
           learningIntroduction: puzzle.learningIntroduction,
           matchFields: fullText

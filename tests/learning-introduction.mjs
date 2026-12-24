@@ -185,7 +185,7 @@ export async function run(page, baseURL) {
   await page.waitForSelector("#overview-list .card-badges .puzzle-badge");
   assert.deepEqual(
     await page.locator("#overview-list .card-badges .puzzle-badge").allTextContents(),
-    ["Large", "Lenses"],
+    ["Large", "4 lenses"],
     "a lesson alone earns no badge"
   );
 
@@ -201,7 +201,7 @@ PUZZLE_MANIFEST.find(entry => entry.id === ${JSON.stringify(PUZZLE_ID)})
   await page.waitForSelector("#overview-list .card-badges .badge-learning");
   assert.deepEqual(
     await page.locator("#overview-list .card-badges .puzzle-badge").allTextContents(),
-    ["Large", "Lenses", "Essay"]
+    ["Large", "4 lenses", "Essay"]
   );
   await page.unroute("**/puzzles/manifest.js");
 

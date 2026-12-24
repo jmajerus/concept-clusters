@@ -46,6 +46,7 @@ export function puzzleBrowseFromFull(puzzle, { categoryRegistry = CATEGORIES } =
     subcategories,
     level: puzzle.level,
     large: derivedLarge(puzzleNodeCount(puzzle)),
+    lensCount: puzzle.lenses?.length || undefined,
     lensMode: puzzle.lensMode,
     preSolve: puzzle.preSolve,
     relatedPuzzles: puzzle.relatedPuzzles,

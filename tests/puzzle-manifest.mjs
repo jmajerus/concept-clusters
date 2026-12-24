@@ -36,6 +36,12 @@ export async function run() {
     { url: "https://example.org/essay/" }
   );
 
+  // Cards show how many lenses a puzzle has, never what they ask.
+  assert.equal(browse.lensCount, undefined);
+  const withLenses = puzzleBrowseFromFull({ ...sample, lenses: [{ id: "one" }, { id: "two" }] });
+  assert.equal(withLenses.lensCount, 2);
+  assert.equal(withLenses.lenses, undefined);
+
   const built = await buildPuzzleManifest({ write: false });
   assert.ok(built.entries.length > 0, "manifest should include puzzles");
   assert.equal(built.entries.length, built.entries.filter(e => e.id && e.module).length);
