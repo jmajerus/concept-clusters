@@ -83,13 +83,15 @@ function countPlacements(n, k) {
 
 // The remaining terms fill the free rows compactly: widest nearest the
 // middle of the column, so seating a target at an end does not also push
-// a wide term to the other end where the circle is narrow.
-function fillCompactly(slots, rest, width) {
+// a wide term to the other end where the circle is narrow. Two rows equally
+// far from the middle suit either term, so `mirrored` fills the lower one
+// first instead of the upper.
+function fillCompactly(slots, rest, width, mirrored = false) {
   const middle = (slots.length - 1) / 2;
   const free = slots
     .map((slot, index) => (slot === null ? index : -1))
     .filter(index => index >= 0)
-    .sort((a, b) => Math.abs(a - middle) - Math.abs(b - middle) || a - b);
+    .sort((a, b) => Math.abs(a - middle) - Math.abs(b - middle) || (mirrored ? b - a : a - b));
   const widest = rest
     .map((term, index) => ({ term, index }))
     .sort((a, b) => width(b.term) - width(a.term) || a.index - b.index);
@@ -99,13 +101,17 @@ function fillCompactly(slots, rest, width) {
 }
 
 // Every distinct-row placement of `targets`, with the remaining terms
-// filling the free rows compactly.
+// filling the free rows compactly, both ways round where that differs: a
+// line can run clear of the narrower of two terms and not the wider.
 function* targetPlacements(terms, targets, width) {
   const rest = terms.filter(term => !targets.includes(term));
   const slots = new Array(terms.length).fill(null);
   function* place(i) {
     if (i === targets.length) {
-      yield fillCompactly(slots, rest, width);
+      const filled = fillCompactly(slots, rest, width);
+      yield filled;
+      const mirrored = fillCompactly(slots, rest, width, true);
+      if (mirrored.some((term, s) => term !== filled[s])) yield mirrored;
       return;
     }
     for (let s = 0; s < slots.length; s++) {

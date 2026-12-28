@@ -103,6 +103,24 @@ export async function run() {
   });
   assert.ok(fenced === null || fenced[0] !== "t3", `overflowing order chosen: ${fenced}`);
 
+  // Two rows equally far from the middle can hold their terms either way
+  // round. The target sits in row 1 of 4 and its bridge is above, so the
+  // line passes the top row: the narrow term belongs there, not the wide.
+  const tapered = { target: 60, wide: 150, middle: 160, narrow: 50 };
+  const taperedMetrics = { width: term => tapered[term], height: () => 30, gap: 6, pillHeight: 30, pad: 16 };
+  const taperedRadius = stackFitRadius(["wide", "target", "middle", "narrow"], taperedMetrics);
+  const swapped = chooseMemberOrder({
+    terms: ["wide", "target", "middle", "narrow"],
+    arms: [{ term: "target", point: { x: 300, y: -200 } }],
+    center,
+    r: taperedRadius,
+    rowOffsets: order => new Map(order.map((term, i) => [term, -54 + 36 * i])),
+    pillWidth: term => tapered[term],
+    // Only the target's own row keeps the other rows free to be compared.
+    fits: order => order[1] === "target"
+  });
+  assert.deepEqual(swapped, ["narrow", "target", "middle", "wide"]);
+
   // Hysteresis: a shown order that is almost as good is kept.
   const shown = ["t3", "t0", "t1", "t2", "t4", "t5"];
   const nearlyVertical = [{ term: "t3", point: { x: 2, y: -400 } }];
