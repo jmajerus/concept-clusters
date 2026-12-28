@@ -140,6 +140,21 @@ export function loadPlayerSession(storage, puzzle) {
   }
 }
 
+// Whether the player has solved this puzzle, for progress counts and marks.
+// Browse screens hold only a puzzle's summary, without the board that
+// loadPlayerSession checks a session against, so this trusts the record: a
+// puzzle edited since it was solved still counts.
+export function playerSessionCompleted(storage, puzzle) {
+  try {
+    const session = JSON.parse(storage.getItem(playerSessionKey(puzzle)));
+    return session?.schemaVersion === PLAYER_SESSION_SCHEMA_VERSION &&
+      session.puzzleId === puzzle.id &&
+      session.completed === true;
+  } catch {
+    return false;
+  }
+}
+
 export function savePlayerSession(storage, puzzle, {
   currentMode,
   moves = [],

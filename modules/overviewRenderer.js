@@ -12,7 +12,7 @@ import {
   subcategoriesForPuzzleSet
 } from "../puzzles/categories.js";
 import { DOMAINS } from "../puzzles/domains.js";
-import { loadPlayerSession } from "./playerSessionStore.js";
+import { playerSessionCompleted } from "./playerSessionStore.js";
 import {
   hasEmbeddedLearningContent,
   normalizedArticle,
@@ -771,7 +771,7 @@ export function createOverviewRenderer({
   }
 
   function playerCompletedPuzzle(puzzle) {
-    return !!loadPlayerSession(storage, puzzle)?.completed;
+    return playerSessionCompleted(storage, puzzle);
   }
 
   function pluralizedPuzzleCount(count) {
