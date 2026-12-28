@@ -45,20 +45,56 @@ export function checkInventory(document) {
     });
   }
 
+  const seenIds = new Set();
+  const seenJobs = new Map();
   const seenTerms = new Map();
   const termCounts = [];
   for (const distinction of distinctions) {
     const label = distinction.id || distinction.name || "?";
+    if (!nonEmptyString(distinction.id) || !nonEmptyString(distinction.name)) {
+      blocking.push({
+        id: "distinction-identity",
+        distinction: distinction.id || null,
+        message: `Distinction "${label}" needs both an id and a name.`
+      });
+    }
+    if (nonEmptyString(distinction.id)) {
+      if (seenIds.has(distinction.id)) {
+        blocking.push({
+          id: "duplicate-distinction-id",
+          distinction: distinction.id,
+          message: `Distinction id "${distinction.id}" is used more than once.`
+        });
+      }
+      seenIds.add(distinction.id);
+    }
     if (!nonEmptyString(distinction.job)) {
       blocking.push({
         id: "distinction-job",
         distinction: distinction.id || null,
         message: `Distinction "${label}" needs a job statement.`
       });
+    } else {
+      const job = distinction.job.trim().replace(/\s+/g, " ").toLowerCase();
+      if (seenJobs.has(job)) {
+        blocking.push({
+          id: "duplicate-job",
+          distinction: distinction.id || null,
+          message: `Distinctions "${seenJobs.get(job)}" and "${label}" state the same job. Merge them, or say what each one does.`
+        });
+      } else {
+        seenJobs.set(job, label);
+      }
     }
-    const terms = Array.isArray(distinction.candidateTerms)
-      ? distinction.candidateTerms.filter(nonEmptyString)
-      : [];
+    const listedTerms = Array.isArray(distinction.candidateTerms) ? distinction.candidateTerms : [];
+    const terms = listedTerms.filter(nonEmptyString);
+    if (terms.length < listedTerms.length) {
+      blocking.push({
+        id: "distinction-term-shape",
+        distinction: distinction.id || null,
+        message: `Distinction "${label}" has a candidateTerms entry that is blank or not a string.`
+      });
+    }
     termCounts.push(terms.length);
     if (!terms.length) {
       blocking.push({
@@ -133,6 +169,12 @@ export function checkInventory(document) {
       });
     }
     const linked = Array.isArray(connection?.distinctions) ? connection.distinctions : [];
+    if (new Set(linked).size < linked.length) {
+      blocking.push({
+        id: "connection-repeats-distinction",
+        message: `${label}: distinctions names the same id twice; a connection spans different distinctions.`
+      });
+    }
     if (linked.length < 2 || linked.length > 3) {
       blocking.push({
         id: "connection-arity",

@@ -83,7 +83,8 @@ hand.
 
 ## Rules
 
-- At least **two** distinctions; each needs a distinct `job`, ≥1 `candidateTerms`,
+- At least **two** distinctions; each needs its own `id`, a `name`, a distinct
+  `job`, ≥1 `candidateTerms`,
   and an `anchor` with `title` (prefer `url` when the source is on the web).
 - Every `candidateTerms` entry must appear under **one** distinction only.
 - `excluded` must be non-empty **or** set `"noneConsidered": true` with a
