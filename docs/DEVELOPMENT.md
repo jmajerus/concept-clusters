@@ -1079,7 +1079,10 @@ plus a few small backend pieces that need somewhere to run:
 - **Admin dashboard** (`src/admin.js`, `/admin`) — a password-gated
   page that queries Analytics Engine directly (server-side, via the
   SQL HTTP API — no token ever reaches the browser) and renders the
-  gameplay and link-health data above as plain HTML tables. Needs two
+  gameplay data above as plain HTML tables. Its MCP tool-call and
+  link-health sections query the `concept_clusters_authoring_events`
+  dataset, which nothing writes to, so they are not a live feed; current
+  link-health results are on the LAN server's `/admin/link-health`. Needs two
   secrets that aren't set by a normal deploy:
   ```
   npx wrangler secret put ADMIN_KEY   # a passphrase you choose

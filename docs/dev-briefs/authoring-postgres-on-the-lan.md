@@ -27,8 +27,8 @@ Sending the same row twice is a no-op.
 
 The Cloudflare tunnel, if a remote client needs MCP, terminates at the LAN
 server's `/mcp`. Cloudflare Access sits in front of that hostname. The
-server checks the same Access token the authoring Worker checks today
-(`TEAM_DOMAIN` / `POLICY_AUD`). Workstation stdio does not use the tunnel.
+server verifies the Access token itself (`TEAM_DOMAIN`,
+`modules/accessAuth.js`). Workstation stdio does not use the tunnel.
 It opens Postgres on the LAN.
 
 Do not put Postgres behind Hyperdrive, and do not expose the database on a
@@ -111,12 +111,14 @@ not get a second implementation.
 - Off the LAN, the client connects to the tunnel hostname. Access
   authenticates. The existing authoring listener already binds every
   interface for the LAN deployment (`modules/localDevHttp.js`).
-- The authoring Worker keeps serving `/mcp` until the connector spike
-  below has succeeded. Then `/mcp` can leave the Worker. The weekly
-  link-health cron (`0 6 * * 1` in `src/authoring-worker.ts`) moves to a
-  timer on the LAN server at that point, not before.
+- The LAN server is the only `/mcp`. The weekly link-health sweep is a
+  timer there (`modules/linkHealthSchedule.js`).
 
 ## Sequence
+
+*Superseded: this is the original plan, kept as history. Steps 1 to 5 are
+done, and the authoring Worker they mention is retired. Only step 6 is still
+open.*
 
 Do these in order. The storage work does not start until step 1 has
 produced a working sign-in.
@@ -155,7 +157,7 @@ produced a working sign-in.
 ## Read first
 
 - `docs/dev-briefs/hosted-worker-scope.md` — why the LAN server is the
-  system of record, and what retiring the Worker requires.
+  system of record, and how the authoring Worker was retired.
 - `docs/dev-briefs/content-as-data.md` — which kinds are working copies
   and which are published rows.
 - `modules/d1CommitOutcome.js` and `modules/d1DraftRepository.js` — the
