@@ -113,13 +113,15 @@ export async function run() {
     await edit("review-c", "Someone else's title");
     assert.equal((await queue()).skipped.unpublishedChanges, 1);
     const unchanged = await review("review-c", { outcome: "unchanged" });
-    assert.match(unchanged.unproposedReminder, /no proposal holds/);
+    assert.match(unchanged.unproposedReminder, /no proposal holds: title/);
 
     // Without begin there is nothing to compare, so completion only warns.
     drafts.put(documentFor("review-a"));
     assert.equal((await review("review-a", { outcome: "changed" })).unproposedReminder, undefined);
     await edit("review-a", "Edited without begin");
-    assert.match((await review("review-a", { outcome: "changed" })).unproposedReminder, /no action=begin/);
+    for (const outcome of ["changed", "unchanged", "open-questions"]) {
+      assert.match((await review("review-a", { outcome })).unproposedReminder, /no action=begin/, outcome);
+    }
   } finally {
     await session.close();
   }

@@ -682,7 +682,7 @@ function track(analytics, toolName, handler) {
 // Without action=begin there is no baseline to compare with, so completion can
 // only point out that a live puzzle's working copy differs from what is published.
 function reviewWithoutBaselineReminder({ stored, puzzleId, outcome, taxonomy }) {
-  if (stored.hasReviewBaseline === true || outcome === "unchanged" || outcome === "authored") return null;
+  if (stored.hasReviewBaseline === true || outcome === "authored") return null;
   const row = (taxonomy.publishedPuzzles || []).find(item => item.id === puzzleId);
   if (!row?.document || row.withdrawnAt) return null;
   const { categoryRegistry } = taxonomy;
@@ -691,7 +691,8 @@ function reviewWithoutBaselineReminder({ stored, puzzleId, outcome, taxonomy }) 
     documentForEditor(stored.document, { categoryRegistry })
   ).filter(domain => domain !== "provenance" && domain !== "layout");
   if (!domains.length) return null;
-  return "This review had no action=begin, so its edits are in the working copy and not in a proposal. " +
+  return `This review had no action=begin, and the working copy differs from the published puzzle (${domains.join(", ")}). ` +
+    "The server cannot tell whether this review made those edits. " +
     "Tell the person they are there, and call action=begin before editing next time.";
 }
 
@@ -2589,7 +2590,7 @@ export function createAuthoringMcpServer({
         );
       }
       const unproposedReminder = unfiled.length
-        ? "Recorded as unchanged. The working copy still has edits that no proposal holds; tell the person they are there."
+        ? `Recorded as unchanged. The working copy still has edits that no proposal holds: ${unfiled.join(", ")}. Tell the person they are there.`
         : reviewWithoutBaselineReminder({ stored, puzzleId, outcome, taxonomy });
       const published = await contentDocuments.recordPuzzleAgentReview({
         id: puzzleId,
