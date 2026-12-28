@@ -1,8 +1,12 @@
 # Concept inventory (Phase A)
 
-Save as `inventories/<id>.json` before the fit pass. Prose in chat should
-match this structure. **Do not** write simplified puzzle JSON or call
+Write the inventory before the fit pass. Prose in chat should match this
+structure. **Do not** write simplified puzzle JSON or call
 `create_puzzle_draft` until the human approves the inventory.
+
+<!-- checkout-only -->
+Save it as `inventories/<id>.json`.
+<!-- /checkout-only -->
 
 Renderer fields, node-cap arithmetic, and seeds/floatingTerms are **forbidden**
 in this artifact.
@@ -65,16 +69,17 @@ the corpus.
       "resolution": "…"
     }
   ],
-  "splitPlanPath": "plans/<parent-id>-split-plan.json",
   "noneConsidered": false
 }
 ```
 
+<!-- checkout-only -->
 When sizing or split is needed, follow [split-pass.md](split-pass.md) after
 inventory approval. Record answered questions on the split plan, then run
 `record-split-plan.mjs` so it moves them from `openQuestions` to
 `resolvedQuestions` and sets `splitPlanPath`. Do not patch the inventory by
 hand.
+<!-- /checkout-only -->
 
 ## Rules
 
@@ -102,6 +107,7 @@ hand.
   terms per distinction: …
   ```
 
+<!-- checkout-only -->
 Validate with:
 
 ```sh
@@ -110,3 +116,4 @@ node .agents/skills/author-puzzle/scripts/check-completeness.mjs --level invento
 
 Proceed to **plan** or **fit** when the human approves the map or gives a direct
 create/fit instruction (see SKILL.md — no magic phrase required).
+<!-- /checkout-only -->

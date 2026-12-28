@@ -161,6 +161,7 @@ export async function run() {
       "get_authoring_guidance",
       "get_authoring_schema",
       "get_workflow_guidance",
+      "check_puzzle_inventory",
       "create_puzzle_draft",
       "save_puzzle_draft",
       "delete_puzzle_draft",
@@ -866,6 +867,43 @@ export async function run() {
       triviaPublicationGuidance.result.structuredContent.markdown,
       /## Design judgment|Dutch tilt|Vocabulary-in-context/
     );
+
+    assert.match(initialized.result.instructions, /topic=puzzle-inventory/);
+    const workflow = async topic => (await request("tools/call", {
+      name: "get_workflow_guidance",
+      arguments: { topic }
+    })).result.structuredContent.markdown;
+    assert.match(await workflow("puzzle-inventory"), /check_puzzle_inventory[\s\S]*## Required shape/);
+    assert.match(await workflow("puzzle-split"), /## Split plan shape/);
+    assert.match(await workflow("puzzle-fit"), /## Loss ledger shape/);
+    const distinction = (id, terms) => ({
+      id, name: id, job: `Job of ${id}.`, candidateTerms: terms, anchor: { title: id, url: "https://example.org" }
+    });
+    const inventory = {
+      id: "test-map", title: "Test map", category: "biology", thesis: "One sentence.",
+      distinctions: [distinction("d1", ["a", "b"]), distinction("d2", ["c", "d"])],
+      connections: [{ distinctions: ["d1", "d2"], concept: "e", because: "It spans both." }],
+      noneConsidered: true, scope: { out: "Nothing set aside." }
+    };
+    const checkInventory = async value => (await request("tools/call", {
+      name: "check_puzzle_inventory", arguments: { inventory: value }
+    })).result.structuredContent;
+    const complete = await checkInventory(inventory);
+    assert.equal(complete.ok, true);
+    assert.deepEqual(complete.sizing, { terms: 4, connections: 1, nodes: 5, maxNodes: 32, fitsOneBoard: true });
+    assert.match(complete.nextStep, /topic=puzzle-fit/);
+    // No per-distinction counts: they invite tuning the map to the numbers.
+    assert.doesNotMatch(JSON.stringify(complete), /termsPerDistinction/);
+    const big = await checkInventory({
+      ...inventory,
+      distinctions: ["d1", "d2"].map(id => distinction(id, Array.from({ length: 16 }, (_, i) => `${id}-${i}`)))
+    });
+    assert.equal(big.sizing.fitsOneBoard, false);
+    assert.match(big.nextStep, /topic=puzzle-split/);
+    const malformed = await checkInventory({ ...inventory, distinctions: ["d1", null] });
+    assert.equal(malformed.ok, false);
+    assert.ok(malformed.blocking.some(gap => gap.id === "distinction-shape"));
+    assert.match(malformed.nextStep, /Do not create a draft/);
 
     const catalogueWorkflow = await request("tools/call", {
       name: "get_workflow_guidance",

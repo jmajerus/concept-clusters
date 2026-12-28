@@ -21,8 +21,10 @@ agent context is deliberately progressive:
    only when entering that concern. Lesson writes the learning introduction and
    merges lesson citations; classification sets the shelf. Use `complete` only
    when the focused views do not resolve a problem.
-5. Call `get_workflow_guidance` only when entering pull-request review
-   or MCP catalogue/category tools (`topic: "catalogue"`). On the LAN
+5. Start a new topic puzzle from a concept inventory. Without the skill, call
+   `get_workflow_guidance` with `topic: "puzzle-inventory"`, then
+   `check_puzzle_inventory`, before creating a draft. Call the same tool with
+   `topic: "catalogue"` when entering the catalogue/category tools. On the LAN
    authoring server, humans use Publish/Cue on `/admin/drafts`,
    `/admin/categories`, and `/admin/catalogues`.
 6. Consult a specific section of the [authoring
@@ -44,7 +46,7 @@ actually relevant.
 | Published taxonomy and examples | `list_categories`, `get_category`, `list_puzzles`, `get_puzzle`, `list_catalogues`, `get_catalogue` |
 | Design judgment for the active pass | `get_authoring_guidance` |
 | Machine-readable fields for the active pass | `get_authoring_schema` or the complete schema resource |
-| Operational PR-review or catalogue/category procedure | `get_workflow_guidance` |
+| Steps for a topic puzzle (inventory, split, fit) or for catalogue/category work | `get_workflow_guidance`, `check_puzzle_inventory` |
 | Accumulating work | `create_puzzle_draft`, `get_puzzle_draft`, `save_puzzle_draft`, `validate_puzzle_draft` |
 | Subject copy and catalogue working copies | `update_subject_copy`, `create_catalogue`, `update_catalogue` |
 

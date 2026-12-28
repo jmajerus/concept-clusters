@@ -223,7 +223,10 @@
 // surveys the owner's library first (source-survey) and reports what it
 // found and used; citing or quoting from it stays the writer's judgment.
 // Board terms need no new search.
+// 6.27: same review bar. A new topic puzzle starts from a concept inventory:
+// get_workflow_guidance serves the inventory, split, and fit steps, and
+// check_puzzle_inventory checks the map before a draft exists.
 export const AUTHORING_GUIDANCE_VERSION = Object.freeze({
   major: 6,
-  minor: 26
+  minor: 27
 });
