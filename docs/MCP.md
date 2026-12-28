@@ -49,6 +49,11 @@ authoring schema or draft storage path. Repository-owned timestamps, document
 revisions, hashes, status, and lesson-progress fingerprints are supplied by
 infrastructure and are not fields an agent has to author.
 
+`get_puzzle_draft` with `domain: "construction"` returns the concept inventory
+a puzzle was made from and the terms its board dropped, added, or moved. No
+save accepts that domain; see
+[STORAGE-DOMAINS.md](STORAGE-DOMAINS.md#the-construction-domain).
+
 For smaller authoring payloads, `get_puzzle_draft` and
 `save_puzzle_draft` accept `domain: "content"`, `domain: "classification"`, `domain: "pedagogy"`, or `domain: "lesson"`.
 Shelf placement (`category`, `categories`, `subcategories`, `tags`, and
@@ -98,8 +103,9 @@ progressive route:
    `puzzle-inventory`, `puzzle-split`, and `puzzle-fit` for a new topic puzzle,
    `puzzle-review` for reviewing an existing one, and `catalogue` for catalogue
    and category work. The inventory comes before
-   step 1's board work; `check_puzzle_inventory` checks it and says which topic
-   is next.
+   step 1's board work; `check_puzzle_inventory` checks it, says which topic
+   is next, and keeps one that passes. `create_puzzle_draft` attaches the kept
+   inventory with the draft's id, or the one named by `inventory_id`.
 6. `validate_puzzle_draft` evaluates the complete accumulated document rather
    than a phase projection.
 

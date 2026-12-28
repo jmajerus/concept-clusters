@@ -296,6 +296,30 @@ for publishing and the automatic pass are in
 How the client stores a player's own arrangement is in
 [DEVELOPMENT.md](DEVELOPMENT.md#saved-player-sessions).
 
+## The construction domain
+
+The construction record says how a puzzle was made. It holds the concept
+inventory that passed `check_puzzle_inventory`, and the server adds when it
+was checked, what the client called itself, and the guidance version. It
+exists so that a later review can compare the board with its map.
+
+A passing inventory waits in `puzzle_inventories` under its own id.
+`create_puzzle_draft` copies it onto the new draft when the ids match, or
+when the call names it with `inventory_id`, so the boards of a split map each
+carry the same inventory. A puzzle made without a kept inventory has no record.
+
+The record lives beside the document in `construction_json`, on
+`puzzle_drafts`, `published_documents`, and `published_document_revisions`.
+Publish carries it from the working copy to the live row and to that
+revision, and a working copy opened from a published puzzle starts with the
+published record. It is outside the content hash, the public replica, and the
+Freeze export, so players never receive it.
+
+Agents read it with `get_puzzle_draft` and `domain: "construction"`, which
+also lists the terms the board dropped, added, or moved. No tool or page
+edits it, so the undo stack does not carry it. It is stored in Postgres only;
+a server without `AUTHORING_DATABASE_URL` checks inventories and keeps none.
+
 ## Revisions and publication by domain
 
 Every write domain follows one rule. Edits accumulate on the working copy,
@@ -313,7 +337,7 @@ Two counters and a few clocks are involved:
 - **Published `revision`** is the version players get. Every publish
   increments it once, whatever changed, including a publish that changes
   only the layout. `published_document_revisions` keeps each revision's
-  document. It does not keep the layout.
+  document and construction record. It does not keep the layout.
 - **`updated_at`** moves with every write on either row: document, layout,
   freeze cue, or withdrawal. Layout saves use it as their concurrency guard.
 - **`savedAt`** stamps each layout mode and the board settings. Publish
@@ -326,6 +350,7 @@ Two counters and a few clocks are involved:
 | `content`, `classification`, `pedagogy`, `lesson` | Working copy, as a merge patch on one domain column | +1 | Yes | Publish | Baseline |
 | `provenance` | Working copy, written by the save it describes (MCP stamps, or the edit page's Save working copy) | +1, as part of that save | Yes | Publish | It records who made a save, so it never saves on its own |
 | `layout` (per-mode layouts and board settings) | Working copy, `layout_json` | Unchanged | No | Publish | Presentation, not content, and edited in a second tab. Bumping the revision would make the edit page's next save fail its `expected_revision` check, and drag-and-save cycles are not content history. `updated_at` guards concurrent layout saves instead |
+| `construction` (the inventory the puzzle was made from) | Working copy, `construction_json`, by the server when the draft is created | Unchanged | No | Never; Publish copies it to the published rows | A record of the work, not puzzle content. Agents read it and nothing edits it |
 | `administration` (legacy `board`) | Nothing writes it | – | – | Lifted into the layout at publish | Read-only compatibility for older puzzles |
 | `system` | Infrastructure | – | – | – | Not authored. Freeze cues and withdrawals change `updated_at` only |
 | Categories and catalogues | Their own working copies on `content_drafts` | +1 | No | Publish, or `publish_to_authoring` on the MCP write | Shared taxonomy, outside any one puzzle |

@@ -196,7 +196,8 @@ export async function run() {
     "0009_domain_documents.sql",
     "0010_lesson_domain.sql",
     "0011_review_client_unchecked.sql",
-    "0012_essay_documents.sql"
+    "0012_essay_documents.sql",
+    "0013_construction_records.sql"
   ]);
   assert.deepEqual(await applyPostgresMigrations(pool), []);
   await citationSchemaAndMatching(pool);

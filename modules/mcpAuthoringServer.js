@@ -63,6 +63,8 @@ function lazyRepository(resolveRepository) {
   const optional = [
     "saveDomain",
     "materialize",
+    "keepPuzzleInventory",
+    "getKeptPuzzleInventory",
     "popWorkingCopy",
     "rememberReviewBaseline",
     "readReviewBaseline",

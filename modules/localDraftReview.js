@@ -792,6 +792,7 @@ export function createLocalDraftReviewHandler({
       document: documentForStorage(authoredDocument, { categoryRegistry: registry }),
       actor: publicationActor,
       layout: publishLayout,
+      construction: record.construction,
       markRevised
     });
     // The snapshot is live from here on. A failure in what follows is

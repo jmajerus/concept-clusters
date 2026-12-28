@@ -24,6 +24,10 @@ export const AUTHORING_READ_DOMAINS = Object.freeze([
   "lesson"
 ]);
 
+// How the puzzle was built: the concept inventory kept beside the document.
+// The server writes it, get_puzzle_draft reads it, and no save accepts it.
+export const CONSTRUCTION_DOMAIN = "construction";
+
 export const AUTHORING_WRITE_DOMAINS = Object.freeze([
   "content",
   "classification",

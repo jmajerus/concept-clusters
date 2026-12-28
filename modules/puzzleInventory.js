@@ -4,6 +4,7 @@
 // whether its counts look regular or irregular.
 //
 // Browser-safe (no Node APIs) so the hosted Worker can run it.
+import { clusterTerms } from "./authoringBoard.js";
 import { NODE_CAP_XLARGE } from "./puzzleBoardSize.js";
 
 function isObject(value) {
@@ -246,5 +247,79 @@ export function puzzleInventoryReport(inventory) {
     nextStep: approval + (fitsOneBoard
       ? "Then call get_workflow_guidance with topic=puzzle-fit. Room left under the node ceiling is not a reason to add terms."
       : "The map is larger than one board. Then call get_workflow_guidance with topic=puzzle-split. Do not drop a distinct term to get under the ceiling.")
+  };
+}
+
+function termKey(value) {
+  return value.trim().replace(/\s+/g, " ").toLowerCase();
+}
+
+// Where the board departs from the inventory it was made from. Each entry is
+// a place to look, not a fault: a renamed term reads as one dropped and one
+// added, and a split map leaves whole distinctions, with their terms and
+// connections, to its other boards.
+export function compareInventoryWithBoard(inventory, document) {
+  const distinctions = (Array.isArray(inventory?.distinctions) ? inventory.distinctions : []).filter(isObject);
+  const connections = (Array.isArray(inventory?.connections) ? inventory.connections : [])
+    .filter(connection => nonEmptyString(connection?.concept));
+  const clusters = (Array.isArray(document?.clusters) ? document.clusters : []).filter(isObject);
+  const bridges = (Array.isArray(document?.bridges) ? document.bridges : [])
+    .filter(bridge => nonEmptyString(bridge?.term));
+
+  // Key -> { term, place, distinction? } for each side.
+  const planned = new Map();
+  for (const distinction of distinctions) {
+    const terms = Array.isArray(distinction.candidateTerms) ? distinction.candidateTerms : [];
+    for (const term of terms.filter(nonEmptyString)) {
+      planned.set(termKey(term), { term, place: distinction.name, distinction });
+    }
+  }
+  for (const { concept, distinctions: linked } of connections) {
+    if (!planned.has(termKey(concept))) {
+      planned.set(termKey(concept), { term: concept, place: "connection", linked: Array.isArray(linked) ? linked : [] });
+    }
+  }
+  const placed = new Map();
+  for (const cluster of clusters) {
+    for (const term of clusterTerms(cluster)) {
+      placed.set(termKey(term), { term, place: cluster.name || cluster.id, cluster });
+    }
+  }
+  for (const { term } of bridges) placed.set(termKey(term), { term, place: "bridge" });
+
+  // A cluster stands for the distinction that gave it the most terms.
+  const mainDistinction = new Map();
+  for (const cluster of clusters) {
+    const counts = new Map();
+    for (const term of clusterTerms(cluster)) {
+      const distinction = planned.get(termKey(term))?.distinction;
+      if (distinction) counts.set(distinction, (counts.get(distinction) || 0) + 1);
+    }
+    const [main] = [...counts].sort((left, right) => right[1] - left[1])[0] || [];
+    if (main) mainDistinction.set(cluster, main);
+  }
+
+  const onBoard = distinction => [...planned].some(([key, entry]) =>
+    entry.distinction === distinction && placed.has(key));
+  const absent = new Set(distinctions.filter(distinction => !onBoard(distinction)));
+  const absentIds = new Set([...absent].map(distinction => distinction.id));
+  const elsewhere = ({ distinction, linked = [] }) =>
+    absent.has(distinction) || linked.some(id => absentIds.has(id));
+  const dropped = [];
+  const moved = [];
+  for (const [key, from] of planned) {
+    const to = placed.get(key);
+    if (!to) {
+      if (!elsewhere(from)) dropped.push({ term: from.term, from: from.place });
+    } else if (from.distinction ? mainDistinction.get(to.cluster) !== from.distinction : to.cluster) {
+      moved.push({ term: from.term, from: from.place, to: to.place });
+    }
+  }
+  return {
+    dropped,
+    added: [...placed].filter(([key]) => !planned.has(key))
+      .map(([, { term, place }]) => ({ term, to: place })),
+    moved,
+    distinctionsNotOnBoard: [...absent].map(({ id, name }) => ({ id, name }))
   };
 }

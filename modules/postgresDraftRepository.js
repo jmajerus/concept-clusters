@@ -99,6 +99,9 @@ function fullDraft(row) {
     layout: row.layout_json == null
       ? null
       : parseLayoutDocument(row.layout_json, "Stored layout"),
+    construction: row.construction_json
+      ? parsedJson(row.construction_json, "Stored construction record")
+      : null,
     ...(domainCitations ? { domainCitations } : {}),
     document: assembleRowDocument(row)
   };
@@ -399,7 +402,8 @@ export class PostgresDraftRepository extends DraftRepository {
     actor,
     baseCommitSha = null,
     seededFromPublished = false,
-    basePublishedRevision = null
+    basePublishedRevision = null,
+    construction = null
   }) {
     assertDraftId(draftId);
     const owner = normalizeDraftActor(actor);
@@ -445,13 +449,19 @@ export class PostgresDraftRepository extends DraftRepository {
             document, content_hash, base_commit_sha,
             created_at, updated_at, revision, document_stale,
             content_json, pedagogy_json, classification_json, lesson_json, provenance_json, administration_json,
-            opened_from_published, review_base_published_revision
+            opened_from_published, review_base_published_revision,
+            construction_json
           ) VALUES (
             $1, $2, $3, $4, 'draft',
             $5, $6, $7,
             $8, $9, 1, 1,
             $10, $11, $12, $13, $14, $15,
-            $16, $17
+            $16, $17,
+            -- A working copy of a published puzzle carries that puzzle's record.
+            COALESCE($18::text, (
+              SELECT construction_json FROM published_documents
+              WHERE kind = 'puzzle' AND id = $2 AND $16 = 1
+            ))
           )
         `, [
           draftId,
@@ -470,7 +480,8 @@ export class PostgresDraftRepository extends DraftRepository {
           domains.provenance,
           domains.administration,
           seededFromPublished ? 1 : 0,
-          Number.isInteger(basePublishedRevision) ? basePublishedRevision : null
+          Number.isInteger(basePublishedRevision) ? basePublishedRevision : null,
+          construction ? serializeDraftDocument(construction) : null
         ]);
       });
     } catch (error) {
@@ -497,6 +508,27 @@ export class PostgresDraftRepository extends DraftRepository {
     `, [draftId, owner]);
     if (!rows[0]) throw new DraftNotFoundError(draftId);
     return fullDraft(rows[0]);
+  }
+
+  // An inventory that passed its check, kept until a draft is created from
+  // it. Checking the same id again replaces it; drafts keep their own copy.
+  async keepPuzzleInventory({ inventoryId, construction, actor }) {
+    const owner = normalizeDraftActor(actor).subject;
+    await this.pool.query(`
+      INSERT INTO puzzle_inventories (owner_subject, id, construction_json, checked_at)
+      VALUES ($1, $2, $3, $4)
+      ON CONFLICT (owner_subject, id) DO UPDATE
+      SET construction_json = EXCLUDED.construction_json, checked_at = EXCLUDED.checked_at
+    `, [owner, inventoryId, serializeDraftDocument(construction), construction.checkedAt]);
+  }
+
+  async getKeptPuzzleInventory({ inventoryId, actor }) {
+    const owner = normalizeDraftActor(actor).subject;
+    const { rows } = await this.pool.query(
+      "SELECT construction_json FROM puzzle_inventories WHERE owner_subject = $1 AND id = $2",
+      [owner, inventoryId]
+    );
+    return rows[0] ? parsedJson(rows[0].construction_json, "Kept inventory") : null;
   }
 
   async materialize(input) {

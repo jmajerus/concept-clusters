@@ -179,9 +179,12 @@ export class PostgresPublishedRepository {
     }
   }
 
+  // An omitted layout or construction record keeps the published one. A
+  // construction record alone never makes a new revision: a working copy of a
+  // live puzzle starts from the published record, and nothing edits it.
   async publish({
-    kind, id, document, actor, layout = undefined, expectedRevision = null,
-    markRevised = false
+    kind, id, document, actor, layout = undefined, construction = undefined,
+    expectedRevision = null, markRevised = false
   }) {
     assertKind(kind);
     assertDraftId(id);
@@ -211,6 +214,9 @@ export class PostgresPublishedRepository {
         );
         const documentJson = serializeDraftDocument({ ...prepared.document, id });
         const contentHash = draftContentHash(documentJson);
+        const constructionJson = construction === undefined
+          ? existing?.construction_json || null
+          : construction ? serializeDraftDocument(construction) : null;
         const previousDocument = existing?.document ? JSON.parse(existing.document) : null;
         const revised = contentRevisedStamp({
           kind,
@@ -232,18 +238,18 @@ export class PostgresPublishedRepository {
             INSERT INTO published_documents (
               kind, id, title, document, content_hash, revision,
               published_by, published_at, first_published_at, updated_at,
-              layout_json, content_revised_at
-            ) VALUES ($1, $2, $3, $4, $5, 1, $6, $7, $7, $7, $8, NULL)
+              layout_json, content_revised_at, construction_json
+            ) VALUES ($1, $2, $3, $4, $5, 1, $6, $7, $7, $7, $8, NULL, $9)
           `, [
             kind, id, titleOf(prepared.document), documentJson, contentHash,
-            publishedBy, now, prepared.layoutJson
+            publishedBy, now, prepared.layoutJson, constructionJson
           ]);
           await client.query(`
             INSERT INTO published_document_revisions (
               kind, id, revision, document, content_hash, published_by, published_at,
-              content_revised_at
-            ) VALUES ($1, $2, 1, $3, $4, $5, $6, NULL)
-          `, [kind, id, documentJson, contentHash, publishedBy, now]);
+              content_revised_at, construction_json
+            ) VALUES ($1, $2, 1, $3, $4, $5, $6, NULL, $7)
+          `, [kind, id, documentJson, contentHash, publishedBy, now, constructionJson]);
         } else {
           const nextRevision = Number(existing.revision) + 1;
           const updated = await client.query(`
@@ -251,22 +257,22 @@ export class PostgresPublishedRepository {
             SET title = $1, document = $2, content_hash = $3, revision = $4,
                 published_by = $5, published_at = $6, updated_at = $6,
                 withdrawn_at = NULL, cued_for_freeze_at = NULL, cued_for_freeze_by = NULL,
-                layout_json = $7, content_revised_at = $8
+                layout_json = $7, content_revised_at = $8, construction_json = $12
             WHERE kind = $9 AND id = $10 AND revision = $11
           `, [
             titleOf(prepared.document), documentJson, contentHash, nextRevision,
             publishedBy, now, prepared.layoutJson, revised.live,
-            kind, id, Number(existing.revision)
+            kind, id, Number(existing.revision), constructionJson
           ]);
           if (affectedRows(updated) !== 1) throw new PublishedRevisionConflictError(kind, id);
           await client.query(`
             INSERT INTO published_document_revisions (
               kind, id, revision, document, content_hash, published_by, published_at,
-              content_revised_at
-            ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+              content_revised_at, construction_json
+            ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
           `, [
             kind, id, nextRevision, documentJson, contentHash, publishedBy, now,
-            revised.marked ? now : null
+            revised.marked ? now : null, constructionJson
           ]);
         }
         await enqueueDocumentReplica(client, { kind, id });
