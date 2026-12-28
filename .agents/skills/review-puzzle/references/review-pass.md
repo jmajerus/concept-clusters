@@ -59,15 +59,23 @@ the cluster count equals that term count, the message says so; that is a
 further reason to look, not a separate flag. Bridges are not part of it, so do
 not change bridges because of it.
 
+Call `get_puzzle_draft` with `domain="construction"`. It returns the concept
+inventory the puzzle was made from, when one was kept, and `boardChanges`: the
+terms the board dropped, added, or moved since. Each entry is a place to look,
+not a fault. A renamed term shows as one dropped and one added, and
+`distinctionsNotOnBoard` usually belong to another board of the same map. Ask
+whether a dropped term left a gap and whether an added one has a source.
+
 <!-- checkout-only -->
+When there is no construction record, use the local files.
 Resolve the authoring workspace once, then read only the exact source paths
 for this draft: `ledgers/<draft-id>-fit.json`; its `inventoryId` selects
 `inventories/<inventory-id>.json`, otherwise try `inventories/<draft-id>.json`.
 Do not search the workspace.
 <!-- /checkout-only -->
 
-Compare the board with its concept inventory and loss ledger when they are
-available. Re-read each cluster for two terms doing one job, and for a fact
+Compare the board with its concept inventory, and with its loss ledger when
+there is one. Re-read each cluster for two terms doing one job, and for a fact
 that already names a missing concept; fix those on the board. Do not add or
 drop terms just to break an even count.
 

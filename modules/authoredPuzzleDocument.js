@@ -350,9 +350,12 @@ export function draftForAuthoring(draft, options = {}) {
   return { ...draft, document: documentForEditor(draft.document, options) };
 }
 
+// The construction record has its own read domain, so the complete draft
+// leaves it out.
 export function draftForMcp(draft, options = {}) {
   if (!draft || typeof draft !== "object") return draft;
-  return { ...draft, document: documentForMcp(draft.document, options) };
+  const { construction: _construction, ...rest } = draft;
+  return { ...rest, document: documentForMcp(draft.document, options) };
 }
 
 export function draftForMcpDomain(draft, domain, options = {}) {

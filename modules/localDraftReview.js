@@ -299,6 +299,7 @@ export async function mapDraftDetail(record, {
     puzzleId,
     title: record.document?.title || record.title || null,
     document,
+    construction: record.construction ?? null,
     alreadyPublished: inCheckout || publishedInContentService(contentService, puzzleId),
     // The same question the rename POST asks, so the page never offers a
     // rename the server will refuse -- withdrawn rows and git-only ids count
@@ -792,6 +793,7 @@ export function createLocalDraftReviewHandler({
       document: documentForStorage(authoredDocument, { categoryRegistry: registry }),
       actor: publicationActor,
       layout: publishLayout,
+      construction: record.construction,
       markRevised
     });
     // The snapshot is live from here on. A failure in what follows is

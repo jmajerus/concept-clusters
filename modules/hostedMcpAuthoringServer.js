@@ -46,6 +46,7 @@ import {
   applyAuthoredDomain,
   applyAuthoredDomainPatch,
   AUTHORING_READ_DOMAINS,
+  CONSTRUCTION_DOMAIN,
   assertNoAgentProtectedFields,
   assertNoWriteOnceDrift,
   projectAuthoredDocument
@@ -87,7 +88,7 @@ import {
 import { creditableChangeScore, isSubstantialChange } from "./authoringChangeScore.js";
 import { createMcpStampContext, persistAuthoringAssistanceStamp } from "./authoringAssistanceLog.js";
 import { AUTHORING_GUIDANCE_VERSION } from "./authoringGuidanceVersion.js";
-import { puzzleInventoryReport } from "./puzzleInventory.js";
+import { compareInventoryWithBoard, puzzleInventoryReport } from "./puzzleInventory.js";
 import {
   MCP_TOOL_CATALOG_TOOL,
   toolCatalogDescription,
@@ -106,6 +107,7 @@ import { CC, ONTOLOGY_PUZZLE_GRAPH_PREFIX, ONTOLOGY_TAXONOMY_GRAPH } from "./ont
 import { OntologyStoreError } from "./ontologyStore.js";
 import { ESSAY_SOURCE_MAX_LENGTH, EssaysUnavailableError, essayIdFor } from "./essays.js";
 import { stampsOfKind } from "./provenancePending.js";
+import { mcpClientInfo } from "./provenanceStampService.js";
 import { openPuzzleWorkingCopy, upsertCatalogueDraft, upsertCategoryDraft } from "./contentDocumentSeed.js";
 import { matchReviewIssue, nextReviewIssueId, publishedRowOrNull } from "./contentDocumentRepository.js";
 import {
@@ -145,6 +147,7 @@ import {
 
 const documentSchema = z.record(z.string(), z.unknown());
 const authoringDomainSchema = z.enum(AUTHORING_READ_DOMAINS).default("complete");
+const draftReadDomainSchema = z.enum([...AUTHORING_READ_DOMAINS, CONSTRUCTION_DOMAIN]).default("complete");
 const authoringPhaseSchema = z.object({
   phase: z.enum(AUTHORING_PHASES).default("complete"),
   profile: z.enum(AUTHORING_PROFILES).optional()
@@ -411,6 +414,14 @@ const CREATE = Object.freeze({
   openWorldHint: false
 });
 
+// Writes the server's own record of the call; repeating it changes nothing.
+const KEEP = Object.freeze({
+  readOnlyHint: false,
+  destructiveHint: false,
+  idempotentHint: true,
+  openWorldHint: false
+});
+
 const WRITE = Object.freeze({
   readOnlyHint: false,
   destructiveHint: false,
@@ -608,6 +619,20 @@ async function repositorySupports(repository, method) {
     return Boolean(await repository.supports(method));
   }
   return typeof repository[method] === "function";
+}
+
+// What the server keeps about a checked inventory. The client part is only
+// what the client says of itself.
+function constructionRecord(inventory, info) {
+  const client = Object.fromEntries(["name", "version", "model"]
+    .filter(key => typeof info?.[key] === "string" && info[key].trim())
+    .map(key => [key, info[key].trim()]));
+  return {
+    inventory,
+    checkedAt: new Date().toISOString(),
+    ...(Object.keys(client).length ? { client } : {}),
+    guidance: AUTHORING_GUIDANCE_VERSION
+  };
 }
 
 function analyticsTarget(toolName, args) {
@@ -910,6 +935,23 @@ export function createAuthoringMcpServer({
       markRevised: false
     });
     return { published, publicationErrors: null };
+  }
+
+  // The checked inventory a new draft is made from: the one the caller
+  // names, otherwise one kept under the draft's own id.
+  async function keptInventoryFor(inventoryId, draftId) {
+    const supported = await repositorySupports(draftRepository, "getKeptPuzzleInventory");
+    const kept = supported
+      ? await draftRepository.getKeptPuzzleInventory({ inventoryId: inventoryId || draftId, actor })
+      : null;
+    if (inventoryId && !kept) {
+      throw new Error(
+        `No checked inventory is kept as "${inventoryId}". ` + (supported
+          ? "Pass the id of an inventory that passed check_puzzle_inventory, or omit inventory_id."
+          : "This server does not keep inventories; omit inventory_id.")
+      );
+    }
+    return kept;
   }
 
   async function authoringPuzzles({ categoryRegistry = null } = {}) {
@@ -1566,23 +1608,41 @@ export function createAuthoringMcpServer({
       "get_workflow_guidance describes under topic=puzzle-inventory. blocking lists what must be fixed: a distinction " +
       "with no job, terms, or source; a term filed twice; missing exclusions; a connection with no reason. sizing says " +
       "whether the map fits one board, and nextStep names the next call. Equal and unequal term counts both pass. " +
-      "Nothing is stored, so keep the inventory in the conversation.",
+      "An inventory that passes is kept under its id, replacing an earlier check of the same id, and " +
+      "create_puzzle_draft attaches it to the puzzle. It changes no puzzle.",
     inputSchema: z.object({ inventory: documentSchema }),
-    annotations: READ_ONLY
-  }, tracked("check_puzzle_inventory", safe(async ({ inventory }) => {
+    annotations: KEEP
+  }, tracked("check_puzzle_inventory", safe(async ({ inventory }, ctx) => {
     const report = puzzleInventoryReport(inventory);
+    if (!report.ok) {
+      return success(`The inventory has ${report.blocking.length} blocking gaps.`, { ...report, kept: false });
+    }
+    // Keeping the record is for later review, so a failure never fails the check.
+    let kept = false;
+    try {
+      if (await repositorySupports(draftRepository, "keepPuzzleInventory")) {
+        await draftRepository.keepPuzzleInventory({
+          inventoryId: inventory.id.trim(),
+          construction: constructionRecord(inventory, mcpClientInfo(ctx, server)),
+          actor
+        });
+        kept = true;
+      }
+    } catch (error) {
+      console.warn(`Could not keep inventory ${inventory.id}: ${error?.message || error}`);
+    }
     return success(
-      report.ok
-        ? "The inventory is complete."
-        : `The inventory has ${report.blocking.length} blocking gaps.`,
-      report
+      kept
+        ? `The inventory is complete and kept as ${inventory.id.trim()}.`
+        : "The inventory is complete. It could not be kept with the puzzle, so keep it in the conversation.",
+      { ...report, kept }
     );
   })));
 
   server.registerTool("create_puzzle_draft", {
     title: "Create puzzle draft",
     description:
-      "Create a private durable draft from a supplied complete document or a minimal skeleton. The server canonicalizes the supplied document before assigning revision 1; no follow-up normalization save is needed. Before creating a new topic puzzle (no puzzleKind), write its concept inventory (get_workflow_guidance with topic=puzzle-inventory) and run check_puzzle_inventory. A complete simplified puzzle may then be saved in this one call; get_authoring_schema and phased guidance are optional. This input is deliberately permissive because drafts may also be incomplete. Set seed_from_published=true with puzzle_id to copy a published D1 snapshot into a working copy without overwriting an existing draft. Git is not a runtime fallback. " + WRITE_RECEIPT + " " + RECOVER_AFTER_WRITE_ERROR,
+      "Create a private durable draft from a supplied complete document or a minimal skeleton. The server canonicalizes the supplied document before assigning revision 1; no follow-up normalization save is needed. Before creating a new topic puzzle (no puzzleKind), write its concept inventory (get_workflow_guidance with topic=puzzle-inventory) and run check_puzzle_inventory. The checked inventory with the same id as the draft is attached to it; pass inventory_id when the inventory has another id, as when one inventory became several boards. A complete simplified puzzle may then be saved in this one call; get_authoring_schema and phased guidance are optional. This input is deliberately permissive because drafts may also be incomplete. Set seed_from_published=true with puzzle_id to copy a published D1 snapshot into a working copy without overwriting an existing draft. Git is not a runtime fallback. " + WRITE_RECEIPT + " " + RECOVER_AFTER_WRITE_ERROR,
     inputSchema: z.object({
       draft_id: draftIdSchema.optional(),
       document: documentSchema.optional(),
@@ -1590,6 +1650,7 @@ export function createAuthoringMcpServer({
       title: z.string().min(1).optional(),
       category: z.string().min(1).optional(),
       seed_from_published: z.boolean().optional(),
+      inventory_id: z.string().trim().min(1).optional(),
       base_commit_sha: z.string().min(7).optional()
     }).superRefine((value, ctx) => {
       if (value.seed_from_published) {
@@ -1605,6 +1666,13 @@ export function createAuthoringMcpServer({
             code: "custom",
             path: ["puzzle_id"],
             message: "puzzle_id or draft_id is required when seed_from_published is true"
+          });
+        }
+        if (value.inventory_id) {
+          ctx.addIssue({
+            code: "custom",
+            path: ["inventory_id"],
+            message: "omit inventory_id when seed_from_published is true; a published puzzle keeps its own inventory"
           });
         }
         return;
@@ -1674,6 +1742,7 @@ export function createAuthoringMcpServer({
     for (const candidate of new Set([args.draft_id, document.id].filter(Boolean))) {
       await assertPuzzleIdIsUnpublished(candidate);
     }
+    const construction = await keptInventoryFor(args.inventory_id, args.draft_id || document.id);
     const settled = settleAgentPresentationColors(document, null);
     const { document: stamped, stampRecords } = await stampDocumentAssistanceFromMcp(settled, {
       ctx,
@@ -1688,11 +1757,13 @@ export function createAuthoringMcpServer({
       draftId,
       document: stamped,
       actor,
-      baseCommitSha: args.base_commit_sha || null
+      baseCommitSha: args.base_commit_sha || null,
+      ...(construction ? { construction } : {})
     });
     await persistStampRecords(stampRecords, draftId);
     return success(`Created draft ${draftId}.` + storedInconsistencyNote(normalization), {
       draft: draftWriteReceipt(draft),
+      inventoryId: construction?.inventory?.id ?? null,
       ...(normalization && !normalization.document
         ? { normalization: { applied: false, errors: normalization.errors } }
         : {})
@@ -1706,7 +1777,9 @@ export function createAuthoringMcpServer({
       "a focused pass passes domain=content, domain=pedagogy, domain=lesson, or domain=classification. " +
       "The default complete domain " +
       "includes all agent-authored puzzle content, classification, pedagogy, and the lesson; request content, " +
-      "classification, pedagogy, or lesson to receive only that write domain. Pedagogy includes content " +
+      "classification, pedagogy, or lesson to receive only that write domain. " +
+      "domain=construction is read-only and for reviews: the concept inventory the puzzle was made from, and the " +
+      "terms the board dropped, added, or moved since. Pedagogy includes content " +
       "and classification as read-only context. The lesson includes the subject as read-only context and " +
       "writes the learning introduction plus info.citations. Content and classification include the other as " +
       "read-only context where a pass needs it. " +
@@ -1714,11 +1787,25 @@ export function createAuthoringMcpServer({
       "agent-facing document projections.",
     inputSchema: z.object({
       draft_id: draftIdSchema,
-      domain: authoringDomainSchema
+      domain: draftReadDomainSchema
     }),
     annotations: READ_ONLY
   }, tracked("get_puzzle_draft", safe(async ({ draft_id, domain = "complete" }) => {
     const stored = await draftRepository.get({ draftId: draft_id, actor });
+    if (domain === CONSTRUCTION_DOMAIN) {
+      const construction = stored.construction ?? null;
+      return success(
+        construction
+          ? `Loaded the construction record of draft ${draft_id}.`
+          : `Draft ${draft_id} has no construction record.`,
+        {
+          draft: { draftId: stored.draftId, revision: stored.revision, domain, construction },
+          boardChanges: construction
+            ? compareInventoryWithBoard(construction.inventory, stored.document)
+            : null
+        }
+      );
+    }
     const registry = await categoryRegistry();
     const draft = domain === "complete"
       ? draftForMcp(stored, { categoryRegistry: registry })

@@ -1139,6 +1139,7 @@ When one request asks for several puzzles, write and check every inventory
 before creating the first draft. A finished board in the conversation becomes
 the pattern for the next one.
 
+The server keeps an inventory that passes, for later reviews of the puzzle.
 Keep the inventory, split plan, and loss ledger in the conversation. When the
 request names a batch manifest or a working folder, save them there too, so a
 resumed run starts from the inventory and not from memory.`;
@@ -1156,6 +1157,8 @@ const PUZZLE_FIT_WORKFLOW = `# Fitting an approved inventory onto a board
 2. Map the inventory onto the board and write the loss ledger, as below. The
    cluster and bridge counts are whatever the inventory yields.
 3. Save the board with create_puzzle_draft and call validate_puzzle_draft.
+   When the draft's id differs from the inventory's, as on the boards of a
+   split, pass inventory_id.
 4. Show the board and its ledger to the person, unless the request already
    authorizes editorial decisions.
 5. Add notes, lenses, and the lesson in later passes, with

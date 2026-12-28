@@ -49,7 +49,8 @@ published puzzle.
 
 A new topic puzzle starts from a concept inventory
 (`get_workflow_guidance` with `topic: "puzzle-inventory"`, then
-`check_puzzle_inventory`). An agent may then compose the entire simplified
+`check_puzzle_inventory`, which keeps an inventory that passes so
+`create_puzzle_draft` can attach it). An agent may then compose the entire simplified
 puzzle and store it in one `create_puzzle_draft` call. The server does not
 enforce the inventory: guidance/schema phases are optional aids, not
 server-side gates, and draft create/save have no approval token. A client may

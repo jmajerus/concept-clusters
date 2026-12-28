@@ -174,6 +174,7 @@ import * as d1LostResponse from "./d1-lost-response.mjs";
 import * as derivedRowMemo from "./derived-row-memo.mjs";
 import * as lanAuthoringAccess from "./lan-authoring-access.mjs";
 import * as postgresDraftTransaction from "./postgres-draft-transaction.mjs";
+import * as constructionRecord from "./construction-record.mjs";
 import * as citationBackfill from "./citation-backfill.mjs";
 import * as zoteroBibtexFiling from "./zotero-bibtex-filing.mjs";
 import * as taxonomySnapshot from "./taxonomy-snapshot.mjs";
@@ -204,7 +205,7 @@ const allTests = [
   nonCryptographicHash,
   skillRevisionStamp,
   wikiLinkCheck, reviewWorkflow, d1LargeColumnCache, d1LostResponse, derivedRowMemo,
-  lanAuthoringAccess, postgresDraftTransaction, citationBackfill, zoteroBibtexFiling, taxonomySnapshot, ontologyGraph, ontologySync, subjectsSubscriber, domainRegistry, subjectCopyEditor, mcpOntology, publishedReplica, dispatchPlayDeploy,
+  lanAuthoringAccess, postgresDraftTransaction, constructionRecord, citationBackfill, zoteroBibtexFiling, taxonomySnapshot, ontologyGraph, ontologySync, subjectsSubscriber, domainRegistry, subjectCopyEditor, mcpOntology, publishedReplica, dispatchPlayDeploy,
   mcpPortalSync, mcpToolCatalog
 ];
 
@@ -224,7 +225,7 @@ const quickTests = [
   authoringWorkspace, saveWorkingDraft, stagingPlayLinks, boot, puzzleManifest, publicPlay, librarySearchEngine, catalogueNavigation, geometryVisibleSegment,
   circleMemberOrder, layoutHints, layoutBoardSettings, legacyBoardLift, firstPublishedBackfill, graphLayoutRepair, playerLayoutEffort, layoutPassJobs, autoLayoutWatcher, singleClusterLayout,
   categoryReferenceMigration, contentCanonicalization, nonCryptographicHash, skillRevisionStamp, wikiLinkCheck, reviewWorkflow, d1LargeColumnCache, d1LostResponse, derivedRowMemo,
-  lanAuthoringAccess, postgresDraftTransaction, citationBackfill, zoteroBibtexFiling, taxonomySnapshot, ontologyGraph, ontologySync, subjectsSubscriber, domainRegistry, subjectCopyEditor, mcpOntology, publishedReplica, dispatchPlayDeploy,
+  lanAuthoringAccess, postgresDraftTransaction, constructionRecord, citationBackfill, zoteroBibtexFiling, taxonomySnapshot, ontologyGraph, ontologySync, subjectsSubscriber, domainRegistry, subjectCopyEditor, mcpOntology, publishedReplica, dispatchPlayDeploy,
   mcpPortalSync, mcpToolCatalog
 ];
 
@@ -276,7 +277,7 @@ const sideTests = {
     localD1Workspace, loadProjectEnv, authoringWorkspace, saveWorkingDraft, stagingPlayLinks,
     localDevHttp, localDevHousekeep, playCorpus, boardAdministration, domains, wikiLinkCheck, reviewWorkflow,
     boardLimitWaivers, mcpWaiverChatApproval, layoutPassJobs, autoLayoutWatcher, legacyBoardLift, firstPublishedBackfill, d1LargeColumnCache, d1LostResponse, derivedRowMemo,
-    lanAuthoringAccess, postgresDraftTransaction, citationBackfill, zoteroBibtexFiling, taxonomySnapshot, ontologyGraph, ontologySync, subjectsSubscriber, domainRegistry, subjectCopyEditor, mcpOntology, publishedReplica, dispatchPlayDeploy,
+    lanAuthoringAccess, postgresDraftTransaction, constructionRecord, citationBackfill, zoteroBibtexFiling, taxonomySnapshot, ontologyGraph, ontologySync, subjectsSubscriber, domainRegistry, subjectCopyEditor, mcpOntology, publishedReplica, dispatchPlayDeploy,
     mcpPortalSync, mcpToolCatalog
   ]),
   shared: new Set([

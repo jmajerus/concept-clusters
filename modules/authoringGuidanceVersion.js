@@ -229,7 +229,9 @@
 // 6.28: same review bar. get_workflow_guidance with topic=puzzle-review serves
 // the review procedure, and completing a review refuses edits made since
 // action=begin that were not filed as a proposal.
+// 6.29: same review bar. A checked inventory is kept with the puzzle made from
+// it, and a review reads it with get_puzzle_draft domain=construction.
 export const AUTHORING_GUIDANCE_VERSION = Object.freeze({
   major: 6,
-  minor: 28
+  minor: 29
 });
