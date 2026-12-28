@@ -226,7 +226,10 @@
 // 6.27: same review bar. A new topic puzzle starts from a concept inventory:
 // get_workflow_guidance serves the inventory, split, and fit steps, and
 // check_puzzle_inventory checks the map before a draft exists.
+// 6.28: same review bar. get_workflow_guidance with topic=puzzle-review serves
+// the review procedure, and completing a review refuses edits made since
+// action=begin that were not filed as a proposal.
 export const AUTHORING_GUIDANCE_VERSION = Object.freeze({
   major: 6,
-  minor: 27
+  minor: 28
 });

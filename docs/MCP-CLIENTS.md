@@ -434,6 +434,11 @@ For a new topic puzzle, add:
 > `topic: "puzzle-inventory"`, and pass `check_puzzle_inventory` before
 > creating a draft.
 
+To have an existing puzzle reviewed, ask for this instead:
+
+> Review the next puzzle due: call `get_workflow_guidance` with
+> `topic: "puzzle-review"` and follow it. File changes as a proposal.
+
 When the work later enters MCP catalogue/category tools, call
 `get_workflow_guidance` with `topic: "catalogue"`.
 Catalogue membership and subject copy are D1: `update_subject_copy` /

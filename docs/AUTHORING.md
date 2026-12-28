@@ -23,7 +23,8 @@ agent context is deliberately progressive:
    when the focused views do not resolve a problem.
 5. Start a new topic puzzle from a concept inventory. Without the skill, call
    `get_workflow_guidance` with `topic: "puzzle-inventory"`, then
-   `check_puzzle_inventory`, before creating a draft. Call the same tool with
+   `check_puzzle_inventory`, before creating a draft. Review an existing puzzle
+   with `topic: "puzzle-review"`. Call the same tool with
    `topic: "catalogue"` when entering the catalogue/category tools. On the LAN
    authoring server, humans use Publish/Cue on `/admin/drafts`,
    `/admin/categories`, and `/admin/catalogues`.

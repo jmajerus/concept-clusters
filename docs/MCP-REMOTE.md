@@ -39,7 +39,13 @@ A completed agent review stores its event with the working copies and sets
 `last_agent_reviewed_at` on the published D1 row. An unpublished puzzle has
 no such row, so `record_agent_puzzle_review` with the default action
 `complete` returns `Unknown puzzle: <id>`. Issue actions do not need a
-published row.
+published row. `complete` also refuses while the working copy has edits since
+`action=begin` that no proposal holds, unless the outcome is `unchanged`,
+which records with a reminder naming the fields. A review with no
+`action=begin` records with a warning when the working copy differs from the
+published puzzle.
+`list_puzzles` with `sort: "oldest_review"` is the review queue, and
+`get_workflow_guidance` with `topic: "puzzle-review"` gives the steps.
 
 A new topic puzzle starts from a concept inventory
 (`get_workflow_guidance` with `topic: "puzzle-inventory"`, then
