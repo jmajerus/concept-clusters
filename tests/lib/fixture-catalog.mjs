@@ -10,7 +10,7 @@ import { puzzleContentFingerprint, puzzleLayoutFingerprint } from "../../modules
 const COLORS = ["teal", "amber", "blue"];
 
 // Three clusters of six make a large board; two of four make a small one.
-function board({ large = false, lenses = 0 } = {}) {
+export function board({ large = false, lenses = 0 } = {}) {
   const [clusterCount, termCount] = large ? [3, 6] : [2, 4];
   const clusters = Array.from({ length: clusterCount }, (_, c) => {
     const letter = "ABC"[c];
@@ -108,28 +108,50 @@ export function compileFixture(document) {
   return puzzle;
 }
 
-/** `extra` adds a test's own documents, for a board only it needs. */
-export async function useFixtureCatalog(page, extra = []) {
-  const puzzles = [...Object.values(FIXTURES), ...extra].map(compileFixture);
+// Those modules hold helpers as well as data: swap only the data.
+async function swapLiteral(page, file, constant, value) {
+  const source = readFileSync(new URL(`../../puzzles/${file}`, import.meta.url), "utf8");
+  const literal = new RegExp(`^export const ${constant} = \\{$[\\s\\S]*?^\\};$`, "m");
+  if (!literal.test(source)) throw new Error(`puzzles/${file} no longer holds ${constant} as one literal`);
+  const swapped = source.replace(literal, () => `export const ${constant} = ${JSON.stringify(value)};`);
+  await page.route(`**/puzzles/${file}`, route => route.fulfill(script(swapped)));
+}
+
+/**
+ * Serves these documents to the page as its whole collection, through the
+ * same loader as the real one. `categoryRegistry` and `domains` replace the
+ * real subjects; without them the puzzles use those.
+ */
+export async function serveCatalog(page, documents, {
+  catalogues = [], showcaseIds = [], categoryRegistry, domains
+} = {}) {
+  const puzzles = documents.map(compileFixture);
   const manifest = puzzles.map(puzzle => ({
     id: puzzle.id,
     module: `./fixtures/${puzzle.id}.js`,
     contentFingerprint: puzzleContentFingerprint(puzzle),
     layoutFingerprint: puzzleLayoutFingerprint(puzzle.layout),
-    browse: puzzleBrowseFromFull(puzzle)
+    browse: puzzleBrowseFromFull(puzzle, categoryRegistry ? { categoryRegistry } : {})
   }));
   await page.route("**/puzzles/manifest.js", route => route.fulfill(script(
     `export const PUZZLE_MANIFEST = ${JSON.stringify(manifest)};\nexport const PUZZLE_MANIFEST_FAILURES = [];\n`
   )));
   await page.route("**/puzzles/showcase.js", route => route.fulfill(script(
-    `export const SHOWCASE_PUZZLE_IDS = new Set(["${FIXTURES.showcase.id}"]);\nexport default SHOWCASE_PUZZLE_IDS;\n`
+    `export const SHOWCASE_PUZZLE_IDS = new Set(${JSON.stringify(showcaseIds)});\nexport default SHOWCASE_PUZZLE_IDS;\n`
   )));
   await page.route("**/catalogues/index.js", route => route.fulfill(script(
-    "export const CATALOGUES = [];\nexport default CATALOGUES;\n"
+    `export const CATALOGUES = ${JSON.stringify(catalogues)};\nexport default CATALOGUES;\n`
   )));
+  if (categoryRegistry) await swapLiteral(page, "categories.js", "CATEGORIES", categoryRegistry);
+  if (domains) await swapLiteral(page, "domains.js", "DOMAINS", domains);
   for (const puzzle of puzzles) {
     await page.route(`**/puzzles/fixtures/${puzzle.id}.js`, route => route.fulfill(script(
       `export default ${JSON.stringify(puzzle)};\n`
     )));
   }
+}
+
+/** `extra` adds a test's own documents, for a board only it needs. */
+export async function useFixtureCatalog(page, extra = []) {
+  await serveCatalog(page, [...Object.values(FIXTURES), ...extra], { showcaseIds: [FIXTURES.showcase.id] });
 }

@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
-import { domainCatalogues, levelCatalogues, newPuzzles } from "../modules/catalogueRegistry.js";
-import { PUZZLES } from "../puzzles/index.js";
+import { CATALOGUES, CATEGORIES, NEWEST_IDS, PUZZLES, useFixtureLibrary } from "./lib/fixture-library.mjs";
 
 export const name = "catalogues: Library hierarchy, context, history, sharing, and progress";
 
@@ -18,26 +17,33 @@ async function waitForPuzzle(page, id) {
   id);
 }
 
+const puzzleIds = page => page.evaluate(() =>
+  Array.from(document.querySelectorAll("#overview-list [data-puzzle-id]"))
+    .map(card => card.dataset.puzzleId)
+);
+
+const texts = (page, selector) => page.locator(`#overview-list ${selector}`).allTextContents();
+const activeCatalogue = page => page.evaluate(() => CC.activeCatalogue.id);
+const param = (page, key) => new URL(page.url()).searchParams.get(key);
+const fitsViewport = page =>
+  page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+
+// A catalogue's "By subject" index: each category with its rows of titles.
+const subjectRows = page => page.evaluate(() =>
+  Object.fromEntries(
+    Array.from(document.querySelectorAll("#overview-list .category-group-heading")).map(heading => {
+      const rows = [];
+      for (let row = heading.nextElementSibling;
+        row && row.classList.contains("subject-summary-row");
+        row = row.nextElementSibling) rows.push(row.textContent);
+      return [heading.textContent, rows];
+    })
+  )
+);
+
 async function completeCurrentPuzzle(page) {
   await page.click("#show-solution");
-  await page.waitForFunction(() =>
-    CC.state.phase === "complete" ||
-      ["lens-selecting", "lens-assigning"].includes(CC.state.phase)
-  );
-  if (await page.evaluate(() => CC.state.phase === "lens-assigning")) {
-    await page.evaluate(() => {
-      for (const lens of CC.state.puzzle.lenses) {
-        for (const word of lens.targets) {
-          CC.state.assignLens(
-            CC.state.nodes.find(node => node.word === word),
-            lens.id
-          );
-        }
-      }
-    });
-    await page.click("#lens-check");
-    return;
-  }
+  await page.waitForFunction(() => ["complete", "lens-selecting"].includes(CC.state.phase));
   while (await page.evaluate(() => CC.state.phase !== "complete")) {
     await page.evaluate(() => {
       const lens = CC.state.puzzle.lenses[CC.state.lensIndex];
@@ -48,10 +54,8 @@ async function completeCurrentPuzzle(page) {
       }
     });
     await page.click("#lens-check");
-    await page.click("#lens-next");
-    await page.waitForFunction(() =>
-      CC.state.phase === "complete" || CC.state.phase === "lens-selecting"
-    );
+    // Checking the last lens completes the puzzle; the others need "Next".
+    if (await page.evaluate(() => CC.state.phase === "lens-revealed")) await page.click("#lens-next");
   }
 }
 
@@ -70,267 +74,120 @@ export async function run(page, baseURL) {
     if (message.type() === "error") errors.push(message.text());
   });
   await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+  await useFixtureLibrary(page);
+  const open = async (query, title) => {
+    await page.goto(`${baseURL}/index.html${query}`);
+    await waitForOverview(page, title);
+  };
 
   // The parameter-free root is the main Library landing page.
-  await page.goto(`${baseURL}/index.html`);
-  await page.evaluate(() => localStorage.clear());
-  await page.reload();
-  await waitForOverview(page, "Library");
+  await open("", "Library");
   assert.equal(await page.locator("#puzzle-view").isVisible(), false);
   assert.equal(await page.textContent("#browse-puzzles"), "Library");
 
-  // The global Library control exposes All Puzzles, New Puzzles, the
-  // derived level and domain catalogues, and every curated catalogue that
-  // isn't suppressed for being nested under a meta catalogue
-  // (modules/catalogueRegistry.js's libraryCatalogues), with totals
-  // derived from canonical data.
-  const derivedIds = [
-    ...levelCatalogues(PUZZLES),
-    ...domainCatalogues(PUZZLES)
-  ].map(catalogue => catalogue.id);
-  const expectedLibraryIds = await page.evaluate(derived => {
-    const nested = new Set(
-      CC.CATALOGUES.filter(c => c.kind === "meta").flatMap(c => c.entries.map(e => e.id))
-    );
-    return [
-      "all",
-      "new",
-      ...derived,
-      ...CC.CATALOGUES
-        .filter(c => c.kind === "meta" || !nested.has(c.id) || c.showInLibrary)
-        .map(c => c.id)
-    ];
-  }, derivedIds);
-  await page.goto(`${baseURL}/index.html?puzzle=energy-flow`);
-  await waitForPuzzle(page, "energy-flow");
+  // The Library control lists All, New, the derived level and domain
+  // catalogues, then every curated one that isn't suppressed for being
+  // nested under a meta catalogue.
+  await page.goto(`${baseURL}/index.html?puzzle=bake-1`);
+  await waitForPuzzle(page, "bake-1");
   await page.click("#browse-puzzles");
   await waitForOverview(page, "Library");
   assert.equal(new URL(page.url()).searchParams.has("library"), true);
-  assert.equal(await page.locator(".catalogue-card").count(), expectedLibraryIds.length);
   assert.equal(await page.locator(".overview-share").isHidden(), true);
-  const libraryData = await page.evaluate(() =>
-    Array.from(document.querySelectorAll(".catalogue-card")).map(card => ({
-      id: card.dataset.catalogueId,
-      text: card.textContent.replace(/\s+/g, " ").trim()
-    }))
+  const cards = await page.evaluate(() =>
+    Array.from(document.querySelectorAll(".catalogue-card")).map(card => [
+      card.dataset.catalogueId,
+      card.textContent.match(/\b(\d+) puzzles?\b/)[1],
+      ...(card.querySelector(".badge-new") ? ["New"] : [])
+    ].join(" "))
   );
-  assert.deepEqual(libraryData.map(row => row.id), expectedLibraryIds);
-  assert.match(
-    libraryData.find(row => row.id === "all").text,
-    new RegExp(`\\b${await page.evaluate(() => CC.PUZZLES.length)} puzzles\\b`)
-  );
-  // New Puzzles' count is a bounded 10% of the library, not a fixed
-  // number, so it stays meaningful as the catalog grows -- computed here
-  // the same way modules/catalogueRegistry.js's newPuzzlesCount does,
-  // independently, rather than asserting a number that would go stale.
-  const newPuzzlesCount = await page.evaluate(() =>
-    Math.min(20, Math.max(5, Math.ceil(CC.PUZZLES.length * 0.1)))
-  );
-  assert.match(
-    libraryData.find(row => row.id === "new").text,
-    new RegExp(`\\b${newPuzzlesCount} puzzles\\b`)
-  );
-  // Catalogues nested under a meta catalogue don't get their own Library
-  // card (suppressed, see expectedLibraryIds above), so only check those
-  // that actually render one. A meta catalogue's own count is the deduped
-  // union of its children's puzzles, not entries.length (its entries are
-  // other catalogues' ids, not puzzles).
-  for (const catalogue of await page.evaluate(() => {
-    const puzzleById = new Map(CC.PUZZLES.map(puzzle => [puzzle.id, puzzle]));
-    const catalogueById = new Map(CC.CATALOGUES.map(item => [item.id, item]));
-    const puzzlesFor = item => {
-      if (item.kind !== "meta") {
-        return item.entries.flatMap(entry => puzzleById.has(entry.id) ? [entry.id] : []);
-      }
-      const seen = new Set();
-      for (const entry of item.entries) {
-        const child = catalogueById.get(entry.id);
-        for (const id of puzzlesFor(child)) seen.add(id);
-      }
-      return [...seen];
-    };
-    return CC.CATALOGUES.map(item => ({ id: item.id, count: puzzlesFor(item).length }));
-  })) {
-    const row = libraryData.find(item => item.id === catalogue.id);
-    if (!row) continue;
-    assert.match(row.text, new RegExp(`\\b${catalogue.count} puzzles\\b`));
-  }
+  // A card is "New" when it holds one of the newest puzzles or is one of
+  // the last-added catalogues itself (here two of twelve). All, New and the
+  // domains never are, though each holds new puzzles.
+  assert.deepEqual(cards, [
+    "all 28",
+    "new 5",
+    "level-introductory 2",
+    "level-advanced 1 New",
+    "domain-crafts 13",
+    "domain-mind 5",
+    "domain-water 8",
+    "first-steps 6 New",
+    "eight-stops 8",
+    "hidden-threads 3",
+    "opposites 3 New",
+    "mixed-bag 4 New",
+    "with-essay 2",
+    "both-halves 4",
+    "stays-visible 2",
+    "see-further 2 New",
+    "late-arrival 2 New"
+  ]);
 
-  // A catalogue's Library card shows a "New" badge if it contains one of
-  // the current newest puzzles, OR if the catalogue itself is among the
-  // most recently added catalogues (a catalogue can be newly minted from
-  // older puzzles -- neither signal alone is sufficient). All Puzzles and
-  // New Puzzles never do, even though All Puzzles technically always
-  // qualifies under the first signal.
-  const expectedBadged = await page.evaluate(({ puzzleCount, catalogueCount }) => {
-    const newPuzzleIds = new Set(CC.PUZZLES.slice(-puzzleCount).map(puzzle => puzzle.id));
-    const recentCatalogueIds = new Set(
-      CC.CATALOGUES.slice(-catalogueCount).map(catalogue => catalogue.id)
-    );
-    const catalogueById = new Map(CC.CATALOGUES.map(item => [item.id, item]));
-    const nested = new Set(
-      CC.CATALOGUES.filter(c => c.kind === "meta").flatMap(c => c.entries.map(e => e.id))
-    );
-    // Only candidates that actually render a Library card (see
-    // expectedLibraryIds above) can carry a badge, and a meta catalogue's
-    // "contains a new puzzle" check has to look through its children,
-    // since its own entries are other catalogues' ids, not puzzles.
-    const containsNewPuzzle = catalogue => catalogue.kind === "meta"
-      ? catalogue.entries.some(entry => containsNewPuzzle(catalogueById.get(entry.id) || { entries: [] }))
-      : catalogue.entries.some(entry => newPuzzleIds.has(entry.id));
-    return CC.CATALOGUES
-      .filter(catalogue => catalogue.kind === "meta" || !nested.has(catalogue.id) || catalogue.showInLibrary)
-      .filter(catalogue => containsNewPuzzle(catalogue) || recentCatalogueIds.has(catalogue.id))
-      .map(catalogue => catalogue.id);
-  }, {
-    puzzleCount: newPuzzlesCount,
-    catalogueCount: await page.evaluate(() =>
-      Math.min(3, Math.max(1, Math.ceil(CC.CATALOGUES.length * 0.15)))
-    )
-  });
-  const actualBadged = await page.evaluate(() =>
-    Array.from(document.querySelectorAll(".catalogue-card"))
-      .filter(card => card.querySelector(".badge-new"))
-      .map(card => card.dataset.catalogueId)
-  );
-  // A level catalogue carries the badge like any other card when it
-  // contains a new puzzle; domain catalogues never do (see hasNew in
-  // overviewRenderer.js -- twelve partitions of the whole collection
-  // would keep it permanently lit), same as All/New Puzzles.
-  const newIds = new Set(newPuzzles(PUZZLES).map(puzzle => puzzle.id));
-  const badgedLevelIds = levelCatalogues(PUZZLES)
-    .filter(catalogue => catalogue.entries.some(entry => newIds.has(entry.id)))
-    .map(catalogue => catalogue.id);
-  assert.deepEqual(actualBadged.sort(), [...expectedBadged, ...badgedLevelIds].sort());
-  assert.equal(await page.locator('[data-catalogue-id="all"] .badge-new').count(), 0);
-  assert.equal(await page.locator('[data-catalogue-id="new"] .badge-new').count(), 0);
-  assert.equal(await page.locator('[data-catalogue-id^="domain-"] .badge-new').count(), 0);
-
-  // New Puzzles is the last N PUZZLES by array position (append-only, so
-  // position already means "newest"), reversed to show newest first --
-  // and it behaves like any other catalogue card: clicking it routes to
-  // the standard category-grouped overview screen.
+  // New Puzzles opens like any other card, newest first.
   await page.locator('[data-catalogue-id="new"]').click();
   await waitForOverview(page, "New Puzzles");
-  assert.equal(new URL(page.url()).searchParams.get("catalogue"), "new");
-  const expectedNewIds = await page.evaluate(count =>
-    CC.PUZZLES.slice(-count).reverse().map(puzzle => puzzle.id),
-  newPuzzlesCount);
+  assert.equal(param(page, "catalogue"), "new");
   await page.locator('[data-catalogue-view="all"]').click();
   await waitForOverview(page, "All puzzles in New Puzzles");
-  assert.deepEqual(
-    await page.evaluate(() =>
-      Array.from(document.querySelectorAll("#overview-list [data-puzzle-id]"))
-        .map(card => card.dataset.puzzleId)
-    ),
-    expectedNewIds
-  );
-  await page.goto(`${baseURL}/index.html?library`);
-  await waitForOverview(page, "Library");
+  assert.deepEqual(await puzzleIds(page), NEWEST_IDS);
 
-  // An ordered catalogue's whole puzzle list shows inline regardless of
-  // count -- Media Literacy and Civic Reasoning is ordered (the default)
-  // with 8 puzzles, well past what used to be a count threshold, but
-  // count isn't the gate anymore (isOrderedCatalogue in
-  // overviewRenderer.js): no "All puzzles" card, and "Browse by subject"
-  // becomes the plain-text "By subject" summary, not category cards --
-  // same treatment Disentanglements (3 puzzles) gets below, for the
-  // same reason.
-  await page.locator('[data-catalogue-id="media-literacy-civic-reasoning"]').click();
-  await waitForOverview(page, "Media Literacy and Civic Reasoning");
-  assert.equal(
-    new URL(page.url()).searchParams.get("catalogue"),
-    "media-literacy-civic-reasoning"
+  // An ordered catalogue (the default) lists all its puzzles in sequence,
+  // however many: no "All puzzles" card, and the subjects are a plain-text
+  // index rather than cards.
+  await open("?library", "Library");
+  await page.locator('[data-catalogue-id="eight-stops"]').click();
+  await waitForOverview(page, "Eight Stops");
+  assert.equal(param(page, "catalogue"), "eight-stops");
+  assert.deepEqual(
+    await puzzleIds(page),
+    CATALOGUES.find(({ id }) => id === "eight-stops").entries.map(({ id }) => id)
   );
   assert.equal(await page.locator(".catalogue-all-card").count(), 0);
-  assert.equal(
-    await page.textContent("#overview-list h3.overview-section-heading"),
-    "By subject"
-  );
-  assert.equal(
-    await page.locator("#overview-list .category-card[data-category]").count(),
-    0
-  );
-  assert.equal(
-    await page.locator("#overview-list [data-puzzle-id]").count(),
-    8
-  );
+  assert.deepEqual(await texts(page, "h3.overview-section-heading"), ["By subject"]);
+  assert.equal(await page.locator("#overview-list .category-card").count(), 0);
 
-  // Marking it unordered flips the whole screen: "Browse by subject"
-  // goes back to per-category groups -- both of which inline here,
-  // since per-category inlining is only available for an unordered
-  // catalogue in the first place and both categories (History & Society
-  // 2, Media & Information Literacy 6) sit at or below
-  // INLINE_PUZZLE_LIST_THRESHOLD -- and because every category inlines,
-  // the "All puzzles" card stays away too (everyCategoryInlines): it
-  // would lead to the same puzzles under the same headings. The card case (a
-  // category above the threshold staying a card in an unordered
-  // catalogue, and its hover info) is covered by tests/domains.mjs's
-  // Humanities domain catalogue. Mutating the live registry object and
-  // re-navigating client-side (not page.goto, which would reload a
-  // fresh, unmutated module instance) exercises this without a
-  // dedicated fixture catalogue.
+  // Unordered, the same catalogue lists its puzzles under their subjects
+  // instead, and still has no "All puzzles" card: every one is on screen.
+  // Changing the page's own copy and staying in the page keeps the change.
   await page.evaluate(() => {
-    CC.CATALOGUES.find(c => c.id === "media-literacy-civic-reasoning").ordered = false;
+    CC.CATALOGUES.find(catalogue => catalogue.id === "eight-stops").ordered = false;
   });
   await page.click("#browse-puzzles");
   await waitForOverview(page, "Library");
-  await page.locator('[data-catalogue-id="media-literacy-civic-reasoning"]').click();
-  await waitForOverview(page, "Media Literacy and Civic Reasoning");
-  assert.equal(await page.locator('[data-catalogue-view="all"]').count(), 0);
-  assert.equal(await page.locator("#overview-list .category-card[data-category]").count(), 0);
-  const inlineGroups = await page.evaluate(() =>
-    Array.from(document.querySelectorAll("#overview-list .category-group-heading"))
+  await page.locator('[data-catalogue-id="eight-stops"]').click();
+  await waitForOverview(page, "Eight Stops");
+  assert.deepEqual(await texts(page, "h3.overview-section-heading"), ["Browse by subject"]);
+  assert.equal(await page.locator(".catalogue-all-card").count(), 0);
+  assert.equal(await page.locator("#overview-list .category-card").count(), 0);
+  assert.deepEqual(await page.evaluate(() =>
+    Object.fromEntries(Array.from(document.querySelectorAll("#overview-list .category-group-heading"))
       .map(heading => [
         heading.textContent,
         heading.nextElementSibling.querySelectorAll("[data-puzzle-id]").length
-      ])
-  );
-  assert.deepEqual(Object.fromEntries(inlineGroups), {
-    "History & Society": 2,
-    "Media & Information Literacy": 6
-  });
+      ]))
+  ), { Memory: 2, Sleep: 1, "Streams & Floods": 6 });
 
-  // The category screen itself is still a real route, reached here by
-  // URL now that nothing on the unordered overview links to it directly.
-  await page.goto(
-    `${baseURL}/index.html?catalogue=media-literacy-civic-reasoning&category=media-information-literacy`
-  );
-  await waitForOverview(page, "Media & Information Literacy");
-  assert.equal(
-    new URL(page.url()).searchParams.get("catalogue"),
-    "media-literacy-civic-reasoning"
-  );
-  assert.equal(new URL(page.url()).searchParams.get("category"), "media-information-literacy");
+  // A category within a catalogue is a route of its own.
+  await open("?catalogue=eight-stops&category=running-water", "Streams & Floods");
+  assert.equal(param(page, "catalogue"), "eight-stops");
+  assert.equal(param(page, "category"), "running-water");
   assert.deepEqual(
-    (await page.evaluate(() =>
-      Array.from(document.querySelectorAll("#overview-list [data-puzzle-id]"))
-        .map(card => card.dataset.puzzleId)
-    )).sort(),
-    [
-      "ai-generated-synthetic-media",
-      "evidence-and-inference-across-disciplines",
-      "images-out-of-context",
-      "media-literacy",
-      "quotations-and-attribution",
-      "social-media-hygiene"
-    ]
+    await puzzleIds(page),
+    ["river-1", "river-2", "river-3", "river-4", "river-5", "river-6"]
   );
   assert.equal(
     await page.evaluate(() => document.getElementById("term-info").parentElement.id),
     "puzzle-overview"
   );
 
-  await page.locator('[data-puzzle-id="media-literacy"]').click();
-  await waitForPuzzle(page, "media-literacy");
-  assert.equal(
-    new URL(page.url()).searchParams.get("catalogue"),
-    "media-literacy-civic-reasoning"
-  );
-  assert.equal(await page.evaluate(() => CC.activeCatalogue.id), "media-literacy-civic-reasoning");
+  await page.locator('[data-puzzle-id="river-3"]').click();
+  await waitForPuzzle(page, "river-3");
+  assert.equal(param(page, "catalogue"), "eight-stops");
+  assert.equal(await activeCatalogue(page), "eight-stops");
   assert.match(
     await page.textContent("#context-nav"),
-    /Library.*Media Literacy and Civic Reasoning.*Media & Information Literacy/s
+    /Library.*Eight Stops.*Streams & Floods/s
   );
   assert.equal(
     await page.evaluate(() => document.getElementById("term-info").parentElement.id),
@@ -354,401 +211,179 @@ export async function run(page, baseURL) {
     "hover text sits under the board, then the selected-node message, then fact cards, then related puzzles"
   );
 
-  // A small catalogue's overview shows its puzzles inline instead of
-  // behind an "All puzzles" card -- Disentanglements has 3, at or below
-  // INLINE_PUZZLE_LIST_THRESHOLD (overviewRenderer.js), so the card that
-  // Concept Lenses (8 puzzles, just above) still shows above is replaced
-  // by the puzzle cards themselves.
-  await page.goto(`${baseURL}/index.html?catalogue=disentanglements`);
-  await waitForOverview(page, "Disentanglements");
-  assert.equal(await page.locator(".catalogue-all-card").count(), 0);
-  const disentanglementsIds = await page.evaluate(() =>
-    Array.from(document.querySelectorAll("#overview-list [data-puzzle-id]"))
-      .map(card => card.dataset.puzzleId)
-  );
-  assert.deepEqual(
-    disentanglementsIds,
-    await page.evaluate(() =>
-      CC.CATALOGUES.find(c => c.id === "disentanglements").entries.map(e => e.id)
-    )
-  );
-  // "Browse by subject" becomes a plain-text "By subject" reference
-  // index here, not cards -- every puzzle is already listed once, above,
-  // so a card leading back to a subset of the same puzzles has nothing
-  // left to offer (see renderSubjectSummary in overviewRenderer.js).
-  assert.equal(
-    await page.textContent("#overview-list h3.overview-section-heading"),
-    "By subject"
-  );
-  assert.equal(await page.locator("#overview-list .category-card").count(), 0);
-  const subjectRows = await page.evaluate(() =>
-    Object.fromEntries(
-      Array.from(document.querySelectorAll("#overview-list .category-group-heading"))
-        .map(heading => {
-          const rows = [];
-          for (let row = heading.nextElementSibling;
-            row && row.classList.contains("subject-summary-row");
-            row = row.nextElementSibling) rows.push(row.textContent);
-          return [heading.textContent, rows.join(" | ")];
-        })
-    )
-  );
-  assert.deepEqual(subjectRows, {
-    "Business & Organizations": "True Self, False Self",
-    "Philosophy": "Political Philosophy: Freedom From, Freedom To",
-    "Political Science": "Power Over, Power To• Freedom From, Freedom To",
-    "Psychology": "Power Over, Power To | Psychoanalysis: True Self, False Self"
+  // The subject index has a row for puzzles without a subcategory, then one
+  // for each subcategory, labelled once however many puzzles it has. Titles
+  // are separated by bullets, since a title can hold a comma.
+  await open("?catalogue=opposites", "Opposites");
+  assert.deepEqual(await subjectRows(page), {
+    Memory: ["Learned by Heart"],
+    Sleep: ["Drifting Off, Drifting Back• Learned by Heart", "Dreams: The Falling Dream"]
   });
-  await page.locator(`[data-puzzle-id="${disentanglementsIds[0]}"]`).click();
-  await waitForPuzzle(page, disentanglementsIds[0]);
-  assert.equal(await page.evaluate(() => CC.activeCatalogue.id), "disentanglements");
-
-  // A category where every puzzle shares one subcategory gets one row,
-  // labeled once -- not the subcategory repeated after each title.
-  // Dark Patterns' Computer Science category is exactly this case, all
-  // 7 puzzles under Computing & Society, and is what surfaced the
-  // original bug: repeating "(Computing & Society)" 7 times also broke
-  // word wrap, since the browser could split a line inside the
-  // parenthetical itself.
-  await page.goto(`${baseURL}/index.html?catalogue=dark-patterns`);
-  await waitForOverview(page, "Dark Patterns");
-  const darkPatternsRows = await page.evaluate(() =>
-    Object.fromEntries(
-      Array.from(document.querySelectorAll("#overview-list .category-group-heading"))
-        .map(heading => [heading.textContent, heading.nextElementSibling.textContent])
-    )
-  );
-  // The Computer Science value below (all 7 titles in one string) only
-  // matches if they're in a single row with one label -- an unfixed
-  // one-row-per-puzzle bug would instead put just "Choice Under
-  // Influence" in the first (and only inspected) row here, failing
-  // this comparison.
-  assert.deepEqual(darkPatternsRows, {
-    "Business & Organizations": "When Manipulation Becomes Normal• Restoring Honest Choice",
-    "Computer Science": "Computing & Society: Choice Under Influence• The Hidden Transaction" +
-      "• Manufactured Pressure• Control and Exit• After the Click" +
-      "• When Manipulation Becomes Normal• Restoring Honest Choice",
-    "Psychology": "After the Click"
+  await page.locator('[data-puzzle-id="sleep-1"]').click();
+  await waitForPuzzle(page, "sleep-1");
+  assert.equal(await activeCatalogue(page), "opposites");
+  await open("?catalogue=hidden-threads", "Hidden Threads");
+  assert.deepEqual(await subjectRows(page), {
+    Baking: ["The Lattice Crust"],
+    Memory: ["Knots That Remember"],
+    Weaving: ["Patterns: Stripes and Checks• Knots That Remember• The Lattice Crust"]
   });
 
-  // Direct routes and invalid associations resolve without cloning or
-  // falsely attributing a puzzle to a catalogue.
-  await page.goto(`${baseURL}/index.html?catalogue=getting-started`);
-  await waitForOverview(page, "Getting Started");
-  await page.goto(`${baseURL}/index.html?catalogue=getting-started&category=science`);
-  await waitForOverview(page, "Science");
-  assert.deepEqual(
-    await page.evaluate(() =>
-      Array.from(document.querySelectorAll("#overview-list [data-puzzle-id]"))
-        .map(card => card.dataset.puzzleId)
-    ),
-    ["energy-flow", "states-of-matter", "body-systems"]
-  );
-  await page.goto(`${baseURL}/index.html?puzzle=energy-flow&catalogue=getting-started&category=science`);
-  await waitForPuzzle(page, "energy-flow");
-  assert.equal(await page.evaluate(() => CC.activeCatalogue.id), "getting-started");
-
-  await page.goto(`${baseURL}/index.html?puzzle=energy-flow&catalogue=concept-lenses`);
-  await waitForPuzzle(page, "energy-flow");
-  assert.equal(await page.evaluate(() => CC.activeCatalogue.id), "all");
+  // Direct routes resolve, and a puzzle is never attributed to a catalogue
+  // that does not hold it.
+  await open("?catalogue=first-steps&category=baking", "Baking");
+  assert.deepEqual(await puzzleIds(page), ["bake-1", "bake-2"]);
+  await page.goto(`${baseURL}/index.html?puzzle=bake-1&catalogue=first-steps&category=baking`);
+  await waitForPuzzle(page, "bake-1");
+  assert.equal(await activeCatalogue(page), "first-steps");
+  await page.goto(`${baseURL}/index.html?puzzle=bake-1&catalogue=opposites`);
+  await waitForPuzzle(page, "bake-1");
+  assert.equal(await activeCatalogue(page), "all");
   assert.match(await page.textContent("#context-nav"), /All Puzzles/);
-
-  await page.goto(`${baseURL}/index.html?catalogue=not-a-catalogue`);
-  await waitForOverview(page, "Library");
+  await open("?catalogue=not-a-catalogue", "Library");
   assert.match(await page.textContent("#overview-subtitle"), /unavailable/i);
 
   // Legacy category and related-set URLs retain their original meaning.
-  await page.goto(`${baseURL}/index.html?category=science`);
-  await waitForOverview(page, "Science");
-  assert.equal(await page.locator('[data-puzzle-id="energy-flow"]').isVisible(), true);
-  await page.goto(`${baseURL}/index.html?puzzles=energy-flow,states-of-matter`);
-  await waitForOverview(page, "Related puzzles");
-  assert.deepEqual(
-    await page.evaluate(() =>
-      Array.from(document.querySelectorAll("#overview-list [data-puzzle-id]"))
-        .map(card => card.dataset.puzzleId)
-    ),
-    ["energy-flow", "states-of-matter"]
-  );
+  await open("?category=baking", "Baking");
+  assert.equal(await page.locator('[data-puzzle-id="bake-1"]').isVisible(), true);
+  await open("?puzzles=bake-1,river-2", "Related puzzles");
+  assert.deepEqual(await puzzleIds(page), ["bake-1", "river-2"]);
 
-  // Same-document navigation creates meaningful Back/Forward layers.
-  // No curated catalogue's categories show as cards by default -- every
-  // one is ordered, so its own overview is always fully inlined
-  // (isOrderedCatalogue in overviewRenderer.js) -- but a domain
-  // catalogue is unordered by construction, and Health & Medicine has
-  // three categories with Physiology & Medicine (10 puzzles) above
-  // INLINE_PUZZLE_LIST_THRESHOLD, so it's a genuine intermediate
-  // category screen to exercise Back/Forward through, no mutation needed.
-  await page.goto(`${baseURL}/index.html?library`);
-  await waitForOverview(page, "Library");
-  await page.locator('[data-catalogue-id="domain-health-medicine"]').click();
-  await waitForOverview(page, "Health & Medicine");
-  await page.locator('[data-category="physiology-medicine"]').click();
-  await waitForOverview(page, "Physiology & Medicine");
-  await page.locator('[data-puzzle-id="how-the-heart-pumps"]').click();
-  await waitForPuzzle(page, "how-the-heart-pumps");
+  // Same-document navigation creates meaningful Back/Forward layers. Crafts
+  // is unordered and Baking too big to list in place, so its card is a
+  // screen in between.
+  await open("?library", "Library");
+  await page.locator('[data-catalogue-id="domain-crafts"]').click();
+  await waitForOverview(page, "Crafts");
+  await page.locator('[data-category="baking"]').click();
+  await waitForOverview(page, "Baking");
+  await page.locator('[data-puzzle-id="bake-2"]').click();
+  await waitForPuzzle(page, "bake-2");
   await page.goBack();
-  await waitForOverview(page, "Physiology & Medicine");
+  await waitForOverview(page, "Baking");
   await page.goBack();
-  await waitForOverview(page, "Health & Medicine");
+  await waitForOverview(page, "Crafts");
   await page.goBack();
   await waitForOverview(page, "Library");
   await page.goForward();
-  await waitForOverview(page, "Health & Medicine");
+  await waitForOverview(page, "Crafts");
 
-  // The compact global picker lists category and subcategory landing pages,
-  // plus real catalogues, but never individual puzzles.
-  const pickerData = await page.evaluate(() => ({
-    categories: Array.from(document.querySelectorAll(
-      '#puzzle-picker optgroup[label="Categories"] option'
-    )).map(option => option.value),
-    subcategories: Array.from(document.querySelectorAll(
-      '#puzzle-picker optgroup[label="Subcategories"] option'
-    )).map(option => option.value),
-    metaCatalogues: Array.from(document.querySelectorAll(
-      '#puzzle-picker optgroup[label="Catalogue collections"] option'
-    )).map(option => ({ value: option.value, text: option.textContent })),
-    catalogues: Array.from(document.querySelectorAll(
-      '#puzzle-picker optgroup[label="Catalogues"] option'
-    )).map(option => option.value),
-    puzzleOptions: Array.from(document.querySelectorAll("#puzzle-picker option"))
+  // The header picker lists categories, represented subcategories and real
+  // catalogues, but never individual puzzles, All or New.
+  const picker = await page.evaluate(() =>
+    Object.fromEntries(Array.from(document.querySelectorAll("#puzzle-picker optgroup")).map(group => [
+      group.label,
+      Array.from(group.children).map(option => option.value).sort()
+    ]))
+  );
+  const catalogueValues = kind => CATALOGUES
+    .filter(catalogue => (catalogue.kind === "meta") === kind)
+    .map(catalogue => `catalogue:${catalogue.id}`).sort();
+  assert.deepEqual(picker.Categories, Object.values(CATEGORIES).map(({ slug }) => `category:${slug}`).sort());
+  assert.deepEqual(picker.Subcategories, [
+    "subcategory:sleep:dreams",
+    "subcategory:weaving:looms-and-frames",
+    "subcategory:weaving:patterns"
+  ]);
+  assert.deepEqual(picker["Catalogue collections"], catalogueValues(true));
+  assert.deepEqual(picker.Catalogues, catalogueValues(false));
+  assert.equal(await page.evaluate(() =>
+    Array.from(document.querySelectorAll("#puzzle-picker option"))
       .filter(option => /^\d+$/.test(option.value)).length
-  }));
-  const expectedCategoryValues = await page.evaluate(() =>
-    [...new Set(CC.PUZZLES.flatMap(puzzle => puzzle.categories || [puzzle.category]))]
-      .map(category => `category:${CC.categorySlugFor(category)}`)
-      .sort()
-  );
-  assert.deepEqual([...pickerData.categories].sort(), expectedCategoryValues);
-  assert.equal(pickerData.puzzleOptions, 0);
-  assert.ok(pickerData.subcategories.includes("subcategory:art:visual-form"));
-
-  const pickerCatalogueValues = [
-    ...pickerData.catalogues,
-    ...pickerData.metaCatalogues.map(option => option.value)
-  ];
-  assert.deepEqual(
-    pickerCatalogueValues.sort(),
-    (await page.evaluate(() => CC.CATALOGUES.map(c => `catalogue:${c.id}`))).sort()
-  );
+  ), 0);
   assert.ok(
-    pickerData.metaCatalogues.every(option => option.text.startsWith("◈ ")),
+    (await page.locator('#puzzle-picker optgroup[label="Catalogue collections"] option').allTextContents())
+      .every(text => text.startsWith("◈ ")),
     "meta-catalogue labels should carry the collection marker"
   );
-  assert.equal(
-    pickerData.metaCatalogues.length,
-    await page.evaluate(() => CC.CATALOGUES.filter(c => c.kind === "meta").length)
-  );
-  assert.equal(pickerCatalogueValues.includes("catalogue:all"), false);
-  assert.equal(pickerCatalogueValues.includes("catalogue:new"), false);
 
-  // Category and subcategory choices open their standard All Puzzles
-  // Library pages and keep the picker synchronized with those routes.
-  await page.selectOption("#puzzle-picker", "category:science");
-  await waitForOverview(page, "Science");
-  assert.equal(new URL(page.url()).searchParams.get("category"), "science");
-  assert.equal(new URL(page.url()).searchParams.has("catalogue"), false);
-  assert.equal(await page.locator("#puzzle-picker").inputValue(), "category:science");
+  // Its choices open the standard pages and it follows those routes.
+  const pickerValue = () => page.locator("#puzzle-picker").inputValue();
+  await page.selectOption("#puzzle-picker", "category:baking");
+  await waitForOverview(page, "Baking");
+  assert.equal(param(page, "category"), "baking");
+  assert.equal(param(page, "catalogue"), null);
+  assert.equal(await pickerValue(), "category:baking");
+  await page.selectOption("#puzzle-picker", "subcategory:weaving:patterns");
+  await waitForOverview(page, "Patterns");
+  assert.equal(param(page, "category"), "weaving");
+  assert.equal(param(page, "subcategory"), "patterns");
+  assert.equal(await pickerValue(), "subcategory:weaving:patterns");
 
-  await page.selectOption("#puzzle-picker", "subcategory:art:visual-form");
-  await waitForOverview(page, "Visual Form");
-  assert.equal(new URL(page.url()).searchParams.get("category"), "art");
-  assert.equal(new URL(page.url()).searchParams.get("subcategory"), "visual-form");
-  assert.equal(
-    await page.locator("#puzzle-picker").inputValue(),
-    "subcategory:art:visual-form"
-  );
+  // A catalogue stays selected while browsing within it.
+  await page.selectOption("#puzzle-picker", "catalogue:domain-crafts");
+  await waitForOverview(page, "Crafts");
+  assert.equal(param(page, "catalogue"), "domain-crafts");
+  assert.equal(await pickerValue(), "catalogue:domain-crafts");
+  await page.locator('[data-category="baking"]').click();
+  await waitForOverview(page, "Baking");
+  assert.equal(await pickerValue(), "catalogue:domain-crafts");
+  await open("?catalogue=first-steps&view=all", "All puzzles in First Steps");
+  assert.equal(await pickerValue(), "catalogue:first-steps");
 
-  // Catalogue choices still jump straight to their overviews and remain
-  // selected while browsing within that curated context.
+  // A puzzle, or a screen with no single catalogue, returns it to its
+  // neutral prompt.
+  await page.locator('[data-puzzle-id="bake-1"]').click();
+  await waitForPuzzle(page, "bake-1");
+  assert.equal(await pickerValue(), "");
+  await open("?library", "Library");
+  assert.equal(await pickerValue(), "");
 
-  // A curated catalogue's overview is fully inlined (ordered), so the
-  // picker-sync-through-a-category check uses the Health & Medicine
-  // domain catalogue, whose Physiology & Medicine is a real card (see
-  // the Back/Forward check above); domain catalogues are listed in the
-  // picker's "Subject areas" group.
-  await page.selectOption("#puzzle-picker", "catalogue:domain-health-medicine");
-  await waitForOverview(page, "Health & Medicine");
-  assert.equal(
-    new URL(page.url()).searchParams.get("catalogue"),
-    "domain-health-medicine"
-  );
-  assert.equal(
-    await page.locator("#puzzle-picker").inputValue(),
-    "catalogue:domain-health-medicine"
-  );
-  await page.locator('[data-category="physiology-medicine"]').click();
-  await waitForOverview(page, "Physiology & Medicine");
-  assert.equal(
-    await page.locator("#puzzle-picker").inputValue(),
-    "catalogue:domain-health-medicine"
-  );
-  await page.goto(`${baseURL}/index.html?catalogue=getting-started&view=all`);
-  await waitForOverview(page, "All puzzles in Getting Started");
-  assert.equal(
-    await page.locator("#puzzle-picker").inputValue(),
-    "catalogue:getting-started"
-  );
-
-  // Loading a puzzle returns the library picker to its neutral prompt.
-  await page.locator('[data-puzzle-id="energy-flow"]').click();
-  await waitForPuzzle(page, "energy-flow");
-  assert.equal(await page.locator("#puzzle-picker").inputValue(), "");
-
-  // A screen with no single real catalogue (Library, Related) resets the
-  // picker to its placeholder rather than showing stale state.
-  await page.goto(`${baseURL}/index.html?library`);
-  await waitForOverview(page, "Library");
-  assert.equal(await page.locator("#puzzle-picker").inputValue(), "");
-
-  // Direct legacy and explicit All Puzzles category links synchronize to
-  // the category destination rather than to a nonexistent catalogue:all
-  // option.
-  await page.goto(`${baseURL}/index.html?category=science`);
-  await waitForOverview(page, "Science");
-  assert.equal(await page.locator("#puzzle-picker").inputValue(), "category:science");
-  await page.goto(`${baseURL}/index.html?catalogue=all&category=science`);
-  await waitForOverview(page, "Science");
-  assert.equal(await page.locator("#puzzle-picker").inputValue(), "category:science");
+  // Legacy and explicit All Puzzles category links both select the category:
+  // there is no catalogue:all option.
+  await open("?category=baking", "Baking");
+  assert.equal(await pickerValue(), "category:baking");
+  await open("?catalogue=all&category=baking", "Baking");
+  assert.equal(await pickerValue(), "category:baking");
 
   // Related navigation retains curated context only for another member.
-  await page.goto(`${baseURL}/index.html?puzzle=quotations-and-attribution&catalogue=media-literacy-civic-reasoning`);
-  await waitForPuzzle(page, "quotations-and-attribution");
-  await completeCurrentPuzzle(page);
-  await page.locator('#related-puzzles [data-puzzle-id="images-out-of-context"]').click();
-  await waitForPuzzle(page, "images-out-of-context");
-  assert.equal(await page.evaluate(() => CC.activeCatalogue.id), "media-literacy-civic-reasoning");
-
-  await page.goto(`${baseURL}/index.html?puzzle=interpreting-a-text&catalogue=getting-started`);
-  await waitForPuzzle(page, "interpreting-a-text");
-  await completeCurrentPuzzle(page);
-  await page.locator('#related-puzzles [data-puzzle-id="reading-a-painting"]').click();
-  await waitForPuzzle(page, "reading-a-painting");
-  assert.equal(await page.evaluate(() => CC.activeCatalogue.id), "all");
+  for (const [related, expected] of [["river-5", "eight-stops"], ["riddle-2", "all"]]) {
+    await page.goto(`${baseURL}/index.html?puzzle=river-4&catalogue=eight-stops`);
+    await waitForPuzzle(page, "river-4");
+    if (await page.evaluate(() => CC.state.phase !== "complete")) await completeCurrentPuzzle(page);
+    await page.locator(`#related-puzzles [data-puzzle-id="${related}"]`).click();
+    await waitForPuzzle(page, related);
+    assert.equal(await activeCatalogue(page), expected);
+  }
 
   // Puzzle sharing carries curated context, but direct/All Puzzles links
   // stay compact and backwards-compatible.
-  await page.goto(`${baseURL}/index.html?puzzle=energy-flow&catalogue=getting-started&category=science`);
-  await waitForPuzzle(page, "energy-flow");
+  await page.goto(`${baseURL}/index.html?puzzle=bake-1&catalogue=first-steps&category=baking`);
+  await waitForPuzzle(page, "bake-1");
   const curatedShare = await sharedUrl(page, "#share-puzzle", "#share-status");
-  assert.equal(curatedShare.searchParams.get("catalogue"), "getting-started");
-  assert.equal(curatedShare.searchParams.get("category"), "science");
-
-  await page.goto(`${baseURL}/index.html?puzzle=energy-flow`);
-  await waitForPuzzle(page, "energy-flow");
+  assert.equal(curatedShare.searchParams.get("catalogue"), "first-steps");
+  assert.equal(curatedShare.searchParams.get("category"), "baking");
+  await page.goto(`${baseURL}/index.html?puzzle=bake-1`);
+  await waitForPuzzle(page, "bake-1");
   const directShare = await sharedUrl(page, "#share-puzzle", "#share-status");
   assert.equal(directShare.searchParams.has("catalogue"), false);
+  await open("?catalogue=mixed-bag&category=memory", "Memory");
+  const overviewShare = await sharedUrl(page, "#overview-share-btn", "#overview-share-status");
+  assert.equal(overviewShare.searchParams.get("catalogue"), "mixed-bag");
+  assert.equal(overviewShare.searchParams.get("category"), "memory");
 
-  await page.goto(`${baseURL}/index.html?catalogue=concept-lenses&category=geography`);
-  await waitForOverview(page, "Geography");
-  const overviewShare = await sharedUrl(
-    page,
-    "#overview-share-btn",
-    "#overview-share-status"
-  );
-  assert.equal(overviewShare.searchParams.get("catalogue"), "concept-lenses");
-  assert.equal(overviewShare.searchParams.get("category"), "geography");
-
-  // Completion is canonical: one solved record contributes to every
-  // catalogue containing that puzzle.
-  await page.evaluate(() => localStorage.clear());
-  await page.goto(`${baseURL}/index.html?puzzle=democracy-history&catalogue=getting-started`);
-  await waitForPuzzle(page, "democracy-history");
-  await completeCurrentPuzzle(page);
-  await page.click("#browse-puzzles");
-  await waitForOverview(page, "Library");
-  for (const catalogueId of ["getting-started", "media-literacy-civic-reasoning"]) {
-    assert.match(
-      await page.textContent(`[data-catalogue-id="${catalogueId}"]`),
-      /1 of \d+ completed/
-    );
+  // Reached from the flat All Puzzles list, a puzzle in a curated catalogue
+  // suggests playing it there, in sequence only if the catalogue has one.
+  const suggestion = page.locator("#puzzle-catalogue-suggestion");
+  for (const [id, text] of [
+    ["riddle-1", "Part of the First Steps catalogue — play it in sequence."],
+    ["carve-1", "Part of the Mixed Bag catalogue."]
+  ]) {
+    await open("?catalogue=all&view=all", "All puzzles in All Puzzles");
+    assert.equal((await puzzleIds(page)).length, PUZZLES.length);
+    await page.locator(`[data-puzzle-id="${id}"]`).click();
+    await waitForPuzzle(page, id);
+    assert.equal(await suggestion.isHidden(), false);
+    assert.equal(await suggestion.textContent(), text);
   }
-  await page.locator('[data-catalogue-id="all"]').click();
-  await waitForOverview(page, "All Puzzles");
-  await page.locator('[data-catalogue-view="all"]').click();
-  await waitForOverview(page, "All puzzles in All Puzzles");
-  const completedCard = page.locator('[data-puzzle-id="democracy-history"]');
-  assert.equal(await completedCard.getAttribute("data-completed"), "true");
-  assert.match(await completedCard.textContent(), /✓ Completed/);
-  assert.equal(
-    await page.locator('[data-puzzle-id="energy-flow"]').getAttribute("data-completed"),
-    "false"
-  );
-
-  // Reached from the flat All Puzzles list, a puzzle that belongs to a
-  // real curated catalogue gets a gentle "play its catalogue" suggestion
-  // (see showPuzzleCatalogueSuggestion in overviewRenderer.js), worded
-  // by that catalogue's `ordered` flag (default true).
-  await page.locator('[data-puzzle-id="energy-flow"]').click();
-  await waitForPuzzle(page, "energy-flow");
-  assert.equal(await page.locator("#puzzle-catalogue-suggestion").isHidden(), false);
-  assert.match(
-    await page.textContent("#puzzle-catalogue-suggestion"),
-    /Part of the Getting Started catalogue — play it in sequence\./
-  );
-
-  // Reached through the catalogue's own browsing flow instead, the
-  // suggestion has nothing useful to add and stays hidden.
-  await page.goto(`${baseURL}/index.html?puzzle=energy-flow&catalogue=getting-started`);
-  await waitForPuzzle(page, "energy-flow");
-  assert.equal(await page.locator("#puzzle-catalogue-suggestion").isHidden(), true);
-
-  // `ordered: false` drops the "play it in sequence" implication while
-  // still linking to the catalogue -- mutating the live registry object
-  // and re-navigating client-side (not page.goto, which would reload a
-  // fresh, unmutated module instance) exercises that wording branch
-  // without needing a dedicated fixture catalogue.
-  await page.goto(`${baseURL}/index.html?library`);
-  await waitForOverview(page, "Library");
-  await page.evaluate(() => {
-    CC.CATALOGUES.find(c => c.id === "getting-started").ordered = false;
-  });
-  await page.locator('[data-catalogue-id="all"]').click();
-  await waitForOverview(page, "All Puzzles");
-  await page.locator('[data-catalogue-view="all"]').click();
-  await waitForOverview(page, "All puzzles in All Puzzles");
-  await page.locator('[data-puzzle-id="energy-flow"]').click();
-  await waitForPuzzle(page, "energy-flow");
-  assert.equal(
-    await page.textContent("#puzzle-catalogue-suggestion"),
-    "Part of the Getting Started catalogue."
-  );
-
-  // With Getting Started now unordered (mutated above, still in effect
-  // client-side), its small "Browse by subject" categories -- Science
-  // among them -- inline instead of staying cards: nothing about an
-  // unordered catalogue implies a sequence a promoted category could
-  // undermine. Asserting Science's presence specifically (rather than
-  // that zero .category-card elements exist at all) keeps this from
-  // breaking if Getting Started's categories grow past the inline
-  // threshold later -- that would be real content drift, unrelated to
-  // whether unordered per-category inlining itself still works.
-  await page.selectOption("#puzzle-picker", "catalogue:getting-started");
-  await waitForOverview(page, "Getting Started");
-  assert.match(
-    (await page.evaluate(() =>
-      Array.from(document.querySelectorAll("#overview-list .category-group-heading"))
-        .map(heading => heading.textContent)
-    )).join(", "),
-    /Science/
-  );
+  // Reached through the catalogue itself, it has nothing to add.
+  await page.goto(`${baseURL}/index.html?puzzle=riddle-1&catalogue=first-steps`);
+  await waitForPuzzle(page, "riddle-1");
+  assert.equal(await suggestion.isHidden(), true);
 
   // A catalogue's companion essay is a card at the top of its overview; the
   // short info blurb stays in the subtitle.
-  await page.goto(`${baseURL}/index.html?library`);
-  await waitForOverview(page, "Library");
-  await page.evaluate(() => {
-    const vectors = CC.CATALOGUES.find(catalogue => catalogue.id === "vectors");
-    vectors.article = {
-      url: "https://lesson.example.org/vectors/",
-      title: "Vectors, the essay",
-      summary: "How the three puzzles fit together.",
-      estimatedMinutes: 15
-    };
-    history.pushState(null, "", "?catalogue=vectors");
-    dispatchEvent(new PopStateEvent("popstate"));
-  });
-  await waitForOverview(page, "Vectors");
+  await open("?catalogue=with-essay", "With an Essay");
   const essay = await page.evaluate(() => {
     const list = document.getElementById("overview-list");
     const card = list.querySelector(".companion-article-card");
@@ -760,26 +395,43 @@ export async function run(page, baseURL) {
     };
   });
   assert.ok(essay.first, "catalogue essay card should lead the overview list");
-  assert.equal(essay.href, "https://lesson.example.org/vectors/");
-  assert.match(essay.text, /Vectors, the essay/);
+  assert.equal(essay.href, "https://lesson.example.org/essay/");
+  assert.match(essay.text, /The made-up essay/);
   assert.match(essay.text, /Essay · 15 min/);
-  assert.match(essay.text, /How the three puzzles fit together\./);
-  assert.match(essay.subtitle, /How a claim survives being false/,
+  assert.match(essay.text, /How the two puzzles fit together\./);
+  assert.match(essay.subtitle, /The short description/,
     "the info blurb should remain beside the essay card");
 
   // Catalogue navigation remains inside a narrow viewport.
+  const viewport = page.viewportSize();
   await page.setViewportSize({ width: 360, height: 700 });
-  await page.goto(`${baseURL}/index.html?library`);
+  await open("?library", "Library");
+  assert.ok(await fitsViewport(page), "Library should not overflow a 360px viewport");
+  await open("?catalogue=first-steps", "First Steps");
+  assert.ok(await fitsViewport(page), "catalogue overview should not overflow a 360px viewport");
+  await page.setViewportSize(viewport);
+
+  // Completion is canonical: one solved record, lenses included, counts in
+  // every catalogue containing that puzzle.
+  await page.evaluate(() => localStorage.clear());
+  await page.goto(`${baseURL}/index.html?puzzle=river-1&catalogue=first-steps`);
+  await waitForPuzzle(page, "river-1");
+  await completeCurrentPuzzle(page);
+  await page.click("#browse-puzzles");
   await waitForOverview(page, "Library");
-  assert.ok(
-    await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
-    "Library should not overflow a 360px viewport"
-  );
-  await page.goto(`${baseURL}/index.html?catalogue=getting-started`);
-  await waitForOverview(page, "Getting Started");
-  assert.ok(
-    await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
-    "catalogue overview should not overflow a 360px viewport"
+  for (const [id, total] of [["first-steps", 6], ["eight-stops", 8], ["domain-water", 8]]) {
+    assert.match(
+      await page.textContent(`[data-catalogue-id="${id}"]`),
+      new RegExp(`\\b1 of ${total} completed`)
+    );
+  }
+  await open("?catalogue=all&view=all", "All puzzles in All Puzzles");
+  const completedCard = page.locator('[data-puzzle-id="river-1"]');
+  assert.equal(await completedCard.getAttribute("data-completed"), "true");
+  assert.match(await completedCard.textContent(), /✓ Completed/);
+  assert.equal(
+    await page.locator('[data-puzzle-id="river-2"]').getAttribute("data-completed"),
+    "false"
   );
 
   assert.deepEqual(errors, [], `page errors: ${errors.join("\n")}`);
