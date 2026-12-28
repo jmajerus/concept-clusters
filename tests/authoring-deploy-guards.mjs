@@ -74,18 +74,27 @@ function commit(cwd, file, message) {
   return git(cwd, ["rev-parse", "HEAD"]);
 }
 
-function deploy(checkout, branch, { migrateFails = false } = {}) {
+function deploy(checkout, branch, { migrateFails = false, installFails = false } = {}) {
   const marker = join(checkout, "..", "restarted");
   const migrated = join(checkout, "..", "migrated");
-  rmSync(marker, { force: true });
-  rmSync(migrated, { force: true });
+  const installed = join(checkout, "..", "installed");
+  for (const file of [marker, migrated, installed]) rmSync(file, { force: true });
   const result = spawnSync("sh", ["-c", buildAuthoringDeployScript({
     branch,
     checkout,
-    restartCommand: `touch '${marker}'`,
-    migrateCommand: migrateFails ? "false" : `touch '${migrated}'`
-  })], { encoding: "utf8", env: gitEnv });
-  return { ...result, restarted: existsSync(marker), migrated: existsSync(migrated) };
+    restartCommand: `cat >'${marker}'`,
+    migrateCommand: migrateFails ? "false" : `touch '${migrated}'`,
+    // Reads stdin, as a prompting install would, and installs the lockfile's text.
+    installCommand: `cat >/dev/null; touch '${installed}'; mkdir node_modules; `
+      + `cp package-lock.json node_modules/version${installFails ? "; false" : ""}`
+  })], { encoding: "utf8", env: gitEnv, input: "sudo password\n" });
+  return {
+    ...result,
+    restarted: existsSync(marker),
+    restartInput: existsSync(marker) ? readFileSync(marker, "utf8") : null,
+    migrated: existsSync(migrated),
+    installed: existsSync(installed)
+  };
 }
 
 async function requestJson(handlerOptions, method = "GET") {
@@ -554,6 +563,41 @@ export async function run() {
     assert.notEqual(unmigrated.status, 0);
     assert.equal(unmigrated.restarted, false);
     assert.match(unmigrated.stderr, /Postgres migrations failed/);
+
+    // Packages are installed when the lockfile differs from the installed one.
+    assert.equal(unmigrated.installed, false, "no lockfile, nothing to install");
+    const installedVersion = () => readFileSync(join(server, "node_modules", "version"), "utf8");
+    const staging = join(server, ".concept-clusters", "deploy-install");
+    mkdirSync(join(server, "node_modules"));
+    writeFileSync(join(server, "node_modules", "version"), "by hand\n");
+    writeFileSync(join(work, ".gitignore"), "node_modules/\n.concept-clusters/\n");
+    writeFileSync(join(work, "package.json"), "{}\n");
+    commit(work, "package-lock.json", "lock one");
+    git(work, ["push", "-q", "origin", "main"]);
+
+    const failedInstall = deploy(server, null, { installFails: true });
+    assert.notEqual(failedInstall.status, 0);
+    assert.equal(failedInstall.restarted, false);
+    assert.equal(failedInstall.migrated, false, "a failed install stops before migrations");
+    assert.match(failedInstall.stderr, /installing packages failed/);
+    assert.equal(installedVersion(), "by hand\n", "a failed install keeps the live packages");
+
+    const install = deploy(server, null);
+    assert.equal(install.status, 0, install.stderr);
+    assert.equal(install.installed, true, "a failed install is tried again");
+    assert.equal(install.restartInput, "sudo password\n", "the install leaves stdin for the restart");
+    assert.equal(installedVersion(), "lock one\n");
+    assert.equal(existsSync(staging), false);
+    assert.equal(git(server, ["status", "--porcelain"]), "");
+
+    const unchanged = deploy(server, null);
+    assert.equal(unchanged.restarted, true, unchanged.stderr);
+    assert.equal(unchanged.installed, false, "an unchanged lockfile installs nothing");
+
+    commit(work, "package-lock.json", "lock two");
+    git(work, ["push", "-q", "origin", "main"]);
+    assert.equal(deploy(server, null).installed, true);
+    assert.equal(installedVersion(), "lock two\n");
 
     // A detached checkout has no branch to redeploy.
     git(server, ["checkout", "-q", "--detach"]);

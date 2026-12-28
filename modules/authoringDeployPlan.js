@@ -11,6 +11,11 @@ export const AUTHORING_RESTART_COMMAND =
 // idempotent) to the checkout's AUTHORING_DATABASE_URL, so new code never
 // starts against a schema it does not match.
 export const AUTHORING_MIGRATE_COMMAND = "node tools/postgres-migrate.mjs";
+export const AUTHORING_INSTALL_COMMAND = "npm ci --no-audit --no-fund";
+// The package-lock.json that node_modules was installed from.
+const INSTALLED_LOCK = "node_modules/.deployed-package-lock.json";
+// Git-ignored, and on the checkout's filesystem so the swap is a rename.
+const INSTALL_STAGING = ".concept-clusters/deploy-install";
 
 const USAGE = "Usage: npm run authoring:deploy [-- --main | --pr <number> | --env [--yes]]\n"
   + "  (no option)    redeploy the branch the server is on\n"
@@ -94,7 +99,8 @@ export function buildAuthoringDeployScript({
   baseBranch = "main",
   checkout = AUTHORING_CHECKOUT,
   restartCommand = AUTHORING_RESTART_COMMAND,
-  migrateCommand = AUTHORING_MIGRATE_COMMAND
+  migrateCommand = AUTHORING_MIGRATE_COMMAND,
+  installCommand = AUTHORING_INSTALL_COMMAND
 } = {}) {
   if (branch !== null) assertBranchName(branch);
   assertBranchName(baseBranch);
@@ -142,6 +148,21 @@ export function buildAuthoringDeployScript({
       + fail("HEAD does not match origin/$branch after the fast-forward."),
     "git merge-base --is-ancestor \"origin/$base\" HEAD || "
       + fail("HEAD does not include origin/$base."),
+    // Installed beside the live node_modules and swapped in only on success, so
+    // a failed install leaves the running server its packages. stdin carries
+    // the sudo password for the restart, so the install must not read it.
+    `if test -f package-lock.json && ! cmp -s package-lock.json ${INSTALLED_LOCK}; then`,
+    "echo \"Installing packages: package-lock.json differs from what is installed\"",
+    `rm -rf ${INSTALL_STAGING}`,
+    `mkdir -p ${INSTALL_STAGING}`,
+    `cp package.json package-lock.json ${INSTALL_STAGING}/`,
+    `(cd ${INSTALL_STAGING} && ${installCommand}) </dev/null || `
+      + fail("installing packages failed, so the old server is still running with its old packages. Fix the error above, then redeploy."),
+    `cp package-lock.json ${INSTALL_STAGING}/${INSTALLED_LOCK}`,
+    `if test -e node_modules; then mv node_modules ${INSTALL_STAGING}/previous; fi`,
+    `mv ${INSTALL_STAGING}/node_modules node_modules`,
+    `rm -rf ${INSTALL_STAGING}`,
+    "fi",
     `${migrateCommand} || `
       + fail("Postgres migrations failed, so the old server is still running. Fix the error above (the checkout's .env needs AUTHORING_DATABASE_URL), then redeploy."),
     "echo \"Restarting on $branch @ $(git rev-parse --short HEAD): $(git log -1 --format=%s)\"",
