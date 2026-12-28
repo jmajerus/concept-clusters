@@ -1114,9 +1114,9 @@ export const AUTHORING_PHASE_GUIDANCE = Object.freeze({
   publication: `${PHASE_PREAMBLE}\n\n${PUBLICATION_PHASE_GUIDANCE}`
 });
 
-// The author-puzzle skill's procedure for a session that has no checkout: each
-// topic opens with what the client does here, then the skill's own rules
-// (puzzleWorkflowText.js, generated from its references).
+// The author-puzzle and review-puzzle skills' procedures for a session that has
+// no checkout: each topic opens with what the client does here, then the
+// skill's own rules (puzzleWorkflowText.js, generated from its references).
 const PUZZLE_INVENTORY_WORKFLOW = `# Topic puzzles start from a concept inventory
 
 This is the first step for a new topic puzzle, whatever its size. If the
@@ -1161,10 +1161,28 @@ const PUZZLE_FIT_WORKFLOW = `# Fitting an approved inventory onto a board
 5. Add notes, lenses, and the lesson in later passes, with
    get_authoring_guidance for review, pedagogy, and lesson.`;
 
+const PUZZLE_REVIEW_WORKFLOW = `# Reviewing an existing puzzle
+
+If the repository's review-puzzle skill is installed in this session, follow
+that copy instead. A puzzle that does not exist yet starts with
+topic=puzzle-inventory.
+
+1. Choose the puzzle. Use the id the person named. For a title without an id,
+   call search_puzzles once and accept only that exact title. When they named
+   none, call list_puzzles with sort=oldest_review and limit=1, adding the
+   category or subcategory they gave.
+2. Review one puzzle, then stop. When the request asks for several, finish and
+   record each one before loading the next.
+3. Call get_authoring_guidance with phase=review, adding the profile of a
+   vocabulary-context or trivia-quiz puzzle. Add phase=pedagogy only when the
+   lesson or lenses need work.
+4. Follow the pass below.`;
+
 export const AUTHORING_WORKFLOW_GUIDANCE = Object.freeze({
   "puzzle-inventory": `${PUZZLE_INVENTORY_WORKFLOW}\n\n${PUZZLE_WORKFLOW_TEXT.inventory}`,
   "puzzle-split": `${PUZZLE_SPLIT_WORKFLOW}\n\n${PUZZLE_WORKFLOW_TEXT.split}`,
   "puzzle-fit": `${PUZZLE_FIT_WORKFLOW}\n\n${PUZZLE_WORKFLOW_TEXT.fit}`,
+  "puzzle-review": `${PUZZLE_REVIEW_WORKFLOW}\n\n${PUZZLE_WORKFLOW_TEXT.review}`,
   catalogue: `# Catalogue and category workflow
 
 A puzzle's category association is on the puzzle document: stable category id in \`category\`,

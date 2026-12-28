@@ -100,6 +100,7 @@ function allowedMcpFor(mode) {
       "get_authoring_guidance",
       "save_puzzle_draft",
       "validate_puzzle_draft",
+      "check_puzzle_links",
       "list_puzzle_review_issues",
       "record_agent_puzzle_review"
     ];
@@ -110,6 +111,7 @@ function allowedMcpFor(mode) {
 function readsFor(mode, gate) {
   if ((mode === "review" || mode === "loop") && !gate) {
     return [
+      ".agents/skills/review-puzzle/references/review-pass.md",
       ".agents/skills/author-puzzle/references/design-judgment.md",
       "docs/SIMPLIFIED-PUZZLE-FORMAT.md (one field only, if unknown)",
       "After a uniform-partition prompt only: node tools/authoring-workspace.mjs, then the exact ledger/inventory paths named by the selected draft (no search). If neither source exists, write the concept-gathering inventory in this review and stop for human approval before fitting. Do not leave that inventory as an open issue"

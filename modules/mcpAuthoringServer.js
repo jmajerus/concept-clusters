@@ -113,6 +113,7 @@ function lazyContentDocuments(resolveRepository) {
     "recordPuzzleHumanReview",
     "listPuzzleReviewEvents",
     "listOpenReviewProposals",
+    "listPuzzleIdsWithOpenReviewProposals",
     "getPuzzleReviewEvent",
     "listPuzzleReviewIssues",
     "getPuzzleReviewIssue"

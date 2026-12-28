@@ -67,10 +67,12 @@ import {
 } from "./mcpClientIdentity.js";
 import {
   documentKeepingProvenance,
-  samePlayablePuzzle
+  samePlayablePuzzle,
+  unpublishedChangeDomains
 } from "./draftReviewDiff.js";
 import {
   documentForProposal,
+  fieldChanges,
   fileReviewProposal,
   isReviewPatch
 } from "./reviewPatch.js";
@@ -117,6 +119,7 @@ import {
   filterAuthoringPuzzles,
   mergeAuthoringSearchPuzzles,
   searchAuthoringPuzzles,
+  reviewQueue,
   sortByRecent
 } from "./authoringPuzzleSearch.js";
 import { matchedWords, queryWords } from "./referenceQueryWords.js";
@@ -676,12 +679,29 @@ function track(analytics, toolName, handler) {
   };
 }
 
+// Without action=begin there is no baseline to compare with, so completion can
+// only point out that a live puzzle's working copy differs from what is published.
+function reviewWithoutBaselineReminder({ stored, puzzleId, outcome, taxonomy }) {
+  if (stored.hasReviewBaseline === true || outcome === "unchanged" || outcome === "authored") return null;
+  const row = (taxonomy.publishedPuzzles || []).find(item => item.id === puzzleId);
+  if (!row?.document || row.withdrawnAt) return null;
+  const { categoryRegistry } = taxonomy;
+  const domains = unpublishedChangeDomains(
+    documentForEditor(row.document, { categoryRegistry }),
+    documentForEditor(stored.document, { categoryRegistry })
+  ).filter(domain => domain !== "provenance" && domain !== "layout");
+  if (!domains.length) return null;
+  return "This review had no action=begin, so its edits are in the working copy and not in a proposal. " +
+    "Tell the person they are there, and call action=begin before editing next time.";
+}
+
 function serverInstructions() {
   return "If get_tool_catalog is in your tool list, call it before authoring with the catalogId quoted in that tool's description. If interfaceCurrent is false, stop and tell the user this chat's tool list is stale. " +
     "A new topic puzzle (no puzzleKind) starts from a concept inventory, whatever its size: call " +
     "get_workflow_guidance with topic=puzzle-inventory, then check_puzzle_inventory, before create_puzzle_draft. " +
     "A request that already authorizes editorial decisions is approval to continue past the inventory. " +
-    "An installed author-puzzle skill has the same steps; follow it instead. " +
+    "To review an existing puzzle, call get_workflow_guidance with topic=puzzle-review first. " +
+    "An installed author-puzzle or review-puzzle skill has the same steps; follow it instead. " +
     "Use one accumulating simplified-puzzle draft. Once a topic puzzle's inventory is approved, or for a " +
     "specialized puzzleKind, you may build a complete simplified document and " +
     "create it in one create_puzzle_draft call; phased guidance and schemas are optional aids, not approval gates. Make individual MCP calls one at a time, not in parallel (some stdio hosts, including " +
@@ -1078,9 +1098,12 @@ export function createAuthoringMcpServer({
       "to page through everything. status and updated_within match the admin puzzle list's " +
       "Show filters and Today / Past week / Past month groups; either one sorts newest first. " +
       "include_drafts overlays your working copies; status=working or unpublished_changes " +
-      "implies it.",
+      "implies it. sort=oldest_review is the review queue: published puzzles, longest since an " +
+      "agent review first, each with lastAgentReviewedAt. It leaves out puzzles with an open " +
+      "review proposal or unpublished edits and reports how many in skipped. Use limit=1 for the next one.",
     inputSchema: z.object({
       ...PUZZLE_FILTER_SHAPE,
+      sort: z.enum(["oldest_review"]).optional(),
       include_drafts: z.boolean().optional(),
       limit: z.number().int().min(1).max(200).optional(),
       offset: z.number().int().min(0).optional()
@@ -1088,6 +1111,7 @@ export function createAuthoringMcpServer({
     annotations: READ_ONLY
   }, tracked("list_puzzles", safe(async ({
     include_drafts = false,
+    sort,
     limit,
     offset = 0,
     ...args
@@ -1095,7 +1119,9 @@ export function createAuthoringMcpServer({
     const filters = puzzleFilterOptions(args);
     const filtered = Object.values(filters).some(value => value != null);
     const taxonomy = await taxonomyContext();
+    const byReview = sort === "oldest_review";
     const withDrafts = include_drafts
+      || byReview
       || filters.status === "working"
       || filters.status === "unpublished_changes";
     const corpus = mergeAuthoringSearchPuzzles({
@@ -1103,7 +1129,7 @@ export function createAuthoringMcpServer({
       drafts: withDrafts ? await ownerDrafts() : [],
       categoryRegistry: taxonomy.categoryRegistry
     });
-    if (!filtered && limit === undefined) {
+    if (!filtered && !byReview && limit === undefined) {
       return success(
         `The authoring corpus has ${corpus.length} puzzles. Narrow by category ` +
         "(list_categories has per-category counts) or another filter, or pass limit to page through it.",
@@ -1115,12 +1141,22 @@ export function createAuthoringMcpServer({
       catalogues: taxonomy.catalogues,
       categoryRegistry: taxonomy.categoryRegistry
     });
-    if (filters.status || filters.updatedWithin) members = sortByRecent(members);
+    let skipped = null;
+    if (byReview) {
+      const openProposalIds =
+        typeof contentDocuments.listPuzzleIdsWithOpenReviewProposals === "function"
+          ? await contentDocuments.listPuzzleIdsWithOpenReviewProposals() || []
+          : [];
+      ({ due: members, skipped } = reviewQueue(members, { openProposalIds }));
+    } else if (filters.status || filters.updatedWithin) {
+      members = sortByRecent(members);
+    }
     const pageSize = limit ?? 50;
     const includeChangeDomains = filters.status === "unpublished_changes";
     const puzzles = members.slice(offset, offset + pageSize).map(puzzle => ({
       ...puzzleListSummary(puzzle),
-      ...corpusStatusSummary(puzzle, { includeChangeDomains })
+      ...corpusStatusSummary(puzzle, { includeChangeDomains }),
+      ...(byReview ? { lastAgentReviewedAt: puzzle._corpus?.lastAgentReviewedAt || null } : {})
     }));
     const nextOffset = offset + puzzles.length;
     const range = puzzles.length ? `${offset + 1}-${nextOffset} of ` : "0 of ";
@@ -1128,6 +1164,7 @@ export function createAuthoringMcpServer({
       total: members.length,
       offset,
       puzzles,
+      ...(skipped ? { skipped } : {}),
       ...(nextOffset < members.length ? { next_offset: nextOffset } : {})
     });
   })));
@@ -1506,7 +1543,8 @@ export function createAuthoringMcpServer({
     title: "Get workflow guidance",
     description:
       "Return the steps for one workflow. A new topic puzzle starts with topic=puzzle-inventory, before any draft; that " +
-      "response says when to call puzzle-split and puzzle-fit. topic=catalogue covers catalogue and category authoring. " +
+      "response says when to call puzzle-split and puzzle-fit. topic=puzzle-review covers reviewing an existing puzzle, " +
+      "from choosing it to recording the review. topic=catalogue covers catalogue and category authoring. " +
       "Request a topic only when entering that workflow. Design judgment and vocabulary-context or trivia-quiz puzzles " +
       "are in get_authoring_guidance.",
     inputSchema: authoringWorkflowTopicSchema,
@@ -2293,6 +2331,22 @@ export function createAuthoringMcpServer({
     return samePlayablePuzzle(event.proposal, stored.document);
   }
 
+  // Fields edited since action=begin that no open proposal holds. Only the
+  // working copy has them, and propose has not restored the baseline.
+  async function unfiledReviewChanges(draftId, puzzleId, stored) {
+    if (stored.hasReviewBaseline !== true
+        || typeof draftRepository.readReviewBaseline !== "function") return [];
+    const baseline = await draftRepository.readReviewBaseline({ draftId, actor });
+    if (!baseline) return [];
+    const changes = fieldChanges(baseline, stored.document);
+    if (!changes.length) return [];
+    const open = await everyOpenReviewProposal(puzzleId);
+    for (const event of open) {
+      if (await workingCopyIsProposal(draftId, stored, event, open)) return [];
+    }
+    return changes.map(change => change.path);
+  }
+
   async function markReviewStackLoaded(draftId, stackLoaded) {
     const supported = typeof draftRepository.supports === "function"
       ? await draftRepository.supports("setReviewStackLoaded")
@@ -2304,7 +2358,7 @@ export function createAuthoringMcpServer({
   server.registerTool("record_agent_puzzle_review", {
     title: "Record agent review or handoff issue",
     description:
-      "Default action complete records a completed agent review of a valid current draft and advances only the agent-review timestamp. action=begin snapshots the current document as the review baseline before edits and does not record a review. If that baseline already exists and the working copy is an open proposal, begin restores the baseline so the next review is independent. action=propose stores the edit as a field patch against that baseline, then restores the working copy. A patch that changes a field an open proposal also changes is refused until stack_on true, which builds on the preceding proposal. Disjoint patches are separate proposals. After that restore, check_puzzle_links on this draft checks the latest filed proposal. The server chooses the preceding proposal, so there is no proposal id to pass. Do not leave unresolved concerns only in that completion comment: create one independent persistent issue per concern with action=open and comments. Open handoffs do not require validity or advance a review timestamp. Use list_puzzle_review_issues and pass that issue's number as issue_id before note, resolve, or reopen. The tracking id is that small integer. The server derives timestamps, draft revision, and guidance version; it never records a human review. Accept, reject, and defer are human actions on the drafts page.",
+      "Before a review, call get_workflow_guidance with topic=puzzle-review for the order of these actions. Default action complete records a completed agent review of a valid current draft and advances only the agent-review timestamp. It refuses while edits made since begin are not filed with propose. action=begin snapshots the current document as the review baseline before edits and does not record a review. If that baseline already exists and the working copy is an open proposal, begin restores the baseline so the next review is independent. action=propose stores the edit as a field patch against that baseline, then restores the working copy. A patch that changes a field an open proposal also changes is refused until stack_on true, which builds on the preceding proposal. Disjoint patches are separate proposals. After that restore, check_puzzle_links on this draft checks the latest filed proposal. The server chooses the preceding proposal, so there is no proposal id to pass. Do not leave unresolved concerns only in that completion comment: create one independent persistent issue per concern with action=open and comments. Open handoffs do not require validity or advance a review timestamp. Use list_puzzle_review_issues and pass that issue's number as issue_id before note, resolve, or reopen. The tracking id is that small integer. The server derives timestamps, draft revision, and guidance version; it never records a human review. Accept, reject, and defer are human actions on the drafts page.",
     inputSchema: agentReviewInput,
     annotations: WRITE
   }, tracked("record_agent_puzzle_review", safe(async ({ draft_id, action, issue_id, outcome, comments, stack_on }, ctx) => {
@@ -2526,6 +2580,17 @@ export function createAuthoringMcpServer({
       if (!validation.valid) {
         throw new Error(`Draft ${draft_id} is not valid; fix and validate it before recording a review.`);
       }
+      const unfiled = await unfiledReviewChanges(draft_id, puzzleId, stored);
+      if (unfiled.length && outcome !== "unchanged") {
+        throw new Error(
+          `This review is not recorded. The working copy of ${draft_id} has edits since action=begin that no ` +
+          `proposal holds: ${unfiled.join(", ")}. If this review made them, call action=propose, then ` +
+          "action=complete. If they were there before this review and it changed nothing, pass outcome=unchanged."
+        );
+      }
+      const unproposedReminder = unfiled.length
+        ? "Recorded as unchanged. The working copy still has edits that no proposal holds; tell the person they are there."
+        : reviewWithoutBaselineReminder({ stored, puzzleId, outcome, taxonomy });
       const published = await contentDocuments.recordPuzzleAgentReview({
         id: puzzleId,
         outcome: outcome || "changed",
@@ -2537,7 +2602,8 @@ export function createAuthoringMcpServer({
       const issueReminder = reviewComments && OPEN_ISSUE_LANGUAGE.test(reviewComments)
         ? "This completion comment may describe unresolved work. Open a separate action=open issue for each concern that remains."
         : null;
-      return success(`Recorded completed agent review for ${puzzleId}.${issueReminder ? ` ${issueReminder}` : ""}`, {
+      const reminders = [issueReminder, unproposedReminder].filter(Boolean).map(text => ` ${text}`).join("");
+      return success(`Recorded completed agent review for ${puzzleId}.${reminders}`, {
         puzzleId,
         draftId: draft_id,
         draftRevision: stored.revision,
@@ -2546,7 +2612,8 @@ export function createAuthoringMcpServer({
         comments: reviewComments,
         guidance: AUTHORING_GUIDANCE_VERSION,
         lastAgentReviewedAt: published.lastAgentReviewedAt,
-        issueReminder
+        issueReminder,
+        ...(unproposedReminder ? { unproposedReminder } : {})
       });
     }
 

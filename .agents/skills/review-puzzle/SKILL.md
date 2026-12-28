@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Review a Concept Clusters puzzle
 
-Skill rev `7d252e28` · 2026-12-01
+Skill rev `cdb9e1b6` · 2026-12-28
 
 Run **one** planner. Treat its JSON as the contract. Do not improvise a search.
 
@@ -43,46 +43,14 @@ After the planner prints:
 
 Load-gate report (`stopAfter: load-report`): `id`, `title`, `status`, `revision`, drafts URL from `node tools/authoring-workspace.mjs` (`draftReviewUrl/<id>`), optional PR URL only if already in the draft tools, then `Loaded. Waiting for continue.`
 
-## D1 working-copy gate
+## The pass
 
-Review a D1 working copy, not a repository file in place. First call
-`get_puzzle_draft`. If it is absent for a published puzzle, call
-`create_puzzle_draft` with `draft_id` and `puzzle_id` set to that id and
-`seed_from_published: true`. That imports the published (or git-seeded)
-snapshot into the reviewer’s D1 draft and runs the shared editor
-canonicalization before any review save. A human can then inspect and amend
-that durable draft on the authoring page.
-
-Never send the canonical file itself as a replacement document during this
-import. If a D1 draft already exists, it is the current working copy; preserve
-it and let an explicit subsequent save persist any required canonical form.
-
-Before the first edit of a review or loop pass, call
-`record_agent_puzzle_review` with `action="begin"`. That snapshots the
-document the review started from. It does not record a completed review.
-
-After the edited draft validates, call the same tool with `action="propose"`.
-That stores the edit as a field patch against the baseline from `begin`, then
-restores the working copy and leaves provenance as it stands. A patch that
-changes a field an open proposal also changes is refused. Pass `stack_on: true`
-to build on the preceding proposal; the server chooses that proposal, so there
-is no id to track. Disjoint fields are filed as their own proposal without
-`stack_on`. Skip `propose` when the playable puzzle matches the baseline.
-Then call `action="complete"`.
-
-If `begin` finds the working copy equal to an open proposal, it restores the
-baseline first. Pass `stack_on: true` on `begin` only when this review should
-start from that preceding proposal.
-
-The drafts page lists pending proposals on the working copy. **Accept**
-applies that proposal's fields. **Reject** leaves the working copy as it is.
-**Defer** decides later. Two proposals on different fields can both be
-accepted. Publish warns while a proposal is still open.
-
-When no candidate has been filed yet, the page still offers **Publish** and,
-if this review opened the working copy, **Discard review**. When a draft was
-already open, **Undo review** restores the snapshot from `begin`. Saving the
-working copy yourself ends that session only when no candidate is open.
+[review-pass.md](references/review-pass.md) is the procedure: proving the
+puzzle, `begin`, what to look at, even term counts, saving, `propose`, open
+issues, and `complete`. Clients without this checkout get the same text from
+`get_workflow_guidance` with `topic: "puzzle-review"`. Read it when the
+plan's mode is `review` or `loop`. For `load` and `pick`, the plan's
+`proveBeforeReview` and load steps are the whole proof.
 
 ## Fail closed
 
@@ -91,46 +59,15 @@ working copy yourself ends that session only when no candidate is open.
 - No blank blueprint. No `list_puzzles` browsing.
 - Minutes of extra tool calls are a failure; abort instead.
 
-## Prove before review (non-negotiable)
+## Board review (only if `mode` is `review` and the plan says so)
 
-Named targets from the user (or from planner `chunk`) are **not** trusted until proven. Conversation memory, earlier `/author-puzzle` brainstorms, and plausible titles do **not** count.
+Load [design judgment](../author-puzzle/references/design-judgment.md) only
+then, and follow the review pass. When validation reports `uniform-partition`,
+resolve the authoring workspace once with `node tools/authoring-workspace.mjs`.
 
-1. **Echo verbatim.** Restate each named id/title exactly as given before any MCP write.
-2. **Prove with a first-class identifier** before any board edit or save: `get_puzzle_draft` returning that exact `draftId` (and its `revision` / `status`).
-3. **Unproven → ABORT.** If proof fails, say the name is unproven (likely chat-memory contamination), ask for the drafts URL, and stop. Do not invent a nearby economics title, do not pick a substitute, do not browse.
-
-## Board checklist (only if `mode` is `review` and the plan says so)
-
-Load [design judgment](../author-puzzle/references/design-judgment.md) only then. Unset `relationKind`, `direction`, `idealTerms`, and `relatedPuzzles` unless the board clearly warrants them. `tags` and `level` are classification shelf fields: leave `level` unset unless a comparison with that category's existing ceiling supports it, and add a tag only for a search word the title, category, citations, and board terms do not already cover. A learning introduction helps in almost every case. Do not manufacture bridges or equalize counts. Merge a targeted edit into the latest document: preserve unrelated current fields, including category metadata, citations, and provenance/contributors.
-
-- Trap words, duplicate jobs, facts naming missing terms, seed recognizability, necessary bridges. Keep the complete board at or below 32 nodes. That ceiling is a refusal point, not a size to fill. Canvas size is derived; do not split or drop terms to change it. Split when the subject has a natural seam that teaches better as two lessons, and whenever the map needs more than 32 nodes.
-- Help at the right grain: cluster context on clusters, term notes on terms, and bridge context on bridges.
-- Lenses only if pedagogy needs a change; do not pad toward 6
-- Metadata only for a real discovery fix
-
-### Symmetry prompt
-
-`uniform-partition` is the validation prompt: three or more clusters all have the same term count. When the cluster count equals that term count, the message says so. That match is a further reason to look, not a separate flag. Bridges, bridge degrees, and whether one cluster could swap with another are not part of the prompt. Attachment is a normal result of concept-gathering and is not flagged.
-
-On that prompt, resolve the authoring workspace once, then read only the exact source paths for this draft: `ledgers/<draft-id>-fit.json`; its `inventoryId` selects `inventories/<inventory-id>.json`, otherwise try `inventories/<draft-id>.json`. Do not search the workspace.
-
-Compare the board to that source map and loss ledger before retaining or changing the even clusters. Re-read each cluster for two terms doing one job, and for a fact that already names a missing concept; fix those on the board. That is not a licence to add or drop terms just to break an even count.
-
-If those artifacts are absent (common for early published puzzles, which were often sparse as well as even), write the concept-gathering inventory in this review. That map is the repair. It is not a board edit and not an open issue. Stop when it is saved. Fit it onto the board only after the human approves it. Gathering the concepts the small even clusters left out usually changes the counts. If the counts are still even afterward, keep them. Do not change bridges because of the prompt.
-
-Focused domain saves are merge patches: send only what changed, and `null` to
-remove a field. Deleting a key from the payload does not remove it. Clusters,
-bridges, and lenses merge by id; remove one with `"$patch": "delete"`. Check
-`cleared` and `kept` in the save response.
-
-For every save, pass the latest `draft.revision` as its own `expected_revision`
-argument on the native tool. `node tools/save-working-draft.mjs <id> --expected-revision <draft.revision>`
+`node tools/save-working-draft.mjs <id> --expected-revision <draft.revision>`
 submits the revision `working/<id>.json` was based on and writes nothing if the
-draft has moved. Validate after
-a save; if validation requires a correction, refresh the draft and validate the
-corrected revision before recording the pass.
-
-`save_puzzle_draft` does not publish a puzzle. Review stays on the working copy. A person publishes from the drafts page, and that publish is what players see. Cue and Freeze snapshot git. This skill is structural, not a publish action.
+draft has moved.
 
 ## Author/critic loop (only if `mode` is `loop`)
 
@@ -146,24 +83,9 @@ Report the objections and fixes from every round, then the stop reason, before t
 
 ## Record
 
-Only when the plan’s review steps include it:
-
-Before opening an issue, apply this threshold:
-
-- It must be a judgment call, structural question, or future authoring decision that remains after `validate_puzzle_draft` and a careful routine editing pass. Fix mechanical validation failures and ordinary copy defects now instead.
-- A missing concept-gathering inventory is not an open issue. Write the inventory in this review and stop for approval of that map.
-- One issue describes one unresolved pattern or decision. Do not open node-by-node threads for a board-wide concern such as unverified links.
-- Resolved work belongs in the completion comment; an open issue is only for work needing a later decision or action.
-
-Open one independent issue for each qualifying concern with `record_agent_puzzle_review action="open"` and non-empty comments. Do not leave a qualifying open concern only in the completion comment.
-
-If the review changed the document, call `record_agent_puzzle_review` with `action="propose"` after `validate_puzzle_draft` passes and before completion. Optional comments state why the proposal should win. The server stores the document, the published revision it was written against, and the MCP client identity, then restores the baseline. Do not leave the edited draft as the only copy of the proposal. `check_puzzle_links` with that `draft_id` then checks the filed proposal, including a stacked review. The result names that document.
-
-Call MCP `record_agent_puzzle_review` with its default `action="complete"` only at successful wrap-up, after `propose` when there were changes, and only while the current draft is valid. It takes the `draft_id`, an outcome (`unchanged`, `changed`, or `open-questions`), and optional comments limited to the completed review. The server derives the timestamp, draft revision, and guidance version and advances only the agent-review timestamp. It never changes the separate human-review time, which only the authoring-page action records. Choosing among filed proposals is a human action on the drafts page.
-
-For unfinished work—during creation or review—call the same tool with `action="open"` and non-empty comments. It creates a durable unresolved handoff without requiring a valid draft or advancing either review timestamp. `list_puzzle_review_issues` returns only actionable open issues by default. The tracking id is a small integer per puzzle, starting at 1. Pass that `number` as `issue_id` before `note` or `resolve`, and refer to the issue by that number. Set `include_resolved: true` only to audit history or select an issue to `reopen`. Do not treat a completed review as resolving an issue.
-
-`suggest-review.mjs --record` remains a local fallback for non-native workflows; do not commit its local log.
+Record only when the plan's review steps include it, with the review pass's
+`propose`, open-issue, and `complete` rules. `suggest-review.mjs --record`
+remains a local fallback for non-native workflows; do not commit its local log.
 
 ## Context
 

@@ -92,7 +92,8 @@ export function mergeAuthoringSearchPuzzles({
       published: !row.withdrawnAt,
       withdrawn: Boolean(row.withdrawnAt),
       hasWorkingCopy: false,
-      updatedAt: row.updatedAt || ""
+      updatedAt: row.updatedAt || "",
+      lastAgentReviewedAt: row.lastAgentReviewedAt || null
     };
     byId.set(item.id, item);
   }
@@ -111,7 +112,8 @@ export function mergeAuthoringSearchPuzzles({
       published: published?.published === true,
       withdrawn: published?.withdrawn === true,
       hasWorkingCopy: true,
-      updatedAt: draft?.updatedAt || published?.updatedAt || ""
+      updatedAt: draft?.updatedAt || published?.updatedAt || "",
+      lastAgentReviewedAt: published?.lastAgentReviewedAt || null
     };
     item._changeBasis = {
       publishedRow: publishedById.get(item.id) || null,
@@ -253,6 +255,37 @@ export function sortByRecent(puzzles) {
     String(right._corpus?.updatedAt || "").localeCompare(String(left._corpus?.updatedAt || ""))
     || String(left.title || "").localeCompare(String(right.title || ""))
   );
+}
+
+/**
+ * Published puzzles due for an agent review, longest unreviewed first. Those
+ * with no recorded review come before that, oldest update first. A puzzle someone is already deciding on is
+ * left out: one with an open review proposal, or with unpublished edits in its
+ * working copy. Provenance alone is not such an edit; saving during an earlier
+ * review can add a contributor.
+ */
+export function reviewQueue(puzzles, { openProposalIds = [] } = {}) {
+  const proposed = new Set(openProposalIds);
+  const skipped = { openProposal: 0, unpublishedChanges: 0 };
+  const due = puzzles.filter(puzzle => {
+    if (puzzle._corpus?.published !== true) return false;
+    if (proposed.has(puzzle.id)) {
+      skipped.openProposal += 1;
+      return false;
+    }
+    if (corpusStatusOf(puzzle).unpublishedChangeDomains.some(domain => domain !== "provenance")) {
+      skipped.unpublishedChanges += 1;
+      return false;
+    }
+    return true;
+  });
+  const reviewedAt = puzzle => puzzle._corpus?.lastAgentReviewedAt || "";
+  due.sort((left, right) =>
+    reviewedAt(left).localeCompare(reviewedAt(right))
+    || String(left._corpus?.updatedAt || "").localeCompare(String(right._corpus?.updatedAt || ""))
+    || left.id.localeCompare(right.id)
+  );
+  return { due, skipped };
 }
 
 function matchingBoardTerm(puzzle, query) {

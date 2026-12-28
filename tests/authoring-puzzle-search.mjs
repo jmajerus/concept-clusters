@@ -5,6 +5,7 @@ import {
   filterAuthoringPuzzles,
   mergeAuthoringSearchPuzzles,
   searchAuthoringPuzzles,
+  reviewQueue,
   sortByRecent
 } from "../modules/authoringPuzzleSearch.js";
 import { recencyKey, updatedWithin } from "../modules/puzzleCorpusStatus.js";
@@ -219,6 +220,32 @@ function composableFilters() {
   assert.equal(recencyKey(daysAgo(6), now), "week");
   assert.equal(updatedWithin(daysAgo(20), "week", now), false);
   assert.equal(updatedWithin("", "month", now), false, "Undated rows fall outside every window");
+
+  const queued = reviewQueue(mergeAuthoringSearchPuzzles({
+    publishedRows: [
+      { updatedAt: daysAgo(1), lastAgentReviewedAt: daysAgo(9), document: doc("reviewed") },
+      { updatedAt: daysAgo(5), document: doc("newer-unreviewed") },
+      { updatedAt: daysAgo(30), document: doc("older-unreviewed") },
+      { updatedAt: daysAgo(50), document: doc("proposed") },
+      { updatedAt: daysAgo(50), document: doc("credited") },
+      { updatedAt: daysAgo(50), withdrawnAt: daysAgo(2), document: doc("withdrawn") }
+    ],
+    drafts: [
+      { draftId: "fresh-draft", updatedAt: daysAgo(90), document: doc("fresh-draft") },
+      {
+        draftId: "credited",
+        updatedAt: daysAgo(40),
+        document: doc("credited", { provenance: { contributors: [{ name: "Claude" }] } })
+      }
+    ],
+    categoryRegistry: CATEGORIES
+  }), { openProposalIds: ["proposed"] });
+  assert.deepEqual(
+    queued.due.map(puzzle => puzzle.id),
+    ["credited", "older-unreviewed", "newer-unreviewed", "reviewed"],
+    "Unrecorded reviews lead, and a provenance-only difference does not hide a puzzle"
+  );
+  assert.deepEqual(queued.skipped, { openProposal: 1, unpublishedChanges: 0 });
 
   // Bookkeeping stays out of full-text search.
   const leak = searchAuthoringPuzzles(corpus, CATEGORIES, {

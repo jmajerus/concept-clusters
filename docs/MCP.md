@@ -96,7 +96,8 @@ progressive route:
    the full fallback payload.
 5. `get_workflow_guidance` supplies the steps for one workflow at a time:
    `puzzle-inventory`, `puzzle-split`, and `puzzle-fit` for a new topic puzzle,
-   and `catalogue` for catalogue and category work. The inventory comes before
+   `puzzle-review` for reviewing an existing one, and `catalogue` for catalogue
+   and category work. The inventory comes before
    step 1's board work; `check_puzzle_inventory` checks it and says which topic
    is next.
 6. `validate_puzzle_draft` evaluates the complete accumulated document rather
@@ -105,8 +106,8 @@ progressive route:
 `get_authoring_guidance` is served from
 `modules/authoringDesignGuidance.js`; `get_authoring_schema` and the schema
 resource are served from `modules/authoringSchemaResource.js`. The puzzle
-topics of `get_workflow_guidance` carry the author-puzzle skill's own
-references, built into `modules/puzzleWorkflowText.js` by
+topics of `get_workflow_guidance` carry the author-puzzle and review-puzzle
+skills' own references, built into `modules/puzzleWorkflowText.js` by
 `npm run skills:stamp`. Blocks between `<!-- checkout-only -->` markers in
 those files name this repository's paths and scripts and are left out. The prose in
 `AUTHORING.md` and `AUTHORING-REFERENCE.md` remains the fuller human

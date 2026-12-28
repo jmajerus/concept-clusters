@@ -164,6 +164,7 @@ import * as singleClusterLayout from "./single-cluster-layout.mjs";
 import * as nonCryptographicHash from "./non-cryptographic-hash.mjs";
 import * as skillRevisionStamp from "./skill-revision-stamp.mjs";
 import * as wikiLinkCheck from "./wiki-link-check.mjs";
+import * as reviewWorkflow from "./review-workflow.mjs";
 import * as boardLimitWaivers from "./board-limit-waivers.mjs";
 import * as mcpWaiverChatApproval from "./mcp-waiver-chat-approval.mjs";
 import * as legacyBoardLift from "./legacy-board-lift.mjs";
@@ -202,7 +203,7 @@ const allTests = [
   geometryVisibleSegment, circleMemberOrder, layoutHints, layoutBoardSettings, legacyBoardLift, firstPublishedBackfill, graphLayoutRepair, playerLayoutEffort, playerLayoutPolish, layoutPassJobs, autoLayoutWatcher, singleClusterLayout,
   nonCryptographicHash,
   skillRevisionStamp,
-  wikiLinkCheck, d1LargeColumnCache, d1LostResponse, derivedRowMemo,
+  wikiLinkCheck, reviewWorkflow, d1LargeColumnCache, d1LostResponse, derivedRowMemo,
   lanAuthoringAccess, postgresDraftTransaction, citationBackfill, zoteroBibtexFiling, taxonomySnapshot, ontologyGraph, ontologySync, subjectsSubscriber, domainRegistry, subjectCopyEditor, mcpOntology, publishedReplica, dispatchPlayDeploy,
   mcpPortalSync, mcpToolCatalog
 ];
@@ -222,7 +223,7 @@ const quickTests = [
   authoringDomains, authoringFieldOwnership, draftDomainColumns, localGitHubConfig, localD1Workspace, loadProjectEnv,
   authoringWorkspace, saveWorkingDraft, stagingPlayLinks, boot, puzzleManifest, publicPlay, librarySearchEngine, catalogueNavigation, geometryVisibleSegment,
   circleMemberOrder, layoutHints, layoutBoardSettings, legacyBoardLift, firstPublishedBackfill, graphLayoutRepair, playerLayoutEffort, layoutPassJobs, autoLayoutWatcher, singleClusterLayout,
-  categoryReferenceMigration, contentCanonicalization, nonCryptographicHash, skillRevisionStamp, wikiLinkCheck, d1LargeColumnCache, d1LostResponse, derivedRowMemo,
+  categoryReferenceMigration, contentCanonicalization, nonCryptographicHash, skillRevisionStamp, wikiLinkCheck, reviewWorkflow, d1LargeColumnCache, d1LostResponse, derivedRowMemo,
   lanAuthoringAccess, postgresDraftTransaction, citationBackfill, zoteroBibtexFiling, taxonomySnapshot, ontologyGraph, ontologySync, subjectsSubscriber, domainRegistry, subjectCopyEditor, mcpOntology, publishedReplica, dispatchPlayDeploy,
   mcpPortalSync, mcpToolCatalog
 ];
@@ -273,7 +274,7 @@ const sideTests = {
     authoringAssistanceLog, authoringChangeScore, authoringDomains,
     authoringFieldOwnership, draftDomainColumns, localGitHubConfig,
     localD1Workspace, loadProjectEnv, authoringWorkspace, saveWorkingDraft, stagingPlayLinks,
-    localDevHttp, localDevHousekeep, playCorpus, boardAdministration, domains, wikiLinkCheck,
+    localDevHttp, localDevHousekeep, playCorpus, boardAdministration, domains, wikiLinkCheck, reviewWorkflow,
     boardLimitWaivers, mcpWaiverChatApproval, layoutPassJobs, autoLayoutWatcher, legacyBoardLift, firstPublishedBackfill, d1LargeColumnCache, d1LostResponse, derivedRowMemo,
     lanAuthoringAccess, postgresDraftTransaction, citationBackfill, zoteroBibtexFiling, taxonomySnapshot, ontologyGraph, ontologySync, subjectsSubscriber, domainRegistry, subjectCopyEditor, mcpOntology, publishedReplica, dispatchPlayDeploy,
     mcpPortalSync, mcpToolCatalog
@@ -283,7 +284,7 @@ const sideTests = {
     jsonLdEngine, jsonLdCli, simplifiedPuzzleSchema,
     categoryReferenceMigration, contentCanonicalization,
     nonCryptographicHash, skillRevisionStamp,
-    puzzleBoardSize, geometryVisibleSegment, layoutHints, layoutBoardSettings, wikiLinkCheck,
+    puzzleBoardSize, geometryVisibleSegment, layoutHints, layoutBoardSettings, wikiLinkCheck, reviewWorkflow,
     lensRevealCue
   ])
 };

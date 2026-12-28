@@ -604,7 +604,7 @@ function withClusterWikiLink(document, { name, title }) {
   return next;
 }
 
-async function connect(server) {
+export async function connect(server) {
   const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
   let nextId = 1;
   const pending = new Map();
