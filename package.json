@@ -83,6 +83,10 @@
   "overrides": {
     "@cloudflare/vitest-pool-workers": {
       "zod": "$zod"
+    },
+    "miniflare@5.20260730.0-alpha": {
+      "undici": "^7.30.5",
+      "sharp": "^0.35.6"
     }
   }
 }
