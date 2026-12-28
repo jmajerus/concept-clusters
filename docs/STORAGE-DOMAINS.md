@@ -316,8 +316,9 @@ published record. It is outside the content hash, the public replica, and the
 Freeze export, so players never receive it.
 
 Agents read it with `get_puzzle_draft` and `domain: "construction"`, which
-also lists the terms the board dropped, added, or moved. No tool or page
-edits it, so the undo stack does not carry it. It is stored in Postgres only;
+also lists the terms the board dropped, added, or moved. The edit page shows
+people the same thing in a collapsed section above the clusters, when the
+puzzle has a record. No tool or page edits it, so the undo stack does not carry it. It is stored in Postgres only;
 a server without `AUTHORING_DATABASE_URL` checks inventories and keeps none.
 
 ## Revisions and publication by domain

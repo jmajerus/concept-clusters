@@ -266,49 +266,60 @@ export function compareInventoryWithBoard(inventory, document) {
   const bridges = (Array.isArray(document?.bridges) ? document.bridges : [])
     .filter(bridge => nonEmptyString(bridge?.term));
 
-  // Key -> { term, place, distinction? } for each side.
-  const planned = new Map();
-  for (const distinction of distinctions) {
-    const terms = Array.isArray(distinction.candidateTerms) ? distinction.candidateTerms : [];
-    for (const term of terms.filter(nonEmptyString)) {
-      planned.set(termKey(term), { term, place: distinction.name, distinction });
-    }
-  }
+  const planned = distinctions.flatMap(distinction =>
+    (Array.isArray(distinction.candidateTerms) ? distinction.candidateTerms : [])
+      .filter(nonEmptyString)
+      .map(term => ({ term, place: distinction.name, distinction })));
+  const candidates = new Set(planned.map(({ term }) => termKey(term)));
   for (const { concept, distinctions: linked } of connections) {
-    if (!planned.has(termKey(concept))) {
-      planned.set(termKey(concept), { term: concept, place: "connection", linked: Array.isArray(linked) ? linked : [] });
+    if (!candidates.has(termKey(concept))) {
+      planned.push({ term: concept, place: "connection", linked: Array.isArray(linked) ? linked : [] });
     }
   }
-  const placed = new Map();
-  for (const cluster of clusters) {
-    for (const term of clusterTerms(cluster)) {
-      placed.set(termKey(term), { term, place: cluster.name || cluster.id, cluster });
+  const placed = [
+    ...clusters.flatMap(cluster => clusterTerms(cluster)
+      .map(term => ({ term, place: cluster.name || cluster.id, cluster }))),
+    ...bridges.map(({ term }) => ({ term, place: "bridge" }))
+  ];
+
+  // Pair each planned term with one on the board: the same spelling first,
+  // so "Fos" and "fos" stay two terms, then ignoring case and spacing.
+  const boardEntry = new Map();
+  const plannedEntry = new Map();
+  for (const same of [
+    (left, right) => left.trim() === right.trim(),
+    (left, right) => termKey(left) === termKey(right)
+  ]) {
+    for (const from of planned) {
+      if (boardEntry.has(from)) continue;
+      const to = placed.find(entry => !plannedEntry.has(entry) && same(from.term, entry.term));
+      if (!to) continue;
+      boardEntry.set(from, to);
+      plannedEntry.set(to, from);
     }
   }
-  for (const { term } of bridges) placed.set(termKey(term), { term, place: "bridge" });
 
   // A cluster stands for the distinction that gave it the most terms.
   const mainDistinction = new Map();
   for (const cluster of clusters) {
     const counts = new Map();
-    for (const term of clusterTerms(cluster)) {
-      const distinction = planned.get(termKey(term))?.distinction;
+    for (const entry of placed) {
+      const distinction = entry.cluster === cluster && plannedEntry.get(entry)?.distinction;
       if (distinction) counts.set(distinction, (counts.get(distinction) || 0) + 1);
     }
     const [main] = [...counts].sort((left, right) => right[1] - left[1])[0] || [];
     if (main) mainDistinction.set(cluster, main);
   }
 
-  const onBoard = distinction => [...planned].some(([key, entry]) =>
-    entry.distinction === distinction && placed.has(key));
-  const absent = new Set(distinctions.filter(distinction => !onBoard(distinction)));
+  const present = new Set([...boardEntry.keys()].map(({ distinction }) => distinction));
+  const absent = new Set(distinctions.filter(distinction => !present.has(distinction)));
   const absentIds = new Set([...absent].map(distinction => distinction.id));
   const elsewhere = ({ distinction, linked = [] }) =>
     absent.has(distinction) || linked.some(id => absentIds.has(id));
   const dropped = [];
   const moved = [];
-  for (const [key, from] of planned) {
-    const to = placed.get(key);
+  for (const from of planned) {
+    const to = boardEntry.get(from);
     if (!to) {
       if (!elsewhere(from)) dropped.push({ term: from.term, from: from.place });
     } else if (from.distinction ? mainDistinction.get(to.cluster) !== from.distinction : to.cluster) {
@@ -317,8 +328,7 @@ export function compareInventoryWithBoard(inventory, document) {
   }
   return {
     dropped,
-    added: [...placed].filter(([key]) => !planned.has(key))
-      .map(([, { term, place }]) => ({ term, to: place })),
+    added: placed.filter(entry => !plannedEntry.has(entry)).map(({ term, place }) => ({ term, to: place })),
     moved,
     distinctionsNotOnBoard: [...absent].map(({ id, name }) => ({ id, name }))
   };

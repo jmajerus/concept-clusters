@@ -7,6 +7,9 @@ import { createHostedMcpAuthoringServer } from "../modules/hostedMcpAuthoringSer
 import { PostgresDraftRepository } from "../modules/postgresDraftRepository.js";
 import { PostgresPublishedRepository } from "../modules/postgresPublishedRepository.js";
 import { compareInventoryWithBoard } from "../modules/puzzleInventory.js";
+import { renderDraftPage } from "../modules/draftReviewPage.js";
+import { mapDraftDetail } from "../modules/localDraftReview.js";
+import { CATEGORIES } from "../puzzles/categories.js";
 import { applyPostgresMigrations } from "../tools/postgres-migrate.mjs";
 import { connect } from "./wiki-link-check.mjs";
 
@@ -52,8 +55,72 @@ function comparison() {
   );
 }
 
+// Terms that differ only in case or spacing stay two terms, and each keeps
+// its own distinction.
+function collidingTerms() {
+  const inventory = {
+    ...inventoryFor("x"),
+    distinctions: [distinction("gene", ["fos", "jun"]), distinction("protein", ["Fos", "AP-1"])],
+    connections: []
+  };
+  const board = {
+    clusters: [
+      { id: "p", name: "Proteins", terms: ["Fos", "AP-1"] },
+      { id: "g", name: "Genes", terms: ["fos", "jun"] }
+    ],
+    bridges: []
+  };
+  const unchanged = { dropped: [], added: [], moved: [], distinctionsNotOnBoard: [] };
+  assert.deepEqual(compareInventoryWithBoard(inventory, board), unchanged);
+  board.clusters[1].terms = ["jun"];
+  assert.deepEqual(compareInventoryWithBoard(inventory, board),
+    { ...unchanged, dropped: [{ term: "fos", from: "Name gene" }] });
+}
+
+async function editPage() {
+  const document = {
+    id: "page-map", title: "Page map", category: "biology",
+    clusters: [{ id: "c1", name: "One", terms: ["alpha", "beta", "extra <b>"] }, { id: "c2", name: "Two", terms: ["delta", "epsilon", "zeta"] }],
+    bridges: [{ id: "b1", term: "link", clusters: ["c1", "c2"] }, { id: "b2", term: "gamma", clusters: ["c1", "c2"] }]
+  };
+  const inventory = {
+    ...inventoryFor("page-map"),
+    excluded: [{ item: "Left thing", reason: "Another puzzle has it." }, "malformed"],
+    rivalOrganizations: [{ alternative: "One per stage.", chosenBecause: "Stages are not jobs." }],
+    resolvedQuestions: "malformed"
+  };
+  inventory.distinctions[1].candidateTerms.push("eta");
+  inventory.distinctions[1].anchor = { title: "Unsafe", url: "javascript:alert(1)" };
+  const pageFor = async construction => renderDraftPage(await mapDraftDetail({
+    draftId: document.id, puzzleId: document.id, revision: 1, status: "draft",
+    updatedAt: "2026-12-28T00:00:00.000Z", document, construction
+  }, { categoryRegistry: CATEGORIES }), { categoryRegistry: CATEGORIES });
+
+  const page = await pageFor({
+    inventory, checkedAt: "2026-12-28T12:00:00.000Z",
+    client: { name: "test-client", version: "2" }, guidance: { major: 6, minor: 29 }
+  });
+  const [section] = page.match(/<details class="construction-record">[\s\S]*?<\/details>/);
+  assert.match(section, /<summary>Construction record: 1 dropped, 1 added, 1 moved<\/summary>/);
+  assert.match(section, /<strong>gamma<\/strong>, from Name d1 to the bridges/);
+  assert.match(section, /<strong>extra &lt;b&gt;<\/strong>, in One/);
+  assert.match(section, /<span class="diff-term-removed">eta<\/span>/);
+  assert.match(section, /<a href="https:\/\/example\.org"[^>]*>d1/);
+  assert.match(section, /<strong>link<\/strong>: Name d1 and Name d2\. It spans both\./);
+  assert.match(section, /<strong>Left thing<\/strong>: Another puzzle has it\./);
+  assert.match(section, /<strong>One per stage\.<\/strong> Stages are not jobs\./);
+  assert.match(section, /by test-client 2, guidance 6\.29/);
+  assert.doesNotMatch(section, /javascript:|<input|<textarea|<button|<form|undefined|\[object/);
+  assert.ok(page.indexOf(section) < page.indexOf("<h2>Clusters ("));
+  for (const construction of [null, undefined]) {
+    assert.doesNotMatch(await pageFor(construction), /<details class="construction-record">/);
+  }
+}
+
 export async function run() {
   comparison();
+  collidingTerms();
+  await editPage();
 
   const db = new PGlite();
   const client = { query: (text, values) => db.query(text, values), release() {} };
@@ -142,7 +209,11 @@ export async function run() {
   assert.deepEqual(revisions.map(row => [Number(row.revision), Boolean(row.construction_json)]), [[2, true], [1, true]]);
 
   await drafts.delete({ draftId: "map-one", actor });
-  await drafts.create({ draftId: "map-one", document, actor, seededFromPublished: true, basePublishedRevision: 2 });
+  // The edit page renders what create returns when it opens this copy.
+  const reopened = await drafts.create({
+    draftId: "map-one", document, actor, seededFromPublished: true, basePublishedRevision: 2
+  });
+  assert.deepEqual(reopened.construction, construction);
   assert.deepEqual((await drafts.get({ draftId: "map-one", actor })).construction, construction);
 
   await db.close();

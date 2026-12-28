@@ -87,6 +87,12 @@ function reviewStackLoadedFromRow(row) {
   }
 }
 
+function constructionFromRow(row) {
+  return row.construction_json
+    ? parsedJson(row.construction_json, "Stored construction record")
+    : null;
+}
+
 function fullDraft(row) {
   const domainCitations = extractDomainCitationsFromDraftRow(row, { parseJson: parsedJson });
   return {
@@ -99,9 +105,7 @@ function fullDraft(row) {
     layout: row.layout_json == null
       ? null
       : parseLayoutDocument(row.layout_json, "Stored layout"),
-    construction: row.construction_json
-      ? parsedJson(row.construction_json, "Stored construction record")
-      : null,
+    construction: constructionFromRow(row),
     ...(domainCitations ? { domainCitations } : {}),
     document: assembleRowDocument(row)
   };
@@ -442,8 +446,8 @@ export class PostgresDraftRepository extends DraftRepository {
       draftAt
     };
     try {
-      await withTransaction(this.pool, async client => {
-        await client.query(`
+      const inserted = await withTransaction(this.pool, async client => {
+        const { rows } = await client.query(`
           INSERT INTO puzzle_drafts (
             id, puzzle_id, owner_subject, title, status,
             document, content_hash, base_commit_sha,
@@ -463,6 +467,7 @@ export class PostgresDraftRepository extends DraftRepository {
               WHERE kind = 'puzzle' AND id = $2 AND $16 = 1
             ))
           )
+          RETURNING construction_json
         `, [
           draftId,
           identity.puzzleId,
@@ -483,7 +488,9 @@ export class PostgresDraftRepository extends DraftRepository {
           Number.isInteger(basePublishedRevision) ? basePublishedRevision : null,
           construction ? serializeDraftDocument(construction) : null
         ]);
+        return rows[0];
       });
+      return { ...draftAt(1), construction: constructionFromRow(inserted) };
     } catch (error) {
       if (uniqueViolation(error)) {
         const stored = await readCommittedRevision(this.pool, draftId, owner.subject);
@@ -496,7 +503,6 @@ export class PostgresDraftRepository extends DraftRepository {
       }
       return recoverIfCommitted(this.pool, error, committed);
     }
-    return draftAt(1);
   }
 
   async get({ draftId, actor }) {

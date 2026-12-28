@@ -17,6 +17,7 @@ import {
   renderFreezeCueForm,
   renderPublishedFreezeBadges
 } from "./catalogueReviewPage.js";
+import { renderConstructionRecord } from "./constructionRecordSection.js";
 import { COPY_FIELD_ELEMENT_SCRIPT } from "./copyFieldElement.js";
 import { RENAME_DRAFT_CONFIRM } from "./draftIdRename.js";
 import {
@@ -723,6 +724,10 @@ const PAGE_STYLE = `
   .connects { font-weight: 600; }
   pre.learning-content { white-space: pre-wrap; background: #fafafa; padding: 12px; border-radius: 6px; border: 1px solid #eee; }
   details.raw { margin-top: 32px; }
+  .construction-record { margin: 28px 0 8px; }
+  .construction-record > summary { cursor: pointer; font-weight: 600; }
+  .construction-record h4 { margin: 14px 0 4px; }
+  .construction-record p { margin: 4px 0; }
   details.raw pre { white-space: pre-wrap; font-size: 12px; background: #fafafa; padding: 12px; border-radius: 6px; overflow-x: auto; }
   a { color: #2563eb; }
   table { border-collapse: collapse; width: 100%; }
@@ -3267,6 +3272,8 @@ export function renderDraftPage(draft, {
       citationChange: diff?.fields?.["info.citations"],
       includeCitations: true
     })}
+
+    ${renderConstructionRecord(draft.construction, document)}
 
     <h2>Clusters (${clusters.length})</h2>
     ${clusters.map(cluster => renderCluster(cluster, diff?.clusters, edit)).join("\n") || "<p>None yet.</p>"}
