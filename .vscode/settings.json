@@ -43,6 +43,11 @@
           "label": "Switch to a pull request…",
           "task": "Deploy Authoring: PR",
           "description": "$(git-pull-request) --pr <number>"
+        },
+        {
+          "label": "Sync portal catalog",
+          "task": "MCP: sync portal",
+          "description": "$(cloud-upload) npm run mcp:portal:sync — after a deploy that changed the tool list"
         }
       ]
     },
