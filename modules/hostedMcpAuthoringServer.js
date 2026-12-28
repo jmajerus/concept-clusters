@@ -371,11 +371,15 @@ function puzzleDraftSaveSchema(shape) {
 
 const catalogueWriteDocumentSchema = catalogueDocumentSchema.extend(publishToAuthoringInput);
 const metaCatalogueWriteDocumentSchema = metaCatalogueDocumentSchema.extend(publishToAuthoringInput);
+// The description keeps zod from publishing this as `"type": ["string", "null"]`,
+// a form some MCP clients do not accept in a tool schema.
+const nullableText = z.union([z.string(), z.null().describe("Removes the field.")]);
+
 // One info field patch: a string sets it, null or "" removes it.
 const infoPatchSchema = z.object({
-  text: z.string().nullable().optional(),
-  link: z.string().nullable().optional(),
-  extraLink: z.string().nullable().optional()
+  text: nullableText.optional(),
+  link: nullableText.optional(),
+  extraLink: nullableText.optional()
 }).strict();
 
 // RFC 7396 for one info object; undefined keeps the current value and null

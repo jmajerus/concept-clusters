@@ -65,6 +65,7 @@
   "devDependencies": {
     "@cloudflare/vitest-pool-workers": "^0.20.1",
     "@electric-sql/pglite": "^0.5.10",
+    "@modelcontextprotocol/client": "2.6.0",
     "@types/node": "^26.0.1",
     "playwright": "^1.48.0",
     "typescript": "^6.0.3",
@@ -72,11 +73,16 @@
     "wrangler": "^4.118.0"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.30.0",
-    "@modelcontextprotocol/server": "2.0.0",
-    "agents": "^0.20.1",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@modelcontextprotocol/server": "2.6.0",
+    "agents": "^0.38.1",
     "jose": "^6.2.7",
     "pg": "^8.23.1",
-    "zod": "^4.4.3"
+    "zod": "^4.6.7"
+  },
+  "overrides": {
+    "@cloudflare/vitest-pool-workers": {
+      "zod": "$zod"
+    }
   }
 }

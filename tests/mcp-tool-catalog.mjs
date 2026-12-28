@@ -114,6 +114,8 @@ export async function run() {
   const listed = await listedCatalog(server);
   assert.equal(listed.catalogId, toolCatalogId(listed.tools));
   assert.equal(listed.current.interfaceCurrent, true);
+  // Some clients reject a tool schema whose "type" is a list.
+  assert.doesNotMatch(JSON.stringify(listed.tools.map(tool => tool.inputSchema)), /"type":\[/);
   assert.equal(listed.current.catalogId, listed.catalogId);
   assert.match(listed.currentText, /matches the server/);
   assert.equal(listed.stale.interfaceCurrent, false);
