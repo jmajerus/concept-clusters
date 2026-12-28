@@ -173,9 +173,13 @@ export async function run() {
       new RegExp(`${PUZZLE_MANIFEST.length} puzzles in manifest`)
     );
     assert.doesNotMatch(output, /Worker mode/);
-    const response = await fetch(`http://127.0.0.1:${port}/index.html`);
+    const response = await fetch(`http://127.0.0.1:${port}/game.js`);
     assert.equal(response.status, 200);
-    assert.match(await response.text(), /<html/i);
+    // Tests run without the authoring database, which the game page and the
+    // drafts list need; the page says which setting is missing.
+    const unconfiguredPlay = await fetch(`http://127.0.0.1:${port}/index.html`);
+    assert.equal(unconfiguredPlay.status, 503);
+    assert.match(await unconfiguredPlay.text(), /AUTHORING_OWNER_SUBJECT/);
     const admin = await fetch(`http://127.0.0.1:${port}/admin`);
     assert.equal(admin.status, 200);
     const adminBody = await admin.text();
@@ -195,7 +199,7 @@ export async function run() {
         second.output,
         new RegExp(`Concept Clusters ready at http://127\\.0\\.0\\.1:${port}`)
       );
-      const again = await fetch(`http://127.0.0.1:${port}/index.html`);
+      const again = await fetch(`http://127.0.0.1:${port}/game.js`);
       assert.equal(again.status, 200);
     } finally {
       await stopDev(second.child);
@@ -219,7 +223,7 @@ export async function run() {
   try {
     assert.match(gated.output, /all interfaces; \/admin requires ADMIN_KEY login/);
 
-    const site = await fetch(`http://127.0.0.1:${gatedPort}/index.html`);
+    const site = await fetch(`http://127.0.0.1:${gatedPort}/game.js`);
     assert.equal(site.status, 200);
 
     const loginWall = await fetch(`http://127.0.0.1:${gatedPort}/admin/drafts`);
@@ -259,11 +263,11 @@ export async function run() {
     });
     assert.equal(malformedCookie.status, 401);
 
-    const authed = await fetch(`http://127.0.0.1:${gatedPort}/admin/drafts`, {
+    const authed = await fetch(`http://127.0.0.1:${gatedPort}/admin`, {
       headers: { Cookie: cookie.split(";")[0] }
     });
     assert.equal(authed.status, 200);
-    assert.match(await authed.text(), /Puzzle drafts|drafts/i);
+    assert.match(await authed.text(), /href="\/admin\/drafts"/);
   } finally {
     await stopDev(gated.child);
   }

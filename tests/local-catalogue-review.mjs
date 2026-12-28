@@ -558,9 +558,11 @@ export async function run(page) {
     }
   }, categoryPublished), true);
   assert.equal(categoryPublished.status, 303);
+  // The subcategory was added and removed again, so this publishes what is
+  // already published, which keeps its revision.
   assert.equal(
     categoryPublished.headers.Location,
-    "/admin/categories/science?notice=published&category_id=science&revision=2"
+    "/admin/categories/science?notice=published&category_id=science&revision=1"
   );
   const categoryPublishedPage = createResponse();
   assert.equal(await handleRequest({
@@ -568,7 +570,7 @@ export async function run(page) {
     url: categoryPublished.headers.Location
   }, categoryPublishedPage), true);
   assert.match(categoryPublishedPage.body, /role="status"/);
-  assert.match(categoryPublishedPage.body, /Published[\s\S]*science[\s\S]*D1 revision 2/);
+  assert.match(categoryPublishedPage.body, /Published[\s\S]*science[\s\S]*D1 revision 1/);
   assert.match(categoryPublishedPage.body, />Cue for freeze</);
 
   // "science" was published with domain sciences-mathematics above -- the
