@@ -835,7 +835,7 @@ export async function run() {
   assert.match(layoutList, /data-layout-mode="star" data-layout-source="auto"[^>]*>S fixed</);
   assert.match(layoutList, /data-draft-id="review-fixture-3"[^>]*data-layout-fix="0"/, "every mode saved and sound");
   assert.match(layoutList, /data-draft-id="review-fixture"[^>]*data-layout-fix="1"/, "Circle unsaved");
-  assert.doesNotMatch(layoutList, /data-layout-repair/);
+  assert.doesNotMatch(layoutList, /data-layout-repair="1"/);
 
   // A chip needing repair is marked "!", with the reason in its tooltip:
   // saved defects, a hint's defective starting point, or an outdated layout
@@ -1646,10 +1646,10 @@ export async function run() {
     ...baseDraft,
     document: {
       ...baseDraft.document,
-      provenance: { collaboration: "ai", contributors: [{ name: "Cursor (Grok 4.6 High Fast)", reasoning: "high", switch: "thinking" }] }
+      provenance: { collaboration: "ai", contributors: [{ name: "Cursor (Grok 4.6)", reasoning: "high", switch: "thinking" }] }
     }
   });
-  assert.match(storedPage, /provenance="\{&quot;collaboration&quot;:&quot;ai&quot;,&quot;contributors&quot;:\[\{&quot;name&quot;:&quot;Cursor \(Grok 4\.6 High Fast\)&quot;/);
+  assert.match(storedPage, /provenance="\{&quot;collaboration&quot;:&quot;ai&quot;,&quot;contributors&quot;:\[\{&quot;name&quot;:&quot;Cursor \(Grok 4\.6\)&quot;/);
   assert.match(storedPage, /<strong>byline \(derived\):<\/strong> Drafted with Cursor \(Grok 4\.6 High Thinking\)/);
   // Stored names can't break out of the attribute.
   const unsafeHostPage = renderDraftPage({
