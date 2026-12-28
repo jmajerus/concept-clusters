@@ -14,6 +14,7 @@ import {
   VOCABULARY_CONTEXT_PROFILE
 } from "./authoringProfiles.js";
 import { boardLimit, describeBoardLimits } from "./boardLimitWaivers.js";
+import { PUZZLE_WORKFLOW_TEXT } from "./puzzleWorkflowText.js";
 
 const CLUSTER_TERMS = boardLimit("cluster-term-count");
 const BOARD_LIMITS = describeBoardLimits();
@@ -162,7 +163,8 @@ export const AUTHORING_DESIGN_GUIDANCE = `## Design judgment (not just schema va
   because each cluster was closed at a small finished number; gathering
   the omitted concepts usually changes the counts. Order matters: before
   choosing any count or range, enumerate the sourced distinctions,
-  candidate terms, and genuine connections. A statement such as "four
+  candidate terms, and genuine connections. get_workflow_guidance with
+  topic=puzzle-inventory gives the steps for a new topic puzzle. A statement such as "four
   clusters of three to four terms" is not a valid starting plan, even
   when called provisional or said to be within limits. Keep even counts
   when the sourced map supports them. Never alter the current board
@@ -489,6 +491,9 @@ place although your list named most of its siblings.`;
 
 const CORE_PHASE_GUIDANCE = `## Core and research pass
 
+- A new topic puzzle is fitted from a concept inventory. If this one has none
+  yet, call get_workflow_guidance with topic=puzzle-inventory before choosing
+  clusters.
 - Omit puzzleKind for the default topic-based kind. For a specialized type,
   follow the selected profile and record its authored type explicitly. It is
   content metadata, separate from taxonomy category and lensMode.
@@ -1109,7 +1114,57 @@ export const AUTHORING_PHASE_GUIDANCE = Object.freeze({
   publication: `${PHASE_PREAMBLE}\n\n${PUBLICATION_PHASE_GUIDANCE}`
 });
 
+// The author-puzzle skill's procedure for a session that has no checkout: each
+// topic opens with what the client does here, then the skill's own rules
+// (puzzleWorkflowText.js, generated from its references).
+const PUZZLE_INVENTORY_WORKFLOW = `# Topic puzzles start from a concept inventory
+
+This is the first step for a new topic puzzle, whatever its size. If the
+repository's author-puzzle skill is installed in this session, follow that
+copy instead. A vocabulary-context or trivia-quiz puzzle skips these steps:
+call get_authoring_guidance with its profile.
+
+1. Research the subject and write the inventory described below. Map what the
+   sources distinguish; do not start from section headings and fill them.
+2. Call check_puzzle_inventory with the whole inventory and fix every
+   blocking gap from the sources.
+3. Show the inventory to the person and wait for approval. A request that
+   already authorizes editorial decisions without confirmation is that
+   approval: settle the open questions yourself, record each under
+   resolvedQuestions, and continue.
+4. Call get_workflow_guidance with topic=puzzle-split when the check says the
+   map is larger than one board, otherwise with topic=puzzle-fit.
+
+When one request asks for several puzzles, write and check every inventory
+before creating the first draft. A finished board in the conversation becomes
+the pattern for the next one.
+
+Keep the inventory, split plan, and loss ledger in the conversation. When the
+request names a batch manifest or a working folder, save them there too, so a
+resumed run starts from the inventory and not from memory.`;
+
+const PUZZLE_SPLIT_WORKFLOW = `# Splitting an inventory across boards
+
+Write the split plan below from the inventory. Get it approved the same way as
+the inventory, unless the request already authorizes editorial decisions. Then
+call get_workflow_guidance with topic=puzzle-fit and fit every board before
+adding notes or lenses to any of them.`;
+
+const PUZZLE_FIT_WORKFLOW = `# Fitting an approved inventory onto a board
+
+1. Call get_authoring_guidance, then get_authoring_schema, with phase=core.
+2. Map the inventory onto the board and write the loss ledger, as below. The
+   cluster and bridge counts are whatever the inventory yields.
+3. Save the board with create_puzzle_draft and call validate_puzzle_draft.
+4. Show the board and its ledger to the person, unless the request already
+   authorizes editorial decisions.
+5. Add notes, lenses, and the lesson in later passes, with
+   get_authoring_guidance for review, pedagogy, and lesson.`;
+
 export const AUTHORING_WORKFLOW_GUIDANCE = Object.freeze({
+  "puzzle-inventory": `${PUZZLE_INVENTORY_WORKFLOW}\n\n${PUZZLE_WORKFLOW_TEXT.inventory}`,
+  "puzzle-split": `${PUZZLE_SPLIT_WORKFLOW}\n\n${PUZZLE_WORKFLOW_TEXT.split}`,
+  "puzzle-fit": `${PUZZLE_FIT_WORKFLOW}\n\n${PUZZLE_WORKFLOW_TEXT.fit}`,
   catalogue: `# Catalogue and category workflow
 
 A puzzle's category association is on the puzzle document: stable category id in \`category\`,
@@ -1151,6 +1206,8 @@ one only when the essay already exists at that URL. To write a new one, use
 save_essay (\`for: { kind: "catalogue", id }\`): it keeps the essay's IASP
 source here and saves a Ghost draft, and publishing it in Ghost sets article.`
 });
+
+export const AUTHORING_WORKFLOW_TOPICS = Object.freeze(Object.keys(AUTHORING_WORKFLOW_GUIDANCE));
 
 export function authoringWorkflowGuidanceResult(topic) {
   return { topic, markdown: AUTHORING_WORKFLOW_GUIDANCE[topic] };

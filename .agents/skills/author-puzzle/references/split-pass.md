@@ -3,12 +3,12 @@
 Run **after** inventory is approved and **before** fit when the concept map
 exceeds 32 nodes, or when the human is comparing two-board splits because the subject has a natural seam.
 
-Re-read `inventories/<parent-id>.json`. Do **not** re-survey the subject.
+Re-read the inventory. Do **not** re-survey the subject.
 
 ## Goal
 
-Turn sizing conversation into a durable **`plans/<parent-id>-split-plan.json`**
-before any MCP draft writes. The plan records the seam, board allocation, trim
+Turn the sizing conversation into a durable split plan before any MCP draft
+writes. The plan records the seam, board allocation, trim
 decisions, external board sequence, and `relatedPuzzles` wiring.
 
 ## When to run
@@ -18,9 +18,10 @@ decisions, external board sequence, and `relatedPuzzles` wiring.
 - Human agrees to a board plan and says create/fit — **write the plan first**,
   then fit each board.
 
-Skip this pass when `plan-boards.mjs` reports `single-board`. Do not open a
-split in order to change the canvas; canvas size is derived.
+Skip this pass when the inventory fits one board. Do not open a split in order
+to change the canvas; canvas size is derived.
 
+<!-- checkout-only -->
 ## Steps
 
 1. Run sizing stats (no judgment — numbers only):
@@ -94,10 +95,14 @@ split in order to change the canvas; canvas size is derived.
      never copy plan metadata such as `boardOrder` into the puzzle document
    - MCP via planner steps only — never both boards in one burst
 
+<!-- /checkout-only -->
+
 ## Split plan shape
 
+<!-- checkout-only -->
 Save as `plans/<parent-id>-split-plan.json`. See
 [split-plan-example.json](split-plan-example.json) for a real two-board plan.
+<!-- /checkout-only -->
 
 ```json
 {
@@ -167,6 +172,7 @@ Use `destinationPuzzleId` whenever a term moves to a sibling board.
 
 ## Complete pass (split pairs)
 
+<!-- checkout-only -->
 When completing a linked pair, **one board per burst** — same planner:
 
 ```sh
@@ -177,10 +183,13 @@ node .agents/skills/author-puzzle/scripts/plan-split-boards.mjs \
 After a board validates, follow the planner. A board that is not last says
 to re-run with `--continue` in a new burst and not to present a gate. The
 last board presents `humanPrompt` for the whole set.
+<!-- /checkout-only -->
 
 - Shared `relatedPuzzles.info` tone across both boards.
-- Sibling ids in `relatedPuzzles.entries` are valid before both PRs merge;
-  validation and review treat each puzzle's own entry ids as known. Do not
-  strip reciprocal links to make Copilot or CI happy.
+- Sibling ids in `relatedPuzzles.entries` are valid before either board is
+  published; validation and review treat each puzzle's own entry ids as known.
+  Do not strip reciprocal links to clear a warning.
 - Board 2 may reference board 1 in puzzle `info` or `learningIntroduction`.
+<!-- checkout-only -->
 - Run `--level complete` on each board separately.
+<!-- /checkout-only -->

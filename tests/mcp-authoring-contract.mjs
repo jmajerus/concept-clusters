@@ -65,7 +65,7 @@ async function inspect(server, clientName) {
         coreGuidance: await call("get_authoring_guidance", { phase: "core" }),
         coreSchema: await call("get_authoring_schema", { phase: "core" }),
         reviewWorkflow: await call("get_workflow_guidance", {
-          topic: "pull-request-review"
+          topic: "puzzle-inventory"
         })
       }
     };

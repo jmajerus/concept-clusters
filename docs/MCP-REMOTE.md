@@ -43,8 +43,11 @@ no such row, so `record_agent_puzzle_review` with the default action
 `complete` returns `Unknown puzzle: <id>`. Issue actions do not need a
 published row.
 
-An agent may compose an entire simplified puzzle and store it in one
-`create_puzzle_draft` call. Guidance/schema phases are optional aids, not
+A new topic puzzle starts from a concept inventory
+(`get_workflow_guidance` with `topic: "puzzle-inventory"`, then
+`check_puzzle_inventory`). An agent may then compose the entire simplified
+puzzle and store it in one `create_puzzle_draft` call. The server does not
+enforce the inventory: guidance/schema phases are optional aids, not
 server-side gates, and draft create/save have no approval token. A client may
 still require a human confirmation for any state-changing MCP call; that is a
 client policy (for example, Claude Web’s), outside the server’s control.
@@ -230,7 +233,7 @@ The tools are:
 
 | Area | Tools |
 |---|---|
-| Published content | `list_puzzles`, `search_puzzles`, `list_categories`, `get_category`, `get_puzzle`, `get_catalogue`, `list_catalogues`, `get_authoring_guidance`, `get_authoring_schema`, `get_workflow_guidance` |
+| Published content | `list_puzzles`, `search_puzzles`, `list_categories`, `get_category`, `get_puzzle`, `get_catalogue`, `list_catalogues`, `get_authoring_guidance`, `get_authoring_schema`, `get_workflow_guidance`, `check_puzzle_inventory` |
 | Drafts | `create_puzzle_draft`, `get_puzzle_draft`, `save_puzzle_draft`, `reassign_puzzle_classifications`, `list_puzzle_drafts`, `delete_puzzle_draft` |
 | Review | `validate_puzzle_draft`, `preview_catalogue_creation`, `preview_update_catalogue` |
 | Subject copy and catalogues | `update_subject_copy`, `create_catalogue`, `update_catalogue`, `update_meta_catalogue` |

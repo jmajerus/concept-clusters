@@ -18,6 +18,7 @@ import { DraftNotFoundError } from "./draftRepository.js";
 import { applyCopy, copyOf, missingCopy } from "./subjectCopy.js";
 import { categoryIdFor, subcategoryIdForPuzzle } from "../puzzles/categories.js";
 import {
+  AUTHORING_WORKFLOW_TOPICS,
   authoringGuidanceResult,
   authoringWorkflowGuidanceResult,
   mcpPublicationBoundaryGuidance
@@ -84,6 +85,7 @@ import {
 import { creditableChangeScore, isSubstantialChange } from "./authoringChangeScore.js";
 import { createMcpStampContext, persistAuthoringAssistanceStamp } from "./authoringAssistanceLog.js";
 import { AUTHORING_GUIDANCE_VERSION } from "./authoringGuidanceVersion.js";
+import { puzzleInventoryReport } from "./puzzleInventory.js";
 import {
   MCP_TOOL_CATALOG_TOOL,
   toolCatalogDescription,
@@ -145,7 +147,7 @@ const authoringPhaseSchema = z.object({
   profile: z.enum(AUTHORING_PROFILES).optional()
 });
 const authoringWorkflowTopicSchema = z.object({
-  topic: z.enum(["catalogue"])
+  topic: z.enum(AUTHORING_WORKFLOW_TOPICS)
 });
 const draftIdSchema = z.string().regex(
   /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
@@ -676,9 +678,13 @@ function track(analytics, toolName, handler) {
 
 function serverInstructions() {
   return "If get_tool_catalog is in your tool list, call it before authoring with the catalogId quoted in that tool's description. If interfaceCurrent is false, stop and tell the user this chat's tool list is stale. " +
-    "Use one accumulating simplified-puzzle draft. You may build a complete simplified document and " +
-    "create it in one create_puzzle_draft call; guidance and phase schemas are optional aids, not prerequisites " +
-    "or approval gates. Make individual MCP calls one at a time, not in parallel (some stdio hosts, including " +
+    "A new topic puzzle (no puzzleKind) starts from a concept inventory, whatever its size: call " +
+    "get_workflow_guidance with topic=puzzle-inventory, then check_puzzle_inventory, before create_puzzle_draft. " +
+    "A request that already authorizes editorial decisions is approval to continue past the inventory. " +
+    "An installed author-puzzle skill has the same steps; follow it instead. " +
+    "Use one accumulating simplified-puzzle draft. Once a topic puzzle's inventory is approved, or for a " +
+    "specialized puzzleKind, you may build a complete simplified document and " +
+    "create it in one create_puzzle_draft call; phased guidance and schemas are optional aids, not approval gates. Make individual MCP calls one at a time, not in parallel (some stdio hosts, including " +
     "Codex, close the transport on concurrent tool calls). Use review, pedagogy, and publication guidance only " +
     "when it helps the current work. " +
     "Retrieve the latest draft before every later pass, preserve earlier fields, and capture exact " +
@@ -698,7 +704,6 @@ function serverInstructions() {
     "lesson. The complete domain remains available for compatibility. " +
     "For compact, bounded vocabulary-context requests, co-design the near-synonym cluster and its lenses " +
     "in one integrated cycle, then substitute every playable term into each drafted lens before saving. " +
-    "Use the staged inventory/plan/fit workflow for open-ended or likely multi-board work. " +
     "Before create_puzzle_draft for a gap-fill or densify subject, call search_puzzles with 2-3 " +
     "planned anchor terms scoped to that category; if a hit already covers the distinction, extend " +
     "or relate instead of opening a parallel puzzle. search_puzzles covers the authoring corpus " +
@@ -1500,7 +1505,10 @@ export function createAuthoringMcpServer({
   server.registerTool("get_workflow_guidance", {
     title: "Get workflow guidance",
     description:
-      "Return focused operational guidance for catalogue and category authoring (topic: catalogue). Request it only when entering that workflow. Puzzle authoring has no topic here: call get_authoring_guidance instead.",
+      "Return the steps for one workflow. A new topic puzzle starts with topic=puzzle-inventory, before any draft; that " +
+      "response says when to call puzzle-split and puzzle-fit. topic=catalogue covers catalogue and category authoring. " +
+      "Request a topic only when entering that workflow. Design judgment and vocabulary-context or trivia-quiz puzzles " +
+      "are in get_authoring_guidance.",
     inputSchema: authoringWorkflowTopicSchema,
     annotations: READ_ONLY
   }, tracked("get_workflow_guidance", safe(async ({ topic }) => success(
@@ -1508,10 +1516,30 @@ export function createAuthoringMcpServer({
     authoringWorkflowGuidanceResult(topic)
   ))));
 
+  server.registerTool("check_puzzle_inventory", {
+    title: "Check puzzle inventory",
+    description:
+      "Check a topic puzzle's concept inventory before any draft exists. Pass the whole inventory in the shape " +
+      "get_workflow_guidance describes under topic=puzzle-inventory. blocking lists what must be fixed: a distinction " +
+      "with no job, terms, or source; a term filed twice; missing exclusions; a connection with no reason. sizing says " +
+      "whether the map fits one board, and nextStep names the next call. Equal and unequal term counts both pass. " +
+      "Nothing is stored, so keep the inventory in the conversation.",
+    inputSchema: z.object({ inventory: documentSchema }),
+    annotations: READ_ONLY
+  }, tracked("check_puzzle_inventory", safe(async ({ inventory }) => {
+    const report = puzzleInventoryReport(inventory);
+    return success(
+      report.ok
+        ? "The inventory is complete."
+        : `The inventory has ${report.blocking.length} blocking gaps.`,
+      report
+    );
+  })));
+
   server.registerTool("create_puzzle_draft", {
     title: "Create puzzle draft",
     description:
-      "Create a private durable draft from a supplied complete document or a minimal skeleton. The server canonicalizes the supplied document before assigning revision 1; no follow-up normalization save is needed. A complete simplified puzzle may be authored and saved in this one call; get_authoring_schema and phased guidance are optional, never prerequisites. This input is deliberately permissive because drafts may also be incomplete. Set seed_from_published=true with puzzle_id to copy a published D1 snapshot into a working copy without overwriting an existing draft. Git is not a runtime fallback. " + WRITE_RECEIPT + " " + RECOVER_AFTER_WRITE_ERROR,
+      "Create a private durable draft from a supplied complete document or a minimal skeleton. The server canonicalizes the supplied document before assigning revision 1; no follow-up normalization save is needed. Before creating a new topic puzzle (no puzzleKind), write its concept inventory (get_workflow_guidance with topic=puzzle-inventory) and run check_puzzle_inventory. A complete simplified puzzle may then be saved in this one call; get_authoring_schema and phased guidance are optional. This input is deliberately permissive because drafts may also be incomplete. Set seed_from_published=true with puzzle_id to copy a published D1 snapshot into a working copy without overwriting an existing draft. Git is not a runtime fallback. " + WRITE_RECEIPT + " " + RECOVER_AFTER_WRITE_ERROR,
     inputSchema: z.object({
       draft_id: draftIdSchema.optional(),
       document: documentSchema.optional(),

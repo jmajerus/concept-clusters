@@ -126,6 +126,7 @@ describe("hosted authoring Worker", () => {
     expect(names).toContain("get_authoring_guidance");
     expect(names).toContain("get_authoring_schema");
     expect(names).toContain("get_workflow_guidance");
+    expect(names).toContain("check_puzzle_inventory");
     // The whole per-puzzle GitHub-PR path (submit/preview and the
     // review-comment loop built on it) was retired once D1 Publish + Cue +
     // Freeze fully covered a single puzzle draft's path to production too.

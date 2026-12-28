@@ -94,14 +94,21 @@ progressive route:
 4. The same pair is requested with `review`, `pedagogy`, `lesson`, `classification`, or `publication` only
    when that concern is active. Omitting `phase`, or passing `complete`, returns
    the full fallback payload.
-5. `get_workflow_guidance` supplies operational instructions only when the
-   agent enters `catalogue` work.
+5. `get_workflow_guidance` supplies the steps for one workflow at a time:
+   `puzzle-inventory`, `puzzle-split`, and `puzzle-fit` for a new topic puzzle,
+   and `catalogue` for catalogue and category work. The inventory comes before
+   step 1's board work; `check_puzzle_inventory` checks it and says which topic
+   is next.
 6. `validate_puzzle_draft` evaluates the complete accumulated document rather
    than a phase projection.
 
 `get_authoring_guidance` is served from
 `modules/authoringDesignGuidance.js`; `get_authoring_schema` and the schema
-resource are served from `modules/authoringSchemaResource.js`. The prose in
+resource are served from `modules/authoringSchemaResource.js`. The puzzle
+topics of `get_workflow_guidance` carry the author-puzzle skill's own
+references, built into `modules/puzzleWorkflowText.js` by
+`npm run skills:stamp`. Blocks between `<!-- checkout-only -->` markers in
+those files name this repository's paths and scripts and are left out. The prose in
 `AUTHORING.md` and `AUTHORING-REFERENCE.md` remains the fuller human
 explanation and source material for the curated MCP guidance, but it is not
 dynamically fetched by either tool.
@@ -277,7 +284,7 @@ require a complete valid puzzle.
 | Area | Tools | Availability |
 |---|---|---|
 | Published content | `list_puzzles`, `search_puzzles`, `list_categories`, `get_category`, `get_puzzle`, `list_catalogues`, `get_catalogue` | Both |
-| Guidance and contract | `get_authoring_guidance`, `get_authoring_schema`, `get_workflow_guidance` | Both |
+| Guidance and contract | `get_authoring_guidance`, `get_authoring_schema`, `get_workflow_guidance`, `check_puzzle_inventory` | Both |
 | Drafts | `create_puzzle_draft`, `get_puzzle_draft`, `save_puzzle_draft` (working copy only; a person publishes the puzzle), `list_puzzle_drafts`, `delete_puzzle_draft`, `reassign_puzzle_classifications` (`publish_to_authoring: true` publishes the shelf onto the live puzzle) | Both |
 | Validation | `validate_puzzle_draft` | Both |
 | Subject copy and catalogues | `update_subject_copy`, `preview_catalogue_creation`, `create_catalogue`, `preview_update_catalogue`, `update_catalogue`, `update_meta_catalogue` (`publish_to_authoring: true` publishes that document onto the player; Cue/Freeze only snapshot git) | Both |

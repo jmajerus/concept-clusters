@@ -432,6 +432,12 @@ directly at the start of an authoring conversation:
 > Before drafting anything, call `get_authoring_guidance` and follow its
 > design judgment throughout this session.
 
+For a new topic puzzle, add:
+
+> Start from a concept inventory: call `get_workflow_guidance` with
+> `topic: "puzzle-inventory"`, and pass `check_puzzle_inventory` before
+> creating a draft.
+
 When the work later enters MCP catalogue/category tools, call
 `get_workflow_guidance` with `topic: "catalogue"`.
 Catalogue membership and subject copy are D1: `update_subject_copy` /

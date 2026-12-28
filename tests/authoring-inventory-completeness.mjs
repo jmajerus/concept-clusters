@@ -99,4 +99,22 @@ export async function run() {
   });
   assert.equal(badConnection.ok, false);
   assert.ok(badConnection.blocking.some(gap => gap.id === "connection-arity"));
+
+  // Each malformed map is blocked for its own reason, and only that one.
+  const [d1, d2] = [distinction("d1", 3), distinction("d2", 3)];
+  const spanning = ids => ({
+    ...baseInventory([d1, d2]),
+    connections: [{ distinctions: ids, concept: "shared mechanism", because: "Spans both." }]
+  });
+  for (const [gap, inventory] of [
+    ["duplicate-job", baseInventory([d1, { ...d2, job: "  conceptual  JOB for d1. " }])],
+    ["distinction-identity", baseInventory([d1, { ...d2, id: undefined }])],
+    ["distinction-identity", baseInventory([d1, { ...d2, name: " " }])],
+    ["duplicate-distinction-id", baseInventory([d1, { ...d2, id: "d1" }])],
+    ["distinction-term-shape", baseInventory([d1, { ...d2, candidateTerms: ["valid term", null] }])],
+    ["connection-repeats-distinction", spanning(["d1", "d1"])]
+  ]) {
+    assert.deepEqual(runInventory(inventory).blocking.map(item => item.id), [gap]);
+  }
+  assert.equal(runInventory(spanning(["d1", "d2"])).ok, true);
 }
