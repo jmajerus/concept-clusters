@@ -1,7 +1,6 @@
 // Worker-safe GitHub production manifest helpers. Keep this module free of
-// Node built-ins and local-workspace imports: the hosted authoring Worker
-// imports it while its local counterpart uses githubProductionManifest.js for
-// filesystem-backed snapshot persistence.
+// Node built-ins and local-workspace imports;
+// githubProductionManifest.js adds filesystem-backed snapshot persistence.
 
 export function puzzleIdsFromRegistrySource(source) {
   const ids = new Set();

@@ -1,9 +1,8 @@
 // Cloudflare Worker serving the static site (env.ASSETS from site/),
 // published D1 play, gameplay analytics, and an admin dashboard. Analytics writes are
 // opt-out-safe: a missing binding, malformed payload, or network hiccup
-// degrades to a no-op. The weekly Wikipedia link-health check lives in the
-// authoring Worker (src/authoring-worker.ts), which has the D1 binding the
-// published corpus is also read from.
+// degrades to a no-op. The weekly Wikipedia link-health check runs on the
+// LAN authoring server (modules/linkHealthSchedule.js).
 //
 // Local MCP /admin/drafts and the authoring /admin index are not handled
 // here. `npm run dev -- --worker` serves those routes from Node in front

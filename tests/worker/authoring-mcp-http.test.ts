@@ -1,8 +1,6 @@
-import { createExecutionContext } from "cloudflare:test";
 import { env } from "cloudflare:workers";
 import { LATEST_PROTOCOL_VERSION } from "@modelcontextprotocol/server";
 import { describe, expect, it } from "vitest";
-import worker from "../../src/authoring-worker";
 import { handleAuthoringMcpRequest } from "../../modules/authoringMcpHttp.js";
 import { D1ContentDocumentRepository } from "../../modules/contentDocumentRepository.js";
 import { D1DraftRepository } from "../../modules/d1DraftRepository.js";
@@ -12,6 +10,8 @@ import {
   resolvePuzzleResourceUrl
 } from "../../modules/puzzleManifest.js";
 import { AUTHORING_MCP_SERVER_VERSION } from "../../modules/authoringSchemaResource.js";
+
+const OWNER_SUBJECT = "local-author";
 
 async function rpc(body: object, extraHeaders: Record<string, string> = {}) {
   const request = new Request("http://localhost:8788/mcp", {
@@ -29,13 +29,12 @@ async function rpc(body: object, extraHeaders: Record<string, string> = {}) {
     draftRepository: new D1DraftRepository(env.AUTHORING_DB),
     contentDocuments: new D1ContentDocumentRepository(env.AUTHORING_DB),
     wikiLinkStore: createD1WikiLinkCheckStore(env.AUTHORING_DB),
-    actor: { subject: env.AUTHORING_DEV_SUBJECT },
+    actor: { subject: OWNER_SUBJECT },
     authInfo: {
       token: "local-development",
-      clientId: env.AUTHORING_DEV_SUBJECT,
+      clientId: OWNER_SUBJECT,
       scopes: ["puzzles:read", "drafts:write", "publication:submit"]
-    },
-    analytics: env.ANALYTICS
+    }
   });
 }
 
@@ -51,26 +50,13 @@ async function rpcJson(response: Response): Promise<unknown> {
   return JSON.parse(data);
 }
 
-describe("hosted authoring Worker", () => {
+describe("authoring MCP over HTTP", () => {
   it("normalizes production-style module identifiers", () => {
     const puzzle = definePuzzle("puzzles/example/example.js", {
       id: "example"
     });
     expect(resolvePuzzleResourceUrl(puzzle, "./example.intro.md").href)
       .toBe("https://worker.invalid/puzzles/example/example.intro.md");
-  });
-
-  it("answers 410 for MCP, which now runs on the LAN server", async () => {
-    const response = await worker.fetch(
-      new Request("https://concept-clusters-authoring.jmajerus.workers.dev/mcp", {
-        method: "POST",
-        body: "{}"
-      }),
-      env,
-      createExecutionContext()
-    );
-    expect(response.status).toBe(410);
-    expect(await response.text()).toContain("MCP has moved");
   });
 
   it("serves stateless MCP tools locally with the explicit dev identity", async () => {
@@ -1450,36 +1436,6 @@ describe("hosted authoring Worker", () => {
       validation.result.structuredContent.flags.some(flag => flag.id === "lens-reasons-coverage")
     ).toBe(true);
 
-  });
-
-  it("answers 410 for the retired admin routes", async () => {
-    // Admin moved to the LAN authoring server. These paths existed here and
-    // deliberately do not any more, so a stale bookmark should say so rather
-    // than look like an outage -- and the Worker must never half-serve one.
-    for (const path of [
-      "/admin",
-      "/admin/drafts",
-      "/admin/drafts/energy-flow",
-      "/admin/catalogues",
-      "/admin/categories",
-      "/admin/link-health"
-    ]) {
-      const response = await worker.fetch(
-        new Request(`http://localhost:8788${path}`),
-        env,
-        createExecutionContext()
-      );
-      expect(response.status, `${path} should be gone, not served`).toBe(410);
-      expect(await response.text()).toContain("Authoring admin runs on the LAN authoring server");
-    }
-
-    // A path this Worker never owned is still a plain 404.
-    const unknown = await worker.fetch(
-      new Request("http://localhost:8788/nope"),
-      env,
-      createExecutionContext()
-    );
-    expect(unknown.status).toBe(404);
   });
 
   it("canonicalizes leftover link fields when get_puzzle_draft loads a stored draft", async () => {

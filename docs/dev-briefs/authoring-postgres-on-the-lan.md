@@ -3,8 +3,8 @@
 **Status: implemented on the LAN.** Working copies and the published corpus
 the LAN reads are on Postgres. D1 is a replica for the public play Worker;
 see `d1-published-replica.md`. MCP reaches the LAN server, not the
-database. The Worker `/mcp` 410 ships with `npm run mcp:hosted:release`,
-which has not been run. Removing the D1 lost-response recovery waits until
+database. The authoring Worker is retired; see
+`hosted-worker-scope.md`. Removing the D1 lost-response recovery waits until
 this path has been quiet.
 
 This is the follow-up to the lost-response work (`d1CommitOutcome.js`, the

@@ -206,7 +206,7 @@ essay's working copy with that rendering: the Ghost post id, its URL, and
 refuses (a published post must be unpublished before it is revised), nothing
 is saved. A revision is another `save_essay` with the same `for`, which revises
 the same post. `get_essay` reads the working and published copies. Without
-`IASP_MCP_URL`, or on the hosted Worker, the tools say essays aren't available.
+`IASP_MCP_URL`, the tools say essays aren't available.
 
 The draft carries a Ghost internal tag naming what it is for:
 `#cc-catalogue-<id>` or `#cc-puzzle-<id>`. An essay saved straight to Ghost
@@ -330,7 +330,7 @@ with a live preview.
 | `.concept-clusters/` | Git-ignored local state. Remnant file drafts may still live under `drafts/`. Authoring scratch (review log, inventories, split plans, loss ledgers, proposals) lives under `authoring/` unless `AUTHORING_DATA_DIR` points elsewhere — see [Local development](DEVELOPMENT.md#local-development) |
 | `d1/migrations/` | Versioned schema for published documents and, when `AUTHORING_DATABASE_URL` is unset, authoring drafts — see [MCP-REMOTE.md](MCP-REMOTE.md) |
 | `postgres/migrations/` | Versioned schema for LAN working copies. Apply with `npm run authoring:postgres:migrate` |
-| `wrangler.authoring.jsonc` | Isolated D1/Access/observability configuration for the separate hosted authoring Worker |
+| `wrangler.authoring.jsonc` | The `concept-clusters-authoring` D1 database and its migrations, for the migrate scripts, the Worker-runtime tests, and `localD1Config.js`; it has no entry point and deploys nothing |
 | `game.js` | Entry point (loaded as `<script type="module">`): puzzle loading, mode switching, and shared gameplay wiring. Delegates navigation, overview DOM, layout authoring, the rules engine, and all four renderers to `modules/` |
 | `modules/` | Native ES modules, no bundler — see "Code modules" below |
 | `d3.v7.min.js` | Vendored D3 v7.9.0, loaded as a classic script before `game.js`; `modules/*.js` read the same global `d3` it sets |
@@ -1069,17 +1069,13 @@ plus a few small backend pieces that need somewhere to run:
   region, and city (from Cloudflare's own `request.cf` — edge-provided
   GeoIP inference, not client-supplied, so it can't be spoofed via the
   request body) — aggregate counts only, no per-user tracking.
-- **Weekly link-health check** — a cron trigger on the *authoring* Worker
-  (`wrangler.authoring.jsonc`, `scheduledLinkHealth` in
-  `src/authoring-worker.ts`) collects every authored `wiki:` link from the
-  published puzzles in D1 and resolves them with the same
-  `modules/wikipediaTitles.js` the CLI uses, writing results to
-  `wiki_link_checks` and issues to this dashboard's analytics. Reading the
-  title set from D1 means it can never go stale: the old bundled
-  `src/link-manifest.json` only changed when someone remembered to re-run
-  the CLI, and went months without. Wikipedia article titles do
-  occasionally get renamed or merged; this catches that drift
-  automatically.
+- **Weekly link-health check** — the LAN authoring server
+  (`modules/linkHealthSchedule.js`, Mondays at 06:00 UTC) collects every
+  authored `wiki:` link from the published puzzles and resolves them with
+  the same `modules/wikipediaTitles.js` the CLI uses, writing results to
+  `wiki_link_checks`. The server's `/admin/link-health` page shows them.
+  Wikipedia article titles do occasionally get renamed or merged; this
+  catches that drift automatically.
 - **Admin dashboard** (`src/admin.js`, `/admin`) — a password-gated
   page that queries Analytics Engine directly (server-side, via the
   SQL HTTP API — no token ever reaches the browser) and renders the
@@ -1094,7 +1090,7 @@ plus a few small backend pieces that need somewhere to run:
   the page still renders (login works) but shows a configuration
   warning instead of data.
 
-Both `puzzle_*` and `link_health_*` events write to one Analytics
+The `puzzle_*` events write to one Analytics
 Engine dataset (`concept_clusters_events`), discriminated by an
 event-type blob — mirroring the pattern from the author's other
 project, Letter Punk (`src/worker.js` and `src/admin.js` there).
@@ -1105,13 +1101,7 @@ npm run check-wiki-links
 ```
 
 **Local dev**: `npm run dev -- --worker` (use that flag, not bare
-`wrangler dev`, so `/admin/drafts` still reads local MCP JSON). Scheduled
-events aren't triggered automatically in local dev — manually fire the
-cron with:
-
-```
-curl http://localhost:8787/cdn-cgi/handler/scheduled
-```
+`wrangler dev`, so `/admin/drafts` still reads local MCP JSON).
 
 **Deploy**: The public play Worker deploys from `main` through
 [`.github/workflows/deploy-play-worker.yml`](../.github/workflows/deploy-play-worker.yml).

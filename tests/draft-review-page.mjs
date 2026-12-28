@@ -1044,8 +1044,8 @@ export async function run() {
   // flaggedPage above already covers this via uniform-partition.
   assert.doesNotMatch(flaggedPage, /page-only/);
 
-  // A page-only structural observation (stamped by withUserOnlyFlags/
-  // authoring-worker.ts before it reaches renderDraftPage) lives in a
+  // A page-only structural observation (stamped by withUserOnlyFlags
+  // before it reaches renderDraftPage) lives in a
   // closed, neutral disclosure rather than looking like a warning.
   const pageOnlyFlagPage = renderDraftPage({
     ...baseDraft,

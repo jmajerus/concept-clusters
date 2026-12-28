@@ -67,10 +67,6 @@ The authentication sequence should be:
 5. Cloudflare supplies the authenticated identity assertion that the LAN
    authoring server independently verifies before exposing any tools or drafts.
 
-The previous Worker URL,
-`https://concept-clusters-authoring.jmajerus.workers.dev/mcp`, still serves
-until `npm run mcp:hosted:release`. That release answers `/mcp` with 410.
-
 A normal browser visit to the endpoint is not a useful MCP test. Use one of
 the clients below so it can complete protocol negotiation and OAuth.
 
@@ -561,7 +557,7 @@ application.
 ### "SSE error: Non-200 status code (405)" after authenticating
 
 OAuth succeeded but the client is speaking the legacy HTTP+SSE transport
-instead of Streamable HTTP; the Worker only implements the latter, so it
+instead of Streamable HTTP; the server only implements the latter, so it
 returns `405` on the SSE handshake. Seen in Cline, whose config defaults a
 bare `url` entry to SSE — add `"type": "streamableHttp"` to that server's
 config entry (see the Cline section above) and reconnect. Any client with an
