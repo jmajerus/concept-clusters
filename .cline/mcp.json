@@ -7,7 +7,7 @@
     },
     "concept-clusters-authoring": {
       "type": "streamableHttp",
-      "url": "https://concept-clusters-authoring.jmajerus.workers.dev/mcp"
+      "url": "https://cc-authoring.majerus.us/mcp"
     }
   }
 }

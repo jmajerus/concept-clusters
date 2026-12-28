@@ -122,12 +122,8 @@ copy by hand. That process is not an HTTP server and is not part of
 `npm run dev`. After MCP reloads, Cursor may leave older stdio servers
 running; list or prune them with `npm run mcp:housekeep` or
 `npm run mcp:prune` (keeps the newest match). Optional automatic pruning
-on startup: set `MCP_PRUNE_SIBLINGS=1` in `.env`. The `mcp:hosted:*`
-family deploys the Cloudflare authoring Worker. After
-`npm run mcp:hosted:release`, that Worker's `/mcp` and `/admin` answer 410.
-Remote MCP is the LAN server at
-`https://cc-authoring.majerus.us/mcp`. Until that release, the previous Worker still
-serves `https://concept-clusters-authoring.jmajerus.workers.dev/mcp`. The
+on startup: set `MCP_PRUNE_SIBLINGS=1` in `.env`. Remote MCP is the LAN server at
+`https://cc-authoring.majerus.us/mcp`. The
 `authoring:d1:migrate:*` scripts select the local or remote D1 database.
 `authoring:postgres:*` selects the LAN working-copy database. Both are
 independent of which MCP process is running.
@@ -139,16 +135,13 @@ independent of which MCP process is running.
 | `mcp:prune` | Stop extra stdio servers; keep the newest one. |
 | `mcp:restart` | Stop every stdio server started from this checkout, then print how each host (Claude Code, VS Code, Cursor, Codex) reconnects to a fresh one. The VS Code "MCP" status-bar menu offers this. |
 | `mcp:portal:sync` | Dispatch [Sync MCP portal](../.github/workflows/sync-mcp-portal.yml) on main. The job copies the LAN authoring server's current tool list into the Cloudflare portal. Use it after a Deploy Authoring restart that changed that list. Clients still refresh their own tool lists, then start a new conversation, to see it ([Refreshing a changed tool list](MCP-CLIENTS.md#refreshing-a-changed-tool-list)). The VS Code "MCP" menu offers this. |
-| `mcp:hosted:dev` | Hosted authoring Worker on localhost (`http://localhost:8788/mcp`). |
-| `authoring:d1:migrate:local` | D1 migrations for Wrangler's local database used by `mcp:hosted:dev`. |
-| `authoring:d1:migrate:remote` | D1 migrations on the remote authoring database. |
-| `mcp:hosted:deploy` | Deploy the 410 Worker. Clients do not get new MCP code from this; local hosts use `mcp:restart`, and remote MCP updates with `authoring:deploy`. |
+| `authoring:d1:migrate:local` | D1 migrations for Wrangler's local database. |
+| `authoring:d1:migrate:remote` | D1 migrations on the remote authoring database. [Deploy game](../.github/workflows/deploy-play-worker.yml) also applies them before it deploys. |
 | `authoring:deploy` | From this machine, SSH to the LAN authoring server and bring `/opt/concept-clusters` up to date in one step: with no option, the branch it is already on; `-- --main` switches to `main`; `-- --pr <number>` switches to an open PR's branch (resolved with `gh`). It fetches, restores `puzzles/`, `catalogues/`, and `content/` to `HEAD` (a Freeze checkout of those directories stages them and would block the switch), checks out the branch, fast-forwards it to origin, applies that branch's `postgres/migrations/` (as `authoring:postgres:migrate` does, using the server checkout's `.env`), then restarts `concept-clusters-authoring.service`. It refuses before restarting when the branch is gone from origin or does not include `origin/main`, when the server's local branch has commits not on origin, when the checkout is detached, when HEAD does not end up at origin, or when a migration fails. The VS Code "Deploy Authoring" button offers the same three choices. Reads `AUTHORING_DEPLOY_PASSWORD` from the ignored local `.env` for SSH and sudo authentication. `-- --env` deploys no code: it makes the server checkout's `.env` a copy of this machine's, minus `AUTHORING_DEPLOY_PASSWORD` (the server's own login, which it never reads). It first lists, by name only, the settings it adds, removes, and changes (values are compared by digest and never shown), asks before writing (`--yes` skips the question), keeps the file's owner and mode, then restarts the service. The VS Code "Deploy Authoring: env" task runs it. `/admin` on the server shows the branch and commit it is running and how far that is behind GitHub. |
-| `mcp:hosted:release` | Remote D1 migration, then the 410 Worker deploy. GitHub Actions runs this on main. It is not a remote MCP deploy. |
 | `authoring:postgres:migrate` | Apply `postgres/migrations/` to `AUTHORING_DATABASE_URL`. |
 | `authoring:postgres:copy` | Insert authoring rows from D1 that Postgres does not already have. Published player rows stay in D1. A later run does not replace working copies written since the cutover. |
 | `authoring:postgres:dump` | `pg_dump` that database to `AUTHORING_DUMP_DIR`. Run it from a machine other than the database host. |
-| `mcp:hosted:types` | Regenerate Worker TypeScript types. |
+| `types:worker` | Regenerate the TypeScript types the Worker-runtime tests use. |
 
 From the repository root:
 
@@ -417,7 +410,7 @@ and MCP server contain only argument/protocol adaptation.
 
 Remote MCP terminates on the LAN authoring server's `/mcp`, behind
 Cloudflare Access. Client setup is in
-[MCP-CLIENTS.md](MCP-CLIENTS.md), and the Worker deploy that retires the
-old endpoint is in [MCP-REMOTE.md](MCP-REMOTE.md). Neither stdio nor the LAN
+[MCP-CLIENTS.md](MCP-CLIENTS.md), and the server itself is described in
+[MCP-REMOTE.md](MCP-REMOTE.md). Neither stdio nor the LAN
 server writes git or GitHub; that is Admin Freeze, on the LAN authoring
 checkout only. Authoring assumes network; there is no offline draft store.

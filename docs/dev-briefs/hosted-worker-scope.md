@@ -1,9 +1,10 @@
 # Hosted Worker scope: MCP and the cron, not admin
 
-*Status: the admin removal below stands. `/mcp` and the Monday link-health
-sweep have since moved to the LAN authoring server.* After
-`npm run mcp:hosted:release`, the Worker answers `/mcp` and `/admin` with
-410. Until that release, the previous Worker still serves `/mcp`.
+*Status: the Worker is retired (2026-12-28). Admin, `/mcp`, and the Monday
+link-health sweep all run on the LAN authoring server, and the Worker's code,
+config, and deploy workflow are out of the repository. The D1 database that
+shares its name, `concept-clusters-authoring`, stays: the play Worker and the
+D1 proxy bind it.*
 
 This note records why admin left the Worker, because the obvious reading of
 that deletion — "we dropped a feature" — is the wrong one. At the time, the
@@ -16,7 +17,7 @@ Worker still served `/mcp` and the weekly sweep.
 `/admin/link-health`, duplicating the LAN authoring server's request path
 against the same D1 rows.
 
-Those paths now answer **410 Gone** rather than 404, so a stale bookmark says
+Those paths answered **410 Gone** rather than 404, so a stale bookmark says
 what happened instead of looking like an outage.
 
 ## Why
@@ -66,16 +67,12 @@ The real reasons:
 A workstation instance is the same software against a local D1 copy. That is a
 test rig, not a fallback — same code, different source of truth.
 
-## What the Worker still does
+## What the Worker served after admin left
 
-After the LAN Postgres cutover, the Worker no longer serves authoring.
-`npm run mcp:hosted:release` deploys that: `/mcp` and `/admin` answer 410.
-The Monday link-health sweep runs on the LAN server. Remote MCP is that
-server's `/mcp`, behind Cloudflare Access. Stdio and the LAN server still
-share `hostedMcpAuthoringServer.js`.
-
-Until the release, the previous Worker still serves `/mcp`. The list below
-is what it served when admin was removed and before this move:
+Until the LAN Postgres cutover, the Worker kept the surfaces below. All of
+them are on the LAN server now: remote MCP is that server's `/mcp`, behind
+Cloudflare Access, and the Monday sweep is a timer there. Stdio and the LAN
+server share `hostedMcpAuthoringServer.js`.
 
 - **`/mcp`** — the full authoring surface. Not duplicated: both
   transports already share `hostedMcpAuthoringServer.js`, with stdio wrapped by

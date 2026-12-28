@@ -1,10 +1,8 @@
 # Hosted MCP authoring
 
 Remote authoring is the LAN server's `/mcp`, behind Cloudflare Access.
-Stdio uses the same workspace. The authoring Worker remains only as the
-deploy that answers `/mcp` and `/admin` with 410 after
-`npm run mcp:hosted:release`. Until that release, the previous Worker still
-serves `https://concept-clusters-authoring.jmajerus.workers.dev/mcp`.
+Stdio uses the same workspace. New server code reaches remote clients through
+`npm run authoring:deploy` ([MCP.md](MCP.md)).
 
 For instructions on connecting leading chat clients, CLIs, agent platforms,
 and model APIs, see
@@ -377,17 +375,17 @@ on the player. A puzzle publish is a human action on the draft page.
 
 The separate HTML authoring workflow, including review controls and list
 navigation, is documented in [AUTHORING.md](AUTHORING.md) and
-[CATALOGUES.md](CATALOGUES.md). The hosted Worker has no git working tree, so
-only LAN Freeze can prepare a release snapshot; merging remains a separate
+[CATALOGUES.md](CATALOGUES.md). Only LAN Freeze
+can prepare a release snapshot; merging remains a separate
 GitHub action.
 
 ## Authoring activity
 
-Every tool call writes one Analytics Engine data point to the `ANALYTICS`
-binding (dataset `concept_clusters_authoring_events`), a separate dataset
-from the player-facing game Worker's `concept_clusters_events` — same
-reasoning as keeping this a separate Worker: different audience, different
-risk profile. The wrapper lives in `modules/hostedMcpAuthoringServer.js`
+When the server is given an Analytics Engine binding, every tool call writes
+one data point to it. The LAN server is a Node process with no such binding,
+so it writes none. The dataset is `concept_clusters_authoring_events`,
+separate from the player-facing game Worker's `concept_clusters_events`:
+different audience, different risk profile. The wrapper lives in `modules/hostedMcpAuthoringServer.js`
 (`track()`), applied uniformly around every registered tool from the outside,
 so instrumenting a new tool needs no changes to that tool's own handler.
 
@@ -431,122 +429,45 @@ object query requires the new target-kind blob, so historical rows whose index
 held the tool name are not misreported as objects; older phase rows remain
 visible as `legacy (pre-phase)`.
 
-## Local development
+## Worker-runtime tests
 
-The sections below keep the Worker release path. `npm run mcp:hosted:release`
-is what makes the deployed Worker answer `/mcp` with 410. Day-to-day remote
-MCP is the LAN server, and day-to-day local MCP is stdio.
-
-This section is the **hosted** authoring Worker running on your machine via
-Wrangler. It is not the stdio MCP (`npm run mcp` / `mcp:stdio`) that Cursor
-and Gemini CLI launch.
-
-Install dependencies, apply the migration to Wrangler's local D1 database,
-and start the authoring Worker:
+The D1 repositories, the D1 proxy, and `/mcp` over HTTP are tested inside
+workerd against an isolated D1 binding, with the tracked migrations applied
+before each test file:
 
 ```sh
-npm install
-npm run authoring:d1:migrate:local
-npm run mcp:hosted:dev
-```
-
-The endpoint is `http://localhost:8788/mcp`. Localhost alone may use the
-explicit `AUTHORING_DEV_SUBJECT` from `wrangler.authoring.jsonc`, so MCP
-Inspector can connect without an external OAuth round trip. That bypass cannot
-activate on a non-local hostname.
-
-For local publication calls, put `GITHUB_TOKEN` in the ignored `.dev.vars`
-file. Discovery, draft, and validation tools can still run without making a
-GitHub request.
-
-Run the Worker-specific verification with:
-
-```sh
-npm run mcp:hosted:types
+npm run types:worker
 npm run typecheck:worker
 npm run test:worker
-npx wrangler deploy --dry-run -c wrangler.authoring.jsonc
 ```
 
-The Vitest suite runs inside workerd with an isolated D1 binding and applies
-the tracked migrations before each test file.
+[`wrangler.authoring.jsonc`](../wrangler.authoring.jsonc) describes the
+`concept-clusters-authoring` D1 database and its migrations. It has no entry
+point, so it deploys nothing. The `authoring:d1:migrate:*` scripts, these
+tests, and the local server's default database id read it. The play Worker
+(`wrangler.jsonc`) and the D1 proxy (`wrangler.d1-proxy.jsonc`) bind the same
+database.
 
-## Cloudflare Access setup
+## Cloudflare Access
 
-Do not deploy this write-capable endpoint as a public MCP server.
-
-Unlike D1, the `ANALYTICS` Analytics Engine dataset needs no separate create
-step — `analytics_engine_datasets` in `wrangler.authoring.jsonc` is enough;
-Cloudflare provisions the dataset on first `writeDataPoint()` call.
-
-1. Create the authoring D1 database and update its binding in the isolated
-   configuration:
-
-   ```sh
-   npx wrangler d1 create concept-clusters-authoring \
-     --binding AUTHORING_DB --update-config \
-     -c wrangler.authoring.jsonc
-   ```
-
-2. Create an Access application for the authoring hostname and restrict it to
-   the intended author identity. For MCP clients, configure Cloudflare's MCP
-   Managed OAuth/AI Controls flow for that application.
-3. Create a fine-grained GitHub personal access token scoped only to
-   `jmajerus/concept-clusters`, with **Contents: read and write** and **Pull
-   requests: read and write**. It does not need Administration, Actions, or
-   Workflows permission. A GitHub App installation token can replace this
-   bootstrap credential later without changing the publication boundary.
-4. Store it as an encrypted Worker secret, never in the repository:
-
-   ```sh
-   npx wrangler secret put GITHUB_TOKEN -c wrangler.authoring.jsonc
-   ```
-
-5. In `wrangler.authoring.jsonc`, verify:
-
-   - `AUTHORING_HOSTNAME` with the exact public Worker/custom hostname;
-   - `TEAM_DOMAIN` with the full `https://<team>.cloudflareaccess.com` URL; and
-   - `POLICY_AUD` with the Access application's audience tag;
-   - `GITHUB_OWNER` and `GITHUB_REPOSITORY` with the publication repository;
-   - `GITHUB_BASE_BRANCH` with the protected review target.
-
-   These are identifiers, not credentials. OAuth client secrets, GitHub
-   tokens must use Wrangler secrets and must never be committed.
-6. Release the authoring service, then test through MCP Inspector or another
-   OAuth-capable client. The release applies every pending D1 migration first
-   and deploys the Worker only if migration succeeds:
-
-   ```sh
-   npm run mcp:hosted:release
-   ```
-
-The Worker independently verifies every `Cf-Access-Jwt-Assertion` against the
-team's rotating remote JWK set, issuer, and application audience before it
-constructs the MCP server or D1 repository. The Access subject becomes the
-draft owner. Missing or invalid tokens fail closed.
-
-## Why this is a separate Worker
-
-[`wrangler.authoring.jsonc`](../wrangler.authoring.jsonc) deploys
-`concept-clusters-authoring` independently of the player Worker. The authoring
-service has D1, authentication, write-capable tools, MCP dependencies, and a
-different risk profile; none of those bindings or routes are added to the
-public game Worker.
-
-Durable Objects are deferred until the visual portal needs live simultaneous
-editing. Today a draft has a single owner alternating between AI and human
-edits. Draft saves use `expected_revision` so a stale multi-pass write cannot
-clobber a newer one; publication history still lives in pull-request commits.
+The LAN server's public hostname sits behind a Cloudflare Access application
+restricted to the author's identity, with Managed OAuth enabled for MCP
+clients. The server verifies every `Cf-Access-Jwt-Assertion` itself against
+the `TEAM_DOMAIN` team's rotating JWK set and issuer before it opens the
+workspace, and the Access subject becomes the draft owner. Missing or invalid
+tokens fail closed. A request from the same machine to a local hostname may
+skip the token when `AUTHORING_DEV_SUBJECT` is set. The check is
+`modules/accessAuth.js`.
 
 ## Pull-request review
 
-Freeze's release pull request is the only one this Worker's content
-eventually reaches GitHub through. The Content validation workflow runs
-structural `npm run validate`, canonical `content:check`, and the authoring
-Worker unit suite against it; it does **not** run the full Playwright
+Freeze's release pull request is the only one authored content
+reaches GitHub through. The Content validation workflow runs
+structural `npm run validate`, canonical `content:check`, and the
+Worker-runtime suite against it; it does **not** run the full Playwright
 browser suite (`npm run test:extended`) on every pull request. Merging
-remains a deliberate GitHub review action; neither an MCP tool nor the
-Worker can merge a pull request or update `main`.
+remains a deliberate GitHub review action; no MCP tool
+can merge a pull request or update `main`.
 
 A future optional MCP diagnostic tool could invoke repository checks
 on demand (validate, targeted content:check, `npm run test:quick` or `npm test`, and optionally
@@ -555,46 +476,22 @@ an authoring session hits errors; until then, run those commands locally.
 
 ## Continuous deployment
 
-`list_puzzles`, `get_puzzle`, `list_catalogues`, and `get_catalogue` read
-`contentService`, which imports `puzzles/index.js` and `catalogues/index.js`
-as static ES modules — a snapshot bundled into the Worker at `wrangler
-deploy` time. Merging to `main` never refreshes that snapshot by itself.
-(`create_catalogue`, `preview_catalogue_creation`, and draft validation don't
-have this problem — they resolve puzzle and catalogue ids against the live
-GitHub base branch instead, so recently merged puzzles are usable through
-those tools immediately, before any redeploy. `update_catalogue` and
-`preview_update_catalogue` only get half of that: the entries you submit
-resolve against the live GitHub base branch the same way, but which
-catalogue ids exist, and their `kind`, still comes from the Worker-bundled
-snapshot -- so a catalogue itself needs a redeploy after its own
-`create_catalogue` PR merges before `update_catalogue` can find it. In
-practice this rarely matters for the catalogue-created-ahead-of-a-puzzle
-case: the catalogue is usually created (and its PR merged, redeploying the
-snapshot) well before someone comes back to add the puzzle it was waiting
-on.)
+[Deploy game](../.github/workflows/deploy-play-worker.yml) applies pending D1
+migrations and then deploys the play Worker. It stops without deploying if a
+migration fails, so a new revision never queries columns that production does
+not have. The LAN authoring server is updated separately, with
+`npm run authoring:deploy`.
 
-The [Deploy authoring worker](../.github/workflows/deploy-authoring-worker.yml)
-workflow closes that gap: it runs `npm run mcp:hosted:release` on every push
-to `main` that touches `puzzles/`, `catalogues/`, `content/`, `modules/`, the
-authoring Worker/configuration, or `d1/migrations/`. The release applies
-pending D1 migrations before deploying the Worker and stops without deploying
-if migration fails. This prevents a new Worker revision from querying columns
-that production has not created yet.
+The workflow requires two repository secrets:
 
-It requires two repository secrets:
-
-- `CLOUDFLARE_API_TOKEN` — a **new** token scoped to this Worker and database
-  (**Account.Workers Scripts: Edit** and **Account.D1: Edit**; nothing
-  broader). Do not reuse or
-  widen the analytics-read token used elsewhere in this project.
+- `CLOUDFLARE_API_TOKEN` — a token scoped to **Account.Workers Scripts: Edit**
+  and **Account.D1: Edit**; nothing broader. Do not reuse or widen the
+  analytics-read token used elsewhere in this project.
 - `CLOUDFLARE_ACCOUNT_ID` — from the Cloudflare dashboard URL or
-  `npx wrangler whoami`; not secret, but kept alongside the token rather
-  than hardcoded in `wrangler.authoring.jsonc`.
+  `npx wrangler whoami`; not secret, but kept alongside the token.
 
-Add both under Settings → Secrets and variables → Actions before merging any PR
-that changes `puzzles/`, `catalogues/`, `content/`, `modules/`, or the authoring
-worker, or the workflow will fail closed with an auth error rather than deploy
-with excess permission.
+Both are set under Settings → Secrets and variables → Actions. Without them
+the workflow fails with an auth error and deploys nothing.
 
 [Sync MCP portal](../.github/workflows/sync-mcp-portal.yml) is separate. The MCP
 status-bar menu runs it when a LAN restart changed the tool list, and the job

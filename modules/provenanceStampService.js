@@ -7,8 +7,8 @@
 // policy (creditWorthy), the draft_assistance_stamps audit, and the editors.
 // See provenance-mcp docs/DESIGN.md, "Stamping service".
 //
-// Only the LAN authoring server makes this call: the public Worker answers
-// 410 at /mcp, so MCP always terminates on the LAN.
+// Only the LAN authoring server makes this call, because MCP always
+// terminates on the LAN.
 
 export const PROVENANCE_STAMP_APP = "concept-clusters";
 const DEFAULT_TIMEOUT_MS = 2000;

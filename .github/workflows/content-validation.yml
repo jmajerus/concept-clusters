@@ -7,7 +7,7 @@ on:
       - "puzzles/**"
       - "catalogues/**"
       - "modules/**"
-      - "src/authoring-worker.ts"
+      - "src/d1-proxy-worker.ts"
       - "d1/migrations/**"
       - "package.json"
       - "package-lock.json"

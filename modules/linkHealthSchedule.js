@@ -38,7 +38,7 @@ export function linkHealthDue(now = new Date(), previousMs = 0) {
   return now >= slot && previousMs < slot.getTime();
 }
 
-// Monday 06:00 UTC, the same schedule the authoring Worker cron used.
+// Monday 06:00 UTC.
 // A restart after that hour still runs once for the week.
 export function startWeeklyLinkHealth({
   repositoryRoot,

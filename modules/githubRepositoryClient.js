@@ -115,7 +115,7 @@ export class GitHubRepositoryClient {
       headers: {
         "Accept": accept,
         "Authorization": `Bearer ${this.token}`,
-        "User-Agent": "concept-clusters-authoring-worker",
+        "User-Agent": "concept-clusters-authoring",
         "X-GitHub-Api-Version": API_VERSION,
         ...(body === undefined ? {} : { "Content-Type": "application/json" })
       },
