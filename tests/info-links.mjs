@@ -1,9 +1,41 @@
 import assert from "node:assert/strict";
+import { FIXTURES, useFixtureCatalog } from "./lib/fixture-catalog.mjs";
 import { PUZZLES } from "../puzzles/index.js";
 import { buildNodesAndLinks } from "../modules/puzzleGraph.js";
 import { authoredLinks, canonicalizeDocumentInfoLinks, canonicalizeInfoLinks, formatCitation, normalizeInfo, parseWikiShorthand, resolveLink, searchLinkForTerm } from "../modules/termInfo.js";
 import { puzzleForCanonicalPublication } from "../modules/puzzleSimplified.js";
 import { documentForDraftStore, draftForAuthoring, SAVE_TO_CANONICALIZE_FLAG_ID, storedDocumentNeedsCanonicalSave, withStorageCanonicalizeFlags } from "../modules/authoredPuzzleDocument.js";
+
+// Four labelled links under one note.
+const LINKED_DOCUMENT = {
+  ...FIXTURES.plain,
+  id: "info-linked",
+  title: "Linked fixture",
+  info: {
+    text: "How several safeguards can work together.",
+    links: [
+      { href: "https://example.org/ethics", label: "Code of ethics" },
+      { href: "https://example.org/rule", label: "Commission rule" },
+      { href: "https://example.org/enforcement", label: "Enforcement" },
+      { href: "https://example.org/standards", label: "Teaching standards" }
+    ]
+  }
+};
+
+// Stacked citations beside a lesson the player can open but isn't asked to.
+const CITED_DOCUMENT = {
+  ...FIXTURES.plain,
+  id: "info-cited",
+  title: "Cited fixture",
+  info: {
+    text: "Research languages make possible futures concrete: effects can become part of a function's type, types can state program properties, and resource use can be checked rather than merely documented.",
+    links: [{ href: "https://example.org/theory", label: "Theory" }],
+    citations: ["The Fixture Language", "Proofs by Example", "The Resource Project"].map((title, index) => ({
+      title, author: `Author ${index + 1}`, url: `https://example.org/${index + 1}`
+    }))
+  },
+  learningIntroduction: { ...FIXTURES.lesson.learningIntroduction, requirement: "optional" }
+};
 
 export const name = "info links: primary, see also, and legacy compatibility";
 
@@ -254,20 +286,20 @@ export async function run(page, baseURL) {
     clusters: [],
     provenance: {
       reviewedBy: "Jane Expertsmith",
-      contributors: [{ name: "Cursor", reasoning: "high", switch: "fast" }, { name: "Jane Doe" }],
+      contributors: [{ name: "Cursor", reasoning: "high", switch: "fast" }, { name: "Jane Doe", kind: "human" }],
       collaboration: "aiPrimary"
     }
   }), false);
   // Legacy document-wide reasoning/switch (pre-per-client) is exactly the
   // "leftover schema" case this flag exists for -- it needs a canonicalizing
-  // save to fold onto the sole generative contributor.
+  // save to drop them.
   assert.equal(storedDocumentNeedsCanonicalSave({
     id: "provenance-legacy-client-settings",
     title: "Legacy client settings",
     category: "Test",
     clusters: [],
     provenance: {
-      contributors: [{ name: "Cursor" }, { name: "Jane Doe" }],
+      contributors: [{ name: "Cursor" }, { name: "Jane Doe", kind: "human" }],
       collaboration: "aiPrimary",
       reasoning: "high",
       switch: "fast"
@@ -467,29 +499,23 @@ export async function run(page, baseURL) {
   assert.equal(formatCitation({ title: "T", pages: "45-47" }), "T. pp. 45-47.");
   assert.equal(formatCitation({ title: "T", pages: "p. 12" }), "T. p. 12.");
 
-  const puzzle = PUZZLES.find(candidate =>
-    candidate.id === "restoring-honest-choice"
-  );
-  assert.ok(puzzle);
-  assert.equal(puzzle.info.links[0].label, "ACM Code of Ethics");
-  assert.equal(puzzle.info.links.length, 4);
-
   const errors = [];
   page.on("pageerror", error => errors.push(String(error)));
   page.on("console", message => {
     if (message.type() === "error") errors.push(message.text());
   });
 
+  await useFixtureCatalog(page, [LINKED_DOCUMENT, CITED_DOCUMENT]);
   await page.goto(
-    `${baseURL}/index.html?puzzle=restoring-honest-choice`
+    `${baseURL}/index.html?puzzle=info-linked`
   );
-  await waitForPuzzle(page, "restoring-honest-choice");
+  await waitForPuzzle(page, "info-linked");
 
   const expectedLabels = [
-    "ACM Code of Ethics ↗",
-    "FTC negative-option rule ↗",
-    "FTC enforcement ↗",
-    "AACSB business-education standards ↗"
+    "Code of ethics ↗",
+    "Commission rule ↗",
+    "Enforcement ↗",
+    "Teaching standards ↗"
   ];
   assert.deepEqual(
     await page.locator("#puzzle-info a").allTextContents(),
@@ -509,8 +535,8 @@ export async function run(page, baseURL) {
 
   // Stacked references stay in the About dialog. The board subtitle and
   // the two-line hover slot do not grow a citation list.
-  await page.goto(`${baseURL}/index.html?puzzle=research-languages-and-future-directions`);
-  await waitForPuzzle(page, "research-languages-and-future-directions");
+  await page.goto(`${baseURL}/index.html?puzzle=info-cited`);
+  await waitForPuzzle(page, "info-cited");
   assert.equal(await page.locator("#puzzle-info .citations").count(), 0);
   await page.hover("#puzzle-title");
   await page.waitForFunction(() =>
@@ -526,16 +552,16 @@ export async function run(page, baseURL) {
   await page.waitForSelector("#learning-introduction #citation-list");
   assert.match(
     await page.locator("#learning-introduction #citation-list").textContent(),
-    /The Koka Programming Language/
+    /The Fixture Language/
   );
   await page.click("#learning-introduction #close");
 
   // Contextual bridge wording is useful on the board but not as a raw
   // Wikipedia query. With no authored info of its own, hovering a bridge
   // should neither synthesize a Search link nor leave an empty panel open.
-  await page.goto(`${baseURL}/index.html?puzzle=the-quiet-rebellion`);
-  await waitForPuzzle(page, "the-quiet-rebellion");
-  await page.locator(".node").filter({ hasText: "how far to go" }).hover();
+  await page.goto(`${baseURL}/index.html?puzzle=info-linked`);
+  await waitForPuzzle(page, "info-linked");
+  await page.locator(".node").filter({ has: page.locator("text").filter({ hasText: /^link$/ }) }).hover();
   assert.equal(await page.locator("#term-info a").count(), 0);
   assert.equal(
     await page.locator("#term-info").evaluate(element =>

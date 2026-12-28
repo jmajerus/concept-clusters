@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { layoutBoards, useFixtureCatalog } from "./lib/fixture-catalog.mjs";
 
 export const name = "layout authoring modes: selected URL, shared adapters, and runtime overrides";
 export const tier = "extended";
@@ -77,32 +78,42 @@ async function authoringMode(page, baseURL, mode) {
     assert.equal(layout.metrics.obstructions, undefined, "saved metrics hold counts only");
     // A controlled obstruction: pull a bridge out past its own circle's
     // heading, so the drawn arm runs through that heading's text.
+    // The arm leaves from whichever side of its term faces the bridge, so try
+    // each arm at places beyond its heading until one crosses the middle.
     const expected = await page.evaluate(() => {
       const state = window.CC.state;
-      const line = document.querySelector("line.bridge-link");
-      const word = line.parentNode.__data__.term;
-      const side = line.__data__.side;
-      const node = state.nodes.find(candidate => candidate.word === word);
-      const heading = [...document.querySelectorAll("g.set-cluster")]
-        .find(group => group.__data__.ci === side).querySelector("text.set-heading");
       const svg = document.getElementById("board");
-      const box = heading.getBBox();
-      const toBoard = svg.getCTM().inverse().multiply(heading.getCTM());
-      const centre = svg.createSVGPoint();
-      centre.x = box.x + box.width / 2;
-      centre.y = box.y + box.height / 2;
-      const target = centre.matrixTransform(toBoard);
-      // The arm starts at its target term, which shifts as the bridge
-      // moves; a few passes settle it.
-      for (let pass = 0; pass < 4; pass++) {
-        const arm = [...document.querySelectorAll("line.bridge-link")]
-          .find(candidate => candidate.parentNode.__data__.term === word && candidate.__data__.side === side);
-        const x1 = Number(arm.getAttribute("x1")), y1 = Number(arm.getAttribute("y1"));
-        node.x = node.fx = x1 + (target.x - x1) * 1.6;
-        node.y = node.fy = y1 + (target.y - y1) * 1.6;
+      const armOf = (word, side) => [...document.querySelectorAll("line.bridge-link")]
+        .find(line => line.parentNode.__data__.term === word && line.__data__.side === side);
+      const arms = [...document.querySelectorAll("line.bridge-link")]
+        .map(line => ({ word: line.parentNode.__data__.term, side: line.__data__.side }));
+      for (const { word, side } of arms) {
+        const node = state.nodes.find(candidate => candidate.word === word);
+        const home = { x: node.x, y: node.y };
+        const heading = [...document.querySelectorAll("g.set-cluster")]
+          .find(group => group.__data__.ci === side).querySelector("text.set-heading");
+        const box = heading.getBBox();
+        const centre = svg.createSVGPoint();
+        centre.x = box.x + box.width / 2;
+        centre.y = box.y + box.height / 2;
+        const target = centre.matrixTransform(svg.getCTM().inverse().multiply(heading.getCTM()));
+        const beyond = target.y > state.setLayout.csNodes[side].y ? 60 : -60;
+        for (let dx = -200; dx <= 200; dx += 8) {
+          node.x = node.fx = target.x + dx;
+          node.y = node.fy = target.y + beyond;
+          state.paint();
+          const arm = armOf(word, side);
+          const [x1, y1, x2, y2] = ["x1", "y1", "x2", "y2"].map(name => Number(arm.getAttribute(name)));
+          const along = (target.y - y1) / (y2 - y1);
+          if (along > 0 && along < 1 && Math.abs(x1 + (x2 - x1) * along - target.x) < box.width / 4) {
+            return `${word} → “${state.puzzle.clusters[side].name}” heading`;
+          }
+        }
+        node.x = node.fx = home.x;
+        node.y = node.fy = home.y;
         state.paint();
       }
-      return `${word} → “${state.puzzle.clusters[side].name}” heading`;
+      throw new Error("no bridge position runs its line through a heading");
     });
     const obstructed = await page.evaluate(() => window.CC.state.layoutAdapter.metrics().obstructions);
     assert.ok(obstructed.includes(expected), `expected "${expected}" among ${JSON.stringify(obstructed)}`);
@@ -183,20 +194,21 @@ async function runtimeOverride(page, baseURL, mode) {
 }
 
 // Member pills each drawn ideal line passes under, excluding the pill it
-// ends on.
-function idealLinesUnderPills(page) {
-  return page.evaluate(() => {
+// ends on. `ownCircle` counts only pills in the circle the line ends in.
+function idealLinesUnderPills(page, { ownCircle = false } = {}) {
+  return page.evaluate(ownCircle => {
     const pills = [...document.querySelectorAll(".set-pills g.node")]
       .map(element => {
         const node = element.__data__;
         const match = /translate\(([-\d.e]+),([-\d.e]+)\)/.exec(element.getAttribute("transform"));
-        return { word: node.word, docked: node.gs.length === 1, x: +match[1], y: +match[2], w: node.w };
+        return { word: node.word, docked: node.gs.length === 1, ci: node.gs[0], x: +match[1], y: +match[2], w: node.w };
       })
       .filter(pill => pill.docked);
     let passes = 0;
     document.querySelectorAll(".set-lines line.bridge-link.ideal").forEach(line => {
       const [x1, y1, x2, y2] = ["x1", "y1", "x2", "y2"].map(name => +line.getAttribute(name));
       pills.forEach(pill => {
+        if (ownCircle && pill.ci !== line.__data__.side) return;
         if (Math.abs(x1 - pill.x) <= pill.w / 2 + 1 && Math.abs(y1 - pill.y) <= 16) return;
         for (let t = 0; t <= 1; t += 0.01) {
           const x = x1 + (x2 - x1) * t, y = y1 + (y2 - y1) * t;
@@ -205,7 +217,7 @@ function idealLinesUnderPills(page) {
       });
     });
     return passes;
-  });
+  }, ownCircle);
 }
 
 // Circle stacks follow connected ideal lines only, and re-stack after a
@@ -276,7 +288,10 @@ async function circleMemberOrder(page) {
     assert.ok(Math.min(Math.abs(start.x - start.left), Math.abs(start.x - start.right)) < 2 && Math.abs(start.y - start.mid) < 2,
       `a middle-row target's line leaves from a side end: ${JSON.stringify(start)}`);
   }
-  assert.equal(await idealLinesUnderPills(page), 0, "after the drag an ideal line passes under a member pill");
+  // Where the drag drops the bridge, its other line may cross another circle;
+  // stacking answers only for the circle a line ends in.
+  assert.equal(await idealLinesUnderPills(page, { ownCircle: true }), 0,
+    "after the drag an ideal line passes under a pill of its own circle");
 }
 
 // A saved Graph or Circle layout steers the solve unless it is fixed and
@@ -341,6 +356,7 @@ export async function run(page, baseURL) {
   const errors = [];
   page.on("pageerror", error => errors.push(String(error)));
   await page.emulateMedia({ reducedMotion: "reduce" });
+  await useFixtureCatalog(page, layoutBoards(PUZZLE_ID));
 
   for (const mode of ["graph", "sets"]) {
     const layout = await authoringMode(page, baseURL, mode);

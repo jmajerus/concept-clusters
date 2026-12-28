@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { layoutBoards, useFixtureCatalog } from "./lib/fixture-catalog.mjs";
 
 export const name = "star pretty print: Show Solution follows the detangle animation with polish";
 export const tier = "extended";
@@ -49,6 +50,7 @@ export async function run(page, baseURL) {
   const pageErrors = [];
   page.on("pageerror", error => pageErrors.push(error));
   await page.emulateMedia({ reducedMotion: "reduce" });
+  await useFixtureCatalog(page, layoutBoards(...SAMPLE_PUZZLES, ...CAPTION_PROXIMITY_PUZZLES));
 
   for (const puzzleId of SAMPLE_PUZZLES) {
     await page.goto(`${baseURL}/index.html?puzzle=${puzzleId}&mode=star`);

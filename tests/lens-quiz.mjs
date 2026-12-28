@@ -146,7 +146,7 @@ export async function run(page, baseURL) {
   );
   await hoverNode(page, "Stagecoach");
   assert.match(
-    await page.textContent("#term-info"),
+    (await page.textContent("#term-info")).replace(/\s+/g, " ").trim(),
     /^Evidence for John Wayne, not the correct answer\. Stagecoach/
   );
   await hoverNode(page, "Sunset Boulevard");

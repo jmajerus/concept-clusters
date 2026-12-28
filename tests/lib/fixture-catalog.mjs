@@ -2,6 +2,7 @@
 // so that editing a real puzzle can never break them. Call it before the
 // first page.goto: the page then boots, reloads, and follows links against
 // these puzzles alone, through the same loader as the real ones.
+import { readFileSync } from "node:fs";
 import { compilePublishedPuzzle } from "../../modules/playCorpus.js";
 import { puzzleBrowseFromFull } from "../../modules/puzzleBrowse.js";
 import { puzzleContentFingerprint, puzzleLayoutFingerprint } from "../../modules/publicPlayVersion.js";
@@ -85,6 +86,18 @@ export const FIXTURES = {
   // The only showcase puzzle, and the only one outside Science.
   showcase: { id: "fixture-showcase", title: "Showcase fixture", category: "mathematics", ...board() }
 };
+
+// Boards copied from real puzzles for tests of the layout code, whose hard
+// cases are these particular shapes. They are copies so that editing the
+// puzzle can't change the test; they carry no lesson and no saved layout.
+const LAYOUT_BOARDS = JSON.parse(readFileSync(new URL("../fixtures/layout-boards.json", import.meta.url), "utf8"));
+
+export function layoutBoards(...ids) {
+  return ids.map(id => {
+    if (!LAYOUT_BOARDS[id]) throw new Error(`No layout board "${id}" in tests/fixtures/layout-boards.json`);
+    return LAYOUT_BOARDS[id];
+  });
+}
 
 const script = body => ({ contentType: "text/javascript; charset=utf-8", body });
 

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { layoutBoards, useFixtureCatalog } from "./lib/fixture-catalog.mjs";
 
 export const name = "concept lenses: post-solve selection, reveal, and persistence";
 // Waits on prettyPrintPromise and exercises the Star detangler's
@@ -39,6 +40,7 @@ export async function run(page, baseURL) {
   const errors = [];
   page.on("pageerror", error => errors.push(String(error)));
   await page.emulateMedia({ reducedMotion: "reduce" });
+  await useFixtureCatalog(page, layoutBoards(PUZZLE_ID, "fundamental-forces", "the-programmers-bargain"));
 
   await page.goto(`${baseURL}/index.html`);
   await page.evaluate(() => localStorage.clear());
@@ -267,54 +269,18 @@ export async function run(page, baseURL) {
   assert.equal(await page.evaluate(() => CC.state.phase), "complete");
   assert.equal(await page.isHidden("#lens-panel"), true);
 
-  // The Geography pilot uses the cluster partition as one axis and
-  // regional lenses as another. Exercise all five authored answer sets
-  // so an innocuous term rename cannot silently break that matrix.
-  const geographyLenses = [
-    [
-      "dry-summer climate",
-      "sclerophyll vegetation",
-      "olive cultivation",
-      "terraced farming",
-      "irrigation",
-      "transhumance"
-    ],
-    [
-      "seasonal monsoon",
-      "monsoon forest",
-      "wet-rice agriculture",
-      "terraced farming",
-      "irrigation"
-    ],
-    [
-      "variable semiarid rainfall",
-      "Sahelian savanna",
-      "mobile pastoralism",
-      "transhumance",
-      "seasonality"
-    ],
-    [
-      "permafrost",
-      "Arctic tundra",
-      "reindeer herding",
-      "elevated foundations",
-      "seasonality"
-    ],
-    [
-      "terraced farming",
-      "irrigation",
-      "transhumance",
-      "seasonality"
-    ]
-  ];
+  // Selecting exactly a lens's targets answers it in full, for every lens in
+  // the sequence.
   await page.goto(
-    `${baseURL}/index.html?puzzle=climate-and-livelihoods&mode=graph&moves=`
+    `${baseURL}/index.html?puzzle=the-programmers-bargain&mode=graph&moves=`
   );
   await solveToFirstLens(page);
-  for (const [index, targets] of geographyLenses.entries()) {
+  const lensTargets = await page.evaluate(() => CC.state.puzzle.lenses.map(lens => lens.targets));
+  assert.equal(lensTargets.length, 5);
+  for (const [index, targets] of lensTargets.entries()) {
     assert.equal(
       await page.textContent("#lens-progress"),
-      `Lens ${index + 1} of ${geographyLenses.length}`
+      `Lens ${index + 1} of ${lensTargets.length}`
     );
     for (const target of targets) await clickTerm(page, target);
     await page.click("#lens-check");
@@ -325,12 +291,12 @@ export async function run(page, baseURL) {
     assert.equal(
       await page.locator(".node.lens-missed, .node.lens-extra").count(),
       0,
-      `Geography lens ${index + 1} should reveal no missing or extra targets`
+      `lens ${index + 1} should reveal no missing or extra targets`
     );
-    await page.click("#lens-next");
+    if (index < lensTargets.length - 1) await page.click("#lens-next");
   }
   assert.equal(await page.evaluate(() => CC.state.phase), "complete");
-  assert.equal(await page.textContent("#lens-progress"), "Lens 3 of 3");
+  assert.equal(await page.textContent("#lens-progress"), "Lens 5 of 5");
 
   // Lenses freeze the map after Show Solution. The polish pass has to
   // finish before that freeze, or selections sit on the detangled board.

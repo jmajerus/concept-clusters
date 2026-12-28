@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { layoutBoards, useFixtureCatalog } from "./lib/fixture-catalog.mjs";
 
 export const name = "layout authoring: generic controls and Star overrides apply";
 export const tier = "extended";
@@ -7,6 +8,7 @@ export async function run(page, baseURL) {
   const errors = [];
   page.on("pageerror", error => errors.push(String(error)));
   await page.emulateMedia({ reducedMotion: "reduce" });
+  await useFixtureCatalog(page, layoutBoards("models-of-the-divided-mind", "fundamental-forces"));
 
   // &admin surfaces a one-click jump into layout authoring for the
   // current puzzle (the editorial path for boards the detangler cannot
@@ -14,7 +16,7 @@ export async function run(page, baseURL) {
   await page.goto(
     `${baseURL}/index.html?puzzle=models-of-the-divided-mind&admin&mode=star`
   );
-  assert.equal(await page.getAttribute("#admin-layout-actions", "hidden"), null);
+  await page.waitForFunction(() => !document.getElementById("admin-layout-actions").hidden);
   await page.click("#layout-author-btn");
   await page.waitForURL(/author=layout/);
   await page.waitForFunction(() => !document.getElementById("layout-authoring")?.hidden);
