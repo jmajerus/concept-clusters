@@ -157,7 +157,7 @@ function waitFor(predicate, label, timeoutMs = 5000) {
     const tick = () => {
       const value = predicate();
       if (value) return resolve(value);
-      if (Date.now() - started > timeoutMs) return reject(new Error(`timed out waiting for ${label}`));
+      if (Date.now() - started > timeoutMs) return reject(new Error(`timed out waiting for ${typeof label === "function" ? label() : label}`));
       setTimeout(tick, 25);
     };
     tick();
@@ -270,9 +270,11 @@ async function checkMonitor(root) {
     running,
     env: {},
     pollSeconds: 0,
-    debounceMs: 20
+    debounceMs: 20,
+    warn: message => warnings.push(message)
   });
   const seen = [];
+  const warnings = [];
   const unsubscribe = monitor.subscribe(status => seen.push(status));
   try {
     await monitor.refresh();
@@ -287,11 +289,36 @@ async function checkMonitor(root) {
 
     // A checkout move on disk arrives through the .git watcher alone.
     git(server, ["merge", "-q", "--ff-only", "origin/main"]);
-    const moved = await waitFor(() => monitor.latest()?.checkoutMoved, "checkout-move event");
+    const moved = await waitFor(() => monitor.latest()?.checkoutMoved,
+      () => ["checkout-move event", ...warnings].join("; "));
     assert.equal(moved, true);
   } finally {
     unsubscribe();
     monitor.close();
+  }
+
+  // Without watchers the failure is reported once and polling finds the move.
+  const blindWarnings = [];
+  const blind = createServerRevisionMonitor({
+    repositoryRoot: server,
+    running: readGitRevision({ repositoryRoot: server }),
+    env: {},
+    pollSeconds: 3600,
+    watchPath: () => { throw Object.assign(new Error("too many open files"), { code: "EMFILE" }); },
+    warn: message => blindWarnings.push(message)
+  });
+  const unsubscribeBlind = blind.subscribe(() => {});
+  try {
+    assert.equal(blindWarnings.length, 1);
+    assert.match(blindWarnings[0], /too many open files.*max_user_instances.*every 3600 s/);
+    await blind.refresh();
+    assert.equal(blind.latest().checkoutMoved, false);
+    git(server, ["checkout", "-q", "HEAD~1"]);
+    await blind.pollOrigin();
+    assert.equal(blind.latest().checkoutMoved, true);
+  } finally {
+    unsubscribeBlind();
+    blind.close();
   }
 }
 

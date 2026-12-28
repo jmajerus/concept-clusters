@@ -6,7 +6,8 @@
 //
 // createServerRevisionMonitor turns that comparison into events for
 // /admin/server-revision/events: a checkout move (watched under .git), a
-// GitHub push webhook, or the fallback poller seeing origin move.
+// GitHub push webhook, or the fallback poller seeing origin or the checkout
+// move.
 import { execFile, spawnSync } from "node:child_process";
 import { watch } from "node:fs";
 import { join } from "node:path";
@@ -141,7 +142,8 @@ export function githubPollSeconds(env = process.env) {
 
 /**
  * Keeps the latest status and tells subscribers when it changes. Watching
- * .git and polling GitHub run only while someone is subscribed.
+ * .git and polling GitHub run only while someone is subscribed. When .git
+ * cannot be watched, `warn` says why once and the poller finds checkout moves.
  */
 export function createServerRevisionMonitor({
   repositoryRoot,
@@ -150,6 +152,8 @@ export function createServerRevisionMonitor({
   runGit = gitAsync,
   pollSeconds = githubPollSeconds(env),
   watchGit = true,
+  watchPath = watch,
+  warn = message => console.warn(message),
   debounceMs = 300
 } = {}) {
   const listeners = new Set();
@@ -159,6 +163,16 @@ export function createServerRevisionMonitor({
   let watchers = [];
   let pollTimer = null;
   let debounceTimer = null;
+  let watchFailureReported = false;
+
+  function reportWatchFailure(error) {
+    // A checkout that has never fetched has no refs/remotes.
+    if (error?.code === "ENOENT" || watchFailureReported) return;
+    watchFailureReported = true;
+    const hint = error?.code === "EMFILE" ? " (out of inotify instances: raise fs.inotify.max_user_instances)" : "";
+    const fallback = pollSeconds > 0 ? `checking every ${pollSeconds} s instead` : "polling is off, so open pages can miss a checkout move";
+    warn(`[server revision] cannot watch .git: ${error?.message || error}${hint}; ${fallback}`);
+  }
 
   function emit(status) {
     const key = JSON.stringify(status);
@@ -191,9 +205,19 @@ export function createServerRevisionMonitor({
     debounceTimer = setTimeout(() => refresh().catch(() => {}), debounceMs);
   }
 
+  // Refreshes only on a move: a local refresh knows nothing about origin, so
+  // an unconditional one would clear a reported fetch error.
+  async function refreshMovedCheckout() {
+    const checkout = await readGitRevisionAsync(repositoryRoot, runGit);
+    const known = latest?.checkout;
+    if (checkout && (checkout.commit !== known?.commit || checkout.branch !== known?.branch)) await refresh();
+  }
+
   // Ask origin for the two branch tips that matter; fetch only when one
-  // differs from the local origin/* ref.
+  // differs from the local origin/* ref. Also covers a checkout move that
+  // the .git watchers missed.
   async function pollOrigin() {
+    await refreshMovedCheckout();
     const base = baseBranchName(env);
     const branches = [...new Set([base, running?.branch].filter(Boolean))];
     const remote = await tryGit(repositoryRoot, runGit, [
@@ -223,13 +247,13 @@ export function createServerRevisionMonitor({
         [join(gitDir, "refs", "remotes"), { recursive: true }]
       ]) {
         try {
-          const watcher = watch(path, options, (_event, file) => {
+          const watcher = watchPath(path, options, (_event, file) => {
             if (path !== gitDir || ["HEAD", "packed-refs"].includes(String(file))) scheduleLocalRefresh();
           });
-          watcher.on("error", () => {});
+          watcher.on("error", reportWatchFailure);
           watchers.push(watcher);
-        } catch {
-          // A missing refs/remotes, or a platform without recursive watch.
+        } catch (error) {
+          reportWatchFailure(error);
         }
       }
     }
