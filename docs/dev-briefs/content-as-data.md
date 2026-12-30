@@ -78,6 +78,10 @@ LAN `npm run dev` is the proof for later stages: `/` is the same Library
 navigation as production, assembled from published D1 rows
 (`GET /play/corpus.json`, full boards at `GET /play/puzzles/<id>.json`).
 Library search there includes facts, lessons, and your working copies.
+That text is a separate download, `GET /play/corpus-prose.json`, which the
+Library fetches in the background and a puzzle page does not. The browser
+keeps both files and checks them against the server on every load, so an
+unchanged library is not downloaded again and an edit always shows.
 Git puzzle and catalogue modules are not consulted for that play path.
 `/?draft=` still overlays a working copy. Production static hosting does
 not serve those routes, so `game.js` keeps loading the git manifest there.

@@ -2,6 +2,7 @@
 // The public play Worker keeps reading the D1 replica. This handler
 // remains authoring-only.
 
+import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { promisify } from "node:util";
@@ -20,9 +21,11 @@ import { resolveLocalAuthoringWorkspace } from "./localAuthoringWorkspace.js";
 import { isSameOriginRequest } from "./draftReviewSubmit.js";
 import {
   assemblePlayCorpus,
+  assemblePlayCorpusProse,
   compilePublishedPuzzle,
   htmlWithPlayCorpusMeta,
-  PLAY_CORPUS_PATH
+  PLAY_CORPUS_PATH,
+  PLAY_CORPUS_PROSE_PATH
 } from "./playCorpus.js";
 import { layoutForMode } from "./layoutDocument.js";
 import { createServerTiming } from "./serverTiming.js";
@@ -72,18 +75,40 @@ function acceptsGzip(req) {
     .some(entry => /^\s*gzip\s*(?:;\s*q=(?!0(?:\.0*)?\s*$).*)?$/i.test(entry));
 }
 
-// The whole library is over 12 MB of JSON, and the player waits for all of
-// it before drawing anything, so it is compressed for slow links.
+function etagMatches(req, etag) {
+  const opaque = tag => tag.trim().replace(/^W\//, "");
+  return String(req.headers?.["if-none-match"] || "")
+    .split(",")
+    .some(tag => tag.trim() === "*" || opaque(tag) === opaque(etag));
+}
+
+// The whole library is megabytes of JSON, so it is compressed for slow
+// links and the browser keeps its copy. `no-cache` makes the browser ask
+// every time whether that copy is current, so an edit always shows on the
+// next load; an unchanged library costs a 304 with no body. The tag is weak
+// because the plain and gzipped bodies share it.
 async function corpusJson(req, res, corpus, timing) {
   let body = JSON.stringify(corpus);
+  const etag = `W/"${createHash("sha256").update(body).digest("base64url")}"`;
+  const headers = {
+    "Cache-Control": "private, no-cache",
+    "ETag": etag,
+    "Vary": "Accept-Encoding"
+  };
+  if (etagMatches(req, etag)) {
+    timing.phase("encode");
+    timing.apply(res);
+    res.writeHead(304, headers);
+    res.end();
+    return;
+  }
   const compress = acceptsGzip(req);
   if (compress) body = await gzipAsync(body);
   timing.phase("encode");
   timing.apply(res);
   res.writeHead(200, {
     "Content-Type": "application/json; charset=utf-8",
-    "Cache-Control": "no-store",
-    "Vary": "Accept-Encoding",
+    ...headers,
     ...(compress ? { "Content-Encoding": "gzip" } : {})
   });
   res.end(body);
@@ -366,6 +391,23 @@ export function createLocalPlayCorpusHandler({
       await corpusJson(req, res, corpus, timing);
       return true;
     }
+    if (urlPath === PLAY_CORPUS_PROSE_PATH) {
+      const timing = createServerTiming();
+      await ensureSeeded();
+      timing.phase("seed");
+      const [puzzleRows, draftRows] = await Promise.all([
+        timing.timed("published-puzzles", contentDocuments.listPublished({ kind: "puzzle" })),
+        timing.timed("working-copies", typeof listDrafts === "function" ? listDrafts() : [])
+      ]);
+      timing.phase("fetch");
+      const prose = assemblePlayCorpusProse({
+        puzzleRows,
+        draftRows: Array.isArray(draftRows) ? draftRows : []
+      });
+      timing.phase("assemble");
+      await corpusJson(req, res, prose, timing);
+      return true;
+    }
     if (puzzleMatch) {
       await ensureSeeded();
       const id = decodeURIComponent(puzzleMatch[1]);
@@ -426,6 +468,7 @@ export function createDefaultLocalPlayCorpusHandler({
     const urlPath = (req.url || "").split("?")[0];
     const isIndex = urlPath === "/" || urlPath === "/index.html";
     const isPlay = urlPath === PLAY_CORPUS_PATH
+      || urlPath === PLAY_CORPUS_PROSE_PATH
       || /^\/play\/puzzles\/[^/]+\.json$/.test(urlPath);
     const isLayout = LAYOUT_ROUTE.test(urlPath) || LAYOUT_PASS_ROUTE.test(urlPath) ||
       urlPath === SITE_SETTINGS_PATH;

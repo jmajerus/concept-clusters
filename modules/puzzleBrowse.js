@@ -66,34 +66,33 @@ export function puzzleBrowseFromFull(puzzle, { categoryRegistry = CATEGORIES } =
 // Simplified documents store seeds/floatingTerms; runtime puzzles store
 // `terms`. Browse/search only needs the union so Library can rank without
 // compiling the full board.
-export function puzzleBrowseFromDocument(
-  document,
-  { includeProse = false, categoryRegistry = CATEGORIES } = {}
-) {
-  const clusters = (document?.clusters || []).map(cluster => ({
+function clustersWithTerms(document) {
+  return (document?.clusters || []).map(cluster => ({
     ...cluster,
     terms: Array.isArray(cluster.terms) && cluster.terms.length
       ? cluster.terms
       : [...(cluster.seeds || []), ...(cluster.floatingTerms || [])]
   }));
-  const withTerms = {
+}
+
+export function puzzleBrowseFromDocument(document, { categoryRegistry = CATEGORIES } = {}) {
+  return puzzleBrowseFromFull({
     ...document,
-    clusters,
+    clusters: clustersWithTerms(document),
     bridges: document?.bridges || []
-  };
-  const browse = puzzleBrowseFromFull(withTerms, { categoryRegistry });
-  if (!includeProse) return browse;
+  }, { categoryRegistry });
+}
+
+// What the browse projection leaves out: the facts, lenses, and lesson that
+// authoring's full-text search reads. Laid over a browse record, it gives
+// that record the document's whole searchable content.
+export function puzzleProseFromDocument(document) {
   return {
-    ...browse,
-    clusters,
-    bridges: withTerms.bridges,
+    clusters: clustersWithTerms(document),
+    bridges: document?.bridges || [],
     ...(document?.lenses ? { lenses: document.lenses } : {}),
     ...(document?.learningIntroduction
       ? { learningIntroduction: document.learningIntroduction }
-      : {}),
-    // Preserve authoring-search and attribution inputs. The lesson component
-    // derives its byline from provenance; gameplay still loads the compiled
-    // puzzle separately.
-    ...(document?.provenance ? { provenance: document.provenance } : {}),
+      : {})
   };
 }

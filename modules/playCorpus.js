@@ -4,12 +4,13 @@
 
 import { domainsRegistryFromDocuments } from "./domainRegistry.js";
 import { isReservedCatalogueId } from "./contentDocumentSeed.js";
-import { puzzleBrowseFromDocument } from "./puzzleBrowse.js";
+import { puzzleBrowseFromDocument, puzzleProseFromDocument } from "./puzzleBrowse.js";
 import { puzzleFromAuthoredDocument } from "./simplifiedPuzzleSchema.js";
 import { normalizeSiteSettings } from "./siteSettings.js";
 
 export const PLAY_CORPUS_META_NAME = "cc-play-corpus";
 export const PLAY_CORPUS_PATH = "/play/corpus.json";
+export const PLAY_CORPUS_PROSE_PATH = "/play/corpus-prose.json";
 
 function clone(value) {
   return value === undefined ? undefined : JSON.parse(JSON.stringify(value));
@@ -90,10 +91,7 @@ export function assemblePlayCorpus({
   const puzzles = sortPuzzles(puzzleRows, puzzleOrder).flatMap(row => {
     const document = row?.document;
     if (!document?.id) return [];
-    return [puzzleBrowseFromDocument(document, {
-      includeProse: true,
-      categoryRegistry: categories
-    })];
+    return [puzzleBrowseFromDocument(document, { categoryRegistry: categories })];
   });
   const drafts = draftRows.flatMap(row => {
     const document = row?.document;
@@ -101,7 +99,7 @@ export function assemblePlayCorpus({
     if (!id) return [];
     const browse = puzzleBrowseFromDocument(
       document?.id ? document : { ...document, id },
-      { includeProse: true, categoryRegistry: categories }
+      { categoryRegistry: categories }
     );
     return [{
       ...browse,
@@ -116,6 +114,8 @@ export function assemblePlayCorpus({
   });
   return {
     source: "d1",
+    // Where the text this index leaves out is served.
+    proseUrl: PLAY_CORPUS_PROSE_PATH,
     puzzles,
     drafts,
     catalogues,
@@ -123,6 +123,21 @@ export function assemblePlayCorpus({
     // Absent until domains are published; the player keeps its snapshot.
     ...(Object.keys(domains).length ? { domains } : {}),
     settings: normalizeSiteSettings(settings)
+  };
+}
+
+// The text the index leaves out, by puzzle id and by draft id. Only
+// full-text search and the admin statistics read it, so it is a separate
+// download that a puzzle page never makes.
+export function assemblePlayCorpusProse({ puzzleRows = [], draftRows = [] } = {}) {
+  return {
+    puzzles: Object.fromEntries(puzzleRows.flatMap(({ document } = {}) =>
+      document?.id ? [[document.id, puzzleProseFromDocument(document)]] : []
+    )),
+    drafts: Object.fromEntries(draftRows.flatMap(row => {
+      const draftId = row?.draftId || row?.document?.id || row?.puzzleId;
+      return draftId ? [[draftId, puzzleProseFromDocument(row.document)]] : [];
+    }))
   };
 }
 

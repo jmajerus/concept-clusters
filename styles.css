@@ -1850,6 +1850,12 @@ body.authoring-construct #share-status {
   color: var(--ink-soft);
 }
 #overview-search-admin-hint.hidden { display: none; }
+#overview-search-status {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+#overview-search-status:empty { display: none; }
 .card-badges { display: inline-flex; align-items: center; gap: 4px; }
 .card-badges .puzzle-badge { display: inline-block; }
 /* Repeated catalogue rows benefit from a little color coding for scanning,
