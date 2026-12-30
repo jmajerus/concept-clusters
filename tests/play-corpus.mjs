@@ -3,6 +3,7 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { gunzipSync } from "node:zlib";
 import { createMemoryContentDocumentRepository } from "../modules/contentDocumentRepository.js";
 import { seedPublishedPuzzles } from "../modules/contentDocumentSeed.js";
 import { createLocalDraftReviewHandler } from "../modules/localDraftReview.js";
@@ -282,6 +283,23 @@ export async function run(page) {
   assert.equal(payload.puzzles[0].id, "lab-d1-play");
   assert.equal(payload.catalogues[0].title, "Lab set");
   assert.equal(payload.categories.Science.slug, "science");
+  assert.equal(corpus.headers["Content-Encoding"], undefined, "plain JSON unless the client accepts gzip");
+
+  for (const [acceptEncoding, compressed] of [
+    ["gzip, deflate, br", true],
+    ["br;q=1.0, gzip;q=0.8", true],
+    ["gzip;q=0", false],
+    ["br", false]
+  ]) {
+    const response = createResponse();
+    await handleRequest({
+      method: "GET", url: "/play/corpus.json", headers: { "accept-encoding": acceptEncoding }
+    }, response);
+    assert.equal(response.headers["Content-Encoding"], compressed ? "gzip" : undefined, acceptEncoding);
+    assert.equal(response.headers.Vary, "Accept-Encoding");
+    const text = compressed ? gunzipSync(response.body).toString("utf8") : response.body;
+    assert.deepEqual(JSON.parse(text), payload, `${acceptEncoding} carries the same corpus`);
+  }
 
   // Seeding git content into D1 runs once per process, even when the
   // default handler builds a fresh handler for every request: the seed
@@ -944,7 +962,7 @@ export async function run(page) {
     try {
       // The whole-corpus routes say where a navigation spends its time.
       for (const [path, phases] of [
-        ["/play/corpus.json", ["working-copies", "fetch", "assemble"]],
+        ["/play/corpus.json", ["working-copies", "fetch", "assemble", "encode"]],
         ["/admin/drafts", ["lists", "rows", "render"]]
       ]) {
         const timingHeader = (await fetch(`${baseURL}${path}`)).headers.get("server-timing") || "";
@@ -952,6 +970,24 @@ export async function run(page) {
           assert.match(timingHeader, new RegExp(`(^|, )${phase};dur=\\d`), `${path} Server-Timing names ${phase}`);
         }
       }
+      // While the corpus is on its way, the page says so.
+      let releaseCorpus;
+      const corpusHeld = new Promise(resolve => { releaseCorpus = resolve; });
+      await page.route("**/play/corpus.json", async route => {
+        await corpusHeld;
+        await route.continue();
+      });
+      try {
+        await page.goto(`${baseURL}/index.html`, { waitUntil: "commit" });
+        await page.locator("#boot-loading").waitFor({ state: "visible" });
+        assert.equal(await page.textContent("#boot-loading"), "Loading library…");
+      } finally {
+        releaseCorpus();
+      }
+      await page.waitForFunction(() => !document.body.classList.contains("booting"));
+      assert.equal(await page.locator("#boot-loading").isHidden(), true, "the loading line goes once play starts");
+      await page.unroute("**/play/corpus.json");
+
       await page.goto(`${baseURL}/index.html`, { waitUntil: "networkidle" });
       await page.evaluate(() => localStorage.clear());
       await page.goto(

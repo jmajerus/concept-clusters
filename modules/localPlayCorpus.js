@@ -4,6 +4,8 @@
 
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { promisify } from "node:util";
+import { gzip } from "node:zlib";
 import { ContentDocumentNotFoundError } from "./contentDocumentRepository.js";
 import { canonicalBoardSizeFactor } from "./puzzleBoardSize.js";
 import { LAYOUT_PASS_MODES } from "./layoutPassSizePlan.js";
@@ -30,6 +32,8 @@ import {
   siteSettingsPatchErrors,
   SITE_SETTINGS_PATH
 } from "./siteSettings.js";
+
+const gzipAsync = promisify(gzip);
 
 const LAYOUT_ROUTE = /^\/admin\/puzzles\/([^/]+)\/layout(?:\.json)?$/;
 const LAYOUT_PASS_ROUTE = /^\/admin\/puzzles\/([^/]+)\/layouts-auto$/;
@@ -60,6 +64,29 @@ function json(res, body, status = 200) {
     "Cache-Control": "no-store"
   });
   res.end(JSON.stringify(body));
+}
+
+function acceptsGzip(req) {
+  return String(req.headers?.["accept-encoding"] || "")
+    .split(",")
+    .some(entry => /^\s*gzip\s*(?:;\s*q=(?!0(?:\.0*)?\s*$).*)?$/i.test(entry));
+}
+
+// The whole library is over 12 MB of JSON, and the player waits for all of
+// it before drawing anything, so it is compressed for slow links.
+async function corpusJson(req, res, corpus, timing) {
+  let body = JSON.stringify(corpus);
+  const compress = acceptsGzip(req);
+  if (compress) body = await gzipAsync(body);
+  timing.phase("encode");
+  timing.apply(res);
+  res.writeHead(200, {
+    "Content-Type": "application/json; charset=utf-8",
+    "Cache-Control": "no-store",
+    "Vary": "Accept-Encoding",
+    ...(compress ? { "Content-Encoding": "gzip" } : {})
+  });
+  res.end(body);
 }
 
 function html(res, body, status = 200) {
@@ -336,8 +363,7 @@ export function createLocalPlayCorpusHandler({
         settings
       });
       timing.phase("assemble");
-      timing.apply(res);
-      json(res, corpus);
+      await corpusJson(req, res, corpus, timing);
       return true;
     }
     if (puzzleMatch) {
