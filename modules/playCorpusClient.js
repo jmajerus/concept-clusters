@@ -37,8 +37,10 @@ export async function loadPublishedPuzzle(entry, { cache = "no-store" } = {}) {
     : body.puzzle;
 }
 
-export async function loadPlayCorpus(corpusUrl, { fetchImpl = fetch } = {}) {
-  const response = await fetchImpl(corpusUrl, { cache: "no-store" });
+// "no-cache" keeps the browser's copy but checks it with the server on every
+// load, so an unchanged library is not downloaded again and a changed one is.
+async function fetchCorpusJson(url, fetchImpl) {
+  const response = await fetchImpl(url, { cache: "no-cache" });
   if (!response.ok) {
     let detail = `HTTP ${response.status}`;
     try {
@@ -49,11 +51,24 @@ export async function loadPlayCorpus(corpusUrl, { fetchImpl = fetch } = {}) {
     }
     throw new Error(`Could not load authoring play corpus: ${detail}`);
   }
-  const corpus = await response.json();
+  return response.json();
+}
+
+export async function loadPlayCorpus(corpusUrl, { fetchImpl = fetch } = {}) {
+  const corpus = await fetchCorpusJson(corpusUrl, fetchImpl);
   if (!Array.isArray(corpus?.puzzles) || !Array.isArray(corpus?.catalogues)) {
     throw new Error("Authoring play corpus is missing puzzles or catalogues");
   }
   return corpus;
+}
+
+// The facts, lenses, and lessons the index leaves out, for full-text search.
+export async function loadPlayCorpusProse(proseUrl, { fetchImpl = fetch } = {}) {
+  const prose = await fetchCorpusJson(proseUrl, fetchImpl);
+  if (!prose?.puzzles || !prose?.drafts) {
+    throw new Error("Authoring play corpus prose is missing puzzles or drafts");
+  }
+  return prose;
 }
 
 export function createCorpusPuzzleLoader(corpus) {

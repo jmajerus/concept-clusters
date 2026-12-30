@@ -55,6 +55,7 @@ export function createOverviewRenderer({
   adminMode,
   authoringSearch = false,
   searchDrafts = [],
+  loadSearchProse = null,
   elements,
   getNavigationContext,
   navigateTo,
@@ -90,6 +91,7 @@ export function createOverviewRenderer({
     overviewSearchEl,
     overviewSearchInputEl,
     overviewSearchHintEl,
+    overviewSearchStatusEl,
     overviewListEl,
     overviewRelatedCataloguesEl,
     overviewShareRowEl,
@@ -1056,13 +1058,57 @@ export function createOverviewRenderer({
   // object prose is admin-only on production (`?admin`). Authoring play
   // searches facts, lessons, and working copies on every query.
   function authoringSearchCorpus() {
-    if (!searchDrafts.length) return puzzles;
-    const byId = new Map(puzzles.map(puzzle => [puzzle.id, puzzle]));
+    const published = puzzles.map(withProse);
+    if (!searchDrafts.length) return published;
+    const byId = new Map(published.map(puzzle => [puzzle.id, puzzle]));
     for (const draft of searchDrafts) {
       if (!draft?.id) continue;
-      byId.set(draft.id, draft);
+      byId.set(draft.id, withProse(draft));
     }
     return [...byId.values()];
+  }
+
+  // Authoring play's index arrives without its facts, lenses, and lessons.
+  // Opening the Library fetches them in the background; until they arrive a
+  // search covers the index alone and says so.
+  let prose = null;
+  let prosePending = null;
+  let proseFailed = false;
+  // One merged record per index record, so librarySearch's per-object field
+  // cache carries over from one keystroke to the next.
+  const proseRecords = new WeakMap();
+
+  function withProse(record) {
+    const text = record._draftId ? prose?.drafts[record._draftId] : prose?.puzzles[record.id];
+    if (!text) return record;
+    if (!proseRecords.has(record)) proseRecords.set(record, { ...record, ...text });
+    return proseRecords.get(record);
+  }
+
+  function ensureProse() {
+    if (!loadSearchProse || prose) return Promise.resolve();
+    proseFailed = false;
+    prosePending ||= loadSearchProse()
+      .then(loaded => { prose = loaded; })
+      .catch(error => {
+        proseFailed = true;
+        console.error("Full-text search is unavailable", error);
+      })
+      .finally(() => {
+        prosePending = null;
+        const query = overviewSearchInputEl.value.trim();
+        if (query && !overviewSearchEl.classList.contains("hidden")) renderLibraryList(query);
+      });
+    return prosePending;
+  }
+
+  function renderSearchStatus(rawQuery) {
+    const covered = "These matches cover titles, terms, tags, and citations.";
+    overviewSearchStatusEl.textContent = !rawQuery || !loadSearchProse || prose
+      ? ""
+      : proseFailed
+        ? `Full-text search couldn’t load. ${covered} Reload the page to try again.`
+        : `Still loading full-text search… ${covered}`;
   }
 
   function librarySearchOptions() {
@@ -1106,6 +1152,7 @@ export function createOverviewRenderer({
   }
 
   function renderLibraryList(rawQuery) {
+    renderSearchStatus(rawQuery);
     if (!rawQuery) {
       renderLibrarySections(overviewListEl);
       return;
@@ -1423,6 +1470,8 @@ export function createOverviewRenderer({
   function showLibrary({ invalidCatalogue = false, focus = false } = {}) {
     browsePuzzlesBtn.disabled = true;
     overviewSearchInputEl.value = "";
+    renderSearchStatus("");
+    ensureProse();
     showOverview({
       title: "Library",
       info: {
@@ -1931,13 +1980,25 @@ export function createOverviewRenderer({
     container.append(wrap);
   }
 
-  function togglePuzzleStats() {
+  async function togglePuzzleStats() {
     if (!puzzleStatsReportEl.hidden) {
       puzzleStatsReportEl.hidden = true;
       return;
     }
+    // The counts read whole clusters and bridges, which authoring play
+    // fetches separately.
+    if (loadSearchProse && !prose) {
+      puzzleStatsReportEl.textContent = "Loading statistics…";
+      puzzleStatsReportEl.hidden = false;
+      await ensureProse();
+      if (puzzleStatsReportEl.hidden) return;
+      if (!prose) {
+        puzzleStatsReportEl.textContent = "Statistics couldn’t load. Close and reopen Stats to try again.";
+        return;
+      }
+    }
     puzzleStatsReportEl.replaceChildren();
-    const { total, sections } = computePuzzleStats(puzzles);
+    const { total, sections } = computePuzzleStats(puzzles.map(withProse));
     const summary = document.createElement("p");
     summary.textContent = `${total} puzzles total`;
     puzzleStatsReportEl.append(summary);

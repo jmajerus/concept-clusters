@@ -23,6 +23,7 @@ import { cataloguesForPuzzle, domainCatalogues, setCatalogueRegistry } from "./m
 import {
   createCorpusPuzzleLoader,
   loadPlayCorpus,
+  loadPlayCorpusProse,
   playCorpusUrlFromDocument
 } from "./modules/playCorpusClient.js";
 import { createPublicPuzzleLoader, loadPublicPlayIndex, publicPlayIndexUrlFromDocument } from "./modules/publicPlayClient.js";
@@ -68,6 +69,8 @@ let puzzleLoader;
 let PUZZLES;
 let CATALOGUES;
 let SEARCH_DRAFTS = [];
+// Authoring play only: fetches the text its index leaves out.
+let loadSearchProse = null;
 let playSource = "git";
 // Site-wide play settings (modules/siteSettings.js). Git-only play has
 // none, so every setting keeps its default.
@@ -103,6 +106,7 @@ if (playCorpusUrl) {
   puzzleLoader = createCorpusPuzzleLoader(corpus);
   PUZZLES = puzzleLoader.browsePuzzles;
   SEARCH_DRAFTS = Array.isArray(corpus.drafts) ? corpus.drafts : [];
+  loadSearchProse = () => loadPlayCorpusProse(corpus.proseUrl);
   siteSettings = corpus.settings || {};
   document.body?.classList.add("authoring-play");
 } else if (publicPlayIndexUrl) {
@@ -272,6 +276,7 @@ const overviewProgressEl = document.getElementById("overview-progress");
 const overviewSearchEl = document.getElementById("overview-search");
 const overviewSearchInputEl = document.getElementById("overview-search-input");
 const overviewSearchHintEl = document.getElementById("overview-search-admin-hint");
+const overviewSearchStatusEl = document.getElementById("overview-search-status");
 if (playSource === "d1" && overviewSearchInputEl) {
   overviewSearchInputEl.placeholder = "Search titles, terms, facts, lessons, and drafts…";
 }
@@ -2028,6 +2033,7 @@ overviewRenderer = createOverviewRenderer({
   adminMode,
   authoringSearch: playSource === "d1",
   searchDrafts: SEARCH_DRAFTS,
+  loadSearchProse,
   elements: {
     termInfoEl,
     messageEl: msgEl,
@@ -2049,6 +2055,7 @@ overviewRenderer = createOverviewRenderer({
     overviewSearchEl,
     overviewSearchInputEl,
     overviewSearchHintEl,
+    overviewSearchStatusEl,
     overviewListEl,
     overviewRelatedCataloguesEl,
     overviewShareRowEl,

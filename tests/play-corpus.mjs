@@ -9,6 +9,7 @@ import { seedPublishedPuzzles } from "../modules/contentDocumentSeed.js";
 import { createLocalDraftReviewHandler } from "../modules/localDraftReview.js";
 import {
   assemblePlayCorpus,
+  assemblePlayCorpusProse,
   catalogueFromDocument,
   categoriesRegistryFromDocuments,
   compilePublishedPuzzle,
@@ -200,8 +201,10 @@ export async function run(page) {
   assert.equal(assembled.catalogues.length, 1);
   assert.equal(assembled.catalogues[0].id, "lab-set");
   assert.ok(assembled.puzzles[0]._searchTerms.includes("lab-bridge"));
-  assert.equal(assembled.puzzles[0].clusters[0].fact, "Alpha fact.");
-  assert.deepEqual(assembled.puzzles[0].provenance, labPuzzle.provenance);
+  // The index leaves facts, lenses, and lessons to the prose download.
+  assert.equal(assembled.proseUrl, "/play/corpus-prose.json");
+  assert.equal("clusters" in assembled.puzzles[0], false);
+  assert.doesNotMatch(JSON.stringify(assembled), /Alpha fact\./);
   assert.deepEqual(assembled.drafts, []);
   assert.deepEqual(assembled.settings, {});
   assert.deepEqual(assemblePlayCorpus({
@@ -216,6 +219,14 @@ export async function run(page) {
   });
   assert.equal(withDrafts.drafts[0]._draftId, "lab-d1-play");
   assert.equal(withDrafts.drafts[0].title, "Draft lab");
+  const lesson = { requirement: "optional", content: { text: "A lesson." } };
+  const prose = assemblePlayCorpusProse({
+    puzzleRows: [{ id: "lab-d1-play", document: labPuzzle }],
+    draftRows: [{ draftId: "lab-draft", document: { ...labPuzzle, learningIntroduction: lesson } }]
+  });
+  assert.equal(prose.puzzles["lab-d1-play"].clusters[0].fact, "Alpha fact.");
+  assert.deepEqual(prose.puzzles["lab-d1-play"].clusters[0].terms, ["a1", "a2", "a3"]);
+  assert.deepEqual(prose.drafts["lab-draft"].learningIntroduction, lesson, "drafts are keyed by draft id");
 
   const injected = htmlWithPlayCorpusMeta("<html><head></head><body></body></html>");
   assert.match(injected, new RegExp(`name="${PLAY_CORPUS_META_NAME}"`));
@@ -299,6 +310,43 @@ export async function run(page) {
     assert.equal(response.headers.Vary, "Accept-Encoding");
     const text = compressed ? gunzipSync(response.body).toString("utf8") : response.body;
     assert.deepEqual(JSON.parse(text), payload, `${acceptEncoding} carries the same corpus`);
+  }
+
+  // The browser keeps its copy and asks whether it is current: an unchanged
+  // library is a 304 without a body, and a changed one is sent whole.
+  for (const url of ["/play/corpus.json", "/play/corpus-prose.json"]) {
+    const ask = async headers => {
+      const response = createResponse();
+      assert.equal(await handleRequest({ method: "GET", url, headers }, response), true);
+      return response;
+    };
+    const first = await ask({});
+    assert.equal(first.status, 200);
+    assert.equal(first.headers["Cache-Control"], "private, no-cache");
+    const etag = first.headers.ETag;
+    assert.match(etag, /^W\/"[\w-]+"$/);
+    for (const known of [etag, `"other", ${etag}`, etag.slice(2)]) {
+      const unchanged = await ask({ "if-none-match": known, "accept-encoding": "gzip" });
+      assert.equal(unchanged.status, 304, `${url} ${known}`);
+      assert.equal(unchanged.body, "");
+      assert.equal(unchanged.headers.ETag, etag);
+    }
+    const published = await repo.getPublished({ kind: "puzzle", id: "lab-d1-play" });
+    const publishTitled = (title, fact) => repo.publish({
+      kind: "puzzle",
+      id: "lab-d1-play",
+      document: {
+        ...published.document,
+        title,
+        clusters: published.document.clusters.map((cluster, index) => index ? cluster : { ...cluster, fact })
+      },
+      actor
+    });
+    await publishTitled("Lab retitled", "Alpha revised.");
+    const changed = await ask({ "if-none-match": etag });
+    assert.equal(changed.status, 200, `${url} is sent again after an edit`);
+    assert.notEqual(changed.headers.ETag, etag);
+    await publishTitled(published.document.title, published.document.clusters[0].fact);
   }
 
   // Seeding git content into D1 runs once per process, even when the
@@ -955,14 +1003,21 @@ export async function run(page) {
       publicationActor: actor,
       repositoryRoot: root
     });
-    const handleBrowserRequest = async (req, res) =>
-      (await handleBrowserPlay(req, res)) || (await handleDrafts(req, res));
+    const corpusResponses = [];
+    const handleBrowserRequest = async (req, res) => {
+      const path = req.url.split("?")[0];
+      if (path.startsWith("/play/corpus")) {
+        res.on("finish", () => corpusResponses.push(`${path} ${res.statusCode}`));
+      }
+      return (await handleBrowserPlay(req, res)) || (await handleDrafts(req, res));
+    };
     const server = await startServer(root, { handleRequest: handleBrowserRequest });
     const baseURL = serverURL(server);
     try {
       // The whole-corpus routes say where a navigation spends its time.
       for (const [path, phases] of [
         ["/play/corpus.json", ["working-copies", "fetch", "assemble", "encode"]],
+        ["/play/corpus-prose.json", ["working-copies", "fetch", "assemble", "encode"]],
         ["/admin/drafts", ["lists", "rows", "render"]]
       ]) {
         const timingHeader = (await fetch(`${baseURL}${path}`)).headers.get("server-timing") || "";
@@ -987,6 +1042,47 @@ export async function run(page) {
       await page.waitForFunction(() => !document.body.classList.contains("booting"));
       assert.equal(await page.locator("#boot-loading").isHidden(), true, "the loading line goes once play starts");
       await page.unroute("**/play/corpus.json");
+
+      // A puzzle page takes the index alone; Stats fetches the rest on demand.
+      corpusResponses.length = 0;
+      await page.goto(`${baseURL}/?puzzle=lab-d1-play&play&admin`, { waitUntil: "networkidle" });
+      await page.waitForFunction(() => window.CC?.state?.puzzle?.id === "lab-d1-play");
+      assert.deepEqual(corpusResponses.map(entry => entry.split(" ")[0]), ["/play/corpus.json"]);
+      await page.click("#puzzle-stats-btn");
+      await page.locator("#puzzle-stats-report table").first().waitFor();
+      assert.equal(corpusResponses.filter(entry => entry.startsWith("/play/corpus-prose.json")).length, 1);
+
+      // The Library searches the index at once, says the prose is still on
+      // its way, and adds the prose matches when it arrives.
+      let releaseProse;
+      const proseHeld = new Promise(resolve => { releaseProse = resolve; });
+      await page.route("**/play/corpus-prose.json", async route => {
+        await proseHeld;
+        await route.continue();
+      });
+      const cardIds = () => page.locator("#overview-list [data-puzzle-id]")
+        .evaluateAll(cards => cards.map(card => card.dataset.puzzleId));
+      try {
+        await page.goto(`${baseURL}/?library`, { waitUntil: "commit" });
+        await page.locator("#overview-search-input").waitFor({ state: "visible" });
+        assert.equal(await page.textContent("#overview-search-status"), "", "no status without a query");
+        await page.fill("#overview-search-input", "Lab D1");
+        assert.ok((await cardIds()).includes("lab-d1-play"), "titles match before the prose arrives");
+        await page.fill("#overview-search-input", "alpha fact");
+        assert.deepEqual(await cardIds(), []);
+        assert.match(await page.textContent("#overview-search-status"), /Still loading full-text search/);
+      } finally {
+        releaseProse();
+      }
+      await page.locator('#overview-list [data-puzzle-id="lab-d1-play"]').waitFor();
+      assert.equal(await page.textContent("#overview-search-status"), "");
+      await page.unroute("**/play/corpus-prose.json");
+
+      // An unchanged library is not downloaded twice.
+      await page.goto(`${baseURL}/?library`, { waitUntil: "networkidle" });
+      corpusResponses.length = 0;
+      await page.goto(`${baseURL}/?library`, { waitUntil: "networkidle" });
+      assert.deepEqual(corpusResponses, ["/play/corpus.json 304", "/play/corpus-prose.json 304"]);
 
       await page.goto(`${baseURL}/index.html`, { waitUntil: "networkidle" });
       await page.evaluate(() => localStorage.clear());
