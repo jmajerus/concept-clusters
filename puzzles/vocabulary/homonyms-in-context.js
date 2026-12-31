@@ -3,14 +3,11 @@
 
 import { definePuzzle } from "../../modules/puzzleManifest.js";
 
-export default definePuzzle(import.meta.url, {
+const puzzle = definePuzzle(import.meta.url, {
   "id": "homonyms-in-context",
   "title": "Homonyms in Context",
   "category": "vocabulary",
-  "level": "advanced",
-  "info": {
-    "text": "Use linguistic diagnostics—not spelling alone—to distinguish overlap in form, relations among senses, and the contextual evidence that selects an interpretation."
-  },
+  "info": "Use linguistic diagnostics—not spelling alone—to distinguish overlap in form, relations among senses, and the contextual evidence that selects an interpretation.",
   "clusters": [
     {
       "id": "form-overlap",
@@ -69,9 +66,7 @@ export default definePuzzle(import.meta.url, {
         1
       ],
       "fact": "Shared form and multiple senses can create lexical ambiguity: the analyst must decide whether competing readings reflect different lexemes or related senses.",
-      "info": {
-        "text": "Ambiguity is an interpretive condition, not proof of homonymy; the relation among senses still has to be diagnosed."
-      }
+      "info": "Ambiguity is an interpretive condition, not proof of homonymy; the relation among senses still has to be diagnosed."
     },
     {
       "id": "context",
@@ -81,9 +76,7 @@ export default definePuzzle(import.meta.url, {
         2
       ],
       "fact": "Context supplies the evidence that lets an analyst compare senses and select the reading licensed by a particular utterance.",
-      "info": {
-        "text": "Collocations, syntactic frames, and semantic compatibility can resolve an ambiguity without changing the word form."
-      }
+      "info": "Collocations, syntactic frames, and semantic compatibility can resolve an ambiguity without changing the word form."
     }
   ],
   "lenses": [
@@ -206,7 +199,7 @@ export default definePuzzle(import.meta.url, {
     "estimatedMinutes": 3,
     "content": {
       "mediaType": "text/markdown",
-      "text": "Lexical ambiguity is not a single phenomenon. Homographs share spelling; homophones share pronunciation; and heteronyms are homographs whose pronunciations differ. Homonymy treats competing senses as belonging to separate lexemes, while polysemy treats them as related senses of one lexeme. Contronyms are a special case in which a single form has opposing senses.\n\nIn serious reading, context often narrows an interpretation before a dictionary does. Collocation, grammatical pattern, and the kinds of arguments a predicate permits can all make one sense more plausible than another. The goal is to name those distinctions precisely and use them to explain how a reader resolves an ambiguous form."
+      "text": "Lexical ambiguity is not a single phenomenon. Homographs share spelling; homophones share pronunciation; and heteronyms are homographs whose pronunciations differ. Homonymy treats competing senses as belonging to separate lexemes, while polysemy treats them as related senses of one lexeme. Contronyms are a special case in which a single form has opposing senses.\r\n\r\nIn serious reading, context often narrows an interpretation before a dictionary does. Collocation, grammatical pattern, and the kinds of arguments a predicate permits can all make one sense more plausible than another. The goal is to name those distinctions precisely and use them to explain how a reader resolves an ambiguous form."
     }
   },
   "provenance": {
@@ -223,3 +216,263 @@ export default definePuzzle(import.meta.url, {
     ]
   }
 });
+puzzle.layout = {
+  "schemaVersion": 1,
+  "modes": {
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "homonyms-in-context",
+      "puzzleRevision": "fnv1a32:0805fa82",
+      "board": {
+        "width": 640,
+        "height": 460
+      },
+      "nodes": {
+        "term:homonym": {
+          "x": 451.22,
+          "y": 150.79,
+          "pinned": false
+        },
+        "term:homophone": {
+          "x": 529.3,
+          "y": 210.67,
+          "pinned": false
+        },
+        "term:homograph": {
+          "x": 539.04,
+          "y": 106.42,
+          "pinned": false
+        },
+        "term:heteronym": {
+          "x": 448.66,
+          "y": 52.44,
+          "pinned": false
+        },
+        "term:polysemy": {
+          "x": 408.36,
+          "y": 342.64,
+          "pinned": false
+        },
+        "term:homonymy": {
+          "x": 380.64,
+          "y": 437,
+          "pinned": false
+        },
+        "term:contronym": {
+          "x": 479.73,
+          "y": 414.87,
+          "pinned": false
+        },
+        "term:collocation": {
+          "x": 303.61,
+          "y": 263.7,
+          "pinned": false
+        },
+        "term:syntactic frame": {
+          "x": 334.67,
+          "y": 137.57,
+          "pinned": false
+        },
+        "term:selectional restriction": {
+          "x": 172.6,
+          "y": 180.66,
+          "pinned": false
+        },
+        "term:disambiguation": {
+          "x": 204.07,
+          "y": 342.16,
+          "pinned": false
+        },
+        "term:ambiguity": {
+          "x": 412.3,
+          "y": 241.16,
+          "pinned": false
+        },
+        "term:context": {
+          "x": 315.32,
+          "y": 367.74,
+          "pinned": false
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 1634.47,
+        "score": 1634.4734584419996
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T02:01:49.632Z"
+    },
+    "sets": {
+      "schemaVersion": 1,
+      "puzzleId": "homonyms-in-context",
+      "puzzleRevision": "fnv1a32:0805fa82",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "stripHeight": 16,
+      "circles": {
+        "cluster:0": {
+          "x": 694.83,
+          "y": 382.14,
+          "pinned": false
+        },
+        "cluster:1": {
+          "x": 480,
+          "y": 189.72,
+          "pinned": false
+        },
+        "cluster:2": {
+          "x": 265.17,
+          "y": 382.14,
+          "pinned": false
+        }
+      },
+      "bridges": {
+        "term:ambiguity": {
+          "x": 561.54,
+          "y": 296.65,
+          "pinned": false
+        },
+        "term:context": {
+          "x": 361.87,
+          "y": 260.06,
+          "pinned": false
+        }
+      },
+      "clusterTerms": {
+        "cluster:0": [
+          "homonym",
+          "homophone",
+          "homograph",
+          "heteronym"
+        ],
+        "cluster:1": [
+          "polysemy",
+          "homonymy",
+          "contronym"
+        ],
+        "cluster:2": [
+          "collocation",
+          "syntactic frame",
+          "selectional restriction",
+          "disambiguation"
+        ]
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "circleOverlaps": 0,
+        "headingOverlaps": 0,
+        "bridgeCircleOverlaps": 0,
+        "bridgeHeadingOverlaps": 0,
+        "bridgeBridgeOverlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "lineHeadingIntersections": 0,
+        "lineCircleIntersections": 0,
+        "totalLength": 195.74661500077156
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T02:01:52.082Z"
+    },
+    "star": {
+      "schemaVersion": 1,
+      "puzzleId": "homonyms-in-context",
+      "puzzleRevision": "fnv1a32:0805fa82",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:homonym": {
+          "x": 567.09,
+          "y": 22
+        },
+        "term:homophone": {
+          "x": 669.48,
+          "y": 22
+        },
+        "term:homograph": {
+          "x": 759.85,
+          "y": 82.37
+        },
+        "term:heteronym": {
+          "x": 756.54,
+          "y": 191.02
+        },
+        "term:polysemy": {
+          "x": 793.4,
+          "y": 376.08
+        },
+        "term:homonymy": {
+          "x": 779.33,
+          "y": 483
+        },
+        "term:contronym": {
+          "x": 693.63,
+          "y": 548.58
+        },
+        "term:collocation": {
+          "x": 342.31,
+          "y": 558.51
+        },
+        "term:syntactic frame": {
+          "x": 211.01,
+          "y": 584.77
+        },
+        "term:selectional restriction": {
+          "x": 120.88,
+          "y": 438.63
+        },
+        "term:disambiguation": {
+          "x": 199.72,
+          "y": 289.64
+        },
+        "term:ambiguity": {
+          "x": 637.02,
+          "y": 285.06
+        },
+        "term:context": {
+          "x": 479.71,
+          "y": 412.59
+        },
+        "cluster:0": {
+          "x": 616.71,
+          "y": 157.69
+        },
+        "cluster:1": {
+          "x": 657.23,
+          "y": 412.55
+        },
+        "cluster:2": {
+          "x": 309.27,
+          "y": 409.33
+        }
+      },
+      "metrics": {
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "overlaps": 0
+      },
+      "source": "auto",
+      "savedAt": "2026-10-08T02:01:54.895Z"
+    }
+  },
+  "board": {
+    "sizeFactor": 1,
+    "source": "auto",
+    "savedAt": "2026-10-08T02:01:46.828Z"
+  }
+};
+puzzle.starLayout = puzzle.layout?.modes?.star || null;
+export default puzzle;

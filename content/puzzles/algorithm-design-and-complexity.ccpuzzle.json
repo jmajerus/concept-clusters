@@ -1,0 +1,641 @@
+{
+  "id": "algorithm-design-and-complexity",
+  "title": "How Algorithms Scale — Design Paradigms and Complexity",
+  "category": "computer-science",
+  "subcategories": {
+    "computer-science": "algorithms-data-structures"
+  },
+  "info": {
+    "text": "How algorithms are measured as inputs grow, how problem structure dictates whether to divide, tabulate, or choose greedily, and where polynomial-time tractability hits the wall of NP-hardness.",
+    "links": [
+      {
+        "href": "wiki:Analysis of algorithms"
+      }
+    ],
+    "citations": [
+      {
+        "title": "50 Algorithms Every Programmer Should Know Second Edition",
+        "author": "Ahmad, Imran",
+        "year": "2023",
+        "pages": "87–93"
+      },
+      {
+        "title": "C# Data Structures and Algorithms",
+        "author": "Jamro, Marcin",
+        "year": "2024",
+        "pages": "45–49"
+      }
+    ]
+  },
+  "clusters": [
+    {
+      "id": "asymptotic-analysis",
+      "name": "Asymptotic cost analysis",
+      "color": "teal",
+      "fact": "Asymptotic analysis strips away hardware speed and constant factors to classify how running time and auxiliary memory scale with input size — using Big-O for upper bounds, Big-Omega for lower bounds, and Big-Theta when both bounds meet.",
+      "termInfo": {
+        "Big-O notation": {
+          "text": "Asymptotic upper bound O(f(n)) expressing that an algorithm's growth rate never exceeds a constant multiple of f(n) for sufficiently large inputs.",
+          "links": [
+            {
+              "href": "wiki:Big O notation"
+            }
+          ]
+        },
+        "Big-Omega notation": {
+          "text": "Asymptotic lower bound Ω(f(n)) stating that an algorithm or problem requires at least a constant multiple of f(n) work for sufficiently large inputs.",
+          "links": [
+            {
+              "href": "wiki:Big O notation"
+            }
+          ]
+        },
+        "Big-Theta notation": {
+          "text": "Asymptotic tight bound Θ(f(n)) holding when a function is bounded both above by O(f(n)) and below by Ω(f(n)).",
+          "links": [
+            {
+              "href": "wiki:Big O notation"
+            }
+          ]
+        },
+        "space complexity": {
+          "text": "How much auxiliary memory (tables, buffers, and call-stack frames) an algorithm requires as input size grows, often traded directly against running time.",
+          "links": [
+            {
+              "href": "wiki:Space complexity"
+            }
+          ]
+        }
+      },
+      "info": {
+        "text": "Mathematical notation and resource metrics describing how time and memory requirements grow as input size increases.",
+        "links": [
+          {
+            "href": "wiki:Asymptotic computational complexity"
+          }
+        ]
+      },
+      "seeds": [
+        "Big-O notation",
+        "Big-Omega notation"
+      ],
+      "floatingTerms": [
+        "Big-Theta notation",
+        "space complexity"
+      ],
+      "terms": [
+        "Big-O notation",
+        "Big-Omega notation",
+        "Big-Theta notation",
+        "space complexity"
+      ]
+    },
+    {
+      "id": "divide-and-conquer",
+      "name": "Divide-and-conquer algorithms",
+      "color": "blue",
+      "fact": "Divide-and-conquer breaks a problem into smaller independent subproblems, solves each recursively down to a base case, and combines their answers — turning quadratic scans and multiplications into O(n log n) or sub-quadratic bounds whenever subproblems do not overlap.",
+      "termInfo": {
+        "Karatsuba algorithm": {
+          "text": "Divide-and-conquer integer multiplication that replaces four half-size products with three, reducing grade-school O(n²) work to roughly O(n^1.585).",
+          "links": [
+            {
+              "href": "wiki:Karatsuba algorithm"
+            }
+          ]
+        },
+        "binary search": {
+          "text": "Halves a sorted search interval on every comparison, locating a target or proving its absence in O(log n) steps.",
+          "links": [
+            {
+              "href": "wiki:Binary search"
+            }
+          ]
+        },
+        "fast Fourier transform": {
+          "text": "Computes the discrete Fourier transform in O(n log n) instead of O(n²) by recursively splitting even- and odd-indexed inputs and combining with roots of unity.",
+          "links": [
+            {
+              "href": "wiki:Fast Fourier transform"
+            }
+          ]
+        },
+        "merge sort": {
+          "text": "Splits an array in half, sorts each half recursively, and merges them linearly for guaranteed O(n log n) worst-case time at O(n) extra space.",
+          "links": [
+            {
+              "href": "wiki:Merge sort"
+            }
+          ]
+        },
+        "quicksort": {
+          "text": "Partitions elements around a pivot in place and recurses on both sides, averaging O(n log n) time while risking O(n²) on poor pivots.",
+          "links": [
+            {
+              "href": "wiki:Quicksort"
+            }
+          ]
+        }
+      },
+      "info": {
+        "text": "Recursive algorithms that partition a problem into disjoint subproblems and merge their independent solutions.",
+        "links": [
+          {
+            "href": "wiki:Divide-and-conquer algorithm"
+          }
+        ]
+      },
+      "seeds": [
+        "merge sort",
+        "quicksort"
+      ],
+      "floatingTerms": [
+        "binary search",
+        "Karatsuba algorithm",
+        "fast Fourier transform"
+      ],
+      "terms": [
+        "merge sort",
+        "quicksort",
+        "binary search",
+        "Karatsuba algorithm",
+        "fast Fourier transform"
+      ]
+    },
+    {
+      "id": "dynamic-programming",
+      "name": "Dynamic programming",
+      "color": "amber",
+      "fact": "Dynamic programming solves optimization and counting problems whose subproblems overlap heavily: instead of recomputing the same subproblem exponentially many times, it computes each once and stores it via top-down memoization or bottom-up tabulation.",
+      "termInfo": {
+        "0/1 knapsack": {
+          "text": "Choosing indivisible items of given weights and values to maximize total value under a capacity limit — a classic case where greedy value-per-weight ratios fail and DP finds the exact optimum.",
+          "links": [
+            {
+              "href": "wiki:Knapsack problem"
+            }
+          ]
+        },
+        "edit distance": {
+          "text": "Minimum character insertions, deletions, and substitutions transforming one string into another, solved by filling a 2D dynamic-programming table of prefix pairs.",
+          "links": [
+            {
+              "href": "wiki:Edit distance"
+            }
+          ]
+        },
+        "memoization": {
+          "text": "Top-down dynamic programming that caches recursive call results keyed by subproblem parameters so repeated subproblems return immediately.",
+          "links": [
+            {
+              "href": "wiki:Memoization"
+            }
+          ]
+        },
+        "overlapping subproblems": {
+          "text": "The structural condition where recursive decomposition repeatedly reaches the exact same smaller subproblems, making caching dramatically faster than pure divide-and-conquer.",
+          "links": [
+            {
+              "href": "wiki:Overlapping subproblems"
+            }
+          ]
+        },
+        "tabulation": {
+          "text": "Bottom-up dynamic programming that fills a table iteratively from smallest subproblems upward, avoiding recursive call overhead and stack limits.",
+          "links": [
+            {
+              "href": "wiki:Dynamic programming"
+            }
+          ]
+        }
+      },
+      "info": {
+        "text": "Tabular and cached optimization over overlapping subproblems, avoiding exponential recomputation.",
+        "links": [
+          {
+            "href": "wiki:Dynamic programming"
+          }
+        ]
+      },
+      "seeds": [
+        "memoization",
+        "tabulation"
+      ],
+      "floatingTerms": [
+        "overlapping subproblems",
+        "0/1 knapsack",
+        "edit distance"
+      ],
+      "terms": [
+        "memoization",
+        "tabulation",
+        "overlapping subproblems",
+        "0/1 knapsack",
+        "edit distance"
+      ]
+    },
+    {
+      "id": "greedy-algorithms",
+      "name": "Greedy algorithms",
+      "color": "magenta",
+      "fact": "Greedy algorithms build a solution step by step by committing irrevocably to the locally best option at each stage — delivering fast, exact global optima only when the greedy choice property proves that a local best never blocks the global best.",
+      "termInfo": {
+        "Huffman coding": {
+          "text": "Greedy lossless compression that repeatedly merges the two lowest-frequency symbols to produce an optimal prefix-free binary code.",
+          "links": [
+            {
+              "href": "wiki:Huffman coding"
+            }
+          ]
+        },
+        "Kruskal's algorithm": {
+          "text": "Greedy minimum-spanning-tree algorithm that considers edges from lightest to heaviest, adding each edge that connects two separate components without forming a cycle.",
+          "links": [
+            {
+              "href": "wiki:Kruskal's algorithm"
+            }
+          ]
+        },
+        "greedy choice property": {
+          "text": "The structural guarantee that committing to a locally optimal choice can always be extended into a globally optimal solution without backtracking.",
+          "links": [
+            {
+              "href": "wiki:Greedy algorithm"
+            }
+          ]
+        },
+        "interval scheduling": {
+          "text": "Selecting the largest set of non-overlapping intervals by greedily picking the compatible activity with the earliest finish time.",
+          "links": [
+            {
+              "href": "wiki:Interval scheduling"
+            }
+          ]
+        }
+      },
+      "info": {
+        "text": "Irrevocable step-by-step local optimization and the classic problems where local optimality guarantees global optimality.",
+        "links": [
+          {
+            "href": "wiki:Greedy algorithm"
+          }
+        ]
+      },
+      "seeds": [
+        "greedy choice property",
+        "Huffman coding"
+      ],
+      "floatingTerms": [
+        "Kruskal's algorithm",
+        "interval scheduling"
+      ],
+      "terms": [
+        "greedy choice property",
+        "Huffman coding",
+        "Kruskal's algorithm",
+        "interval scheduling"
+      ]
+    },
+    {
+      "id": "complexity-classes",
+      "name": "Tractability and complexity classes",
+      "color": "olive",
+      "fact": "Complexity classes separate problems solvable in polynomial time (P) from those merely verifiable in polynomial time (NP) — with NP-complete problems anchoring the hardest decisions inside NP and NP-hard problems extending at least that far beyond it.",
+      "termInfo": {
+        "Boolean satisfiability": {
+          "text": "Deciding whether a Boolean formula has a truth assignment making it true — the first problem proven NP-complete (Cook–Levin theorem).",
+          "links": [
+            {
+              "href": "wiki:Boolean satisfiability problem"
+            }
+          ]
+        },
+        "NP-complete": {
+          "text": "Problems inside NP to which every other problem in NP reduces in polynomial time; solving any one in polynomial time would collapse P = NP.",
+          "links": [
+            {
+              "href": "wiki:NP-completeness"
+            }
+          ]
+        },
+        "NP-hard": {
+          "text": "Problems at least as hard as every problem in NP (including optimization problems like TSP), whether or not a proposed solution can be verified in polynomial time.",
+          "links": [
+            {
+              "href": "wiki:NP-hardness"
+            }
+          ]
+        },
+        "class NP": {
+          "text": "Decision problems for which a proposed solution (certificate) can be verified by a deterministic algorithm in polynomial time.",
+          "links": [
+            {
+              "href": "wiki:NP (complexity)"
+            }
+          ]
+        },
+        "class P": {
+          "text": "Decision problems solvable by a deterministic algorithm in polynomial time O(n^k), the standard boundary of tractable computation.",
+          "links": [
+            {
+              "href": "wiki:P (complexity)"
+            }
+          ]
+        },
+        "traveling salesperson problem": {
+          "text": "Finding the shortest tour visiting every city once and returning to the start — a canonical NP-hard optimization problem tackled in practice with approximations and heuristics.",
+          "links": [
+            {
+              "href": "wiki:Travelling salesman problem"
+            }
+          ]
+        }
+      },
+      "info": {
+        "text": "The formal hierarchy separating tractable polynomial-time computation from problems verifiable in polynomial time or harder.",
+        "links": [
+          {
+            "href": "wiki:Complexity class"
+          }
+        ]
+      },
+      "seeds": [
+        "class P",
+        "class NP"
+      ],
+      "floatingTerms": [
+        "NP-complete",
+        "NP-hard",
+        "Boolean satisfiability",
+        "traveling salesperson problem"
+      ],
+      "terms": [
+        "class P",
+        "class NP",
+        "NP-complete",
+        "NP-hard",
+        "Boolean satisfiability",
+        "traveling salesperson problem"
+      ]
+    }
+  ],
+  "bridges": [
+    {
+      "id": "recurrence-relation",
+      "term": "recurrence relation",
+      "clusters": [
+        "divide-and-conquer",
+        "asymptotic-analysis"
+      ],
+      "fact": "A divide-and-conquer algorithm expresses its running time as a recurrence relation — such as T(n) = 2T(n/2) + O(n) for merge sort — which asymptotic analysis solves (for instance via the Master Theorem) into a closed-form Big-Theta bound.",
+      "info": {
+        "text": "An equation defining a recursive algorithm's cost in terms of its cost on smaller subproblems, bridging recursive structure to closed-form asymptotic bounds.",
+        "links": [
+          {
+            "href": "wiki:Recurrence relation"
+          }
+        ]
+      },
+      "relationKind": "evaluation",
+      "idealTerms": {
+        "divide-and-conquer": "merge sort",
+        "asymptotic-analysis": "Big-Theta notation"
+      },
+      "direction": {
+        "kind": "through",
+        "from": "divide-and-conquer",
+        "to": "asymptotic-analysis"
+      }
+    },
+    {
+      "id": "optimal-substructure",
+      "term": "optimal substructure",
+      "clusters": [
+        "dynamic-programming",
+        "greedy-algorithms"
+      ],
+      "fact": "Both dynamic programming and greedy algorithms require optimal substructure — an optimal global solution built from optimal solutions to subproblems. They diverge on what comes next: greedy commits to one local choice when the greedy choice property holds, while DP caches all overlapping subproblems when local choices can mislead.",
+      "info": {
+        "text": "The property that an optimal solution to a problem contains within it optimal solutions to its subproblems.",
+        "links": [
+          {
+            "href": "wiki:Optimal substructure"
+          }
+        ]
+      },
+      "relationKind": "foundation",
+      "idealTerms": {
+        "dynamic-programming": "overlapping subproblems",
+        "greedy-algorithms": "greedy choice property"
+      }
+    },
+    {
+      "id": "polynomial-time-reduction",
+      "term": "polynomial-time reduction",
+      "clusters": [
+        "asymptotic-analysis",
+        "complexity-classes"
+      ],
+      "fact": "Complexity classes classify difficulty using polynomial-time reductions: transforming any instance of problem A into an instance of problem B in O(n^k) time proves B is at least as hard as A, anchoring the definitions of NP-complete and NP-hard.",
+      "info": {
+        "text": "A polynomial-time transformation from one problem into another used to compare hardness and prove NP-completeness.",
+        "links": [
+          {
+            "href": "wiki:Polynomial-time reduction"
+          }
+        ]
+      },
+      "relationKind": "dynamic",
+      "idealTerms": {
+        "asymptotic-analysis": "Big-O notation",
+        "complexity-classes": "NP-complete"
+      },
+      "direction": {
+        "kind": "through",
+        "from": "asymptotic-analysis",
+        "to": "complexity-classes"
+      }
+    },
+    {
+      "id": "pseudo-polynomial-time",
+      "term": "pseudo-polynomial time",
+      "clusters": [
+        "dynamic-programming",
+        "complexity-classes"
+      ],
+      "fact": "Dynamic programming solves 0/1 knapsack in O(nW) time, which looks polynomial — until you notice W is the numerical capacity rather than the number of bits needed to write W (log W). Pseudo-polynomial time explains why a DP table can solve an NP-hard problem without placing it in class P.",
+      "info": {
+        "text": "Running time polynomial in the numeric value of an input parameter, yet exponential in the length of its binary encoding.",
+        "links": [
+          {
+            "href": "wiki:Pseudo-polynomial time"
+          }
+        ]
+      },
+      "relationKind": "contrast",
+      "idealTerms": {
+        "dynamic-programming": "0/1 knapsack",
+        "complexity-classes": "class P"
+      }
+    },
+    {
+      "id": "approximation-algorithm",
+      "term": "approximation algorithm",
+      "clusters": [
+        "greedy-algorithms",
+        "complexity-classes"
+      ],
+      "fact": "When an optimization problem like the traveling salesperson problem is NP-hard, exact polynomial-time solutions are unavailable; greedy rules and structured heuristics yield polynomial-time approximation algorithms with provable bounds on how far the answer can stray from optimal.",
+      "info": {
+        "text": "A polynomial-time algorithm for an NP-hard optimization problem that returns a near-optimal solution with a provable quality guarantee.",
+        "links": [
+          {
+            "href": "wiki:Approximation algorithm"
+          }
+        ]
+      },
+      "relationKind": "dynamic",
+      "idealTerms": {
+        "complexity-classes": "traveling salesperson problem"
+      },
+      "direction": {
+        "kind": "through",
+        "from": "greedy-algorithms",
+        "to": "complexity-classes"
+      }
+    }
+  ],
+  "lenses": [
+    {
+      "id": "asymptotic-bound-trio",
+      "prompt": "Asymptotic analysis uses three Greek-letter notations to bound how running time grows with input size — an upper bound, a lower bound, and a tight bound matching both. Select all three.",
+      "explanation": "Big-O bounds growth from above, Big-Omega bounds growth from below, and Big-Theta applies when upper and lower asymptotic rates match. Space complexity names the memory resource being measured rather than one of the three Greek-letter asymptotic bound notations.",
+      "targets": [
+        "Big-O notation",
+        "Big-Omega notation",
+        "Big-Theta notation"
+      ],
+      "reasons": {
+        "Big-O notation": "Asymptotic upper bound on growth rate.",
+        "Big-Omega notation": "Asymptotic lower bound on growth rate.",
+        "Big-Theta notation": "Asymptotic tight bound when upper and lower bounds match."
+      }
+    },
+    {
+      "id": "dp-execution-orders",
+      "prompt": "Dynamic programming avoids recomputing identical subproblems in two opposite execution orders: one caches answers lazily during top-down recursion, and one fills a table iteratively from the smallest subproblems upward. Select both techniques.",
+      "explanation": "Memoization is top-down dynamic programming that caches recursive subproblem calls on demand; tabulation is bottom-up dynamic programming that fills a table iteratively from smallest subproblems upward. Overlapping subproblems is the problem property that motivates both rather than an execution strategy.",
+      "targets": [
+        "memoization",
+        "tabulation"
+      ],
+      "reasons": {
+        "memoization": "Top-down caching of recursive subproblem results on demand.",
+        "tabulation": "Bottom-up iterative filling of a subproblem table without recursion overhead."
+      }
+    },
+    {
+      "id": "p-np-and-sat",
+      "prompt": "The central open question in computer science asks whether every problem whose answer can be verified quickly can also be solved quickly. Select the class for polynomial-time solving, the class for polynomial-time verification, and the first problem proven as hard as every problem in the verification class.",
+      "explanation": "Class P contains decision problems solvable in polynomial time; class NP contains decision problems whose candidate solutions can be verified in polynomial time; and Boolean satisfiability (SAT) was the first problem proven NP-complete by the Cook–Levin theorem.",
+      "targets": [
+        "class P",
+        "class NP",
+        "Boolean satisfiability"
+      ],
+      "reasons": {
+        "Boolean satisfiability": "The first problem proven NP-complete (Cook–Levin theorem).",
+        "class NP": "Decision problems whose proposed solutions can be verified in polynomial time.",
+        "class P": "Decision problems solvable by a deterministic algorithm in polynomial time."
+      }
+    },
+    {
+      "id": "dp-vs-greedy-fork",
+      "prompt": "Dynamic programming and greedy algorithms share one foundational structural requirement before splitting apart: when subproblems recur across choices, DP caches them; when a local choice never needs revisiting, greedy commits immediately. Select the shared bridge requirement and the two properties that tell you which paradigm fits.",
+      "explanation": "Optimal substructure is the shared foundation bridge required by both dynamic programming and greedy algorithms. From there, overlapping subproblems points to DP caching while the greedy choice property licenses irrevocable local decisions.",
+      "targets": [
+        "optimal substructure",
+        "overlapping subproblems",
+        "greedy choice property"
+      ],
+      "reasons": {
+        "greedy choice property": "Guarantees that an irrevocable locally optimal step still leads to a global optimum.",
+        "optimal substructure": "The shared bridge property that optimal global solutions contain optimal subproblem solutions.",
+        "overlapping subproblems": "Indicates that recursive calls revisit identical subproblems and benefit from DP caching."
+      }
+    },
+    {
+      "id": "knapsack-pseudo-polynomial",
+      "prompt": "Dynamic programming solves an NP-hard packing problem in O(nW) time, yet this does not place it in class P because capacity W is exponential in its bit length. Select that packing problem, the polynomial-time class it still escapes, and the bridge term naming this deceptive runtime scaling.",
+      "explanation": "0/1 knapsack is solved by dynamic programming in O(nW) time, which depends polynomially on the numeric value of capacity W rather than its bit length (log W) — pseudo-polynomial time — so it does not place the problem inside class P.",
+      "targets": [
+        "0/1 knapsack",
+        "class P",
+        "pseudo-polynomial time"
+      ],
+      "reasons": {
+        "0/1 knapsack": "The indivisible packing problem solved by DP in O(nW) time.",
+        "class P": "The class of problems solvable in time polynomial in input bit length.",
+        "pseudo-polynomial time": "The bridge concept naming algorithms polynomial in numeric value yet exponential in input bit length."
+      }
+    },
+    {
+      "id": "approximating-np-hard-tsp",
+      "prompt": "When a route-optimization problem is proven at least as hard as all of NP via polynomial-time reduction, exact solutions blow up exponentially — so practitioners trade perfection for bounded-error speed. Select the classic route-optimization problem, its hardness class (which does not require the optimization form to lie inside NP), and the bridge concept for fast near-optimal solutions.",
+      "explanation": "The traveling salesperson problem (TSP) in its optimization form is NP-hard (not necessarily inside NP as a decision problem); because exact tours explode exponentially, practitioners rely on polynomial-time approximation algorithms to achieve near-optimal tours with provable error bounds.",
+      "targets": [
+        "traveling salesperson problem",
+        "NP-hard",
+        "approximation algorithm"
+      ],
+      "reasons": {
+        "NP-hard": "Class of problems at least as hard as all of NP, including optimization problems outside NP.",
+        "approximation algorithm": "The bridge concept for polynomial-time algorithms delivering provably near-optimal answers to NP-hard problems.",
+        "traveling salesperson problem": "Classic NP-hard optimization problem seeking the shortest tour visiting every city once."
+      }
+    }
+  ],
+  "lensMode": "sequential",
+  "preSolve": false,
+  "relatedPuzzles": {
+    "entries": [
+      {
+        "id": "trees-heaps-and-graphs",
+        "reason": "Shows these paradigms operating on real structures — Dijkstra's greedy vertex settling, Bellman-Ford's repeated relaxation, and logarithmic height bounds in search trees and heaps."
+      },
+      {
+        "id": "linear-and-associative-structures",
+        "reason": "Explores the memory layouts, collision control, and amortized resizing that make O(1) array indexing and hash-table memoization possible in practice."
+      },
+      {
+        "id": "aligning-biological-sequences",
+        "reason": "Applies dynamic programming directly to a concrete scientific domain — using 2D recurrence tables to align DNA and protein sequences just like edit distance."
+      }
+    ]
+  },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "How Algorithms Scale: Cost Bounds, Paradigms, and Complexity Classes",
+    "summary": "How asymptotic notation bounds scaling, how divide-and-conquer, dynamic programming, and greedy algorithms split along subproblem structure, and where polynomial-time tractability meets NP-hardness.",
+    "estimatedMinutes": 6,
+    "content": {
+      "text": "A clever data structure speeds up individual operations, but solving a whole problem reliably at scale demands two further tools: a language for measuring how cost grows with input size, and a map of algorithm design strategies matched to problem structure. This lesson examines how asymptotic notation measures growth, how divide-and-conquer, dynamic programming, and greedy algorithms split apart on the geometry of subproblems, and where polynomial-time tractability ends.\r\n\r\n## Measuring growth: asymptotic bounds and recurrences\r\n\r\nWall-clock seconds depend on hardware, compilers, and background load; **asymptotic analysis** strips those constants away to ask how running time or **space complexity** scales as input size `n` grows large. Three notations keep claims honest: **Big-O notation** states an upper bound (growth is at most proportional to `f(n)`), **Big-Omega notation** states a lower bound (at least proportional to `f(n)`), and **Big-Theta notation** states a tight bound when upper and lower rates match. Marcin Jamro underscores why scaling matters practically: an exact route delivered an hour late is worse than a good-enough route delivered in seconds.\r\n\r\nWhen an algorithm calls itself on smaller inputs, its cost forms a **recurrence relation** — for example, `T(n) = 2T(n/2) + O(n)` for **merge sort** — which resolves directly to a closed-form `Θ(n log n)` bound.\r\n\r\n## Divide-and-conquer: independent subproblems\r\n\r\n**Divide-and-conquer** splits a problem into disjoint smaller instances, solves each recursively, and merges the answers. **Binary search** halves a sorted interval in `O(log n)`; **merge sort** and **quicksort** break sorting down to `O(n log n)` (with quicksort trading guaranteed worst-case bounds for in-place speed); the **Karatsuba algorithm** multiplies large integers faster than grade-school `O(n²)` by computing three half-size products instead of four; and the **fast Fourier transform** cuts signal transforms from `O(n²)` to `O(n log n)`. Divide-and-conquer shines specifically because its subproblems are *independent* — no branch duplicates another branch's work.\r\n\r\n## Dynamic programming vs. greedy choice\r\n\r\nWhen subproblems collide and repeat, pure divide-and-conquer wastes exponential work solving identical subproblems over and over. **Dynamic programming** solves each subproblem once and reuses the stored result, either top-down through **memoization** (caching recursive calls) or bottom-up through **tabulation** (filling an iterative table from smallest subproblems upward). Classic applications include **edit distance** between strings and the **0/1 knapsack** packing problem.\r\n\r\nImran Ahmad captures both the origin of the name and the exact structural break from divide-and-conquer:\r\n\r\n<!-- quote 975 -->\r\n> Dynamic programming is a strategy proposed in the 1950s by Richard Bellman to optimize certain classes of algorithms. Note that in dynamic programming, the word “programming” refers to the use of a tabular method and has nothing to do with writing code. In contrast to the divide and conquer strategy, dynamic programming is applicable when the subproblems are not independent.\r\n\r\n— Imran Ahmad, *50 Algorithms Every Programmer Should Know Second Edition*, p. 90\r\n\r\n::: {.note .definition}\r\n**The fork between DP and greedy.** Both paradigms rely on **optimal substructure** — an optimal global answer composed from optimal subproblem answers. They split on what happens next: dynamic programming requires **overlapping subproblems** and stores alternatives across choices, whereas a **greedy algorithm** requires the **greedy choice property**, guaranteeing that committing irrevocably to the locally best step never locks out the global optimum.\r\n:::\r\n\r\nWhen the greedy choice property holds — as in **Huffman coding**, **Kruskal's algorithm** for minimum spanning trees, and **interval scheduling** by earliest finish time — greedy algorithms deliver exact optima faster than DP. When it fails (as in 0/1 knapsack), local greed misses the global optimum. Marcin Jamro states the bargain crisply:\r\n\r\n<!-- quote 976 -->\r\n> A greedy algorithm builds the solution piece by piece by choosing the best option in each step, not concerned about the overall solution, and being short-sighted in its operation. For this reason, there is no guarantee that the final result is optimal. However, in many scenarios, using the local optimal solutions can lead to global optimal solutions or can be good enough.\r\n\r\n— Marcin Jamro, *C# Data Structures and Algorithms*, p. 46\r\n\r\n## Tractability, reductions, and the edge of NP\r\n\r\nNot every problem yields to a fast exact algorithm. **Class P** gathers decision problems solvable in polynomial time `O(n^k)`. **Class NP** gathers decision problems whose proposed answer (certificate) can be *verified* in polynomial time. Using **polynomial-time reductions** — translating any instance of one problem into another within polynomial cost — complexity theory identifies **NP-complete** problems (the hardest problems inside NP, starting with **Boolean satisfiability**) and **NP-hard** problems (at least as hard as all of NP, including optimization problems like the **traveling salesperson problem**).\r\n\r\n::: {.note .insight}\r\nTwo subtle traps guard the border of tractability. First, solving 0/1 knapsack via dynamic programming takes `O(nW)` — **pseudo-polynomial time**, polynomial in the numeric capacity `W` but exponential in the number of bits (`log W`) needed to write `W`, so it does not put knapsack in P. Second, when exact solutions hit NP-hardness, greedy and heuristic ideas return as **approximation algorithms**, trading exact perfection for polynomial-time speed with provable error bounds.\r\n:::"
+    },
+    "article": {
+      "url": "https://essay.majerus.us/the-geometry-of-problem-solving-decomposition-reuse-and-the-wall-of-complexity/",
+      "title": "The Geometry of Problem Solving: Decomposition, Reuse, and the Wall of Complexity",
+      "summary": "How asymptotic bounds measure scaling, why divide-and-conquer, dynamic programming, and greedy algorithms split along the structure of subproblems, and where polynomial-time computation hits NP-hardness.",
+      "estimatedMinutes": 7
+    }
+  },
+  "provenance": {
+    "collaboration": "ai",
+    "contributors": [
+      {
+        "name": "Google Antigravity (Gemini 4 Neon)",
+        "kind": "generative",
+        "reasoning": "high"
+      }
+    ]
+  }
+}

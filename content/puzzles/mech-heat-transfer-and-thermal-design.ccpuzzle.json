@@ -1,0 +1,523 @@
+{
+  "id": "mech-heat-transfer-and-thermal-design",
+  "title": "Moving Heat by Design — Thermal Resistance, Convection, and Heat Exchangers",
+  "category": "engineering",
+  "subcategories": {
+    "engineering": "mechanical-engineering"
+  },
+  "info": {
+    "text": "Thermodynamics predicts how much heat must move between two states; mechanical engineering heat transfer predicts how fast it moves—and how resistances, fins, convection, and heat exchangers control the rate.",
+    "citations": [
+      {
+        "title": "Fundamentals of Heat and Mass Transfer, 8th ed.",
+        "author": "Theodore L. Bergman, Adrienne S. Lavine, Frank P. Incropera, and David P. DeWitt",
+        "publisher": "Wiley",
+        "year": "2017"
+      },
+      {
+        "title": "A Heat Transfer Textbook, 6th ed.",
+        "author": "John H. Lienhard IV and John H. Lienhard V",
+        "publisher": "Phlogiston Press (MIT)",
+        "year": "2024",
+        "url": "https://ahtt.mit.edu/"
+      },
+      {
+        "title": "Heat and Mass Transfer: Fundamentals and Applications, 7th ed.",
+        "author": "Yunus A. Çengel and Afshin J. Ghajar",
+        "publisher": "McGraw Hill",
+        "year": "2026"
+      },
+      {
+        "title": "Heat transfer",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Heat_transfer"
+      },
+      {
+        "title": "Thermal conductance and resistance",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Thermal_conductance_and_resistance"
+      },
+      {
+        "title": "Convection (heat transfer)",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Convection_(heat_transfer)"
+      },
+      {
+        "title": "Heat exchanger",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Heat_exchanger"
+      }
+    ]
+  },
+  "clusters": [
+    {
+      "id": "laws",
+      "name": "Rate Laws & Properties",
+      "color": "teal",
+      "fact": "Rate equations turn temperature gradients and absolute temperatures into heat flux (watts per square meter), scaled by material and surface properties that set how readily heat diffuses or radiates.",
+      "termInfo": {
+        "emissivity": {
+          "text": "A dimensionless surface property (ε, from 0 to 1) measuring how effectively a real surface emits thermal radiation relative to an ideal blackbody.",
+          "links": [
+            {
+              "href": "wiki:Emissivity"
+            }
+          ]
+        },
+        "Fourier's law": {
+          "text": "Conductive heat flux is proportional to a material's thermal conductivity and the negative temperature gradient (q'' = −k dT/dx).",
+          "links": [
+            {
+              "href": "wiki:Thermal conduction"
+            }
+          ]
+        },
+        "Newton's law of cooling": {
+          "text": "Convective heat flux between a surface and a moving fluid is proportional to their temperature difference and the convective heat transfer coefficient (q'' = h ΔT).",
+          "links": [
+            {
+              "href": "wiki:Newton's law of cooling"
+            }
+          ]
+        },
+        "Stefan–Boltzmann law": {
+          "text": "Thermal radiation emitted per unit area scales with emissivity and the fourth power of absolute temperature (E = εσT⁴).",
+          "links": [
+            {
+              "href": "wiki:Stefan–Boltzmann law"
+            }
+          ]
+        },
+        "thermal conductivity": {
+          "text": "A material property (k, in W/m·K) measuring how rapidly heat conducts through a solid or stationary fluid under a unit temperature gradient.",
+          "links": [
+            {
+              "href": "wiki:Thermal conductivity and resistivity"
+            }
+          ]
+        },
+        "thermal diffusivity": {
+          "text": "The ratio of thermal conductivity to volumetric heat capacity (α = k / ρc_p), controlling how fast a temperature front spreads through a material over time.",
+          "links": [
+            {
+              "href": "wiki:Thermal diffusivity"
+            }
+          ]
+        }
+      },
+      "info": {
+        "text": "The fundamental rate laws and thermophysical properties governing conduction, convection, and thermal radiation.",
+        "links": [
+          {
+            "href": "wiki:Heat transfer"
+          }
+        ]
+      },
+      "seeds": [
+        "Fourier's law",
+        "Newton's law of cooling"
+      ],
+      "floatingTerms": [
+        "Stefan–Boltzmann law",
+        "thermal conductivity",
+        "emissivity",
+        "thermal diffusivity"
+      ],
+      "terms": [
+        "Fourier's law",
+        "Newton's law of cooling",
+        "Stefan–Boltzmann law",
+        "thermal conductivity",
+        "emissivity",
+        "thermal diffusivity"
+      ]
+    },
+    {
+      "id": "resistance",
+      "name": "Thermal Circuits & Surface Control",
+      "color": "blue",
+      "fact": "Modeling layered walls, joints, baffles, and cooling hardware as thermal circuits lets engineers either pile up resistance to block heat or multiply surface area to shed it.",
+      "termInfo": {
+        "contact resistance": {
+          "text": "Extra resistance at the joint between two pressed solids caused by microscopic air gaps where surfaces touch only at high spots.",
+          "links": [
+            {
+              "href": "wiki:Thermal contact conductance"
+            }
+          ]
+        },
+        "critical radius of insulation": "The outer radius (k/h for a cylinder) below which adding insulation to a thin wire or pipe actually increases heat loss because added outer convective area outweighs added conductive resistance.",
+        "heat sink fin": {
+          "text": "A projecting metal blade or pin that enlarges surface area to overcome low convective heat transfer coefficients in air-cooled devices.",
+          "links": [
+            {
+              "href": "wiki:Fin (extended surface)"
+            }
+          ]
+        },
+        "radiation shield": {
+          "text": "A thin, low-emissivity reflective sheet placed between hot and cold surfaces to multiply radiative resistance in vacuum flasks and spacecraft insulation.",
+          "links": [
+            {
+              "href": "wiki:Thermal radiation"
+            }
+          ]
+        },
+        "thermal resistance": {
+          "text": "The ratio of temperature drop to heat transfer rate (ΔT / q), allowing series and parallel heat paths to be analyzed like electrical resistor networks.",
+          "links": [
+            {
+              "href": "wiki:Thermal conductance and resistance"
+            }
+          ]
+        }
+      },
+      "info": {
+        "text": "Circuit-style tools and surface geometries used to impede or accelerate heat flow across engineered boundaries.",
+        "links": [
+          {
+            "href": "wiki:Thermal conductance and resistance"
+          }
+        ]
+      },
+      "seeds": [
+        "thermal resistance",
+        "heat sink fin"
+      ],
+      "floatingTerms": [
+        "contact resistance",
+        "critical radius of insulation",
+        "radiation shield"
+      ],
+      "terms": [
+        "thermal resistance",
+        "heat sink fin",
+        "contact resistance",
+        "critical radius of insulation",
+        "radiation shield"
+      ]
+    },
+    {
+      "id": "convection",
+      "name": "Convective Regimes",
+      "color": "amber",
+      "fact": "Moving fluids carry heat away far faster than stagnant diffusion, with performance governed by what drives the flow, how thin the heated wall layer remains, and whether boiling releases latent heat.",
+      "termInfo": {
+        "forced convection": {
+          "text": "Convective heat transfer in which a fan, blower, or pump pushes fluid across a surface to thin the boundary layer and raise the heat transfer coefficient.",
+          "links": [
+            {
+              "href": "wiki:Forced convection"
+            }
+          ]
+        },
+        "natural convection": {
+          "text": "Self-driven fluid circulation caused by buoyancy forces when heating or cooling creates density differences near a surface.",
+          "links": [
+            {
+              "href": "wiki:Convection (heat transfer)"
+            }
+          ]
+        },
+        "nucleate boiling": {
+          "text": "High-flux phase-change convection in which discrete vapor bubbles nucleate and detach from a hot wall, vigorously stirring the liquid and absorbing latent heat.",
+          "links": [
+            {
+              "href": "wiki:Nucleate boiling"
+            }
+          ]
+        },
+        "thermal boundary layer": {
+          "text": "The thin fluid region adjacent to a heated or cooled wall across which fluid temperature transitions from the wall value to the free-stream temperature.",
+          "links": [
+            {
+              "href": "wiki:Boundary layer"
+            }
+          ]
+        }
+      },
+      "info": {
+        "text": "Fluid-driven heat transfer regimes and the near-wall layer where temperature changes concentrate.",
+        "links": [
+          {
+            "href": "wiki:Convection (heat transfer)"
+          }
+        ]
+      },
+      "seeds": [
+        "forced convection",
+        "natural convection"
+      ],
+      "floatingTerms": [
+        "thermal boundary layer",
+        "nucleate boiling"
+      ],
+      "terms": [
+        "forced convection",
+        "natural convection",
+        "thermal boundary layer",
+        "nucleate boiling"
+      ]
+    },
+    {
+      "id": "exchangers",
+      "name": "Heat Exchangers",
+      "color": "magenta",
+      "fact": "Heat exchangers transfer thermal energy continuously between separate fluid streams without mixing them, trading pressure drop, compactness, and flow direction to maximize recovered energy.",
+      "termInfo": {
+        "counterflow exchanger": {
+          "text": "A heat exchanger whose hot and cold streams flow in opposite directions, maintaining a more uniform temperature difference and allowing the cold stream to exit hotter than the hot stream's outlet.",
+          "links": [
+            {
+              "href": "wiki:Countercurrent exchange"
+            }
+          ]
+        },
+        "crossflow exchanger": {
+          "text": "An exchanger in which two fluids travel perpendicular to one another, widely used in automotive radiators and finned-tube air coils.",
+          "links": [
+            {
+              "href": "wiki:Heat exchanger"
+            }
+          ]
+        },
+        "parallel-flow exchanger": {
+          "text": "An exchanger in which hot and cold streams enter at the same end and travel in the same direction, limiting both outlet temperatures to a shared intermediate bound.",
+          "links": [
+            {
+              "href": "wiki:Heat exchanger"
+            }
+          ]
+        },
+        "plate heat exchanger": {
+          "text": "A compact stack of thin corrugated metal plates separating alternating fluid channels to pack large heat-transfer area and strong turbulence into a small volume.",
+          "links": [
+            {
+              "href": "wiki:Plate heat exchanger"
+            }
+          ]
+        },
+        "shell-and-tube exchanger": {
+          "text": "An industrial bundle of pressurized tubes housed inside a cylindrical shell fitted with baffles that direct the outer fluid back and forth across the tube bank.",
+          "links": [
+            {
+              "href": "wiki:Shell-and-tube heat exchanger"
+            }
+          ]
+        }
+      },
+      "info": {
+        "text": "Flow arrangements and industrial hardware architectures built to exchange heat between two fluid streams.",
+        "links": [
+          {
+            "href": "wiki:Heat exchanger"
+          }
+        ]
+      },
+      "seeds": [
+        "counterflow exchanger",
+        "parallel-flow exchanger"
+      ],
+      "floatingTerms": [
+        "crossflow exchanger",
+        "shell-and-tube exchanger",
+        "plate heat exchanger"
+      ],
+      "terms": [
+        "counterflow exchanger",
+        "parallel-flow exchanger",
+        "crossflow exchanger",
+        "shell-and-tube exchanger",
+        "plate heat exchanger"
+      ]
+    }
+  ],
+  "bridges": [
+    {
+      "id": "nusselt-number",
+      "term": "Nusselt number",
+      "clusters": [
+        "laws",
+        "convection"
+      ],
+      "fact": "Comparing convective heat transfer to pure conduction across a fluid layer of the same thickness (Nu = hL / k_fluid), the Nusselt number quantifies how strongly fluid motion beats stagnant diffusion across the thermal boundary layer.",
+      "info": {
+        "text": "A dimensionless ratio of convective to conductive heat transfer across a fluid boundary layer.",
+        "links": [
+          {
+            "href": "wiki:Nusselt number"
+          }
+        ]
+      },
+      "relationKind": "evaluation",
+      "idealTerms": {
+        "convection": "thermal boundary layer"
+      }
+    },
+    {
+      "id": "biot-number",
+      "term": "Biot number",
+      "clusters": [
+        "resistance",
+        "convection"
+      ],
+      "fact": "Comparing a solid's internal conductive resistance to the surrounding fluid's external convective resistance (Bi = hL / k_solid), the Biot number tells an engineer whether a cooling part stays nearly uniform in temperature or develops steep internal gradients.",
+      "info": {
+        "text": "A dimensionless ratio comparing conductive thermal resistance inside a solid to convective resistance at its surface.",
+        "links": [
+          {
+            "href": "wiki:Biot number"
+          }
+        ]
+      },
+      "relationKind": "evaluation",
+      "idealTerms": {
+        "resistance": "thermal resistance"
+      }
+    },
+    {
+      "id": "fin-efficiency",
+      "term": "fin efficiency",
+      "clusters": [
+        "laws",
+        "resistance"
+      ],
+      "fact": "Because temperature drops along a fin's length according to Fourier's law and thermal conductivity, a real heat sink fin transfers less heat than an ideal fin held uniformly at the base temperature.",
+      "info": {
+        "text": "The ratio of actual heat transferred by a fin to the maximum heat it would transfer if its entire surface stayed at the base temperature.",
+        "links": [
+          {
+            "href": "wiki:Fin (extended surface)"
+          }
+        ]
+      },
+      "relationKind": "evaluation",
+      "idealTerms": {
+        "resistance": "heat sink fin"
+      }
+    },
+    {
+      "id": "fouling",
+      "term": "fouling",
+      "clusters": [
+        "resistance",
+        "exchangers"
+      ],
+      "fact": "Mineral scale, corrosion products, and biological films accumulate on operating heat exchanger surfaces, adding an unwanted layer of thermal resistance that degrades capacity and demands periodic cleaning.",
+      "info": {
+        "text": "The buildup of unwanted deposits on heat-transfer surfaces that adds thermal resistance and restricts fluid flow.",
+        "links": [
+          {
+            "href": "wiki:Fouling"
+          }
+        ]
+      },
+      "relationKind": "dynamic",
+      "idealTerms": {
+        "resistance": "thermal resistance"
+      }
+    },
+    {
+      "id": "lmtd",
+      "term": "log mean temperature difference",
+      "clusters": [
+        "laws",
+        "exchangers"
+      ],
+      "fact": "Because fluid temperatures shift continuously along a heat exchanger, engineers replace a single constant temperature gap in Newton's rate law with the logarithmic mean temperature difference to size heat-transfer area accurately.",
+      "info": {
+        "text": "The logarithmic average of the temperature differences between hot and cold streams at the two ends of a heat exchanger.",
+        "links": [
+          {
+            "href": "wiki:Logarithmic mean temperature difference"
+          }
+        ]
+      },
+      "idealTerms": {
+        "exchangers": "counterflow exchanger"
+      },
+      "direction": {
+        "kind": "through",
+        "from": "laws",
+        "to": "exchangers"
+      }
+    }
+  ],
+  "lenses": [
+    {
+      "id": "radiation-specific",
+      "prompt": "Which terms on the board belong specifically to thermal radiation—rather than conduction, convection, or general circuit analysis?",
+      "explanation": "The Stefan–Boltzmann law gives radiative emissive power (scaling with T⁴), emissivity measures how closely a real surface radiates like a blackbody, and a radiation shield uses low-emissivity baffles to block radiative exchange across gaps or vacuum. Every other term belongs to conduction, convection, or general thermal circuit/exchanger analysis.",
+      "label": "Thermal radiation concepts",
+      "targets": [
+        "Stefan–Boltzmann law",
+        "emissivity",
+        "radiation shield"
+      ]
+    },
+    {
+      "id": "exchanger-flow-arrangements",
+      "prompt": "Which heat exchanger terms define the relative flow direction of the two fluid streams rather than the physical hardware construction?",
+      "explanation": "Counterflow, parallel-flow, and crossflow specify the relative flow directions of the two fluid streams. Shell-and-tube and plate heat exchangers are mechanical hardware constructions that can be piped in different flow arrangements or multi-pass combinations.",
+      "label": "Exchanger flow arrangements",
+      "targets": [
+        "counterflow exchanger",
+        "parallel-flow exchanger",
+        "crossflow exchanger"
+      ]
+    },
+    {
+      "id": "dimensionless-thermal-ratios",
+      "prompt": "Which terms on the board are dimensionless ratios comparing two competing thermal effects without physical units?",
+      "explanation": "Emissivity (real vs. blackbody emission), Nusselt number (convection vs. fluid conduction), Biot number (internal solid conduction resistance vs. external fluid convection resistance), and fin efficiency (actual vs. ideal isothermal fin heat transfer) are all pure dimensionless ratios. Thermal conductivity, thermal diffusivity, thermal resistance, contact resistance, critical radius of insulation, and log mean temperature difference all carry physical units.",
+      "label": "Dimensionless thermal ratios",
+      "targets": [
+        "emissivity",
+        "Nusselt number",
+        "Biot number",
+        "fin efficiency"
+      ]
+    },
+    {
+      "id": "transient-conduction-controls",
+      "prompt": "Which two concepts on the board specifically govern how fast a solid's temperature changes over time and whether its interior stays uniform while cooling?",
+      "explanation": "Thermal diffusivity (α = k / ρc_p) sets how rapidly a temperature wave propagates through a solid over time, and the Biot number (Bi = hL / k_solid) determines whether internal resistance is small enough for the object to cool uniformly (lumped capacitance) or whether steep transient internal temperature gradients form. Thermal conductivity alone governs steady-state conduction without accounting for stored heat capacity.",
+      "label": "What governs transient solid cooling",
+      "targets": [
+        "thermal diffusivity",
+        "Biot number"
+      ]
+    }
+  ],
+  "relatedPuzzles": {
+    "entries": [
+      {
+        "id": "thermodynamics",
+        "reason": "Covers the equilibrium laws, entropy, and Carnot engine limits that establish how much energy can move before heat-transfer design determines how fast it moves."
+      },
+      {
+        "id": "mech-kinematics-and-mechanisms",
+        "reason": "Explores the companion mechanical-engineering pillar of how joints, linkages, and cams constrain and guide machine motion."
+      }
+    ]
+  },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "How Mechanical Engineers Control the Rate of Heat Flow",
+    "summary": "How rate laws, thermal resistance circuits, convective boundary layers, dimensionless ratios, and heat exchanger geometries let engineers control how fast heat moves.",
+    "estimatedMinutes": 6,
+    "content": {
+      "text": "Equilibrium thermodynamics tells you how much energy must leave a hot engine block or enter a chilled room to reach a target state, but it never tells you whether that change takes two seconds or two days. **Heat transfer** answers the rate question—and gives mechanical engineers the tools to speed heat up inside radiators and microprocessors or slow it down inside building walls and cryogenic tanks.\r\n\r\n## Three Rate Laws and the Properties Behind Them\r\n\r\nHeat moves by three physical modes, each governed by its own rate equation. **Fourier's law** describes conduction through solids and stagnant fluids: heat flux is proportional to the temperature gradient and the material's **thermal conductivity** (k). When a solid warms or cools over time rather than at steady state, speed depends not on conductivity alone but on **thermal diffusivity** (α = k / ρc_p), which weighs how easily heat moves against how much energy the material stores per degree.\r\n\r\nAcross a wall touching a moving fluid, **Newton's law of cooling** summarizes the complex fluid mechanics inside a single heat transfer coefficient (h), multiplying the surface-to-fluid temperature difference. Across empty space or transparent gases, the **Stefan–Boltzmann law** shows that radiative power climbs with the fourth power of absolute temperature, scaled by the surface's **emissivity** (ε, from 0 for an ideal reflector to 1 for a blackbody).\r\n\r\n## Thinking in Thermal Circuits\r\n\r\nFor steady heat flow through composite walls, insulated pipes, or electronics packages, engineers rewrite rate laws in the language of **thermal resistance** (ΔT / q). Just as electrical resistors add in series and divide in parallel, conductive layers, convective films, and interfaces combine into a single thermal circuit. Where two machined metal surfaces are bolted together, microscopic roughness traps pockets of air, creating **contact resistance** that engineers reduce with thermal interface paste.\r\n\r\nAdding material does not always reduce heat loss. Around a thin wire or small pipe, wrapping insulation adds conductive resistance but also enlarges the outer surface exposed to air—so below the **critical radius of insulation** (r_cr = k/h for a cylinder), adding insulation actually increases heat loss. Conversely, when a chip or engine cylinder needs to dump heat into slow-moving air, engineers add a **heat sink fin** to multiply surface area. Because temperature falls along a real fin's length under Fourier's law, its **fin efficiency** measures how close its real heat rejection comes to an idealized isothermal blade. Across vacuum gaps where conduction and convection vanish, inserting a shiny, low-emissivity **radiation shield** slashes radiative heat transfer without adding bulk.\r\n\r\n::: {.note .insight}\r\nTwo famous dimensionless numbers look algebraically identical—hL/k—yet ask completely different questions. The **Nusselt number** uses the *fluid's* conductivity (k_fluid) to measure how strongly fluid motion beats stagnant diffusion across the boundary layer; the **Biot number** uses the *solid's* conductivity (k_solid) to test whether an object's interior stays uniform in temperature while its surface cools.\r\n:::\r\n\r\n## Convective Regimes and the Boundary Layer\r\n\r\nIn convective cooling, almost the entire temperature drop occurs inside a thin **thermal boundary layer** hugging the wall. **Natural convection** lets density differences in heated fluid drive gentle buoyancy currents with zero moving parts; **forced convection** uses fans or pumps to scrub the boundary layer thinner and raise the heat transfer coefficient sharply. When even forced single-phase flow is not enough, **nucleate boiling** recruits phase change: tiny vapor bubbles form and detach from the heated wall, absorbing latent heat and mixing the liquid to reach vastly higher heat fluxes.\r\n\r\n## Engineering Heat Exchangers\r\n\r\nIndustrial plants, power stations, and vehicles continuously transfer heat between separate fluid streams in a **heat exchanger**. Three fundamental flow arrangements govern thermal performance: in a **parallel-flow exchanger**, hot and cold fluids enter together and approach a shared intermediate ceiling; in a **counterflow exchanger**, the streams travel in opposite directions so the cold stream can actually exit hotter than the hot stream's outlet; in a **crossflow exchanger**, streams cross perpendicularly as in car radiators. Hardware packaging matches pressure and compactness needs—from a rugged **shell-and-tube exchanger** with internal baffles to a compact **plate heat exchanger** of corrugated sheets. Because stream temperatures vary from inlet to outlet, engineers size area using the **log mean temperature difference** rather than a simple arithmetic average—and add margin for **fouling**, the inevitable buildup of mineral scale or biofilm that introduces extra thermal resistance over service life."
+    }
+  },
+  "provenance": {
+    "collaboration": "ai",
+    "contributors": [
+      {
+        "name": "Google Antigravity (Gemini 4 Neon)",
+        "kind": "generative",
+        "reasoning": "high"
+      }
+    ]
+  }
+}

@@ -1,0 +1,458 @@
+{
+  "id": "architecture-plans-and-typologies",
+  "title": "Organizing Space — Building Plans, Spatial Typologies, and Urban Edges",
+  "category": "architecture",
+  "subcategories": {
+    "architecture": "form-and-space"
+  },
+  "info": {
+    "text": "How architects organize entire buildings and stitch them into cities — from canonical plan typologies and programmatic diagrams to orthographic drawings and civic urban edges.",
+    "citations": [
+      {
+        "title": "The Ten Books on Architecture",
+        "author": "Vitruvius Pollio",
+        "publisher": "Harvard University Press / Dover Publications (trans. Morris Hicky Morgan)",
+        "year": "1914",
+        "pages": "Book I Ch. II §2; Book III Ch. II; Book V"
+      },
+      {
+        "title": "Architecture 101: From Frank Gehry to Ziggurats, an Essential Guide to Building Styles and Materials",
+        "author": "Nicole Bridge",
+        "publisher": "Adams Media",
+        "year": "2015",
+        "pages": "chaps. Ancient Egypt, Ancient Rome, Byzantine Churches, Romanesque, Andrea Palladio, Aldo Rossi"
+      },
+      {
+        "title": "Light in Architecture: Tectonic Relations Between Light and Shadows",
+        "author": "Tatjana Capuder Vidmar",
+        "publisher": "transcript Verlag",
+        "year": "2026",
+        "pages": "pp. 46–49, 67–71"
+      },
+      {
+        "title": "Typology (urban planning and architecture)",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Typology_(urban_planning_and_architecture)"
+      },
+      {
+        "title": "Architectural drawing",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Architectural_drawing"
+      },
+      {
+        "title": "Urban morphology",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Urban_morphology"
+      },
+      {
+        "title": "Design brief",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Design_brief"
+      }
+    ]
+  },
+  "clusters": [
+    {
+      "id": "plan-typologies",
+      "name": "Canonical Spatial Typologies",
+      "color": "teal",
+      "fact": "Recurring spatial types answer enduring social needs: longitudinal basilicas channel processions, rotundas and Greek-cross plans gather crowds under a center, hypostyle halls order vast column forests, pavilions open to landscapes, and amphitheaters focus tiered sightlines.",
+      "termInfo": {
+        "Greek-cross plan": {
+          "text": "A centralized church plan with four arms of equal length radiating from a domed central crossing, characteristic of Byzantine architecture.",
+          "links": [
+            {
+              "href": "wiki:Byzantine architecture"
+            }
+          ]
+        },
+        "amphitheater": {
+          "text": "A curved, tiered seating enclosure focused on a central performance or gathering arena, from Roman monuments to Studio Aalto's hillside court.",
+          "links": [
+            {
+              "href": "wiki:Amphitheatre"
+            }
+          ]
+        },
+        "basilica": {
+          "text": "A longitudinal hall with a tall central nave flanked by lower side aisles and ending in a semicircular apse, adapted from Roman civic courts to churches.",
+          "links": [
+            {
+              "href": "wiki:Basilica"
+            }
+          ]
+        },
+        "hypostyle hall": {
+          "text": "A vast roofed hall whose ceiling rests on a dense regular grid of closely spaced columns, as in ancient Egyptian temple complexes like Karnak.",
+          "links": [
+            {
+              "href": "wiki:Hypostyle"
+            }
+          ]
+        },
+        "pavilion": {
+          "text": "A freestanding, lightly enclosed or open-sided building set in a garden or landscape, contrasting with dense urban fabric.",
+          "links": [
+            {
+              "href": "wiki:Pavilion"
+            }
+          ]
+        },
+        "rotunda": {
+          "text": "A circular or polygonal centralized hall, typically crowned by a dome, organizing space symmetrically around a single vertical center.",
+          "links": [
+            {
+              "href": "wiki:Rotunda"
+            }
+          ]
+        }
+      },
+      "info": {
+        "text": "Canonical whole-building and hall spatial patterns recurring across cultures and centuries to organize collective use.",
+        "links": [
+          {
+            "href": "wiki:Typology (urban planning and architecture)"
+          }
+        ]
+      },
+      "seeds": [
+        "basilica",
+        "rotunda"
+      ],
+      "floatingTerms": [
+        "hypostyle hall",
+        "Greek-cross plan",
+        "pavilion",
+        "amphitheater"
+      ],
+      "terms": [
+        "basilica",
+        "rotunda",
+        "hypostyle hall",
+        "Greek-cross plan",
+        "pavilion",
+        "amphitheater"
+      ]
+    },
+    {
+      "id": "program-and-organization",
+      "name": "Program, Diagram & Spatial Hierarchy",
+      "color": "blue",
+      "fact": "Before walls are detailed, architects turn a functional program into a governing parti, carve regular rooms out of thickened poché, and separate primary served spaces from utilitarian servant spaces.",
+      "termInfo": {
+        "parti": "The overarching conceptual diagram that distills a complex building's spatial arrangement into one clear, governing organizing idea.",
+        "poché": "Solid blackened wall mass drawn on a floor plan, thickened and sculpted to carve geometrically crisp primary rooms while absorbing structure and irregular edges.",
+        "program": {
+          "text": "The functional brief specifying the rooms, activities, areas, and adjacencies a building must accommodate.",
+          "links": [
+            {
+              "href": "wiki:Design brief"
+            }
+          ]
+        },
+        "servant space": "Louis Kahn's term for support zones — stairs, mechanical shafts, ducts, storage, and service rooms — grouped cleanly apart from primary halls.",
+        "served space": "Louis Kahn's term for primary occupiable rooms — galleries, reading halls, classrooms, and sanctuaries — where a building's main activities unfold."
+      },
+      "info": {
+        "text": "Conceptual tools architects use to translate human needs and functional briefs into coherent spatial hierarchy.",
+        "links": [
+          {
+            "href": "wiki:Design brief"
+          }
+        ]
+      },
+      "seeds": [
+        "program",
+        "parti"
+      ],
+      "floatingTerms": [
+        "poché",
+        "served space",
+        "servant space"
+      ],
+      "terms": [
+        "program",
+        "parti",
+        "poché",
+        "served space",
+        "servant space"
+      ]
+    },
+    {
+      "id": "orthographic-drawings",
+      "name": "Orthographic Drawings & Projection",
+      "color": "amber",
+      "fact": "Architects communicate three-dimensional buildings through coordinated orthographic cuts and views: floor plans map room layout, sections slice vertically through heights and light, elevations show true-scale faces, and site plans anchor the building to ground and street.",
+      "termInfo": {
+        "elevation": {
+          "text": "A flat, orthographic head-on drawing of a building's exterior or interior face, drawn to true scale without perspective convergence.",
+          "links": [
+            {
+              "href": "wiki:Multiview orthographic projection"
+            }
+          ]
+        },
+        "floor plan": {
+          "text": "A horizontal orthographic cut sliced roughly one meter above the floor and viewed straight down to show room layout, wall thickness, and doors.",
+          "links": [
+            {
+              "href": "wiki:Floor plan"
+            }
+          ]
+        },
+        "section": "A vertical orthographic cut slicing through a building to reveal ceiling heights, roof profiles, stairs, and how daylight enters rooms.",
+        "site plan": {
+          "text": "A top-down drawing situating a building's footprint within its lot boundaries, topography, solar orientation, planting, and adjacent streets.",
+          "links": [
+            {
+              "href": "wiki:Site plan"
+            }
+          ]
+        }
+      },
+      "info": {
+        "text": "Scale-true orthographic projections used to cut through, measure, and read buildings without perspective distortion.",
+        "links": [
+          {
+            "href": "wiki:Architectural drawing"
+          }
+        ]
+      },
+      "seeds": [
+        "floor plan",
+        "section"
+      ],
+      "floatingTerms": [
+        "elevation",
+        "site plan"
+      ],
+      "terms": [
+        "floor plan",
+        "section",
+        "elevation",
+        "site plan"
+      ]
+    },
+    {
+      "id": "urban-form",
+      "name": "Urban Fabric & Civic Edges",
+      "color": "magenta",
+      "fact": "Buildings do not end at their front doors: aligned street walls, recessed setbacks, covered arcades, and continuous perimeter blocks shape sidewalks and frame outdoor piazzas as civic rooms.",
+      "termInfo": {
+        "arcade": {
+          "text": "A covered pedestrian walkway lined with arches along a building's ground story, sheltering passersby while keeping the street edge active.",
+          "links": [
+            {
+              "href": "wiki:Arcade (architecture)"
+            }
+          ]
+        },
+        "perimeter block": {
+          "text": "An urban block ringed continuously by buildings along its outer streets, forming a solid street wall outside and a quieter shared court inside.",
+          "links": [
+            {
+              "href": "wiki:City block"
+            }
+          ]
+        },
+        "piazza": {
+          "text": "A framed civic square whose surrounding building façades act as the walls of an open-air urban room.",
+          "links": [
+            {
+              "href": "wiki:Town square"
+            }
+          ]
+        },
+        "setback": {
+          "text": "Stepping a building's front plane or upper tiers back from the property line to preserve street daylight and air or frame a civic forecourt.",
+          "links": [
+            {
+              "href": "wiki:Setback (architecture)"
+            }
+          ]
+        },
+        "street wall": "The continuous front alignment formed when adjacent buildings stand along the sidewalk edge, defining the street as an enclosed corridor rather than leftover space."
+      },
+      "info": {
+        "text": "Architectural forms at the building-city interface that shape public streets, squares, and shared urban fabric.",
+        "links": [
+          {
+            "href": "wiki:Urban morphology"
+          }
+        ]
+      },
+      "seeds": [
+        "piazza",
+        "street wall"
+      ],
+      "floatingTerms": [
+        "arcade",
+        "setback",
+        "perimeter block"
+      ],
+      "terms": [
+        "piazza",
+        "street wall",
+        "arcade",
+        "setback",
+        "perimeter block"
+      ]
+    }
+  ],
+  "bridges": [
+    {
+      "id": "ambulatory",
+      "term": "ambulatory",
+      "clusters": [
+        "plan-typologies",
+        "program-and-organization"
+      ],
+      "fact": "An ambulatory extends a basilica's side aisles around the rear apse specifically to solve a programmatic problem — routing crowds of pilgrims past relics without disrupting monastic worship in the choir, as at Sainte-Foy in Conques.",
+      "info": {
+        "text": "A semicircular or polygonal walkway wrapping behind a church apse so circulation bypasses the central sanctuary.",
+        "links": [
+          {
+            "href": "wiki:Ambulatory"
+          }
+        ]
+      },
+      "relationKind": "dynamic",
+      "idealTerms": {
+        "plan-typologies": "basilica",
+        "program-and-organization": "program"
+      },
+      "direction": {
+        "kind": "through",
+        "from": "program-and-organization",
+        "to": "plan-typologies"
+      }
+    },
+    {
+      "id": "portico",
+      "term": "portico",
+      "clusters": [
+        "plan-typologies",
+        "urban-form"
+      ],
+      "fact": "A portico projects a covered, columned entrance porch outward from a classical temple, villa, or civic rotunda toward the street or square, staging the public transition between an interior building type and the surrounding urban edge.",
+      "info": {
+        "text": "A roofed entrance porch carried on columns fronting a building, mediating between civic public space and the interior hall.",
+        "links": [
+          {
+            "href": "wiki:Portico"
+          }
+        ]
+      }
+    },
+    {
+      "id": "figure-ground-plan",
+      "term": "figure-ground plan",
+      "clusters": [
+        "orthographic-drawings",
+        "urban-form"
+      ],
+      "fact": "A figure-ground plan — famously pioneered in Giambattista Nolli's 1748 map of Rome — applies orthographic plan drawing in stark black and white to contrast solid building mass against open streets and piazzas, making a city's spatial fabric legible at a glance.",
+      "info": {
+        "text": "A monochrome top-down urban diagram rendering solid built mass in black and open public space in white.",
+        "links": [
+          {
+            "href": "wiki:Figure-ground diagram"
+          }
+        ]
+      },
+      "relationKind": "evaluation",
+      "direction": {
+        "kind": "through",
+        "from": "orthographic-drawings",
+        "to": "urban-form"
+      }
+    }
+  ],
+  "lenses": [
+    {
+      "id": "centralized-hall-typologies",
+      "prompt": "Which two roofed building typologies organize interior space symmetrically around a central vertical axis rather than stretching down a directional nave, uniform column grid, or open tiered bowl?",
+      "explanation": "Both a rotunda (circular or polygonal domed hall) and a Greek-cross plan (four equal arms radiating from a central domed crossing) organize interior space symmetrically around a single central vertical axis. A basilica stretches along a directional longitudinal axis, a hypostyle hall repeats an even grid of columns, a pavilion opens to a landscape, and an amphitheater is an open tiered seating bowl around an arena.",
+      "targets": [
+        "rotunda",
+        "Greek-cross plan"
+      ],
+      "reasons": {
+        "Greek-cross plan": "Radiates four equal arms symmetrically from a central domed square crossing.",
+        "rotunda": "Gathers space symmetrically inside a circular or polygonal hall beneath a central dome."
+      }
+    },
+    {
+      "id": "vertical-orthographic-views",
+      "prompt": "Which two orthographic drawings look horizontally at a building — exposing vertical heights or unforeshortened façades — rather than viewing it straight down from above?",
+      "explanation": "A section cuts vertically through a building to show floor-to-ceiling heights and roofs, and an elevation looks horizontally head-on at an exterior or interior face. Floor plans, site plans, and figure-ground plans all look straight down from above.",
+      "targets": [
+        "section",
+        "elevation"
+      ],
+      "reasons": {
+        "elevation": "Projects an exterior or interior wall face head-on at true scale without perspective convergence.",
+        "section": "Slices vertically through a building to reveal ceiling heights, stairs, roofs, and daylight paths."
+      }
+    },
+    {
+      "id": "kahn-served-and-servant",
+      "prompt": "Which two paired terms — coined by Louis Kahn — separate a building's primary human-activity rooms from its mechanical, stair, and utility support zones?",
+      "explanation": "Louis Kahn formulated the paired distinction between served space (primary rooms for human activity) and servant space (support zones for stairs, ducts, shafts, and storage). Program names the overall functional brief, parti names the governing organizing diagram, and poché names solid blackened wall mass on a plan.",
+      "targets": [
+        "served space",
+        "servant space"
+      ],
+      "reasons": {
+        "servant space": "Support zones such as stairs, ducts, mechanical shafts, and storage grouped cleanly apart from main rooms.",
+        "served space": "Primary occupiable rooms where a building's core human activities take place."
+      }
+    },
+    {
+      "id": "solid-mass-carving-space",
+      "prompt": "Which four terms focus directly on how continuous solid wall or building mass carves, frames, or contrasts against enclosed rooms, interior courts, or public streets?",
+      "explanation": "Poché sculpts thick solid wall mass inside a building to carve regular interior rooms; a street wall aligns solid building fronts along the sidewalk to frame the street corridor; a perimeter block rings a city block with solid building mass to enclose an inner court and define outer streets; and a figure-ground plan maps solid built mass in black against carved public voids in white. Piazzas are the open void itself, arcades and porticos are permeable covered walks, and setbacks step planes back from a property line.",
+      "targets": [
+        "poché",
+        "street wall",
+        "perimeter block",
+        "figure-ground plan"
+      ],
+      "reasons": {
+        "figure-ground plan": "Contrasts solid built mass in black against open streets and piazzas in white to make urban fabric legible.",
+        "perimeter block": "Rings a city block with continuous solid buildings to frame outer streets and carve a quiet inner court.",
+        "poché": "Uses thick, blackened solid wall mass on a plan to carve geometrically crisp primary rooms.",
+        "street wall": "Aligns solid building fronts continuously along the sidewalk edge to define the street as an enclosed corridor."
+      }
+    }
+  ],
+  "relatedPuzzles": {
+    "entries": [
+      {
+        "id": "architecture-carving-enclosure",
+        "reason": "Revisit the fundamental grammar of mass, void, walls, courtyards, and thresholds at the scale of a single room before expanding to whole plans and city blocks."
+      },
+      {
+        "id": "architecture-proportion-and-orders",
+        "reason": "See how classical proportion systems, orders, and elevation hierarchy organize the façades that line these streets and piazzas."
+      }
+    ]
+  },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "summary": "How canonical plan typologies, programmatic hierarchy, orthographic drawings, and civic urban edges organize architecture from single halls to city blocks.",
+    "content": {
+      "text": "Individual rooms only make sense once they are assembled into a coherent building — and buildings only make sense once they meet the ground, the street, and the city around them. Architects think across all three scales at once, moving back and forth between recurring spatial types, functional organization, scaled drawings, and urban edges.\r\n\r\n## Canonical Spatial Typologies\r\n\r\nOver millennia, recurring social uses crystallized into recognizable whole-building types. A **basilica** stretches longitudinally along a tall central nave flanked by lower aisles toward an apse — invented for Roman civic courts and adapted across centuries of church architecture (Bridge, *Architecture 101*). By contrast, a **rotunda** and a Byzantine **Greek-cross plan** gather people symmetrically under a central dome. Ancient Egyptian temple complexes like Karnak organized ceremonial halls as **hypostyle halls** — forests of closely spaced columns supporting stone roofs — while an **amphitheater** wraps tiered seating around a focal arena (an ancient form Alvar Aalto revived in miniature on the granite hillside of his Helsinki studio; Vidmar 2026, p. 69), and a **pavilion** stands lightly open to garden or landscape.\r\n\r\n## From Program to Parti\r\n\r\nEvery building begins with a **program** — the brief specifying what activities, rooms, and adjacencies must work together. Rather than piling rooms up ad hoc, architects search for a **parti**: one controlling conceptual diagram that locks the whole plan into place. Two classic studio distinctions give that diagram discipline. Thick, blackened wall mass called **poché** absorbs structure and irregular corners so primary rooms remain geometrically crisp. And twentieth-century architect Louis Kahn distinguished **served spaces** (the main galleries, reading rooms, or sanctuaries people inhabit) from **servant spaces** (stairs, ducts, shafts, and storage kept neatly separate so utilities never clutter civic rooms).\r\n\r\n::: {.sidebar .example}\r\n**Program Reshaping Typology at Sainte-Foy** — During the medieval pilgrimage boom, crowds pouring into Romanesque basilicas to view relics disrupted monastic services in the choir. Builders at the Abbey-Church of Sainte-Foy in Conques solved that programmatic clash by extending the side aisles around the rear apse into a curved **ambulatory**, letting lay visitors circulate past shrines without crossing the central altar (Bridge, *Architecture 101*, chap. Romanesque).\r\n:::\r\n\r\n## Reading Space Through Orthographic Drawings\r\n\r\nSince Vitruvius named *ichnographia* (groundplan) and *orthographia* (elevation) among architecture's foundational modes of expression (*The Ten Books on Architecture*, Book I Ch. II), architects have relied on coordinated scale-true drawings rather than perspective sketches alone. A **floor plan** slices horizontally roughly a meter above the floor to map rooms and doors; a **section** cuts vertically to expose heights, stairs, roofs, and daylight paths; an **elevation** shows an unforeshortened exterior or interior face; and a **site plan** anchors the footprint to topography, sun orientation, and surrounding streets.\r\n\r\n## Where Buildings Form the City\r\n\r\nAs Italian theorist Aldo Rossi argued in *The Architecture of the City*, buildings never stand in isolation from urban memory and collective form (Bridge, *Architecture 101*, chap. Aldo Rossi). When adjacent buildings align along the sidewalk, their fronts form a continuous **street wall**; wrapping buildings continuously around a city lot creates a **perimeter block** with an active street face outside and a calm shared court inside. Ground-floor **arcades** shelter pedestrians along the edge, upper-story **setbacks** preserve daylight down to the street, projecting **porticos** mediate between civic halls and public ground, and surrounding façades turn a **piazza** into an outdoor civic room.\r\n\r\n::: {.note .insight}\r\nA **figure-ground plan** — pioneered in Giambattista Nolli's 1748 map of Rome — exposes the deepest continuity across architectural scales: just as **poché** carves legible rooms inside a single building, solid **street walls** and **perimeter blocks** carve legible streets and **piazzas** across an entire city.\r\n:::"
+    }
+  },
+  "provenance": {
+    "collaboration": "ai",
+    "contributors": [
+      {
+        "name": "Google Antigravity (Gemini 4 Neon)",
+        "kind": "generative",
+        "reasoning": "high"
+      }
+    ]
+  }
+}

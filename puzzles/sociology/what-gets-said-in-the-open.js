@@ -28,6 +28,13 @@ const puzzle = definePuzzle(import.meta.url, {
         "publisher": "Administrative Science Quarterly, 44(2)",
         "year": "1999",
         "pages": "pp. 350-383"
+      },
+      {
+        "title": "An Exploratory Study of Employee Silence: Issues that Employees Don't Communicate Upward and Why",
+        "author": "Milliken, Frances J., Elizabeth W. Morrison, and Patricia F. Hewlin",
+        "publisher": "Journal of Management Studies, 40(6)",
+        "year": "2003",
+        "pages": "pp. 1453-1476"
       }
     ]
   },
@@ -112,7 +119,7 @@ const puzzle = definePuzzle(import.meta.url, {
           "text": "Not the absence of conflict -- the absence of the specific piece of information that would have changed the outcome, withheld because raising it felt too costly."
         },
         "the 85 percent finding": {
-          "text": "Edmondson and James Detert's research finding that the large majority of employees have withheld something important from their manager out of fear of the consequences of speaking up."
+          "text": "From a study by Frances Milliken, Elizabeth Morrison, and Patricia Hewlin, which Edmondson cites: 85 percent of the employees interviewed recalled at least one occasion when they felt unable to raise a concern with their boss, even though they thought it mattered."
         }
       },
       "info": "What happens in the absence of psychological safety -- not a vague cultural cost, but specific, documented failures traceable to someone who knew and didn't say."
@@ -153,7 +160,7 @@ const puzzle = definePuzzle(import.meta.url, {
         0,
         2
       ],
-      "fact": "Every interpersonal risk not taken is a piece of information that stays with whoever noticed it. Edmondson's research with James Detert found that the overwhelming majority of employees have sat on something important rather than raise it, out of fear of the consequences. None of that information was wrong to withhold, individually -- each choice made sense from inside it. The failures it adds up to are the part that doesn't.",
+      "fact": "Every interpersonal risk not taken is a piece of information that stays with whoever noticed it. In a study Edmondson cites, by Frances Milliken, Elizabeth Morrison, and Patricia Hewlin, 85 percent of the employees interviewed recalled at least one occasion when they felt unable to raise a concern with their boss that they thought important. None of that information was wrong to withhold, individually -- each choice made sense from inside it. The failures it adds up to are the part that doesn't.",
       "info": {
         "text": "How risk not taken, one reasonable decision at a time, accumulates into failures that were, in principle, avoidable."
       },
@@ -263,6 +270,16 @@ const puzzle = definePuzzle(import.meta.url, {
       }
     }
   ],
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "Making it safe to speak",
+    "summary": "Amy Edmondson's psychological safety: what it is, why it matters only alongside high standards, what silence costs an organization, and the repeatable moves leaders use to build it.",
+    "estimatedMinutes": 5,
+    "content": {
+      "mediaType": "text/markdown",
+      "text": "Every organization depends on information that someone has to be willing to say out loud: a doubt, a question, a mistake, an objection. Amy Edmondson, who studies teams at Harvard Business School, has spent her career on why so much of it stays unsaid, and on what changes that.\n\n## A shared belief\n\nEdmondson introduced the idea in a 1999 study of 51 work teams at a manufacturing company. **Psychological safety**, in her definition, is a belief shared by the members of a team that the team is a safe place to take interpersonal risks. It describes the team. Members of the same team tend to see it the same way, and it can differ sharply from one team to the next inside the same company.\n\nThe risk in question is **interpersonal risk**: what you expose yourself to by speaking up. You might be wrong in front of colleagues, be seen as difficult, or be the one who slowed everything down. Where people doubt that risk is survivable, the default is **fitting in and going along**: conform, stay quiet, let it pass. That is what most people do most of the time when speaking up isn't safe, and it is a reasonable reading of the room they are in.\n\n## Safety alone isn't the goal\n\nEdmondson takes pains to correct one reading of her work. Safety is half of what an organization needs. Set it against how high the standards are, and four climates appear.\n\n- **The comfort zone**: high safety, low standards. Pleasant, low in conflict, and asking little of anyone. It is easy to mistake for success.\n- **The anxiety zone**: high standards, low safety. People know exactly what is expected and are afraid to admit when they can't deliver it, or when something is wrong.\n- **The apathy zone**: low on both. Nobody is pushed, and nobody feels safe enough to push back.\n- **The learning zone**: high on both. People take the risk of speaking up because something real is at stake.\n\nEverything practical in Edmondson's work aims at the last of these. **Building toward the learning zone** means keeping standards high enough that the safety gets used for something.\n\n## The cost of silence\n\n*The Fearless Organization* (2018) opens in a neonatal intensive care unit. A young nurse practitioner notices that premature twins have not been given a drug that helps immature lungs develop, which her recent training says they should receive. The attending physician hasn't ordered it, and the day before she heard him publicly berate a nurse for questioning one of his orders. She assumes he has a reason and says nothing. The twins came to no immediate harm, but the pattern is the one that ends badly elsewhere. What stood between knowing and saying was never the information. It was whether saying it felt survivable.\n\nThat hesitation is common. In a study by Frances Milliken, Elizabeth Morrison, and Patricia Hewlin, 85 percent of the employees interviewed recalled at least one occasion when they felt unable to raise a concern with their boss, even though they thought it mattered. That is **the 85 percent finding**. What accumulates is **dangerous silence**: the one piece of information that would have changed the outcome, withheld because raising it felt too costly.\n\nEdmondson's name for what follows is **avoidable failure**, and her examples reach well beyond hospitals. At Volkswagen under chief executive Martin Winterkorn, in her account, fear of missing targets led employees and executives to break the law rather than speak out. That is the anxiety zone at the scale of a whole company.\n\nThis is **what silence costs**. Each choice to hold back can make sense from where the person stands. The failures those choices add up to do not, and the climate that made silence the sensible choice is the part leaders control.\n\n## Building it on purpose\n\nEdmondson insists that leaders build psychological safety through moves anyone can learn and repeat.\n\n**Framing the work** means naming the stakes and the real uncertainty at the outset, so that a later doubt reads as part of the job. **Inviting participation** means asking specific, genuine questions, and admitting you don't have all the answers, instead of waiting for people to volunteer what they are afraid to raise. **Responding productively** means meeting what comes back with appreciation, treating honest failure as something to learn from, and keeping firm consequences for real violations of rules or values.\n\nThe last of these settles the other two, because safety is never established once and for all. It is confirmed or quietly withdrawn in **the moment after** someone takes the risk. Respond well, even to a wrong answer, and the belief holds. Punish it, even mildly and without meaning to, and everyone watching learns what the real rule is.\n\n::: {.note .insight}\nPsychological safety is the belief that speaking up will be survivable. It lasts only as long as each person who tests it finds that it was.\n:::"
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [

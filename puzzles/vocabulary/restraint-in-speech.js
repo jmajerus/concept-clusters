@@ -3,7 +3,7 @@
 
 import { definePuzzle } from "../../modules/puzzleManifest.js";
 
-export default definePuzzle(import.meta.url, {
+const puzzle = definePuzzle(import.meta.url, {
   "id": "restraint-in-speech",
   "title": "Holding Back: Five Words for Restraint in Speech",
   "category": "vocabulary",
@@ -15,9 +15,8 @@ export default definePuzzle(import.meta.url, {
     "Merriam-Webster",
     "connotation"
   ],
-  "level": "advanced",
   "info": {
-    "text": "Merriam-Webster's thesaurus gives the five adjectives taciturn, reticent, reserved, secretive, and silent one shared sense — \"showing restraint in speaking\" — and then spends a full Synonym Chooser paragraph separating them. The differences are real and worth policing: temperament (taciturn), economy (silent), formality or caution (reserved), reluctance about one's own affairs (reticent), and a will to conceal that shades into deviousness (secretive). Each lens below asks which flavor of not-talking a context is actually describing.",
+    "text": "Five Merriam-Webster-discriminated adjectives — taciturn, reticent, reserved, secretive, and silent — all mean \"showing restraint in speaking,\" and each lens asks which flavor of not-talking a context actually describes.",
     "links": [
       {
         "href": "https://www.merriam-webster.com/thesaurus/taciturn",
@@ -157,7 +156,7 @@ export default definePuzzle(import.meta.url, {
     "estimatedMinutes": 3,
     "content": {
       "mediaType": "text/markdown",
-      "text": "English refuses to let \"not talking\" be one thing. A person may say little because it is in their nature, because they never waste a word, because formality holds them back, because they would rather not discuss their own business, or because they are actively hiding it — and the language keeps a separate adjective for each flavor.\r\n\r\nThe distinctions matter because the judgments attached to them differ. Calling a colleague withdrawn, economical, formal, private, or evasive accuses them of five different things; only the last implies dishonesty, and only the first is really about personality at all. Careful writers therefore watch which situation a sentence actually describes — a lifetime's disposition, a clipped answer, a formal first meeting, an avoided topic, a sealed facility — and reach for the word whose boundary matches it.\r\n\r\nMerriam-Webster's thesaurus gives these five words one shared meaning and then, clause by clause, marks where each one stops and the next begins — a paragraph worth reading closely, because most mix-ups come from borrowing a neighboring word's accusation."
+      "text": "English refuses to let \"not talking\" be one thing. A person may say little because it is in their nature, because they never waste a word, because formality holds them back, because they would rather not discuss their own business, or because they are actively hiding it — and the language keeps a separate adjective for each flavor.\r\n\r\nMerriam-Webster's thesaurus gives the five adjectives taciturn, reticent, reserved, secretive, and silent one shared sense — \"showing restraint in speaking\" — and then spends a full Synonym Chooser paragraph separating them: temperament (taciturn), economy (silent), formality or caution (reserved), reluctance about one's own affairs (reticent), and a will to conceal that shades into deviousness (secretive). The judgments attached to the five differ as much as the senses; only the last implies dishonesty, and only the first is really about personality at all.\r\n\r\nMost mix-ups come from borrowing a neighboring word's accusation. Watch which situation a sentence actually describes — a lifetime's disposition, a clipped answer, a formal first meeting, an avoided topic, a sealed facility — and reach for the word whose boundary matches it."
     }
   },
   "provenance": {
@@ -170,3 +169,152 @@ export default definePuzzle(import.meta.url, {
     ]
   }
 });
+puzzle.layout = {
+  "schemaVersion": 1,
+  "modes": {
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "restraint-in-speech",
+      "puzzleRevision": "fnv1a32:c0854f16",
+      "board": {
+        "width": 640,
+        "height": 420
+      },
+      "nodes": {
+        "term:taciturn": {
+          "x": 152,
+          "y": 258,
+          "pinned": false
+        },
+        "term:reticent": {
+          "x": 274.72,
+          "y": 209.85,
+          "pinned": false
+        },
+        "term:reserved": {
+          "x": 203.21,
+          "y": 136.53,
+          "pinned": false
+        },
+        "term:secretive": {
+          "x": 270.76,
+          "y": 315.22,
+          "pinned": false
+        },
+        "term:silent": {
+          "x": 197.07,
+          "y": 381.89,
+          "pinned": false
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 659.14,
+        "score": 659.1387173671098
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T02:05:43.174Z"
+    },
+    "sets": {
+      "schemaVersion": 1,
+      "puzzleId": "restraint-in-speech",
+      "puzzleRevision": "fnv1a32:c0854f16",
+      "board": {
+        "width": 640,
+        "height": 420
+      },
+      "stripHeight": 16,
+      "circles": {
+        "cluster:0": {
+          "x": 140.86,
+          "y": 279.14,
+          "pinned": false
+        }
+      },
+      "bridges": {},
+      "clusterTerms": {
+        "cluster:0": [
+          "taciturn",
+          "reticent",
+          "reserved",
+          "secretive",
+          "silent"
+        ]
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "circleOverlaps": 0,
+        "headingOverlaps": 0,
+        "bridgeCircleOverlaps": 0,
+        "bridgeHeadingOverlaps": 0,
+        "bridgeBridgeOverlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "lineHeadingIntersections": 0,
+        "lineCircleIntersections": 0,
+        "totalLength": 0
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T02:05:45.870Z"
+    },
+    "star": {
+      "schemaVersion": 1,
+      "puzzleId": "restraint-in-speech",
+      "puzzleRevision": "fnv1a32:c0854f16",
+      "board": {
+        "width": 640,
+        "height": 420
+      },
+      "nodes": {
+        "term:taciturn": {
+          "x": 267.91,
+          "y": 154.75
+        },
+        "term:reticent": {
+          "x": 199.39,
+          "y": 396
+        },
+        "term:reserved": {
+          "x": 275.6,
+          "y": 339.65
+        },
+        "term:secretive": {
+          "x": 303.29,
+          "y": 245.89
+        },
+        "term:silent": {
+          "x": 193.37,
+          "y": 106.53
+        },
+        "cluster:0": {
+          "x": 152,
+          "y": 252.19
+        }
+      },
+      "metrics": {
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "overlaps": 0
+      },
+      "source": "auto",
+      "savedAt": "2026-10-08T02:05:48.298Z"
+    }
+  },
+  "board": {
+    "sizeFactor": 1,
+    "source": "auto",
+    "savedAt": "2026-10-08T02:05:40.296Z"
+  }
+};
+puzzle.starLayout = puzzle.layout?.modes?.star || null;
+export default puzzle;

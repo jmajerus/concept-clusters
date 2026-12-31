@@ -5,7 +5,6 @@
   "subcategories": {
     "atmospheric-science": "meteorology"
   },
-  "large": true,
   "info": {
     "text": "What a tornado actually is — a wind vortex rather than a cloud — how a rotating supercell manufactures it, where the word's boundary runs, and how radar, spotters, and damage surveys see and rate it.",
     "citations": [
@@ -22,22 +21,6 @@
       "name": "The Supercell Engine",
       "color": "teal",
       "fact": "Most violent tornadoes are born from one special thunderstorm: a rotating supercell, fed by fuel, shear, and a lifting boundary between air masses.",
-      "seeds": [
-        "supercell",
-        "wind shear"
-      ],
-      "floatingTerms": [
-        "mesocyclone",
-        "CAPE",
-        "dry line"
-      ],
-      "terms": [
-        "supercell",
-        "wind shear",
-        "mesocyclone",
-        "CAPE",
-        "dry line"
-      ],
       "termInfo": {
         "supercell": {
           "text": "A rare thunderstorm with a persistently rotating updraft — the mesocyclone — that can live for hours and produce the most violent weather on Earth, including most strong tornadoes.",
@@ -80,27 +63,29 @@
           ]
         }
       },
-      "info": "Four ingredients and one special storm: take away any ingredient and the supercell still thunders — but rarely tornadoes."
+      "info": "Four ingredients and one special storm: take away any ingredient and the supercell still thunders — but rarely tornadoes.",
+      "seeds": [
+        "supercell",
+        "wind shear"
+      ],
+      "floatingTerms": [
+        "mesocyclone",
+        "CAPE",
+        "dry line"
+      ],
+      "terms": [
+        "supercell",
+        "wind shear",
+        "mesocyclone",
+        "CAPE",
+        "dry line"
+      ]
     },
     {
       "id": "visible-anatomy",
       "name": "Visible Anatomy",
       "color": "blue",
       "fact": "What you see is not the tornado itself: the vortex is wind; the funnel is condensed cloud, and the shroud hugging the ground is debris picked up on the way.",
-      "seeds": [
-        "funnel cloud",
-        "debris cloud"
-      ],
-      "floatingTerms": [
-        "wall cloud",
-        "suction vortices"
-      ],
-      "terms": [
-        "funnel cloud",
-        "debris cloud",
-        "wall cloud",
-        "suction vortices"
-      ],
       "termInfo": {
         "funnel cloud": {
           "text": "The visible cone of condensed droplets hanging from the cloud base — condensation caused by the vortex's low pressure, not the wind itself. Not a tornado until the circulation reaches the ground.",
@@ -128,27 +113,27 @@
           ]
         }
       },
-      "info": "Storm observers train to see through the picture: cloud and debris dress the vortex, but the danger is the wind inside."
+      "info": "Storm observers train to see through the picture: cloud and debris dress the vortex, but the danger is the wind inside.",
+      "seeds": [
+        "funnel cloud",
+        "debris cloud"
+      ],
+      "floatingTerms": [
+        "wall cloud",
+        "suction vortices"
+      ],
+      "terms": [
+        "funnel cloud",
+        "debris cloud",
+        "wall cloud",
+        "suction vortices"
+      ]
     },
     {
       "id": "definition-boundary",
       "name": "Where the Definition Ends",
       "color": "amber",
       "fact": "Some spinning cousins are true tornadoes and some only look the part — the test is whether the circulation connects a cloud base all the way to the ground.",
-      "seeds": [
-        "waterspout",
-        "dust devil"
-      ],
-      "floatingTerms": [
-        "landspout",
-        "gustnado"
-      ],
-      "terms": [
-        "waterspout",
-        "dust devil",
-        "landspout",
-        "gustnado"
-      ],
       "termInfo": {
         "waterspout": {
           "text": "A tornado over water — usually a non-supercell twister born from a growing cumulus, generally weaker and shorter-lived than its land cousins, but counted among true tornadoes.",
@@ -183,27 +168,27 @@
           ]
         }
       },
-      "info": "The word 'tornado' is a definition, not an impression: cloud-base-to-ground contact makes it true; everything else is a lookalike."
+      "info": "The word 'tornado' is a definition, not an impression: cloud-base-to-ground contact makes it true; everything else is a lookalike.",
+      "seeds": [
+        "waterspout",
+        "dust devil"
+      ],
+      "floatingTerms": [
+        "landspout",
+        "gustnado"
+      ],
+      "terms": [
+        "waterspout",
+        "dust devil",
+        "landspout",
+        "gustnado"
+      ]
     },
     {
       "id": "seeing-rating",
       "name": "Seeing and Rating",
       "color": "magenta",
       "fact": "A tornado is detected in the making and graded after the fact: radar and trained eyes watch for the parent storm's rotation, then a damage survey assigns the score.",
-      "seeds": [
-        "Doppler radar",
-        "Enhanced Fujita scale"
-      ],
-      "floatingTerms": [
-        "hook echo",
-        "storm spotters"
-      ],
-      "terms": [
-        "Doppler radar",
-        "Enhanced Fujita scale",
-        "hook echo",
-        "storm spotters"
-      ],
       "termInfo": {
         "Doppler radar": {
           "text": "Radar that measures precipitation motion toward or away from the dish — revealing a mesocyclone's rotating winds, which a plain picture of the storm would never show.",
@@ -238,23 +223,27 @@
           ]
         }
       },
-      "info": "Warning first, grade later: the storm is watched for rotation while it lives, then scored from its damage afterwards."
+      "info": "Warning first, grade later: the storm is watched for rotation while it lives, then scored from its damage afterwards.",
+      "seeds": [
+        "Doppler radar",
+        "Enhanced Fujita scale"
+      ],
+      "floatingTerms": [
+        "hook echo",
+        "storm spotters"
+      ],
+      "terms": [
+        "Doppler radar",
+        "Enhanced Fujita scale",
+        "hook echo",
+        "storm spotters"
+      ]
     },
     {
       "id": "outbreaks-hotspots",
       "name": "Outbreaks and Hotspots",
       "color": "olive",
       "fact": "In the aggregate, tornadoes cluster: some days spawn dozens at once, and some regions are hit again and again.",
-      "seeds": [
-        "Tornado Alley"
-      ],
-      "floatingTerms": [
-        "tornado outbreak"
-      ],
-      "terms": [
-        "Tornado Alley",
-        "tornado outbreak"
-      ],
       "termInfo": {
         "Tornado Alley": {
           "text": "The loose strip of the central and southeastern United States where the ingredients for violent tornadoes meet most often — by far the world's busiest tornado country.",
@@ -273,7 +262,17 @@
           ]
         }
       },
-      "info": "Single storms vary wildly, but outbreaks and geography are regular enough to have earned names."
+      "info": "Single storms vary wildly, but outbreaks and geography are regular enough to have earned names.",
+      "seeds": [
+        "Tornado Alley"
+      ],
+      "floatingTerms": [
+        "tornado outbreak"
+      ],
+      "terms": [
+        "Tornado Alley",
+        "tornado outbreak"
+      ]
     }
   ],
   "bridges": [
@@ -409,7 +408,8 @@
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Kilo Code (GLM 5.3 Flash)"
+        "name": "Kilo Code (GLM 5.3 Flash)",
+        "reasoning": "high"
       }
     ]
   }

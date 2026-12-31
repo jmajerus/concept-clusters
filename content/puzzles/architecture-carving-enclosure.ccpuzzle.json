@@ -25,24 +25,12 @@
       "color": "teal",
       "fact": "Architects treat solid matter and empty void as two building materials, adding mass or subtracting openings to shape occupiable emptiness.",
       "termInfo": {
-        "addition": {
-          "text": "Placing volumes together so their massing composes the whole."
-        },
-        "extrusion": {
-          "text": "Stretching one profile along a path to generate walls, vaults, and bars of space."
-        },
-        "mass": {
-          "text": "The solid material of a building, shaped and arranged to enclose space."
-        },
-        "solid": {
-          "text": "Matter that is full rather than hollow; the positive to void's negative."
-        },
-        "subtraction": {
-          "text": "Removing matter to make occupiable emptiness: cutting courts, niches, and openings."
-        },
-        "void": {
-          "text": "Emptiness treated as a building material: rooms, courts, and openings carved from mass."
-        }
+        "addition": "Placing volumes together so their massing composes the whole.",
+        "extrusion": "Stretching one profile along a path to generate walls, vaults, and bars of space.",
+        "mass": "The solid material of a building, shaped and arranged to enclose space.",
+        "solid": "Matter that is full rather than hollow; the positive to void's negative.",
+        "subtraction": "Removing matter to make occupiable emptiness: cutting courts, niches, and openings.",
+        "void": "Emptiness treated as a building material: rooms, courts, and openings carved from mass."
       },
       "seeds": [
         "mass",
@@ -69,24 +57,12 @@
       "color": "blue",
       "fact": "A wall divides space into an inside and an outside, and gates, colonnades, facades, and courtyards stage the act of crossing between them.",
       "termInfo": {
-        "colonnade": {
-          "text": "A row of columns carrying a roof, edging open space with a permeable boundary."
-        },
-        "courtyard": {
-          "text": "An outdoor room walled by building, open only to the sky."
-        },
-        "facade": {
-          "text": "A building's outer face, announcing the boundary between street and interior."
-        },
-        "gate": {
-          "text": "A controlled opening that admits entry and marks arrival."
-        },
-        "threshold": {
-          "text": "The charged line of crossing between inside and outside, often thickened into steps, gates, or porches."
-        },
-        "wall": {
-          "text": "The plane that divides inside from outside and carries a building's openings."
-        }
+        "colonnade": "A row of columns carrying a roof, edging open space with a permeable boundary.",
+        "courtyard": "An outdoor room walled by building, open only to the sky.",
+        "facade": "A building's outer face, announcing the boundary between street and interior.",
+        "gate": "A controlled opening that admits entry and marks arrival.",
+        "threshold": "The charged line of crossing between inside and outside, often thickened into steps, gates, or porches.",
+        "wall": "The plane that divides inside from outside and carries a building's openings."
       },
       "seeds": [
         "threshold",
@@ -157,9 +133,6 @@
     }
   ],
   "relatedPuzzles": {
-    "info": {
-      "text": "Two boards on how built form shapes space: first carving voids and drawing boundaries, then sequencing movement and tuning light and proportion."
-    },
     "entries": [
       {
         "id": "architecture-moving-through-light",
@@ -170,14 +143,15 @@
   "learningIntroduction": {
     "requirement": "recommended",
     "content": {
-      "text": "Every room begins as a decision about matter: how much to pile up, and exactly which parts to leave empty. Walls, courts, and openings are all answers to that one question, tuned over centuries of building.\n\nThe other decision is the boundary. A wall does more than hold up a roof -- it declares an inside and an outside, then softens that verdict with gates, shaded walks, and courts that belong to both. Carving emptiness and drawing the line is where architecture starts."
+      "text": "Every room begins as a decision about matter: how much to pile up, and exactly which parts to leave empty. Walls, courts, and openings are all answers to that one question, tuned over centuries of building.\r\n\r\nThe other decision is the boundary. A wall does more than hold up a roof -- it declares an inside and an outside, then softens that verdict with gates, shaded walks, and courts that belong to both. Carving emptiness and drawing the line is where architecture starts."
     }
   },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Muse Code"
+        "name": "Muse Code (Spark 1.3)",
+        "reasoning": "high"
       }
     ]
   }
