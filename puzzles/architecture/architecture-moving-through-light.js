@@ -3,7 +3,7 @@
 
 import { definePuzzle } from "../../modules/puzzleManifest.js";
 
-export default definePuzzle(import.meta.url, {
+const puzzle = definePuzzle(import.meta.url, {
   "id": "architecture-moving-through-light",
   "title": "Moving Through Light: Path and Proportion",
   "category": "architecture",
@@ -42,24 +42,12 @@ export default definePuzzle(import.meta.url, {
         "stair"
       ],
       "termInfo": {
-        "axis": {
-          "text": "An organizing straight line that rooms, walls, and vistas align to."
-        },
-        "corridor": {
-          "text": "A dedicated passage serving rooms from the side, so movement stays out of the rooms themselves."
-        },
-        "enfilade": {
-          "text": "Rooms strung door-to-door with aligned openings, so one vista runs through them all."
-        },
-        "promenade": {
-          "text": "A choreographed route sequencing varied spatial events into one walk."
-        },
-        "ramp": {
-          "text": "A sloped path joining levels without steps."
-        },
-        "stair": {
-          "text": "Steps joining levels, pacing ascent into a measured rhythm."
-        }
+        "axis": "An organizing straight line that rooms, walls, and vistas align to.",
+        "corridor": "A dedicated passage serving rooms from the side, so movement stays out of the rooms themselves.",
+        "enfilade": "Rooms strung door-to-door with aligned openings, so one vista runs through them all.",
+        "promenade": "A choreographed route sequencing varied spatial events into one walk.",
+        "ramp": "A sloped path joining levels without steps.",
+        "stair": "Steps joining levels, pacing ascent into a measured rhythm."
       }
     },
     {
@@ -80,24 +68,12 @@ export default definePuzzle(import.meta.url, {
         "oculus"
       ],
       "termInfo": {
-        "bay": {
-          "text": "One measured module of a plan or elevation, repeated to order a building."
-        },
-        "clerestory": {
-          "text": "High windows above the roofline bringing daylight deep into a room."
-        },
-        "dome": {
-          "text": "A curved shell spanning a round room, gathering it under one crown."
-        },
-        "oculus": {
-          "text": "A round eye open to the sky at a dome's crown."
-        },
-        "proportion": {
-          "text": "The measured relationship of parts that sets a room's scale."
-        },
-        "vault": {
-          "text": "An arched ceiling spanning between supports."
-        }
+        "bay": "One measured module of a plan or elevation, repeated to order a building.",
+        "clerestory": "High windows above the roofline bringing daylight deep into a room.",
+        "dome": "A curved shell spanning a round room, gathering it under one crown.",
+        "oculus": "A round eye open to the sky at a dome's crown.",
+        "proportion": "The measured relationship of parts that sets a room's scale.",
+        "vault": "An arched ceiling spanning between supports."
       }
     }
   ],
@@ -140,9 +116,6 @@ export default definePuzzle(import.meta.url, {
     }
   ],
   "relatedPuzzles": {
-    "info": {
-      "text": "Two boards on how built form shapes space: first carving voids and drawing boundaries, then sequencing movement and tuning light and proportion."
-    },
     "entries": [
       {
         "id": "architecture-carving-enclosure",
@@ -154,15 +127,261 @@ export default definePuzzle(import.meta.url, {
     "requirement": "recommended",
     "content": {
       "mediaType": "text/markdown",
-      "text": "Great buildings are experienced on foot. Long before a visitor names a style, the plan has already decided how they will arrive, what they will see first, and how daylight will meet them in each room.\n\nTwo ideas run side by side here: the paths that order movement and views, and the openings and measures that tune light and scale. Together they explain why some walks feel inevitable and some rooms feel larger than their footprint."
+      "text": "Great buildings are experienced on foot. Long before a visitor names a style, the plan has already decided how they will arrive, what they will see first, and how daylight will meet them in each room.\r\n\r\nTwo ideas run side by side here: the paths that order movement and views, and the openings and measures that tune light and scale. Together they explain why some walks feel inevitable and some rooms feel larger than their footprint."
     }
   },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Muse Code"
+        "name": "Muse Code (Spark 1.3)",
+        "reasoning": "high"
       }
     ]
   }
 });
+puzzle.layout = {
+  "schemaVersion": 1,
+  "modes": {
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "architecture-moving-through-light",
+      "puzzleRevision": "fnv1a32:1dbc7558",
+      "board": {
+        "width": 640,
+        "height": 460
+      },
+      "nodes": {
+        "term:axis": {
+          "x": 424.61,
+          "y": 246.01,
+          "pinned": false
+        },
+        "term:corridor": {
+          "x": 382.05,
+          "y": 320.51,
+          "pinned": false
+        },
+        "term:enfilade": {
+          "x": 480.03,
+          "y": 311.51,
+          "pinned": false
+        },
+        "term:promenade": {
+          "x": 439.17,
+          "y": 404.47,
+          "pinned": false
+        },
+        "term:ramp": {
+          "x": 350.32,
+          "y": 400.23,
+          "pinned": false
+        },
+        "term:stair": {
+          "x": 296.78,
+          "y": 345.81,
+          "pinned": false
+        },
+        "term:bay": {
+          "x": 216.01,
+          "y": 179.37,
+          "pinned": false
+        },
+        "term:clerestory": {
+          "x": 136.75,
+          "y": 139,
+          "pinned": false
+        },
+        "term:dome": {
+          "x": 224.1,
+          "y": 109.79,
+          "pinned": false
+        },
+        "term:oculus": {
+          "x": 165.11,
+          "y": 44.78,
+          "pinned": false
+        },
+        "term:proportion": {
+          "x": 261.64,
+          "y": 25.69,
+          "pinned": false
+        },
+        "term:vault": {
+          "x": 300.74,
+          "y": 112.53,
+          "pinned": false
+        },
+        "term:Pantheon oculus": {
+          "x": 311.16,
+          "y": 223.04,
+          "pinned": false
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 1319.31,
+        "score": 1319.3094487665844
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T01:49:16.608Z"
+    },
+    "sets": {
+      "schemaVersion": 1,
+      "puzzleId": "architecture-moving-through-light",
+      "puzzleRevision": "fnv1a32:1dbc7558",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "stripHeight": 16,
+      "circles": {
+        "cluster:0": {
+          "x": 480,
+          "y": 163.17,
+          "pinned": false
+        },
+        "cluster:1": {
+          "x": 480,
+          "y": 472.83,
+          "pinned": false
+        }
+      },
+      "bridges": {
+        "term:Pantheon oculus": {
+          "x": 480,
+          "y": 318,
+          "pinned": false
+        }
+      },
+      "clusterTerms": {
+        "cluster:0": [
+          "axis",
+          "corridor",
+          "enfilade",
+          "promenade",
+          "ramp",
+          "stair"
+        ],
+        "cluster:1": [
+          "bay",
+          "clerestory",
+          "dome",
+          "oculus",
+          "proportion",
+          "vault"
+        ]
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "circleOverlaps": 0,
+        "headingOverlaps": 0,
+        "bridgeCircleOverlaps": 0,
+        "bridgeHeadingOverlaps": 0,
+        "bridgeBridgeOverlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "lineHeadingIntersections": 0,
+        "lineCircleIntersections": 0,
+        "totalLength": 53.09817390084254
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T01:49:18.831Z"
+    },
+    "star": {
+      "schemaVersion": 1,
+      "puzzleId": "architecture-moving-through-light",
+      "puzzleRevision": "fnv1a32:1dbc7558",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:axis": {
+          "x": 746.64,
+          "y": 285.28
+        },
+        "term:corridor": {
+          "x": 805.74,
+          "y": 352.86
+        },
+        "term:enfilade": {
+          "x": 851.53,
+          "y": 444.44
+        },
+        "term:promenade": {
+          "x": 775.93,
+          "y": 518.09
+        },
+        "term:ramp": {
+          "x": 708.11,
+          "y": 581.64
+        },
+        "term:stair": {
+          "x": 634.31,
+          "y": 549.89
+        },
+        "term:bay": {
+          "x": 339.97,
+          "y": 114.66
+        },
+        "term:clerestory": {
+          "x": 345.38,
+          "y": 22
+        },
+        "term:dome": {
+          "x": 441.4,
+          "y": 22
+        },
+        "term:oculus": {
+          "x": 524.86,
+          "y": 22.08
+        },
+        "term:proportion": {
+          "x": 627.3,
+          "y": 22
+        },
+        "term:vault": {
+          "x": 592.55,
+          "y": 114.77
+        },
+        "term:Pantheon oculus": {
+          "x": 583.52,
+          "y": 254.43
+        },
+        "cluster:0": {
+          "x": 663.9,
+          "y": 409.68
+        },
+        "cluster:1": {
+          "x": 464.98,
+          "y": 143.8
+        }
+      },
+      "metrics": {
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "overlaps": 0
+      },
+      "source": "auto",
+      "savedAt": "2026-10-08T01:49:20.993Z"
+    }
+  },
+  "board": {
+    "sizeFactor": 1,
+    "source": "auto",
+    "savedAt": "2026-10-08T01:49:14.476Z"
+  }
+};
+puzzle.starLayout = puzzle.layout?.modes?.star || null;
+export default puzzle;

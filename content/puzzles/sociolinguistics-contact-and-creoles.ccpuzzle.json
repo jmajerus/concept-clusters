@@ -1,0 +1,503 @@
+{
+  "id": "sociolinguistics-contact-and-creoles",
+  "title": "Languages in Contact — Borrowing, Pidgins, and Creoles",
+  "category": "linguistics",
+  "subcategories": {
+    "linguistics": "sociolinguistics"
+  },
+  "info": {
+    "text": "How languages reshape one another across community boundaries: borrowing and areal convergence, pidgins and creoles, dialect mixing into koinés, and the continua along which creoles evolve.",
+    "links": [
+      {
+        "href": "wiki:Sociolinguistics"
+      }
+    ],
+    "citations": [
+      {
+        "title": "Linguistics: A Complete Introduction",
+        "author": "David Hornsby",
+        "publisher": "John Murray Press",
+        "year": "2014"
+      },
+      {
+        "title": "Language: An Introduction to the Study of Speech",
+        "author": "Edward Sapir",
+        "publisher": "Harcourt, Brace and Company",
+        "year": "1921"
+      },
+      {
+        "title": "Language contact",
+        "url": "https://en.wikipedia.org/wiki/Language_contact"
+      },
+      {
+        "title": "Creole language",
+        "url": "https://en.wikipedia.org/wiki/Creole_language"
+      },
+      {
+        "title": "Koiné language",
+        "url": "https://en.wikipedia.org/wiki/Koin%C3%A9_language"
+      },
+      {
+        "title": "Post-creole continuum",
+        "url": "https://en.wikipedia.org/wiki/Post-creole_continuum"
+      },
+      {
+        "title": "The Oxford Dictionary of English Grammar",
+        "author": "Sylvia Chalker and Edmund Weiner",
+        "publisher": "Oxford University Press",
+        "year": "1994"
+      }
+    ]
+  },
+  "clusters": [
+    {
+      "id": "contact-transfer",
+      "name": "Cross-Language Borrowing & Convergence",
+      "color": "teal",
+      "fact": "When neighboring speech communities trade, intermarry, or live under shared rule, words, idioms, and even grammatical patterns cross language boundaries, shaped by social dominance and prolonged bilingualism.",
+      "termInfo": {
+        "Sprachbund": {
+          "text": "A geographic area where unrelated or distantly related languages share striking grammatical features through long-term multilingual contact—as in the Balkans, where Albanian, Bulgarian, and Romanian share suffixed definite articles and, along with Greek, largely replaced infinitives with subjunctive clauses.",
+          "links": [
+            {
+              "href": "wiki:Sprachbund"
+            }
+          ]
+        },
+        "calque": {
+          "text": "A loan translation that copies a foreign compound's meaning piece by piece using native morphemes—such as Classical Tibetan translating Sanskrit Suryagarbha literally into native roots, or French gratte-ciel from English skyscraper.",
+          "links": [
+            {
+              "href": "wiki:Calque"
+            }
+          ]
+        },
+        "loanword": {
+          "text": "A word adopted directly from a donor language and adapted to the recipient's sound system—from Latin vinum becoming English wine to Norman French meat terms like pork and beef entering Middle English.",
+          "links": [
+            {
+              "href": "wiki:Loanword"
+            }
+          ]
+        },
+        "structural convergence": {
+          "text": "Languages growing grammatically alike while keeping their vocabularies separate, famously documented by Gumperz and Wilson among Kannada, Marathi, and Urdu speakers in Kupwar, India.",
+          "links": [
+            {
+              "href": "wiki:Language convergence"
+            }
+          ]
+        },
+        "substrate": {
+          "text": "An indigenous or lower-prestige language whose phonological or syntactic habits persist beneath a socially dominant incoming language.",
+          "links": [
+            {
+              "href": "wiki:Stratum (linguistics)"
+            }
+          ]
+        },
+        "superstrate": {
+          "text": "A socially dominant incoming language—such as Norman French in medieval England—that supplies prestige vocabulary or overt influence over an existing local language.",
+          "links": [
+            {
+              "href": "wiki:Stratum (linguistics)"
+            }
+          ]
+        }
+      },
+      "info": {
+        "text": "How lexical items, semantic structures, and grammatical patterns transfer or converge across distinct languages in contact.",
+        "links": [
+          {
+            "href": "wiki:Language contact"
+          }
+        ]
+      },
+      "seeds": [
+        "loanword",
+        "calque"
+      ],
+      "floatingTerms": [
+        "substrate",
+        "superstrate",
+        "Sprachbund",
+        "structural convergence"
+      ],
+      "terms": [
+        "loanword",
+        "calque",
+        "substrate",
+        "superstrate",
+        "Sprachbund",
+        "structural convergence"
+      ]
+    },
+    {
+      "id": "contact-languages",
+      "name": "Pidgins, Creoles & Vehicular Tongues",
+      "color": "blue",
+      "fact": "Where groups share no common mother tongue, intergroup communication either recruits an existing vehicular tongue or forges new contact varieties whose grammar and vocabulary are shaped by urgent practical exchange.",
+      "termInfo": {
+        "creole": {
+          "text": "A full natural language with native speakers that emerged from language contact, carrying complete grammatical complexity and lexical range—such as Haitian Creole or Jamaican Patois.",
+          "links": [
+            {
+              "href": "wiki:Creole language"
+            }
+          ]
+        },
+        "lexifier": {
+          "text": "The donor language that supplies the majority of a pidgin's or creole's vocabulary, even when the resulting grammar diverges sharply from that donor.",
+          "links": [
+            {
+              "href": "wiki:Lexifier"
+            }
+          ]
+        },
+        "lingua franca": {
+          "text": "Any shared vehicular language used for communication among speakers of different native languages, whether an existing language like Swahili or a contact variety.",
+          "links": [
+            {
+              "href": "wiki:Lingua franca"
+            }
+          ]
+        },
+        "pidgin": {
+          "text": "A grammatically simplified contact variety with restricted vocabulary drawn from multiple languages, used for trade or administration and spoken as no one's mother tongue.",
+          "links": [
+            {
+              "href": "wiki:Pidgin"
+            }
+          ]
+        }
+      },
+      "info": {
+        "text": "Language varieties used across linguistic boundaries—from vehicular trade tongues to newly forged pidgins and creoles.",
+        "links": [
+          {
+            "href": "wiki:Creole language"
+          }
+        ]
+      },
+      "seeds": [
+        "pidgin",
+        "creole"
+      ],
+      "floatingTerms": [
+        "lingua franca",
+        "lexifier"
+      ],
+      "terms": [
+        "pidgin",
+        "creole",
+        "lingua franca",
+        "lexifier"
+      ]
+    },
+    {
+      "id": "dialect-contact",
+      "name": "Dialect Contact & Koinéization",
+      "color": "amber",
+      "fact": "When migrations and urbanization throw mutually intelligible dialects together, speakers unconsciously converge, shedding localized forms and reorganizing surviving variants into stable new compromise dialects.",
+      "termInfo": {
+        "dialect levelling": {
+          "text": "The loss of localized, minority, or marked regional features in favor of variants with the widest currency across a dialect mix, observed in new towns and urbanizing regions.",
+          "links": [
+            {
+              "href": "wiki:Dialect levelling"
+            }
+          ]
+        },
+        "interdialect": "Novel compromise forms arising from incomplete speech accommodation that existed in none of the original input dialects—such as English take out combining southern take away and northern carry out.",
+        "koiné": {
+          "text": "A stabilized compromise dialect formed through sustained contact among mutually intelligible varieties, such as the fifteenth-century London English koiné or the Welsh bardic koiné.",
+          "links": [
+            {
+              "href": "wiki:Koiné language"
+            }
+          ]
+        },
+        "reallocation": "When competing regional variants survive dialect mixing by being reassigned to distinct social-status or stylistic roles—as three rural Norfolk vowels became class markers in urban Norwich.",
+        "speech accommodation": {
+          "text": "Speakers' unconscious tendency to adjust pronunciation, vocabulary, or grammar toward interlocutors to whom they are favorably disposed—the interpersonal engine of contact change.",
+          "links": [
+            {
+              "href": "wiki:Communication accommodation theory"
+            }
+          ]
+        }
+      },
+      "info": {
+        "text": "How contact among mutually intelligible dialects in new towns and cities produces compromise varieties and redistributed variants.",
+        "links": [
+          {
+            "href": "wiki:Koiné language"
+          }
+        ]
+      },
+      "seeds": [
+        "speech accommodation",
+        "koiné"
+      ],
+      "floatingTerms": [
+        "dialect levelling",
+        "interdialect",
+        "reallocation"
+      ],
+      "terms": [
+        "speech accommodation",
+        "koiné",
+        "dialect levelling",
+        "interdialect",
+        "reallocation"
+      ]
+    },
+    {
+      "id": "creole-trajectories",
+      "name": "Creole Development & Continua",
+      "color": "magenta",
+      "fact": "Once a contact language takes root, generations either expand it into a full native grammar or pull it gradually back toward its standard lexifier, creating a seamless prestige spectrum across the community.",
+      "termInfo": {
+        "acrolect": "The highest-prestige, standard-aligned pole of a post-creole continuum, closest to the lexifier's metropolitan standard.",
+        "basilect": "The variety along a post-creole continuum that is most structurally distant from the prestige standard language.",
+        "creolization": {
+          "text": "The structural elaboration and nativization by which a restricted contact variety expands into a full community mother tongue with complete tense, aspect, and clause grammar.",
+          "links": [
+            {
+              "href": "wiki:Creolization"
+            }
+          ]
+        },
+        "decreolization": {
+          "text": "Gradual restructuring of a creole toward its standard lexifier under sustained pressure from schooling, media, and institutional prestige.",
+          "links": [
+            {
+              "href": "wiki:Decreolization"
+            }
+          ]
+        },
+        "mesolect": "Intermediate varieties occupying the middle range of a post-creole continuum between the deepest basilect and the prestige acrolect.",
+        "post-creole continuum": {
+          "text": "A seamless spectrum of overlapping varieties from deepest creole to local standard with no sharp dividing line, documented in societies such as Jamaica and Guyana.",
+          "links": [
+            {
+              "href": "wiki:Post-creole continuum"
+            }
+          ]
+        }
+      },
+      "info": {
+        "text": "How creoles emerge through structural expansion and later stratify along a continuum toward their standard lexifier.",
+        "links": [
+          {
+            "href": "wiki:Post-creole continuum"
+          }
+        ]
+      },
+      "seeds": [
+        "creolization",
+        "decreolization"
+      ],
+      "floatingTerms": [
+        "post-creole continuum",
+        "basilect",
+        "mesolect",
+        "acrolect"
+      ],
+      "terms": [
+        "creolization",
+        "decreolization",
+        "post-creole continuum",
+        "basilect",
+        "mesolect",
+        "acrolect"
+      ]
+    }
+  ],
+  "bridges": [
+    {
+      "id": "relexification",
+      "term": "relexification",
+      "clusters": [
+        "contact-transfer",
+        "contact-languages"
+      ],
+      "fact": "Relexification replaces one language's vocabulary with phonetic shapes from a lexifier while keeping the substrate's grammatical frame, showing how cross-language transfer directly builds new contact languages.",
+      "info": {
+        "text": "The contact process of swapping a language's lexical word-forms for those of another language while largely retaining the original syntax and semantics.",
+        "links": [
+          {
+            "href": "wiki:Relexification"
+          }
+        ]
+      },
+      "relationKind": "dynamic",
+      "idealTerms": {
+        "contact-transfer": "substrate",
+        "contact-languages": "lexifier"
+      },
+      "direction": {
+        "kind": "through",
+        "from": "contact-transfer",
+        "to": "contact-languages"
+      }
+    },
+    {
+      "id": "expanded-pidgin",
+      "term": "expanded pidgin",
+      "clusters": [
+        "contact-languages",
+        "creole-trajectories"
+      ],
+      "fact": "An expanded pidgin such as Tok Pisin broadens into everyday regional and institutional use, undergoing structural elaboration before or alongside acquiring native speakers and blurring the sharp boundary into creolization.",
+      "info": {
+        "text": "A stabilized pidgin that develops rich vocabulary and grammar for wide community use even while remaining a second language for many speakers.",
+        "links": [
+          {
+            "href": "wiki:Tok Pisin"
+          }
+        ]
+      },
+      "relationKind": "continuity",
+      "idealTerms": {
+        "contact-languages": "pidgin",
+        "creole-trajectories": "creolization"
+      }
+    },
+    {
+      "id": "simplification",
+      "term": "simplification",
+      "clusters": [
+        "dialect-contact",
+        "contact-languages"
+      ],
+      "fact": "Post-adolescent learners in high-contact settings erode irregular inflections and opaque morphology both when mutually intelligible dialects mix into a koiné and when speakers of unrelated tongues forge a pidgin.",
+      "info": "Reduction in morphological irregularity and grammatical complexity driven by adult second-language or second-dialect acquisition in high-contact communities.",
+      "relationKind": "cross-cutting",
+      "idealTerms": {
+        "dialect-contact": "koiné",
+        "contact-languages": "pidgin"
+      }
+    },
+    {
+      "id": "weak-ties",
+      "term": "weak ties",
+      "clusters": [
+        "dialect-contact",
+        "contact-transfer"
+      ],
+      "fact": "Casual weak ties across loose-knit social networks act as conduits that carry innovations both across neighboring dialects in urban contact and across language boundaries, whereas dense, isolated networks resist change.",
+      "info": {
+        "text": "Low-investment social links bridging separate communities—identified by Lesley Milroy as key channels through which linguistic innovations diffuse across dialects and languages.",
+        "links": [
+          {
+            "href": "wiki:Interpersonal ties"
+          }
+        ]
+      },
+      "relationKind": "foundation",
+      "direction": {
+        "kind": "outward"
+      }
+    }
+  ],
+  "lenses": [
+    {
+      "id": "borrowing-pair",
+      "prompt": "Which two terms distinguish direct borrowing of a foreign word from translating a foreign compound piece by piece into native morphemes?",
+      "explanation": "A loanword adopts a foreign word directly and adapts it to native phonology (English wine, pork, camouflage), whereas a calque translates a foreign compound's meaning piece by piece using native morphemes (French gratte-ciel for skyscraper, or Classical Tibetan element-by-element translations of Sanskrit).",
+      "label": "Direct loan vs. loan translation",
+      "targets": [
+        "loanword",
+        "calque"
+      ],
+      "reasons": {
+        "calque": "Copies a foreign expression's semantic structure using native morphemes rather than importing the foreign phonetic word.",
+        "loanword": "Imports a foreign word directly into the recipient lexicon and adapts it to native sound habits."
+      }
+    },
+    {
+      "id": "contact-language-origins",
+      "prompt": "Which three terms name new contact languages that originate specifically from intergroup contact between speakers of different languages (excluding compromise dialects and pre-existing vehicular tongues)?",
+      "explanation": "Pidgins, expanded pidgins, and creoles all originate as new languages born from intergroup contact across distinct mother tongues. A lingua franca is excluded because any pre-existing language can fill that vehicular role, and a koiné arises from mutually intelligible dialects rather than distinct languages.",
+      "label": "New contact languages",
+      "targets": [
+        "pidgin",
+        "expanded pidgin",
+        "creole"
+      ],
+      "reasons": {
+        "creole": "A full native contact language that emerged from intergroup linguistic contact with complete grammatical complexity.",
+        "expanded pidgin": "A stabilized pidgin that expanded into broad community and institutional domains while originating as a contact variety.",
+        "pidgin": "A grammatically simplified contact variety forged for intergroup communication with no native speakers."
+      }
+    },
+    {
+      "id": "koineization-reduction",
+      "prompt": "In Trudgill's model of koinéization, which two processes reduce competing variants—one by keeping majority forms and the other by eliminating morphological irregularities?",
+      "explanation": "In Trudgill's account of koinéization, dialect levelling discards rare or localized features in favor of majority variants, while simplification eliminates morphological irregularities that challenge adult learners. Interdialect and reallocation name other contact outcomes—hybrid compromise forms and social reassignment of surviving variants—rather than these two reduction engines.",
+      "label": "Koinéization reduction engines",
+      "targets": [
+        "dialect levelling",
+        "simplification"
+      ],
+      "reasons": {
+        "dialect levelling": "Selects variants with the widest currency across the mixed speech community while eliminating rare localized forms.",
+        "simplification": "Favors morphologically regular, less complex forms over irregular paradigms during adult contact acquisition."
+      }
+    },
+    {
+      "id": "upper-contact-poles",
+      "prompt": "Which two terms name the upper, socially dominant stratum or prestige pole directly paired with a lower counterpart (substrate or basilect)?",
+      "explanation": "Superstrate pairs with substrate to mark the dominant incoming layer in language contact, while acrolect pairs with basilect (and mesolect) to mark the prestige standard-aligned pole of a post-creole continuum. Lexifier identifies the donor of vocabulary rather than a prestige pole paired with a lower stratum.",
+      "label": "Dominant layers and prestige poles",
+      "targets": [
+        "superstrate",
+        "acrolect"
+      ],
+      "reasons": {
+        "acrolect": "Names the highest-prestige, standard-aligned pole of a post-creole continuum, paired opposite the basilect.",
+        "superstrate": "Names the socially dominant incoming language layer in a contact zone, paired opposite the substrate."
+      }
+    }
+  ],
+  "relatedPuzzles": {
+    "entries": [
+      {
+        "id": "language-in-society",
+        "reason": "Move from cross-community language contact to how variation, register, prestige, and diglossia operate inside a single multilingual or multidialectal society."
+      },
+      {
+        "id": "sociolinguistics-shift-and-revitalization",
+        "reason": "Follow what happens when asymmetric language contact tips past borrowing and bilingualism into domain loss, language shift, and revitalization efforts."
+      },
+      {
+        "id": "sociolinguistics-standardization-and-policy",
+        "reason": "See how institutions, dictionaries, and state language policies codify one prestige variety—such as a London koiné or a creole's acrolect—into an official standard."
+      }
+    ]
+  },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "How Languages Meet, Mix, and Give Birth to New Varieties",
+    "summary": "How speech communities reshape each other's languages through borrowing, areal convergence, dialect koinéization, pidgins, creoles, and post-creole continua.",
+    "estimatedMinutes": 7,
+    "content": {
+      "text": "Languages rarely live in isolation. As Edward Sapir observed over a century ago, trade, intermarriage, conquest, and shared religious or scientific traditions constantly pull speakers of different tongues into contact. This lesson traces what happens structurally and socially when distinct speech communities meet—from everyday word borrowing and dialect mixing to the birth and evolution of pidgins and creoles.\r\n\r\n## Borrowing, Strata, and Areal Convergence\r\n\r\nThe most visible trace of contact is the **loanword**: a foreign term adopted alongside a new object, custom, or institution and reshaped to fit native sound habits. Early Germanic speakers borrowed Latin *vinum* (*wine*) and *strata* (*street*), and medieval English absorbed thousands of Norman French terms—splitting the lexicon along class lines so that barnyard animals kept Anglo-Saxon names (*pig*, *sheep*, *cow*) while the meat served at elite tables took French ones (*pork*, *mutton*, *beef*). Even when a word enters intact, speakers assimilate its pronunciation: Sapir noted how English *camouflage* blends English stress and aspiration with a distinctly un-English final consonant.\r\n\r\nNot every language welcomes foreign word-shapes. Some prefer the **calque** (loan translation), copying a foreign concept piece by piece using native morphemes. Classical Tibetan translated even Sanskrit proper names literally element by element rather than importing polysyllabic Sanskrit roots; French *gratte-ciel* mirrors English *skyscraper* the same way.\r\n\r\nWhen contact involves unequal power, linguists distinguish the **superstrate** (a socially dominant incoming language, such as Norman French in England) from the **substrate** (an indigenous or lower-prestige tongue whose pronunciation or sentence patterns persist beneath the dominant language). Prolonged, intimate multilingualism can even align grammars across unrelated languages while keeping vocabularies separate. In the Indian village of Kupwar, John Gumperz and Robert Wilson showed that Kannada, Marathi, and Urdu underwent deep **structural convergence** into near-identical syntax. Across Southeastern Europe, Albanian, Bulgarian, Romanian, and Greek form a **Sprachbund** (linguistic area) despite belonging to separate branches of Indo-European: all four largely replaced infinitives with subjunctive clauses, and all but Greek attach the definite article to the end of the noun.\r\n\r\n## Dialect Contact, Koinés, and Social Networks\r\n\r\nContact does not require unrelated languages; urbanization and migration constantly mix mutually intelligible dialects. Peter Trudgill showed that when speakers favorably disposed to one another interact, unconscious **speech accommodation** pulls their speech closer together. In fast-growing new towns and migrant capitals, sustained mixing triggers koinéization—producing a focused compromise dialect called a **koiné** (such as fifteenth-century London English or the Welsh bardic koiné).\r\n\r\nTwo forces drive that focusing. **Dialect levelling** weeds out rare or localized variants in favor of forms with the widest regional currency, while **simplification** erodes irregular inflections that trip up adult learners—as in the Norwegian industrial town of Høyanger, where irregular noun plurals regularized across mixed dialects. Incomplete speech accommodation can also spawn **interdialect** forms absent from every parent variety (like Midlands English *take out*, blending southern *take away* with northern *carry out*). When rival regional forms survive instead of disappearing, **reallocation** reassigns them to social rank—as three rural Norfolk vowels became class markers inside nineteenth-century Norwich.\r\n\r\nWhy do some communities simplify rapidly while related languages stay conservative? Lesley Milroy's social-network framework highlights **weak ties**—casual links bridging loose-knit urban networks—as rapid conduits for both dialect mixing and cross-language transfer. Mainland Danish, sitting at a high-contact European crossroads, stripped away Old Norse case endings and verbal inflections, whereas isolated, tightly knit Faroese preserved them.\r\n\r\n## Pidgins, Creoles, and Contact Continua\r\n\r\nWhen groups sharing no common tongue must communicate urgently for trade, labor, or administration, they either adopt an existing **lingua franca** (a shared vehicular language) or forge a **pidgin**: a grammatically simplified contact variety with restricted vocabulary and no native speakers. Typically a dominant **lexifier** supplies most of the word-forms, while **relexification** maps those forms onto grammatical and semantic frames drawn from speakers' substrate tongues.\r\n\r\n::: {.note .insight}\r\nThe same adult-learner pressure that simplifies irregular paradigms during dialect koinéization operates at full strength when speakers build a pidgin: high contact with adult second-language learners strips away morphological redundancy.\r\n:::\r\n\r\nA stabilized **expanded pidgin** such as Papua New Guinea's Tok Pisin can grow into a versatile regional language of radio, parliament, and daily life even while remaining a second language for many users. Through **creolization**, a contact variety acquires native speakers and expands into a full natural language—a **creole**, such as Haitian Creole or Jamaican Patois—with complete grammatical complexity and expressive range.\r\n\r\nOver generations, sustained exposure to schooling, media, and institutional prestige in the lexifier language can trigger **decreolization**, gradually reshaping a creole toward the metropolitan standard. Rather than a neat two-way split, communities like Jamaica and Guyana often display a **post-creole continuum**: an unbroken gradient stretching from the deepest, most standard-distant **basilect**, through intermediate **mesolect** varieties, up to the prestige **acrolect**.\r\n\r\n::: {.sidebar .example}\r\n**One continuum, one speaker:** On a post-creole continuum, speakers rarely occupy a single static point. Depending on interlocutor and setting, a Jamaican speaker may shift smoothly across basilectal, mesolectal, and acrolectal syntax—mirroring how prestige hierarchies operate across every level of language contact.\r\n:::"
+    }
+  },
+  "provenance": {
+    "collaboration": "ai",
+    "contributors": [
+      {
+        "name": "Google Antigravity (Gemini 4 Neon)",
+        "kind": "generative",
+        "reasoning": "high"
+      },
+      {
+        "name": "Claude",
+        "kind": "generative"
+      }
+    ]
+  }
+}

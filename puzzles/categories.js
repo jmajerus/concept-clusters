@@ -37,6 +37,24 @@ export const CATEGORIES = {
           text: "Organic Chemistry is the scientific study of the structure, properties, composition, reactions, and synthesis of carbon-containing compounds.",
           link: "wiki:Organic_chemistry"
         }
+      },
+      "physical-chemistry": {
+        title: "Physical Chemistry",
+        info: {
+          text: "How energy, molecular structure, kinetics, and equilibrium explain chemical behavior and transformations."
+        }
+      },
+      "inorganic-chemistry": {
+        title: "Inorganic Chemistry",
+        info: {
+          text: "How elements, metals, minerals, and coordination compounds bond, react, and acquire their characteristic properties."
+        }
+      },
+      "analytical-chemistry": {
+        title: "Analytical Chemistry",
+        info: {
+          text: "How substances are identified and measured using sampling, separation, spectroscopy, and quantitative chemical analysis."
+        }
       }
     }
   },

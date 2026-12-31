@@ -3,14 +3,13 @@
 
 import { definePuzzle } from "../../modules/puzzleManifest.js";
 
-export default definePuzzle(import.meta.url, {
+const puzzle = definePuzzle(import.meta.url, {
   "id": "tornadoes",
   "title": "Anatomy of a Tornado",
   "category": "atmospheric-science",
   "subcategories": {
     "atmospheric-science": "meteorology"
   },
-  "large": true,
   "info": {
     "text": "What a tornado actually is — a wind vortex rather than a cloud — how a rotating supercell manufactures it, where the word's boundary runs, and how radar, spotters, and damage surveys see and rate it.",
     "citations": [
@@ -396,8 +395,413 @@ export default definePuzzle(import.meta.url, {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Kilo Code (GLM 5.3 Flash)"
+        "name": "Kilo Code (GLM 5.3 Flash)",
+        "reasoning": "high"
       }
     ]
   }
 });
+puzzle.layout = {
+  "schemaVersion": 1,
+  "modes": {
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "tornadoes",
+      "puzzleRevision": "fnv1a32:51ddc19f",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:supercell": {
+          "x": 558.46,
+          "y": 498.62,
+          "pinned": false
+        },
+        "term:wind shear": {
+          "x": 493.18,
+          "y": 584.46,
+          "pinned": false
+        },
+        "term:mesocyclone": {
+          "x": 473.55,
+          "y": 427.14,
+          "pinned": false
+        },
+        "term:CAPE": {
+          "x": 567.26,
+          "y": 410.11,
+          "pinned": false
+        },
+        "term:dry line": {
+          "x": 597.57,
+          "y": 592.33,
+          "pinned": false
+        },
+        "term:funnel cloud": {
+          "x": 288.12,
+          "y": 252.39,
+          "pinned": false
+        },
+        "term:debris cloud": {
+          "x": 202.28,
+          "y": 163.47,
+          "pinned": false
+        },
+        "term:wall cloud": {
+          "x": 403.68,
+          "y": 232.3,
+          "pinned": false
+        },
+        "term:suction vortices": {
+          "x": 332.52,
+          "y": 123.64,
+          "pinned": false
+        },
+        "term:waterspout": {
+          "x": 736.12,
+          "y": 335.01,
+          "pinned": false
+        },
+        "term:dust devil": {
+          "x": 790.21,
+          "y": 238.08,
+          "pinned": false
+        },
+        "term:landspout": {
+          "x": 799.21,
+          "y": 422.48,
+          "pinned": false
+        },
+        "term:gustnado": {
+          "x": 840.7,
+          "y": 329.8,
+          "pinned": false
+        },
+        "term:Doppler radar": {
+          "x": 150.01,
+          "y": 597,
+          "pinned": false
+        },
+        "term:Enhanced Fujita scale": {
+          "x": 220.38,
+          "y": 458.79,
+          "pinned": false
+        },
+        "term:hook echo": {
+          "x": 267.25,
+          "y": 593.36,
+          "pinned": false
+        },
+        "term:storm spotters": {
+          "x": 66.1,
+          "y": 493.79,
+          "pinned": false
+        },
+        "term:Tornado Alley": {
+          "x": 515.27,
+          "y": 122.72,
+          "pinned": false
+        },
+        "term:tornado outbreak": {
+          "x": 653.68,
+          "y": 106.61,
+          "pinned": false
+        },
+        "term:tornadogenesis": {
+          "x": 371.45,
+          "y": 352.05,
+          "pinned": false
+        },
+        "term:seeing the parent": {
+          "x": 375.74,
+          "y": 521.92,
+          "pinned": false
+        },
+        "term:rating by aftermath": {
+          "x": 150.31,
+          "y": 299.53,
+          "pinned": false
+        },
+        "term:supercell or not": {
+          "x": 675.45,
+          "y": 449.87,
+          "pinned": false
+        },
+        "term:ingredient intersection": {
+          "x": 562.18,
+          "y": 277.15,
+          "pinned": false
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 3545.72,
+        "score": 3545.721318121861
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T01:57:07.448Z"
+    },
+    "sets": {
+      "schemaVersion": 1,
+      "puzzleId": "tornadoes",
+      "puzzleRevision": "fnv1a32:51ddc19f",
+      "board": {
+        "width": 1050,
+        "height": 780
+      },
+      "stripHeight": 16,
+      "circles": {
+        "cluster:0": {
+          "x": 620.85,
+          "y": 204.92,
+          "pinned": false
+        },
+        "cluster:1": {
+          "x": 835.19,
+          "y": 398,
+          "pinned": false
+        },
+        "cluster:2": {
+          "x": 274.05,
+          "y": 517.33,
+          "pinned": false
+        },
+        "cluster:3": {
+          "x": 620.85,
+          "y": 591.08,
+          "pinned": false
+        },
+        "cluster:4": {
+          "x": 274.05,
+          "y": 278.67,
+          "pinned": false
+        }
+      },
+      "bridges": {
+        "term:tornadogenesis": {
+          "x": 853.67,
+          "y": 249.42,
+          "pinned": false
+        },
+        "term:seeing the parent": {
+          "x": 601.05,
+          "y": 417.8,
+          "pinned": false
+        },
+        "term:rating by aftermath": {
+          "x": 609.23,
+          "y": 375.74,
+          "pinned": false
+        },
+        "term:supercell or not": {
+          "x": 447.45,
+          "y": 361.13,
+          "pinned": false
+        },
+        "term:ingredient intersection": {
+          "x": 351.29,
+          "y": 145.63,
+          "pinned": false
+        }
+      },
+      "clusterTerms": {
+        "cluster:0": [
+          "supercell",
+          "wind shear",
+          "mesocyclone",
+          "CAPE",
+          "dry line"
+        ],
+        "cluster:1": [
+          "funnel cloud",
+          "debris cloud",
+          "wall cloud",
+          "suction vortices"
+        ],
+        "cluster:2": [
+          "waterspout",
+          "dust devil",
+          "landspout",
+          "gustnado"
+        ],
+        "cluster:3": [
+          "Doppler radar",
+          "Enhanced Fujita scale",
+          "hook echo",
+          "storm spotters"
+        ],
+        "cluster:4": [
+          "Tornado Alley",
+          "tornado outbreak"
+        ]
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "circleOverlaps": 0,
+        "headingOverlaps": 0,
+        "bridgeCircleOverlaps": 0,
+        "bridgeHeadingOverlaps": 0,
+        "bridgeBridgeOverlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "lineHeadingIntersections": 0,
+        "lineCircleIntersections": 0,
+        "totalLength": 825.8769550870143
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T01:57:10.082Z"
+    },
+    "star": {
+      "schemaVersion": 1,
+      "puzzleId": "tornadoes",
+      "puzzleRevision": "fnv1a32:51ddc19f",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:supercell": {
+          "x": 519.34,
+          "y": 160.14
+        },
+        "term:wind shear": {
+          "x": 335.13,
+          "y": 22
+        },
+        "term:mesocyclone": {
+          "x": 406.15,
+          "y": 146.08
+        },
+        "term:CAPE": {
+          "x": 579.73,
+          "y": 92.17
+        },
+        "term:dry line": {
+          "x": 619.15,
+          "y": 22
+        },
+        "term:funnel cloud": {
+          "x": 446.47,
+          "y": 399.71
+        },
+        "term:debris cloud": {
+          "x": 392.94,
+          "y": 598
+        },
+        "term:wall cloud": {
+          "x": 272.9,
+          "y": 598
+        },
+        "term:suction vortices": {
+          "x": 139.17,
+          "y": 591.46
+        },
+        "term:waterspout": {
+          "x": 751.97,
+          "y": 430.28
+        },
+        "term:dust devil": {
+          "x": 797.21,
+          "y": 535.02
+        },
+        "term:landspout": {
+          "x": 706.24,
+          "y": 598
+        },
+        "term:gustnado": {
+          "x": 506.67,
+          "y": 598
+        },
+        "term:Doppler radar": {
+          "x": 60.95,
+          "y": 313.93
+        },
+        "term:Enhanced Fujita scale": {
+          "x": 167.47,
+          "y": 425.53
+        },
+        "term:hook echo": {
+          "x": 299.25,
+          "y": 183.05
+        },
+        "term:storm spotters": {
+          "x": 69.78,
+          "y": 125.62
+        },
+        "term:Tornado Alley": {
+          "x": 647.09,
+          "y": 168.4
+        },
+        "term:tornado outbreak": {
+          "x": 889.6,
+          "y": 165.25
+        },
+        "term:tornadogenesis": {
+          "x": 455.89,
+          "y": 265.42
+        },
+        "term:seeing the parent": {
+          "x": 211.81,
+          "y": 77.8
+        },
+        "term:rating by aftermath": {
+          "x": 312.46,
+          "y": 323.08
+        },
+        "term:supercell or not": {
+          "x": 596.28,
+          "y": 301.77
+        },
+        "term:ingredient intersection": {
+          "x": 762.31,
+          "y": 50.88
+        },
+        "cluster:0": {
+          "x": 480.09,
+          "y": 22
+        },
+        "cluster:1": {
+          "x": 329.83,
+          "y": 481.02
+        },
+        "cluster:2": {
+          "x": 599.05,
+          "y": 482.85
+        },
+        "cluster:3": {
+          "x": 174.42,
+          "y": 232.3
+        },
+        "cluster:4": {
+          "x": 766.37,
+          "y": 279.09
+        }
+      },
+      "metrics": {
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "overlaps": 0
+      },
+      "source": "auto",
+      "savedAt": "2026-10-08T01:57:12.916Z"
+    }
+  },
+  "board": {
+    "sizeFactor": 1,
+    "source": "auto",
+    "savedAt": "2026-10-08T01:57:05.062Z"
+  }
+};
+puzzle.starLayout = puzzle.layout?.modes?.star || null;
+export default puzzle;

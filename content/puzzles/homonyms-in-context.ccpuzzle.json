@@ -2,10 +2,7 @@
   "id": "homonyms-in-context",
   "title": "Homonyms in Context",
   "category": "vocabulary",
-  "level": "advanced",
-  "info": {
-    "text": "Use linguistic diagnostics—not spelling alone—to distinguish overlap in form, relations among senses, and the contextual evidence that selects an interpretation."
-  },
+  "info": "Use linguistic diagnostics—not spelling alone—to distinguish overlap in form, relations among senses, and the contextual evidence that selects an interpretation.",
   "clusters": [
     {
       "id": "form-overlap",
@@ -75,9 +72,7 @@
         "sense-relations"
       ],
       "fact": "Shared form and multiple senses can create lexical ambiguity: the analyst must decide whether competing readings reflect different lexemes or related senses.",
-      "info": {
-        "text": "Ambiguity is an interpretive condition, not proof of homonymy; the relation among senses still has to be diagnosed."
-      }
+      "info": "Ambiguity is an interpretive condition, not proof of homonymy; the relation among senses still has to be diagnosed."
     },
     {
       "id": "context",
@@ -87,9 +82,7 @@
         "contextual-resolution"
       ],
       "fact": "Context supplies the evidence that lets an analyst compare senses and select the reading licensed by a particular utterance.",
-      "info": {
-        "text": "Collocations, syntactic frames, and semantic compatibility can resolve an ambiguity without changing the word form."
-      }
+      "info": "Collocations, syntactic frames, and semantic compatibility can resolve an ambiguity without changing the word form."
     }
   ],
   "lenses": [
@@ -211,7 +204,7 @@
     "summary": "Sense relations and context shape lexical ambiguity.",
     "estimatedMinutes": 3,
     "content": {
-      "text": "Lexical ambiguity is not a single phenomenon. Homographs share spelling; homophones share pronunciation; and heteronyms are homographs whose pronunciations differ. Homonymy treats competing senses as belonging to separate lexemes, while polysemy treats them as related senses of one lexeme. Contronyms are a special case in which a single form has opposing senses.\n\nIn serious reading, context often narrows an interpretation before a dictionary does. Collocation, grammatical pattern, and the kinds of arguments a predicate permits can all make one sense more plausible than another. The goal is to name those distinctions precisely and use them to explain how a reader resolves an ambiguous form."
+      "text": "Lexical ambiguity is not a single phenomenon. Homographs share spelling; homophones share pronunciation; and heteronyms are homographs whose pronunciations differ. Homonymy treats competing senses as belonging to separate lexemes, while polysemy treats them as related senses of one lexeme. Contronyms are a special case in which a single form has opposing senses.\r\n\r\nIn serious reading, context often narrows an interpretation before a dictionary does. Collocation, grammatical pattern, and the kinds of arguments a predicate permits can all make one sense more plausible than another. The goal is to name those distinctions precisely and use them to explain how a reader resolves an ambiguous form."
     }
   },
   "provenance": {

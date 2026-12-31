@@ -20,9 +20,7 @@ const puzzle = definePuzzle(import.meta.url, {
     "international law",
     "genocide"
   ],
-  "info": {
-    "text": "How the core protections against wartime atrocity -- from the Geneva Conventions to the Genocide Convention -- are supposed to work, and the documented patterns by which they're being violated."
-  },
+  "info": "How the core protections against wartime atrocity -- from the Geneva Conventions to the Genocide Convention -- are supposed to work, and the documented patterns by which they're being violated.",
   "clusters": [
     {
       "id": "legal-floor",
@@ -83,7 +81,7 @@ const puzzle = definePuzzle(import.meta.url, {
           ]
         },
         "proportionality": {
-          "text": "The rule that expected civilian harm from an attack must not be excessive in relation to the concrete military advantage anticipated.",
+          "text": "The rule that expected civilian harm from an attack must not be excessive in relation to the concrete military advantage anticipated. Put plainly, it accepts that some civilians will be killed.",
           "links": [
             {
               "href": "wiki:Proportionality (international humanitarian law)"
@@ -136,11 +134,19 @@ const puzzle = definePuzzle(import.meta.url, {
           ]
         },
         "selective interpretation": {
-          "text": "The ICRC's own phrase for how vague or loophole-ridden legal standards -- in national legislation or in IHL itself -- get read in the narrowest, most self-serving way possible, letting a party technically comply with a rule while defeating its purpose.",
+          "text": "The ICRC's own phrase for how vague or loophole-ridden legal standards -- in national legislation or in IHL itself -- get read in the narrowest, most self-serving way possible, letting a party technically comply with a rule while defeating its purpose. Exceptions get stretched the same way. A hospital can lose its protection if it is used for 'acts harmful to the enemy,' a phrase the law never defines, and the army that wants to strike is usually the one judging. Armies that strike hospitals often plead military necessity, but necessity cannot excuse what a rule forbids unless the rule itself says so.",
           "links": [
             {
               "href": "https://international-review.icrc.org/articles/how-national-implementation-affects-state-conduct-in-partnered-operations-914",
               "label": "ICRC International Review of the Red Cross"
+            },
+            {
+              "href": "https://blogs.icrc.org/law-and-policy/2025/05/27/reaffirming-ihl-s-specific-protection-of-hospitals/",
+              "label": "ICRC: Reaffirming the protection of hospitals (2025)"
+            },
+            {
+              "href": "https://www.icrc.org/sites/default/files/wysiwyg/war-and-law/02_humanity_and_necessity-0.pdf",
+              "label": "ICRC: The principles of humanity and necessity"
             }
           ]
         },
@@ -191,7 +197,13 @@ const puzzle = definePuzzle(import.meta.url, {
           ]
         },
         "genocide accusations": {
-          "text": "In January 2025, the U.S. determined that RSF militias had committed genocide in Darfur, consistent with an earlier U.S. determination for the same region in 2004. In Gaza, Amnesty International, Human Rights Watch, the UN's Independent International Commission of Inquiry, and the Israeli organizations B'Tselem and Physicians for Human Rights Israel have each concluded the legal threshold has been met; the International Association of Genocide Scholars reached the same conclusion in an August 2025 resolution."
+          "text": "In January 2025, the U.S. determined that RSF militias had committed genocide in Darfur, consistent with an earlier U.S. determination for the same region in 2004. In Gaza, the UN's Independent International Commission of Inquiry concluded in September 2025 that Israel had committed genocide, and in June and October 2026 that the genocide was continuing after the ceasefire. Amnesty International, B'Tselem, Physicians for Human Rights Israel, and the International Association of Genocide Scholars have reached the same conclusion; Human Rights Watch made a narrower finding, of extermination and acts of genocide. Israel rejects the accusation, and no court has ruled on it.",
+          "links": [
+            {
+              "href": "https://www.ohchr.org/en/hr-bodies/hrc/co-israel/index",
+              "label": "UN Commission of Inquiry: reports and findings"
+            }
+          ]
         },
         "political groups": {
           "text": "'Political' groups appeared in the Genocide Convention's early drafts and were removed near the close of debate, chiefly at Soviet insistence, leaving political groups outside the Convention's protection to this day.",
@@ -222,29 +234,6 @@ const puzzle = definePuzzle(import.meta.url, {
   ],
   "bridges": [
     {
-      "id": "military-necessity",
-      "term": "military necessity",
-      "clusters": [
-        0,
-        1
-      ],
-      "fact": "Attackers often claim a hospital was sheltering fighters, or that patients were being used as human shields -- claims that are rarely verified and are often directly contradicted by the evidence, but that still get repeated as if they settle the question of whether a strike was lawful.",
-      "info": {
-        "text": "The IHL principle that force must be necessary to achieve a legitimate military purpose -- one of three core limits on the use of force, alongside distinction and proportionality.",
-        "links": [
-          {
-            "href": "wiki:Military necessity"
-          }
-        ]
-      },
-      "relationKind": "contrast",
-      "idealTerms": [
-        "medical neutrality",
-        "attacks on health care"
-      ]
-    },
-    {
-      "id": "intent-to-destroy",
       "term": "intent to destroy",
       "clusters": [
         2,
@@ -255,7 +244,7 @@ const puzzle = definePuzzle(import.meta.url, {
         "text": "Known in international criminal law as dolus specialis, or special intent -- the single hardest element of genocide to prove, since it requires evidence of purpose, not just the acts and their consequences.",
         "links": [
           {
-            "href": "https://www.un.org/en/genocideprevention/genocide.shtml"
+            "href": "https://www.un.org/en/genocide-prevention/definition"
           }
         ]
       },
@@ -266,7 +255,6 @@ const puzzle = definePuzzle(import.meta.url, {
       ]
     },
     {
-      "id": "crimes-against-humanity",
       "term": "crimes against humanity",
       "clusters": [
         1,
@@ -277,7 +265,7 @@ const puzzle = definePuzzle(import.meta.url, {
         "text": "Defined in the Rome Statute, Article 7: acts such as murder, extermination, deportation, torture, or persecution, committed as part of a widespread or systematic attack against a civilian population.",
         "links": [
           {
-            "href": "https://www.un.org/en/genocideprevention/crimes-against-humanity.shtml"
+            "href": "https://static.un.org/en/genocideprevention/crimes-against-humanity.shtml"
           }
         ]
       },
@@ -286,16 +274,47 @@ const puzzle = definePuzzle(import.meta.url, {
         "explosive weapons in populated areas",
         "genocide"
       ]
+    },
+    {
+      "term": "patients and staff",
+      "clusters": [
+        0,
+        1
+      ],
+      "fact": "Every patient in a hospital is protected, whichever side they are on, and so are the people caring for them. If fighters misuse part of a hospital, that does not open the rest to attack, and the patients and staff inside don't lose their protection because of it. A warning does not settle the matter. Some patients can't be moved, and staff often stay with them. The rest need another hospital to go to, and there may not be one. When a hospital is destroyed, or its staff are killed or detained, everyone who would have needed them next loses them too.",
+      "info": {
+        "text": "The people being cared for in a hospital or clinic, civilian or wounded soldier, and the people caring for them. The rules that protect hospitals exist for their sake.",
+        "links": [
+          {
+            "href": "https://www.upholdhumanityinwar.org/sites/default/files/2026-09/Global%20IHL%20initiative%20-%20Outcome%20document%20Workstream%205%20Hospitals%20-%20September%202026.pdf",
+            "label": "Global IHL Initiative: Protecting medical facilities (2026)"
+          },
+          {
+            "href": "https://www.icrc.org/en/document/protection-hospitals-during-armed-conflicts-what-law-says",
+            "label": "ICRC: What the law says about hospitals"
+          },
+          {
+            "href": "https://www.who.int/news/item/14-10-2023-evacuation-orders-by-israel-to-hospitals-in-northern-gaza-are-a-death-sentence-for-the-sick-and-injured",
+            "label": "WHO: On orders to evacuate hospitals (2023)"
+          }
+        ]
+      },
+      "relationKind": "contrast",
+      "idealTerms": [
+        "medical neutrality",
+        "attacks on health care"
+      ]
     }
   ],
   "lenses": [
     {
       "id": "absolute-prohibitions",
       "prompt": "Which concepts name a protection that holds regardless of any calculation of military advantage -- not a balancing test, but a line that may not be crossed?",
-      "explanation": "These four don't ask anyone to weigh costs and benefits -- they simply forbid the conduct outright, including genocide itself, a jus cogens norm with no military-necessity defense. Distinction, proportionality, and medical neutrality's own narrow exception all still involve a judgment call about what's excessive, feasible, or justified; even the duty to prevent genocide is legally a duty of conduct, not an ironclad guarantee.",
+      "explanation": "These five don't ask anyone to weigh costs and benefits -- they simply forbid the conduct outright, including genocide itself, a jus cogens norm with no military-necessity defense. Distinction and proportionality still involve a judgment call about what's excessive, feasible, or justified. Medical neutrality has a narrow exception: if part of a hospital is misused to harm the enemy, that part can become a target, and even then an attack must pass the test of proportionality. The people being treated there, and those treating them, still may not be targeted. Even the duty to prevent genocide is legally a duty of conduct, not an ironclad guarantee.",
       "targets": [
         "Common Article 3",
         "hors de combat",
+        "patients and staff",
         "starvation as a method of warfare",
         "genocide"
       ],
@@ -303,7 +322,8 @@ const puzzle = definePuzzle(import.meta.url, {
         "Common Article 3": "Its guarantees apply 'in all circumstances,' independent of reciprocity or battlefield calculation.",
         "genocide": "A jus cogens norm -- no claim of military necessity or state interest can lawfully excuse it.",
         "hors de combat": "Once someone is wounded, captured, or surrendering, no assessment of military advantage can justify attacking them.",
-        "starvation as a method of warfare": "This is banned outright as a method, not merely when its harm outweighs its advantage."
+        "starvation as a method of warfare": "This is banned outright as a method, not merely when its harm outweighs its advantage.",
+        "patients and staff": "No one being cared for, and no one caring for them, may be made the target of an attack, even if the hospital around them has lost its own protection."
       }
     }
   ],
@@ -314,7 +334,7 @@ const puzzle = definePuzzle(import.meta.url, {
     "estimatedMinutes": 6,
     "content": {
       "mediaType": "text/markdown",
-      "text": "## Even wars have rules\n\nThat's not a moral hope -- it's the plain statement the ICRC uses to describe the actual law. The 1949 Geneva Conventions and their Additional Protocols set out specific, concrete obligations for anyone fighting a war: don't attack civilians, weigh harm against military advantage before striking, take precautions, and never turn away the wounded or the doctors who treat them, regardless of which side they're on.\n\nNone of this is abstract. It's tested, by name, in the reporting the ICRC and others publish every year -- hospitals struck, sieges that starve rather than shoot, medical staff detained for treating the wrong patient. Some of these acts are absolute violations, banned outright. Others involve a real judgment call that gets stretched, in practice, to excuse conduct the rule was never meant to allow.\n\nOne category sits apart from the rest: genocide. It isn't a Geneva Conventions concept at all -- it comes from a separate 1948 treaty, and it can happen with or without a war going on. What makes an act genocide isn't its scale or brutality alone; it's proof of intent to destroy a specific group, in whole or in part. The same siege that starves a population can be a war crime, a crime against humanity, or genocide -- the difference is not what happened, but what can be proven about who was targeted, how widespread the pattern was, and why. This isn't a binary between genocide and innocence: crimes against humanity require no proof of group-destruction intent at all, only knowledge of participating in a widespread or systematic attack on civilians, and it's the category under which most mass-atrocity prosecutions actually succeed. Failing to prove genocide's narrow intent element doesn't mean nothing happened -- it usually means a different, more provable crime did.\n\nGenocide accusations aren't only historical, either. In January 2025, the United States determined that RSF militias had committed genocide in Darfur, Sudan, consistent with an earlier U.S. determination for the same region in 2004. In Gaza, Amnesty International, Human Rights Watch, the UN's Independent International Commission of Inquiry, and the Israeli organizations B'Tselem and Physicians for Human Rights Israel have each concluded, based on their own investigations, that the legal threshold has been met; the International Association of Genocide Scholars reached the same conclusion in an August 2025 resolution. Israel denies the accusation. No court has ruled, and South Africa's case against Israel has been before the International Court of Justice since December 2023 -- the kind of case that, on precedent, takes over a decade to resolve. That gap matters: genocide is an accumulation, and a verdict arriving after the accumulation has run its course cannot prevent what it was meant to stop. It's the reason corroborated, on-the-ground investigation carries real weight in real time, independent of whatever a court eventually decides.\n\nHow politically charged this space has become is illustrated by what happened next. In July 2025, the U.S. sanctioned Francesca Albanese, the UN Special Rapporteur on the Palestinian territories who had pressed the ICC to prosecute U.S. and Israeli nationals -- freezing any funds owed to her in the U.S., including royalties from her own book on the subject, and citing the fact that neither the U.S. nor Israel has joined the Rome Statute she was trying to invoke. The sanctions were briefly lifted after a federal judge called them a restriction on her speech, then reimposed about a week later. UN human rights experts called the episode an assault on the human rights system itself. Bringing a genocide case, in other words, is not just a legal question -- it can carry a direct personal and political cost for anyone who tries.\n\nThat accumulation has an actual, mapped shape. Gregory Stanton's Ten Stages of Genocide -- classification, symbolization, discrimination, dehumanization, organization, polarization, preparation, persecution, extermination, denial -- was developed after Stanton found the same escalating pattern across genocide after genocide he studied. The stages aren't a strict sequence; Stanton himself has said several usually operate at once. But the pattern is real, and it's been used by the U.S. State Department and the UN for prediction and prevention ever since. By the time a genocide charge is formally leveled, the accumulation behind it has usually been visible for a long time. Fixating on whether the legal switch has been flipped, while the build-up that preceded it goes comparatively unwatched, is exactly the failure mode atrocity-prevention scholars built this framework to correct.\n\nAs you work through this puzzle, notice which protections are unconditional -- and which ones depend on a claim that might not hold up."
+      "text": "## Even wars have rules\r\n\r\nThat's not a moral hope -- it's the plain statement the ICRC uses to describe the actual law. The 1949 Geneva Conventions and their Additional Protocols set out specific, concrete obligations for anyone fighting a war: don't attack civilians, weigh harm against military advantage before striking, take precautions, and never turn away the wounded or the doctors who treat them, regardless of which side they're on.\r\n\r\nNone of this is abstract. It's tested, by name, in the reporting the ICRC and others publish every year -- hospitals struck, sieges that starve rather than shoot, medical staff detained for treating the wrong patient. Some of these acts are absolute violations, banned outright. Others involve a real judgment call that gets stretched, in practice, to excuse conduct the rule was never meant to allow.\r\n\r\nOne category sits apart from the rest: genocide. It isn't a Geneva Conventions concept at all -- it comes from a separate 1948 treaty, and it can happen with or without a war going on. What makes an act genocide isn't its scale or brutality alone; it's proof of intent to destroy a specific group, in whole or in part. The same siege that starves a population can be a war crime, a crime against humanity, or genocide -- the difference is not what happened, but what can be proven about who was targeted, how widespread the pattern was, and why. This isn't a binary between genocide and innocence: crimes against humanity require no proof of group-destruction intent at all, only knowledge of participating in a widespread or systematic attack on civilians, and it's the category under which most mass-atrocity prosecutions actually succeed. Failing to prove genocide's narrow intent element doesn't mean nothing happened -- it usually means a different, more provable crime did.\r\n\r\nGenocide accusations aren't only historical, either. In January 2025, the United States determined that RSF militias had committed genocide in Darfur, Sudan, consistent with an earlier U.S. determination for the same region in 2004. In November 2026, the International Court of Justice ruled that Myanmar had committed genocide against the Rohingya in 2017, the first time it has held a state directly responsible for the crime.\r\n\r\nIn Gaza, the UN's Independent International Commission of Inquiry concluded in September 2025 that Israel had committed genocide, and found in June and October 2026 that the genocide was continuing after the October 2025 ceasefire. Amnesty International, the Israeli organizations B'Tselem and Physicians for Human Rights Israel, and the International Association of Genocide Scholars have reached the same conclusion. Human Rights Watch made a narrower finding: extermination, which is a crime against humanity, and acts of genocide. Israel rejects the accusation. No court has ruled on it. The Commission makes its findings on \"reasonable grounds,\" a lower standard of proof than the Court's, and South Africa's case against Israel has been before the Court since December 2023, with written arguments alone scheduled to run into 2029. Bosnia's case against Serbia took almost fourteen years from filing to judgment; The Gambia's case against Myanmar took seven. That gap matters: genocide is an accumulation, and a verdict arriving after the accumulation has run its course cannot prevent what it was meant to stop. It's the reason corroborated, on-the-ground investigation carries real weight in real time, independent of whatever a court eventually decides.\r\n\r\nHow politically charged this space has become is illustrated by what happened to one investigator. In July 2025, the U.S. sanctioned Francesca Albanese, the UN Special Rapporteur on the Palestinian territories who had pressed the ICC to prosecute U.S. and Israeli nationals -- freezing any funds owed to her in the U.S., including royalties from her own book on the subject, and citing the fact that neither the U.S. nor Israel has joined the Rome Statute she was trying to invoke. The sanctions were briefly lifted after a federal judge called them a restriction on her speech, then reimposed about a week later. UN human rights experts called the episode an assault on the human rights system itself. Bringing a genocide case, in other words, is not just a legal question -- it can carry a direct personal and political cost for anyone who tries.\r\n\r\nThat accumulation has an actual, mapped shape. Gregory Stanton's Ten Stages of Genocide -- classification, symbolization, discrimination, dehumanization, organization, polarization, preparation, persecution, extermination, denial -- was developed after Stanton found the same escalating pattern across genocide after genocide he studied. The stages aren't a strict sequence; Stanton himself has said several usually operate at once. But the pattern is real, and it's been used by the U.S. State Department and the UN for prediction and prevention ever since. By the time a genocide charge is formally leveled, the accumulation behind it has usually been visible for a long time. Fixating on whether the legal switch has been flipped, while the build-up that preceded it goes comparatively unwatched, is exactly the failure mode atrocity-prevention scholars built this framework to correct.\r\n\r\nThe rules of war are a floor, the least that armies owe people. They were written by governments that expected to fight more wars, and they accept that some civilians will be killed, so long as the harm is not judged excessive for the military gain. By that reasoning, the death of a newborn in an incubator can be counted as incidental and called lawful. Most people know without being taught that this is wrong. The treaties leave room for that knowledge. Where the written rules are silent, they say, people remain protected by the principles of humanity and the public conscience.\r\n\r\nAs you work through this puzzle, notice which protections are unconditional -- and which ones depend on a claim that might not hold up."
     },
     "links": [
       {
@@ -330,8 +350,20 @@ const puzzle = definePuzzle(import.meta.url, {
         "label": "Genocide Watch: The Ten Stages of Genocide"
       },
       {
+        "href": "https://docs.un.org/en/A/81/430",
+        "label": "UN Commission of Inquiry: October 2026 report"
+      },
+      {
+        "href": "https://icj-cij.org/case/178",
+        "label": "ICJ: The Gambia v. Myanmar"
+      },
+      {
         "href": "https://genocidescholars.org/join/",
         "label": "IAGS membership criteria"
+      },
+      {
+        "href": "https://casebook.icrc.org/a_to_z/glossary/martens-clause",
+        "label": "ICRC: The Martens Clause, on humanity and the public conscience"
       }
     ]
   },
@@ -339,7 +371,8 @@ const puzzle = definePuzzle(import.meta.url, {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Claude"
+        "name": "Claude (Opus 5.5)",
+        "kind": "generative"
       }
     ]
   }
@@ -350,110 +383,110 @@ puzzle.layout = {
     "graph": {
       "schemaVersion": 1,
       "puzzleId": "erosion-of-the-floor",
-      "puzzleRevision": "fnv1a32:5eb48fc7",
+      "puzzleRevision": "fnv1a32:b45005be",
       "board": {
-        "width": 960,
-        "height": 620
+        "width": 1060,
+        "height": 680
       },
       "nodes": {
         "term:distinction": {
-          "x": 174.03,
-          "y": 465.31,
+          "x": 637.31,
+          "y": 128.55,
           "pinned": false
         },
         "term:proportionality": {
-          "x": 244.79,
-          "y": 356.3,
+          "x": 587.04,
+          "y": 248.27,
           "pinned": false
         },
         "term:precaution in attack": {
-          "x": 85,
-          "y": 350.24,
+          "x": 773.96,
+          "y": 178.86,
           "pinned": false
         },
         "term:hors de combat": {
-          "x": 66.1,
-          "y": 529.9,
+          "x": 707.38,
+          "y": 23,
           "pinned": false
         },
         "term:Common Article 3": {
-          "x": 190.33,
-          "y": 597,
+          "x": 556.49,
+          "y": 23,
           "pinned": false
         },
         "term:medical neutrality": {
-          "x": 309.26,
-          "y": 498.28,
+          "x": 401.4,
+          "y": 23,
           "pinned": false
         },
         "term:starvation as a method of warfare": {
-          "x": 605.13,
-          "y": 375.93,
-          "pinned": false
+          "x": 305.25,
+          "y": 339.28,
+          "pinned": true
         },
         "term:explosive weapons in populated areas": {
-          "x": 670.1,
-          "y": 118.64,
-          "pinned": false
+          "x": 289.85,
+          "y": 584.42,
+          "pinned": true
         },
         "term:selective interpretation": {
-          "x": 787.08,
-          "y": 519.14,
+          "x": 117.91,
+          "y": 255.62,
           "pinned": false
         },
         "term:attacks on health care": {
-          "x": 610.68,
-          "y": 597,
+          "x": 264.64,
+          "y": 130.42,
           "pinned": false
         },
         "term:detention of medical personnel": {
-          "x": 842.07,
-          "y": 308.11,
+          "x": 119.79,
+          "y": 473.7,
           "pinned": false
         },
         "term:genocide": {
-          "x": 313.51,
-          "y": 157.19,
+          "x": 522.22,
+          "y": 511.92,
           "pinned": false
         },
         "term:the Genocide Convention": {
-          "x": 171.32,
-          "y": 188.48,
-          "pinned": false
+          "x": 718.64,
+          "y": 527.26,
+          "pinned": true
         },
         "term:the duty to prevent": {
-          "x": 461.57,
-          "y": 23,
+          "x": 746.72,
+          "y": 653.66,
           "pinned": false
         },
         "term:political groups": {
-          "x": 129.33,
-          "y": 23,
+          "x": 709.65,
+          "y": 326.88,
           "pinned": false
         },
         "term:OHCHR": {
-          "x": 296.83,
-          "y": 244.57,
+          "x": 442.88,
+          "y": 464.75,
           "pinned": false
         },
         "term:genocide accusations": {
-          "x": 290.72,
-          "y": 23,
-          "pinned": false
-        },
-        "term:military necessity": {
-          "x": 436.68,
-          "y": 597,
+          "x": 837.42,
+          "y": 425.49,
           "pinned": false
         },
         "term:intent to destroy": {
-          "x": 399.74,
-          "y": 368.54,
+          "x": 529.21,
+          "y": 385.36,
           "pinned": false
         },
         "term:crimes against humanity": {
-          "x": 451.85,
-          "y": 202.53,
+          "x": 546.41,
+          "y": 646.98,
+          "pinned": true
+        },
+        "term:patients and staff": {
+          "x": 453.68,
+          "y": 175.53,
           "pinned": false
         }
       },
@@ -463,55 +496,55 @@ puzzle.layout = {
         "boundsViolations": 0,
         "lineCrossings": 0,
         "edgeNodeIntersections": 0,
-        "totalLength": 4125.29,
-        "score": 4125.285060711927
+        "totalLength": 4515.95,
+        "score": 4515.945790698646
       },
-      "solutionLayout": "pretty",
+      "solutionLayout": null,
       "capturedSolved": true,
-      "source": "auto",
       "fixed": true,
-      "savedAt": "2026-10-08T01:31:04.221Z"
+      "source": "author",
+      "savedAt": "2026-12-26T00:25:26.020Z"
     },
     "sets": {
       "schemaVersion": 1,
       "puzzleId": "erosion-of-the-floor",
-      "puzzleRevision": "fnv1a32:5eb48fc7",
+      "puzzleRevision": "fnv1a32:b45005be",
       "board": {
-        "width": 1050,
-        "height": 780
+        "width": 1060,
+        "height": 680
       },
       "stripHeight": 16,
       "circles": {
         "cluster:0": {
-          "x": 238.75,
-          "y": 310.37,
+          "x": 194.34,
+          "y": 270.55,
           "pinned": false
         },
         "cluster:1": {
-          "x": 525,
-          "y": 573.26,
+          "x": 533.92,
+          "y": 505.69,
           "pinned": false
         },
         "cluster:2": {
-          "x": 811.25,
-          "y": 310.37,
-          "pinned": false
+          "x": 870.76,
+          "y": 212.66,
+          "pinned": true
         }
       },
       "bridges": {
-        "term:military necessity": {
-          "x": 256.23,
-          "y": 493.86,
-          "pinned": false
-        },
         "term:intent to destroy": {
-          "x": 571.96,
-          "y": 345.65,
-          "pinned": false
+          "x": 623.74,
+          "y": 251.06,
+          "pinned": true
         },
         "term:crimes against humanity": {
-          "x": 823.34,
-          "y": 506.11,
+          "x": 823.48,
+          "y": 438.77,
+          "pinned": false
+        },
+        "term:patients and staff": {
+          "x": 290.59,
+          "y": 461.66,
           "pinned": false
         }
       },
@@ -540,6 +573,31 @@ puzzle.layout = {
           "genocide accusations"
         ]
       },
+      "memberOrders": {
+        "cluster:0": [
+          "hors de combat",
+          "Common Article 3",
+          "precaution in attack",
+          "medical neutrality",
+          "proportionality",
+          "distinction"
+        ],
+        "cluster:1": [
+          "attacks on health care",
+          "starvation as a method of warfare",
+          "explosive weapons in populated areas",
+          "detention of medical personnel",
+          "selective interpretation"
+        ],
+        "cluster:2": [
+          "OHCHR",
+          "the duty to prevent",
+          "the Genocide Convention",
+          "genocide accusations",
+          "political groups",
+          "genocide"
+        ]
+      },
       "metrics": {
         "hardOverlaps": 0,
         "circleOverlaps": 0,
@@ -551,129 +609,131 @@ puzzle.layout = {
         "lineCrossings": 0,
         "lineHeadingIntersections": 0,
         "lineCircleIntersections": 0,
-        "totalLength": 404.67210379114255
+        "edgeNodeIntersections": 0,
+        "totalLength": 1077.034360465378
       },
       "solutionLayout": "pretty",
       "capturedSolved": true,
-      "source": "auto",
       "fixed": true,
-      "savedAt": "2026-10-08T01:31:06.678Z"
+      "source": "author",
+      "savedAt": "2026-12-26T00:26:49.008Z"
     },
     "star": {
       "schemaVersion": 1,
       "puzzleId": "erosion-of-the-floor",
-      "puzzleRevision": "fnv1a32:5eb48fc7",
+      "puzzleRevision": "fnv1a32:b45005be",
       "board": {
-        "width": 960,
-        "height": 620
+        "width": 1060,
+        "height": 680
       },
       "nodes": {
         "term:distinction": {
-          "x": 64.4,
-          "y": 97.33
+          "x": 186.76,
+          "y": 76.23
         },
         "term:proportionality": {
-          "x": 506.8,
-          "y": 139.63
+          "x": 556.8,
+          "y": 169.63
         },
         "term:precaution in attack": {
-          "x": 340.23,
-          "y": 22
+          "x": 384.22,
+          "y": 41.95
         },
         "term:hors de combat": {
-          "x": 177.63,
-          "y": 162.71
+          "x": 211.6,
+          "y": 183.69
         },
         "term:Common Article 3": {
-          "x": 532.89,
-          "y": 22
+          "x": 582.89,
+          "y": 67
         },
         "term:medical neutrality": {
-          "x": 187.09,
-          "y": 202.69
+          "x": 370.37,
+          "y": 235.69
         },
         "term:starvation as a method of warfare": {
-          "x": 568.95,
-          "y": 590.19
+          "x": 685.08,
+          "y": 614
         },
         "term:explosive weapons in populated areas": {
-          "x": 520.1,
-          "y": 318.14
+          "x": 683.32,
+          "y": 343.13
         },
         "term:selective interpretation": {
-          "x": 754.68,
-          "y": 413.49
+          "x": 951.52,
+          "y": 397.4
         },
         "term:attacks on health care": {
-          "x": 870.7,
-          "y": 285.12
+          "x": 881.61,
+          "y": 263.02
         },
         "term:detention of medical personnel": {
-          "x": 823.94,
-          "y": 598
+          "x": 930.61,
+          "y": 577.93
         },
         "term:genocide": {
-          "x": 219.81,
-          "y": 380.2
+          "x": 318.9,
+          "y": 387.16
         },
         "term:the Genocide Convention": {
-          "x": 92.45,
-          "y": 295.37
+          "x": 137.39,
+          "y": 364.44
         },
         "term:the duty to prevent": {
-          "x": 79.85,
-          "y": 527.22
+          "x": 92.73,
+          "y": 565.24
         },
         "term:political groups": {
-          "x": 368.57,
-          "y": 598
+          "x": 357.45,
+          "y": 554.89
         },
         "term:OHCHR": {
-          "x": 35.75,
-          "y": 409
+          "x": 67.67,
+          "y": 464.05
         },
         "term:genocide accusations": {
-          "x": 199.65,
-          "y": 598
-        },
-        "term:military necessity": {
-          "x": 433.14,
-          "y": 257.9
+          "x": 231.62,
+          "y": 617.01
         },
         "term:intent to destroy": {
-          "x": 387.51,
-          "y": 485.44
+          "x": 504.64,
+          "y": 515.44
         },
         "term:crimes against humanity": {
-          "x": 384.32,
-          "y": 389.36
+          "x": 562.56,
+          "y": 427.38
+        },
+        "term:patients and staff": {
+          "x": 647.8,
+          "y": 252.5
         },
         "cluster:0": {
-          "x": 319.3,
-          "y": 156.62
+          "x": 370.3,
+          "y": 136.52
         },
         "cluster:1": {
-          "x": 558.69,
-          "y": 376.55
+          "x": 807.08,
+          "y": 484.71
         },
         "cluster:2": {
-          "x": 202.96,
-          "y": 448.14
+          "x": 252.96,
+          "y": 478.14
         }
       },
       "metrics": {
         "lineCrossings": 0,
         "edgeNodeIntersections": 0,
+        "edgeTitleIntersections": 0,
         "overlaps": 0
       },
-      "source": "auto",
-      "savedAt": "2026-10-08T01:31:09.481Z"
+      "source": "author",
+      "savedAt": "2026-12-26T00:26:09.271Z"
     }
   },
   "board": {
-    "sizeFactor": 1,
-    "source": "auto",
-    "savedAt": "2026-10-08T01:31:01.582Z"
+    "sizeFactor": 1.1,
+    "source": "author",
+    "savedAt": "2026-12-25T23:24:57.022Z"
   }
 };
 puzzle.starLayout = puzzle.layout?.modes?.star || null;

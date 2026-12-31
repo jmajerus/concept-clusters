@@ -4,8 +4,8 @@
   "category": "peace-conflict-studies",
   "categories": [
     "peace-conflict-studies",
-    "political-science",
-    "history-society"
+    "history-society",
+    "political-science"
   ],
   "subcategories": {
     "peace-conflict-studies": "atrocity-genocide",
@@ -35,7 +35,7 @@
       "id": "mandate-ceiling",
       "name": "The Mandate Ceiling",
       "color": "teal",
-      "fact": "On January 11, 1994, UNAMIR's force commander cabled UN headquarters that an informant had revealed plans to register Tutsi civilians in Kigali for what he called their extermination, and asked permission to raid the arms caches being stockpiled for it; the reply, drafted in Kofi Annan's own peacekeeping department, ordered him to take no action, calling the proposed raid 'beyond the mandate entrusted to UNAMIR.'",
+      "fact": "On January 11, 1994, UNAMIR's force commander cabled UN headquarters that an informant had revealed plans to register Tutsi civilians in Kigali for what he called their extermination, and announced that he intended to act within 36 hours against the arms caches being stockpiled for it, asking for guidance only on how to protect the informant; the reply, drafted in Kofi Annan's own peacekeeping department, ordered him to take no action, calling the proposed raid 'beyond the mandate entrusted to UNAMIR.'",
       "termInfo": {
         "Chapter VI Mandate": {
           "text": "The UN Charter provision governing peaceful dispute settlement, under which most peacekeeping missions -- including UNAMIR -- operate: consent-based, and without authority to use force beyond self-defense.",
@@ -46,10 +46,14 @@
           ]
         },
         "Genocide Fax": {
-          "text": "The January 11, 1994 cable in which Dallaire relayed an informant's warning of a planned mass killing and requested permission to seize weapons caches -- a request UN headquarters denied.",
+          "text": "The January 11, 1994 cable in which Dallaire relayed an informant's warning of a planned mass killing and announced that he would move against the weapons caches within 36 hours. UN headquarters ordered him not to.",
           "links": [
             {
               "href": "https://www.ushmm.org/genocide-prevention/countries/rwanda/turning-points/genocide-fax-part-i"
+            },
+            {
+              "href": "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB452/",
+              "label": "National Security Archive: What we know now about the Genocide Fax"
             }
           ]
         },
@@ -97,13 +101,22 @@
       "id": "withdrawal",
       "name": "The Withdrawal",
       "color": "amber",
-      "fact": "Ten days after ten Belgian peacekeepers were murdered guarding Rwanda's prime minister, the Security Council voted unanimously to cut UNAMIR from 2,500 troops to a token force of 270 -- even as the Secretary-General warned that the human cost of a full withdrawal 'could be very severe.'",
+      "fact": "Two weeks after ten Belgian peacekeepers were murdered guarding Rwanda's prime minister, the Security Council voted unanimously to cut UNAMIR from 2,500 troops to a token force of 270 -- even as the Secretary-General warned that the human cost of a full withdrawal 'could be very severe.'",
       "termInfo": {
         "Boutros-Ghali's Warning": {
-          "text": "UN Secretary-General Boutros Boutros-Ghali's own preference was for reinforcement, not withdrawal; he later called the Council's decision a 'scandal.'",
+          "text": "On April 20, 1994, UN Secretary-General Boutros Boutros-Ghali gave the Council three options: massive reinforcement, a force of about 270, or complete withdrawal. His report opposed only withdrawal. He later said that he had preferred reinforcement, and the UN's own inquiry found that he could have done more to argue for it. In May he called the world's response to the genocide a 'scandal' and said that he had failed too.",
           "links": [
             {
-              "href": "https://cissm.umd.edu/sites/default/files/2019-08/rwanda.pdf"
+              "href": "https://peacekeeping.un.org/sites/default/files/past/unamirFT.htm",
+              "label": "UN Peacekeeping: the three options of April 20, 1994"
+            },
+            {
+              "href": "https://reliefweb.int/report/rwanda/report-independent-inquiry-actions-united-nations-during-1994-genocide-rwanda",
+              "label": "UN Independent Inquiry on Rwanda (1999)"
+            },
+            {
+              "href": "https://newint.org/features/1994/12/05/doing",
+              "label": "Lindsey Hilsum, \"What on earth were they doing?\" (New Internationalist, 1994)"
             }
           ]
         },
@@ -170,7 +183,7 @@
           ]
         },
         "Christine Shelley": {
-          "text": "The State Department spokesperson who, in an April 1994 press briefing, repeatedly declined to say how many killings would constitute genocide.",
+          "text": "The State Department spokesperson who, asked at a press briefing on June 10, 1994 how many acts of genocide it takes to make genocide, said it was not a question she was in a position to answer.",
           "links": [
             {
               "href": "https://www.democracynow.org/2014/4/7/refusing_to_call_it_genocide_documents"
@@ -227,9 +240,7 @@
         "withdrawal"
       ],
       "fact": "Ten Belgian peacekeepers were murdered on April 7 while guarding Rwanda's prime minister -- proof that a Chapter VI mandate offered no real protection even to UNAMIR's own troops -- and Belgium's resulting withdrawal became the immediate pressure behind the Security Council's vote two weeks later to shrink the whole mission.",
-      "info": {
-        "text": "The specific killing that connected a legal limit on the mission's authority to the political decision to shrink it rather than reinforce it."
-      },
+      "info": "The specific killing that connected a legal limit on the mission's authority to the political decision to shrink it rather than reinforce it.",
       "relationKind": "dynamic",
       "idealTerms": {
         "mandate-ceiling": "Chapter VI Mandate",
@@ -323,7 +334,7 @@
         "Christopher's Authorization"
       ],
       "reasons": {
-        "Boutros-Ghali's Warning": "The Secretary-General's own preference for reinforcement was overridden by the same vote it was addressed to.",
+        "Boutros-Ghali's Warning": "His report put massive reinforcement, and the human cost of leaving, in front of the Council the day before it voted to cut the force.",
         "National Intelligence Daily": "Classified briefings were using the word 'genocide' internally weeks before any public official would say it."
       }
     },
@@ -345,7 +356,7 @@
     "summary": "Context on the UN and U.S. decisions that shaped the international response to the 1994 Rwandan genocide.",
     "estimatedMinutes": 4,
     "content": {
-      "text": "## A warning, withheld\n\nIn January 1994, the force commander of a small UN peacekeeping mission in Rwanda learned of a plan to register and exterminate the country's Tutsi minority. He asked permission to raid the weapons caches being stockpiled for it. New York said no -- the plan was beyond his mandate.\n\nTen weeks later, the killing began. Ten Belgian peacekeepers were murdered on its first morning. Two weeks after that, the same Security Council that had authorized the mission voted to shrink it by ninety percent. And in Washington, State Department officials spent the following six weeks explaining, in careful non-answers, why they could not quite say the word for what was happening -- because saying it might have meant having to do something about it.\n\nNone of this was secret at the time. All of it is documented now, in declassified cables, Security Council votes, and press-briefing transcripts. This puzzle traces three separate, ordinary-seeming bureaucratic decisions that, together, added up to the world watching a genocide it had the information -- and arguably the ability -- to stop.\n\n**Before you start:** what's the difference between not knowing something is happening, and knowing it but not naming it?"
+      "text": "## A warning, withheld\r\n\r\nIn January 1994, the force commander of a small UN peacekeeping mission in Rwanda learned of a plan to register and exterminate the country's Tutsi minority. He told New York that he intended to act within 36 hours against the weapons caches being stockpiled for it. New York ordered him not to -- the raid was beyond his mandate.\r\n\r\nTwelve weeks later, the killing began. Ten Belgian peacekeepers were murdered on its first morning. Two weeks after that, the same Security Council that had authorized the mission voted to shrink it by ninety percent. And in Washington, State Department officials spent the following six weeks explaining, in careful non-answers, why they could not quite say the word for what was happening -- because saying it might have meant having to do something about it.\r\n\r\nNone of this was secret at the time. All of it is documented now, in declassified cables, Security Council votes, and press-briefing transcripts. This puzzle traces three separate, ordinary-seeming bureaucratic decisions that, together, added up to the world watching a genocide it had the information -- and arguably the ability -- to stop.\r\n\r\n**Before you start:** what's the difference between not knowing something is happening, and knowing it but not naming it?"
     },
     "links": [
       {
@@ -362,7 +373,8 @@
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Claude"
+        "name": "Claude (Opus 5.6)",
+        "kind": "generative"
       }
     ]
   }

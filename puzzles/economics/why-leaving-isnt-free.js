@@ -31,6 +31,27 @@ const puzzle = definePuzzle(import.meta.url, {
         "title": "New Market Power Models and Sex Differences in Pay",
         "author": "Michael R. Ransom and Ronald L. Oaxaca",
         "year": "2010"
+      },
+      {
+        "title": "Private Government: How Employers Rule Our Lives (and Why We Don't Talk about It)",
+        "author": "Anderson, Elizabeth",
+        "publisher": "Princeton University Press",
+        "year": "2017",
+        "pages": "chap. 2"
+      },
+      {
+        "title": "Minimum Wages and Employment: A Case Study of the Fast-Food Industry in New Jersey and Pennsylvania",
+        "author": "Card, David, and Alan B. Krueger",
+        "publisher": "American Economic Review, 84(4)",
+        "year": "1994",
+        "pages": "pp. 772-793"
+      },
+      {
+        "title": "Minimum Wages and Employment: A Case Study of the Fast-Food Industry in New Jersey and Pennsylvania: Comment",
+        "author": "Neumark, David, and William Wascher",
+        "publisher": "American Economic Review, 90(5)",
+        "year": "2000",
+        "pages": "pp. 1362-1396"
       }
     ]
   },
@@ -60,7 +81,7 @@ const puzzle = definePuzzle(import.meta.url, {
       "id": "cluster-room",
       "name": "The room this buys an employer",
       "color": "blue",
-      "fact": "Every one of these frictions translates into something an employer can measure, whether or not any employer sits down to calculate it. Labor economists estimate it directly, and the numbers are not small: a widely cited range puts the gap between what workers are paid and what they actually produce at fifteen to fifty percent, entirely attributable to the room frictions create.",
+      "fact": "Every one of these frictions translates into something an employer can measure, whether or not any employer sits down to calculate it. Labor economists measure it through the elasticity of the labor supply a firm faces: the lower that elasticity, the wider the gap between what workers produce and what they are paid. In the simplest model, a firm facing an elasticity of 4 pays 80 cents for every dollar a worker's labor earns it; at 1.5, it pays 60 cents.",
       "terms": [
         "labor supply elasticity",
         "wage markdown",
@@ -73,7 +94,9 @@ const puzzle = definePuzzle(import.meta.url, {
       "termInfo": {
         "employer concentration": "How few employers a worker is realistically choosing among in their own local labor market -- the more concentrated, the wider the room to underpay.",
         "labor supply elasticity": "How sharply a firm's workforce shrinks in response to a wage cut. A market with true competition has a very high number here; Manning's evidence puts most real labor markets far below it.",
-        "wage markdown": "The gap between what a worker is paid and what they actually produce, directly attributable to how costly leaving is. Estimated in the literature at anywhere from fifteen to fifty percent."
+        "wage markdown": {
+          "text": "The gap between what a worker is paid and what they actually produce, directly attributable to how costly leaving is. The less elastic the labor supply a firm faces, the larger it gets."
+        }
       },
       "info": "What the friction is worth to an employer, measured directly rather than assumed away."
     },
@@ -102,7 +125,7 @@ const puzzle = definePuzzle(import.meta.url, {
       "id": "cluster-textbook",
       "name": "What the textbook gets wrong",
       "color": "magenta",
-      "fact": "Manning opens his book with a simple provocation: what happens if an employer cuts wages by one cent? The standard competitive model has an answer, and it is wrong often enough to matter. Once monopsony is taken seriously, several results the textbook treats as settled come out differently -- most consequentially, what a minimum wage actually does to employment.",
+      "fact": "Manning opens his book with a simple provocation: what happens if an employer cuts wages by one cent? The standard competitive model has an answer, and Manning argues it is wrong often enough to matter. Once monopsony is taken seriously, several results the textbook treats as settled come out differently -- most consequentially, what a minimum wage actually does to employment.",
       "terms": [
         "the competitive benchmark",
         "the minimum-wage puzzle",
@@ -168,7 +191,7 @@ const puzzle = definePuzzle(import.meta.url, {
         1,
         3
       ],
-      "fact": "If a wage is already sitting below what the worker actually produces -- marked down by exactly as much as the friction allows -- then a minimum wage set between the marked-down wage and the true competitive one does not price anyone out of a job. It simply claws back part of what the friction let the employer keep. That is the standard model's blind spot: it has no room for a wage that was too low to begin with.",
+      "fact": "If a wage is already sitting below what the worker actually produces -- marked down by exactly as much as the friction allows -- then a minimum wage set between the marked-down wage and the true competitive one does not price anyone out of a job. It simply claws back part of what the friction let the employer keep. That, Manning argues, is the standard model's blind spot: it has no room for a wage that was too low to begin with.",
       "info": "Why a wage floor set inside the markdown can raise pay without costing jobs, against the textbook prediction that any floor above the market wage destroys employment.",
       "relationKind": "contrast",
       "idealTerms": [
@@ -226,6 +249,16 @@ const puzzle = definePuzzle(import.meta.url, {
       }
     }
   ],
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "What it costs to walk away",
+    "summary": "Alan Manning's argument that labor markets are full of friction: because leaving a job takes time, money, and risk, he argues, employers can pay less than workers produce, most of all where alternatives are few, and that changes what a minimum wage does. Economists still debate how far the argument reaches.",
+    "estimatedMinutes": 6,
+    "content": {
+      "mediaType": "text/markdown",
+      "text": "::: {.epigraph}\nThis is like saying that Mussolini was not a dictator, because Italians could emigrate.\n\n— Elizabeth Anderson, *Private Government*\n:::\n\nThe standard textbook model of a labor market rests on one assumption: a worker paid less than they could earn elsewhere leaves, at once. The economist Alan Manning built *Monopsony in Motion* (2003) on how rarely that happens, and on what he thinks follows when it doesn't. What follows here sets out his argument as he makes it. Labor economists still disagree about how much of the real labor market it describes.\n\n## The one-cent question\n\nManning starts from a thought experiment, **the one-cent question**: if an employer cut every wage by one cent, how many workers would quit? In **the competitive benchmark**, the model much of labor economics was built on, the answer is all of them. Workers in that model move instantly and at no cost, so an employer paying even slightly below the market wage loses its whole workforce. Manning's answer is that almost nobody would leave, and certainly not that afternoon. Most of his book follows from taking that answer seriously.\n\n## Why leaving costs something\n\nManning points to several kinds of friction that hold people in place. **Search frictions** are the time and effort it takes just to learn whether a better job exists. **Imperfect information** means not knowing with any confidence what other employers really pay, or whether an advertised wage will survive the interview. **Mobility costs** are what the move itself costs: relocating, retraining, rearranging a household built around the current job. Until all of that is settled, he argues, a pay cut that ought to empty the building mostly doesn't.\n\n## The room this gives an employer\n\nIn Manning's account, each of those frictions becomes leverage. In the competitive model a firm faces a flat supply of labor at the market wage. Friction, he argues, tilts that line upward: the harder it is to leave, the further a firm can cut pay before anyone goes. That is **why the curve slopes up**, and on his view it is where an employer's power over wages comes from.\n\nThe slope can be estimated. **Labor supply elasticity** is how sharply a firm's workforce shrinks when it cuts pay. Under perfect competition it would be effectively infinite; the estimates Manning reviews put real firms well below that. The lower the number, the larger the **wage markdown**, the gap between what a worker's labor brings in and what the worker is paid. In the simplest version of the model, a firm facing an elasticity of 4 pays 80 cents for every dollar a worker's labor earns it; at an elasticity of 1.5, it pays 60 cents. **Employer concentration**, meaning how few employers a worker can realistically choose among nearby, widens the room further.\n\n::: {.note .definition}\n**Monopsony** is monopoly's mirror image: market power held by a buyer instead of a seller. In labor markets the buyers are employers. Manning uses the word for any employer with some power to set wages, and his claim is that it doesn't take a company town: friction alone gives ordinary employers some of that power.\n:::\n\n## Where it lands hardest\n\nOn this account the markdown is uneven. It should run largest in **thin markets**, occupations with few employers within reach, such as hospital nursing, school teaching, or the one real employer in a mill town. Researchers look for it through **quit elasticity**, how much the quit rate moves when the wage changes, from which the labor supply elasticity a firm faces can be inferred.\n\n**The uneven cost of leaving** has been studied most closely between men and women. Studying a chain of grocery stores in the southwestern United States, Michael Ransom and Ronald Oaxaca estimated a labor supply elasticity of about 2.7 for men and about 1.5 for women. A firm facing a less elastic supply from one group can pay that group less, and the pay gap the model predicts from those numbers comes close to the one observed in that chain. The study measured the difference; the usual explanation offered for it is that women's job moves are more tightly constrained, by commuting distance, caregiving, or a partner's career. If that is right, the group for whom leaving costs more is paid less for it, and part of the **gender wage gap** is a markdown.\n\n## Where Manning parts from the textbook\n\nManning doesn't treat the competitive model as a straw man. It is the model most economics students meet first, and he takes its predictions seriously enough to test them. The clearest concerns the minimum wage. In the competitive model every worker is already paid what their labor brings in, so a legal floor above that wage can only price some of them out: employers hire fewer people, and the low-paid workers the law meant to help lose jobs or hours.\n\nManning argues that monopsony changes this. In his model, an employer facing an upward-sloping supply curve has a reason to hire fewer people than it could use. Each extra hire means offering a higher wage, and in practice paying it to everyone already doing the same job, so the employer stops short, holding both pay and headcount below what a competitive market would set. A legal floor removes the reason to hold back. If the employer must pay the higher wage anyway, hiring fewer people no longer saves it anything, and in the model employment can rise instead of fall. **Raising the floor**, on this view, recovers part of what friction let the employer keep.\n\nThis is how Manning accounts for **the minimum-wage puzzle**. In the early 1990s David Card and Alan Krueger compared fast-food restaurants in New Jersey, which raised its minimum wage, with restaurants across the border in Pennsylvania, which didn't, and found that employment in New Jersey did not fall relative to Pennsylvania. The result was fiercely contested: David Neumark and William Wascher, working from different data, found the job losses the standard model predicts. Economists still disagree about how large the employment effects of minimum wages are, and about how much of the low-wage labor market monopsony describes. What Manning offered was a model in which Card and Krueger's finding would be expected rather than anomalous. It does not settle the empirical argument.\n\nManning also sets limits on his own case. In his model a floor helps only up to about the wage a competitive market would pay; set it well above what workers produce, and the job losses the textbook predicts come back. He applies the same reasoning to equal pay laws and to caps on working hours, and asks labor economists to judge such policies with a more open mind than a model in which every intervention is a distortion.\n\n::: {.note .insight}\nManning's point in a sentence: being free to leave is not the same as leaving being free. On his account, the more it costs to walk away, the less that freedom disciplines an employer, and the more of what a worker produces the employer keeps.\n:::"
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [

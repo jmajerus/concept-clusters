@@ -4,8 +4,8 @@
   "category": "peace-conflict-studies",
   "categories": [
     "peace-conflict-studies",
-    "political-science",
-    "history-society"
+    "history-society",
+    "political-science"
   ],
   "subcategories": {
     "peace-conflict-studies": "atrocity-genocide"
@@ -79,9 +79,7 @@
             }
           ]
         },
-        "Year Zero": {
-          "text": "The Khmer Rouge's claim to be restarting Cambodian history from a classless agrarian 'golden age,' which required eliminating the urban, educated, and religious classes it treated as remnants of a corrupt old society."
-        }
+        "Year Zero": "The Khmer Rouge's claim to be restarting Cambodian history from a classless agrarian 'golden age,' which required eliminating the urban, educated, and religious classes it treated as remnants of a corrupt old society."
       },
       "seeds": [
         "Lebensraum",
@@ -158,9 +156,7 @@
       "color": "blue",
       "fact": "'Special treatment' for murder, 'resettlement' for death marches, 'unbearable insecurity' for extermination, 'smashed' for executed -- each regime built a vocabulary that let its own officials, soldiers, and neighbors carry out killing without describing it to themselves as killing.",
       "termInfo": {
-        "Directive 7": {
-          "text": "Signed by Republika Srpska president Radovan Karadžić on March 8, 1995, this directive ordered VRS troops to create 'an unbearable situation of total insecurity with no hope of further survival' for Srebrenica's and Žepa's inhabitants -- a policy outcome named without naming the killing that would produce it."
-        },
+        "Directive 7": "Signed by Republika Srpska president Radovan Karadžić on March 8, 1995, this directive ordered VRS troops to create 'an unbearable situation of total insecurity with no hope of further survival' for Srebrenica's and Žepa's inhabitants -- a policy outcome named without naming the killing that would produce it.",
         "Sonderbehandlung": {
           "text": "German for 'special treatment' -- the term Nazi administrative documents, including the Wannsee Protocol, used in place of 'murder' or 'extermination.'",
           "links": [
@@ -215,9 +211,7 @@
             }
           ]
         },
-        "hidden enemies": {
-          "text": "By 1976, Khmer Rouge leadership had grown convinced that 'hidden enemies' had infiltrated the revolution; suspicion alone, with no evidence of any act, became sufficient grounds for execution, driving purges that killed thousands of the party's own cadres alongside civilians."
-        },
+        "hidden enemies": "By 1976, Khmer Rouge leadership had grown convinced that 'hidden enemies' had infiltrated the revolution; suspicion alone, with no evidence of any act, became sufficient grounds for execution, driving purges that killed thousands of the party's own cadres alongside civilians.",
         "the stab-in-the-back myth": {
           "text": "The false claim, embraced across the German nationalist right after 1918, that Germany's WWI defeat was caused by domestic betrayal rather than military failure; Jews were cast as chief among the 'traitors,' a founding grievance Nazi propaganda built on for two decades before the Holocaust.",
           "links": [
@@ -304,9 +298,7 @@
         "grievance-fused-to-objective"
       ],
       "fact": "The disproportionate incident supplies the public justification; the strategic objective supplies the actual motive. A corridor, a living space, a classless utopia, and a remade national economy were never publicly named as the reason -- a raid, a betrayal myth, or a hidden enemy was named instead, and did the work of making the deeper objective sayable as self-defense.",
-      "info": {
-        "text": "The mechanism by which a disproportionate grievance is made to stand in publicly for an objective that could not be stated as plainly."
-      },
+      "info": "The mechanism by which a disproportionate grievance is made to stand in publicly for an objective that could not be stated as plainly.",
       "relationKind": "dynamic",
       "direction": {
         "kind": "through",
@@ -363,9 +355,7 @@
         "ordinary-bureaucracy"
       ],
       "fact": "Administrative classification and the claim that a group is less than human don't arrive in a fixed order -- Gregory Stanton's own staged model of genocide places classification before dehumanization, not after. Rwanda's Hutu-Tutsi-Twa identity cards were a Belgian colonial-era classification already six decades old when Hutu Power radio's dehumanizing broadcasts began; Nazi Germany's Nuremberg Laws, by contrast, formally classified 'Jewish' by ancestry only after antisemitic dehumanizing rhetoric had circulated in party doctrine for over a decade. Whichever comes first, once a dehumanizing claim also has a form, a stamp, and a file, ordinary bureaucrats can act on it without any one of them personally deciding who counts as human.",
-      "info": {
-        "text": "The administrative act of converting a category into an official, recorded classification. Whether that category was already dehumanized or became so afterward varies by case -- this board's own cases run in both directions."
-      },
+      "info": "The administrative act of converting a category into an official, recorded classification. Whether that category was already dehumanized or became so afterward varies by case -- this board's own cases run in both directions.",
       "relationKind": "cross-cutting"
     },
     {
@@ -376,9 +366,7 @@
         "disproportion-cited-as-origin"
       ],
       "fact": "A raid, a lost war, or an unproven suspicion involved specific people -- or, in the case of a war-defeat myth, no one at all -- but the response held the whole group responsible: an entire population was blamed for what a few of its members did, or were accused of doing. The order isn't fixed here either: the stab-in-the-back myth took hold in Germany more than a decade before Nazi doctrine had fully worked out its dehumanizing vocabulary, so collective blame can build toward a dehumanizing claim as easily as it can build on one already made. Either way, treating a population as a single undifferentiated mass is what lets a disproportionate grievance scale from one incident to an entire people.",
-      "info": {
-        "text": "The attribution of an act, or an alleged act, to an entire group rather than to the individuals responsible for it -- an external judgment imposed on the group, not a claim about anyone's actual moral state. Closely related to dehumanization, without a fixed order between them."
-      },
+      "info": "The attribution of an act, or an alleged act, to an entire group rather than to the individuals responsible for it -- an external judgment imposed on the group, not a claim about anyone's actual moral state. Closely related to dehumanization, without a fixed order between them.",
       "relationKind": "cross-cutting"
     }
   ],
@@ -449,9 +437,6 @@
     }
   ],
   "relatedPuzzles": {
-    "info": {
-      "text": "A detailed, single-case account of one of this puzzle's five sampled mechanisms."
-    },
     "entries": [
       {
         "id": "beyond-the-mandate",
@@ -467,7 +452,13 @@
     "title": "Before You Begin: One Impulse, Many Vocabularies",
     "estimatedMinutes": 5,
     "content": {
-      "text": "## One impulse, many vocabularies\n\nFive genocides -- Ottoman Armenia, Nazi Germany, Khmer Rouge Cambodia, Hutu Power Rwanda, Bosnian Serb Srebrenica -- share no era, ideology, or geography. Genocide studies has a name for what they do share: dehumanization -- the declaration that a target group falls outside the boundary of who counts as fully human, and therefore outside the rules of moral concern that would otherwise apply to killing them.\n\nWhat changes from case to case is only the vocabulary supplying that declaration. Nazi race science called Jews, Roma, and Slavs Untermenschen. Hutu Power radio called Tutsi neighbors inyenzi -- cockroaches. Ottoman officials called Armenians harmful microbes infecting the nation's body, a disease requiring a doctor's treatment. A Bosnian Serb leader called Bosnian Muslims a genetic defect. Four eras, four unconnected vocabularies -- race science, entomology, medicine, genetics -- reaching for the same underlying claim by different routes: this group does not fully belong to the species whose members deserve protection.\n\nThis puzzle traces the architecture a state or movement built -- the objective, the directive, the propaganda category, the administrative apparatus. Christopher Browning's study of a single Holocaust killing unit found individual men complying under peer pressure and duress, without needing full personal conviction -- but that's a claim about behavior in the moment, a different question from what built the architecture those men already stood inside. Some sense that the targeted group counted for less had almost certainly already filtered through the surrounding culture before that architecture was ever built -- a slogan like Untermenschen or inyenzi usually crystallizes a prejudice already circulating, rather than inventing it from nothing. The specific, coined slogans traced here aren't always first in the documented paper trail, though: in these five cases, classification and collective blame each precede a slogan in one instance and follow it in another.\n\nNone of this makes the people who built and ran these machines less responsible for choosing to believe it, or for building the machinery that made it easy to believe. If anything, it's a harder conclusion to sit with than \"they were monsters\": the capacity these five cases required wasn't rare. A plausible-sounding vocabulary, and a structure willing to act on it, were enough.\n\n**Before you start:** if the same move recurs under this many different vocabularies, what should that suggest about which words are worth watching for now?"
+      "text": "## One impulse, many vocabularies\r\n\r\nFive genocides -- Ottoman Armenia, Nazi Germany, Khmer Rouge Cambodia, Hutu Power Rwanda, Bosnian Serb Srebrenica -- share no era, ideology, or geography. Genocide studies has a name for what they do share: dehumanization -- the declaration that a target group falls outside the boundary of who counts as fully human, and therefore outside the rules of moral concern that would otherwise apply to killing them.\r\n\r\nWhat changes from case to case is only the vocabulary supplying that declaration. Nazi race science called Jews, Roma, and Slavs Untermenschen. Hutu Power radio called Tutsi neighbors inyenzi -- cockroaches. Ottoman officials called Armenians harmful microbes infecting the nation's body, a disease requiring a doctor's treatment. A Bosnian Serb leader called Bosnian Muslims a genetic defect. Four eras, four unconnected vocabularies -- race science, entomology, medicine, genetics -- reaching for the same underlying claim by different routes: this group does not fully belong to the species whose members deserve protection.\r\n\r\nThis puzzle traces the architecture a state or movement built -- the objective, the directive, the propaganda category, the administrative apparatus. Christopher Browning's study of a single Holocaust killing unit found individual men complying under peer pressure and duress, without needing full personal conviction -- but that's a claim about behavior in the moment, a different question from what built the architecture those men already stood inside. Some sense that the targeted group counted for less had almost certainly already filtered through the surrounding culture before that architecture was ever built -- a slogan like Untermenschen or inyenzi usually crystallizes a prejudice already circulating, rather than inventing it from nothing. The specific, coined slogans traced here aren't always first in the documented paper trail, though: in these five cases, classification and collective blame each precede a slogan in one instance and follow it in another.\r\n\r\nNone of this makes the people who built and ran these machines less responsible for choosing to believe it, or for building the machinery that made it easy to believe. If anything, it's a harder conclusion to sit with than \"they were monsters\": the capacity these five cases required wasn't rare. A plausible-sounding vocabulary, and a structure willing to act on it, were enough.\r\n\r\n**Before you start:** if the same move recurs under this many different vocabularies, what should that suggest about which words are worth watching for now?"
+    },
+    "article": {
+      "url": "https://essay.majerus.us/what-the-grammar-made-sayable/",
+      "title": "What the Grammar Made Sayable",
+      "summary": "How five twentieth-century genocides built the same machinery of objective, pretext, dehumanization, euphemism, and bureaucracy—what that machinery did to the people trapped inside it—and how denial and bystander silence shield atrocities today.",
+      "estimatedMinutes": 35
     }
   },
   "provenance": {

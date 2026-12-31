@@ -3,7 +3,7 @@
 
 import { definePuzzle } from "../../modules/puzzleManifest.js";
 
-export default definePuzzle(import.meta.url, {
+const puzzle = definePuzzle(import.meta.url, {
   "id": "architecture-carving-enclosure",
   "title": "Carving and Enclosing: Mass, Void, and Threshold",
   "category": "architecture",
@@ -42,24 +42,12 @@ export default definePuzzle(import.meta.url, {
         "void"
       ],
       "termInfo": {
-        "addition": {
-          "text": "Placing volumes together so their massing composes the whole."
-        },
-        "extrusion": {
-          "text": "Stretching one profile along a path to generate walls, vaults, and bars of space."
-        },
-        "mass": {
-          "text": "The solid material of a building, shaped and arranged to enclose space."
-        },
-        "solid": {
-          "text": "Matter that is full rather than hollow; the positive to void's negative."
-        },
-        "subtraction": {
-          "text": "Removing matter to make occupiable emptiness: cutting courts, niches, and openings."
-        },
-        "void": {
-          "text": "Emptiness treated as a building material: rooms, courts, and openings carved from mass."
-        }
+        "addition": "Placing volumes together so their massing composes the whole.",
+        "extrusion": "Stretching one profile along a path to generate walls, vaults, and bars of space.",
+        "mass": "The solid material of a building, shaped and arranged to enclose space.",
+        "solid": "Matter that is full rather than hollow; the positive to void's negative.",
+        "subtraction": "Removing matter to make occupiable emptiness: cutting courts, niches, and openings.",
+        "void": "Emptiness treated as a building material: rooms, courts, and openings carved from mass."
       }
     },
     {
@@ -80,24 +68,12 @@ export default definePuzzle(import.meta.url, {
         "wall"
       ],
       "termInfo": {
-        "colonnade": {
-          "text": "A row of columns carrying a roof, edging open space with a permeable boundary."
-        },
-        "courtyard": {
-          "text": "An outdoor room walled by building, open only to the sky."
-        },
-        "facade": {
-          "text": "A building's outer face, announcing the boundary between street and interior."
-        },
-        "gate": {
-          "text": "A controlled opening that admits entry and marks arrival."
-        },
-        "threshold": {
-          "text": "The charged line of crossing between inside and outside, often thickened into steps, gates, or porches."
-        },
-        "wall": {
-          "text": "The plane that divides inside from outside and carries a building's openings."
-        }
+        "colonnade": "A row of columns carrying a roof, edging open space with a permeable boundary.",
+        "courtyard": "An outdoor room walled by building, open only to the sky.",
+        "facade": "A building's outer face, announcing the boundary between street and interior.",
+        "gate": "A controlled opening that admits entry and marks arrival.",
+        "threshold": "The charged line of crossing between inside and outside, often thickened into steps, gates, or porches.",
+        "wall": "The plane that divides inside from outside and carries a building's openings."
       }
     }
   ],
@@ -148,9 +124,6 @@ export default definePuzzle(import.meta.url, {
     }
   ],
   "relatedPuzzles": {
-    "info": {
-      "text": "Two boards on how built form shapes space: first carving voids and drawing boundaries, then sequencing movement and tuning light and proportion."
-    },
     "entries": [
       {
         "id": "architecture-moving-through-light",
@@ -162,15 +135,275 @@ export default definePuzzle(import.meta.url, {
     "requirement": "recommended",
     "content": {
       "mediaType": "text/markdown",
-      "text": "Every room begins as a decision about matter: how much to pile up, and exactly which parts to leave empty. Walls, courts, and openings are all answers to that one question, tuned over centuries of building.\n\nThe other decision is the boundary. A wall does more than hold up a roof -- it declares an inside and an outside, then softens that verdict with gates, shaded walks, and courts that belong to both. Carving emptiness and drawing the line is where architecture starts."
+      "text": "Every room begins as a decision about matter: how much to pile up, and exactly which parts to leave empty. Walls, courts, and openings are all answers to that one question, tuned over centuries of building.\r\n\r\nThe other decision is the boundary. A wall does more than hold up a roof -- it declares an inside and an outside, then softens that verdict with gates, shaded walks, and courts that belong to both. Carving emptiness and drawing the line is where architecture starts."
     }
   },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Muse Code"
+        "name": "Muse Code (Spark 1.3)",
+        "reasoning": "high"
       }
     ]
   }
 });
+puzzle.layout = {
+  "schemaVersion": 1,
+  "modes": {
+    "graph": {
+      "schemaVersion": 1,
+      "puzzleId": "architecture-carving-enclosure",
+      "puzzleRevision": "fnv1a32:c2688e1e",
+      "board": {
+        "width": 640,
+        "height": 460
+      },
+      "nodes": {
+        "term:addition": {
+          "x": 192.91,
+          "y": 251.18,
+          "pinned": false
+        },
+        "term:extrusion": {
+          "x": 149.93,
+          "y": 159.17,
+          "pinned": false
+        },
+        "term:mass": {
+          "x": 278.25,
+          "y": 242.35,
+          "pinned": false
+        },
+        "term:solid": {
+          "x": 240.47,
+          "y": 176.01,
+          "pinned": false
+        },
+        "term:subtraction": {
+          "x": 303.42,
+          "y": 100.39,
+          "pinned": false
+        },
+        "term:void": {
+          "x": 330.96,
+          "y": 191.56,
+          "pinned": false
+        },
+        "term:colonnade": {
+          "x": 447.93,
+          "y": 254.79,
+          "pinned": false
+        },
+        "term:courtyard": {
+          "x": 507.22,
+          "y": 341.08,
+          "pinned": false
+        },
+        "term:facade": {
+          "x": 467.84,
+          "y": 427.81,
+          "pinned": false
+        },
+        "term:gate": {
+          "x": 388.89,
+          "y": 437,
+          "pinned": false
+        },
+        "term:threshold": {
+          "x": 402.85,
+          "y": 349.29,
+          "pinned": false
+        },
+        "term:wall": {
+          "x": 327.38,
+          "y": 397.46,
+          "pinned": false
+        },
+        "term:cloister": {
+          "x": 276.81,
+          "y": 328.14,
+          "pinned": false
+        },
+        "term:portal": {
+          "x": 353.57,
+          "y": 267.78,
+          "pinned": false
+        }
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "overlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "totalLength": 1573.18,
+        "score": 1573.181356404056
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T01:48:42.550Z"
+    },
+    "sets": {
+      "schemaVersion": 1,
+      "puzzleId": "architecture-carving-enclosure",
+      "puzzleRevision": "fnv1a32:c2688e1e",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "stripHeight": 16,
+      "circles": {
+        "cluster:0": {
+          "x": 480,
+          "y": 169.19,
+          "pinned": false
+        },
+        "cluster:1": {
+          "x": 480,
+          "y": 466.81,
+          "pinned": false
+        }
+      },
+      "bridges": {
+        "term:cloister": {
+          "x": 558,
+          "y": 318,
+          "pinned": false
+        },
+        "term:portal": {
+          "x": 402,
+          "y": 318,
+          "pinned": false
+        }
+      },
+      "clusterTerms": {
+        "cluster:0": [
+          "addition",
+          "extrusion",
+          "mass",
+          "solid",
+          "subtraction",
+          "void"
+        ],
+        "cluster:1": [
+          "colonnade",
+          "courtyard",
+          "facade",
+          "gate",
+          "threshold",
+          "wall"
+        ]
+      },
+      "metrics": {
+        "hardOverlaps": 0,
+        "circleOverlaps": 0,
+        "headingOverlaps": 0,
+        "bridgeCircleOverlaps": 0,
+        "bridgeHeadingOverlaps": 0,
+        "bridgeBridgeOverlaps": 0,
+        "boundsViolations": 0,
+        "lineCrossings": 0,
+        "lineHeadingIntersections": 0,
+        "lineCircleIntersections": 0,
+        "totalLength": 158.9183511871747
+      },
+      "solutionLayout": "pretty",
+      "capturedSolved": true,
+      "source": "auto",
+      "fixed": true,
+      "savedAt": "2026-10-08T01:48:44.699Z"
+    },
+    "star": {
+      "schemaVersion": 1,
+      "puzzleId": "architecture-carving-enclosure",
+      "puzzleRevision": "fnv1a32:c2688e1e",
+      "board": {
+        "width": 960,
+        "height": 620
+      },
+      "nodes": {
+        "term:addition": {
+          "x": 358.74,
+          "y": 122.69
+        },
+        "term:extrusion": {
+          "x": 389.16,
+          "y": 22
+        },
+        "term:mass": {
+          "x": 472.19,
+          "y": 63.13
+        },
+        "term:solid": {
+          "x": 540.95,
+          "y": 22
+        },
+        "term:subtraction": {
+          "x": 642.01,
+          "y": 38.16
+        },
+        "term:void": {
+          "x": 631.77,
+          "y": 136.88
+        },
+        "term:colonnade": {
+          "x": 638.74,
+          "y": 463.56
+        },
+        "term:courtyard": {
+          "x": 641.11,
+          "y": 572.24
+        },
+        "term:facade": {
+          "x": 541.95,
+          "y": 570.33
+        },
+        "term:gate": {
+          "x": 463.32,
+          "y": 598
+        },
+        "term:threshold": {
+          "x": 380.41,
+          "y": 556.31
+        },
+        "term:wall": {
+          "x": 353.15,
+          "y": 467.45
+        },
+        "term:cloister": {
+          "x": 537.7,
+          "y": 292.26
+        },
+        "term:portal": {
+          "x": 441.61,
+          "y": 292.92
+        },
+        "cluster:0": {
+          "x": 505.29,
+          "y": 163.34
+        },
+        "cluster:1": {
+          "x": 488.19,
+          "y": 437.44
+        }
+      },
+      "metrics": {
+        "lineCrossings": 0,
+        "edgeNodeIntersections": 0,
+        "overlaps": 0
+      },
+      "source": "auto",
+      "savedAt": "2026-10-08T01:48:46.827Z"
+    }
+  },
+  "board": {
+    "sizeFactor": 1,
+    "source": "auto",
+    "savedAt": "2026-10-08T01:48:40.290Z"
+  }
+};
+puzzle.starLayout = puzzle.layout?.modes?.star || null;
+export default puzzle;

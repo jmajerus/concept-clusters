@@ -1,0 +1,464 @@
+{
+  "id": "metaphysics-mind-and-world",
+  "title": "Mind and World — Dualism, Physicalism, and Consciousness",
+  "category": "philosophy",
+  "subcategories": {
+    "philosophy": "metaphysics"
+  },
+  "info": {
+    "citations": [
+      {
+        "title": "Introducing consciousness",
+        "author": "The Open University",
+        "publisher": "The Open University",
+        "year": "2016",
+        "pages": "Section 4 ('The problem of consciousness', §§4.1–4.4)"
+      },
+      {
+        "title": "Information—Consciousness—Reality",
+        "author": "Glattfelder, James B.",
+        "publisher": "Springer International Publishing",
+        "year": "2019",
+        "pages": "Chapter 11 ('Subjective Consciousness: What am I?')"
+      },
+      {
+        "title": "The Problems of Philosophy",
+        "author": "Russell, Bertrand",
+        "year": "1912",
+        "pages": "Chapter IV ('Idealism')"
+      },
+      {
+        "title": "The Philosophy Book",
+        "author": "Buckingham, Will (ed.)",
+        "publisher": "DK Publishing",
+        "year": "2024",
+        "pages": "'What is it like to be a bat? • Thomas Nagel'"
+      },
+      {
+        "title": "Notes on Complexity",
+        "author": "Theise, Neil",
+        "year": "2023",
+        "pages": "Chapter 9 ('The \"Hard Problem of Consciousness\"')"
+      },
+      {
+        "title": "Mind–body dualism",
+        "url": "https://en.wikipedia.org/wiki/Mind%E2%80%93body_dualism"
+      },
+      {
+        "title": "Physicalism",
+        "url": "https://en.wikipedia.org/wiki/Physicalism"
+      },
+      {
+        "title": "Monism",
+        "url": "https://en.wikipedia.org/wiki/Monism"
+      },
+      {
+        "title": "Philosophy of mind",
+        "url": "https://en.wikipedia.org/wiki/Philosophy_of_mind"
+      }
+    ]
+  },
+  "clusters": [
+    {
+      "id": "dualism-varieties",
+      "name": "Varieties of Dualism",
+      "color": "teal",
+      "fact": "Dualist ontologies deny that mentality reduces to basic physics — splitting between two distinct substances or irreducible mental properties, and debating whether conscious states cause physical behavior or ride passively atop brain activity.",
+      "termInfo": {
+        "epiphenomenalism": {
+          "text": "The view that physical brain processes cause conscious experiences, but conscious states themselves exert zero causal power back on the physical world — like steam rising from an engine.",
+          "links": [
+            {
+              "href": "wiki:Epiphenomenalism"
+            }
+          ]
+        },
+        "interactionism": {
+          "text": "The dualist thesis — famously challenged by Princess Elisabeth in correspondence with Descartes — that non-physical mental states and physical bodily events causally affect one another in both directions.",
+          "links": [
+            {
+              "href": "wiki:Interactionism (philosophy of mind)"
+            }
+          ]
+        },
+        "property dualism": {
+          "text": "The view that while only physical substances exist, certain organized physical systems possess genuinely non-physical mental properties that cannot be reduced to or realized solely by basic physics.",
+          "links": [
+            {
+              "href": "wiki:Property dualism"
+            }
+          ]
+        },
+        "substance dualism": "René Descartes's view that reality comprises two fundamentally distinct kinds of substance — unextended thinking minds (res cogitans) and spatially extended physical matter (res extensa)."
+      },
+      "info": {
+        "text": "Positions holding that mental substances or mental properties are fundamentally distinct from basic physical entities and properties.",
+        "links": [
+          {
+            "href": "wiki:Mind–body dualism"
+          }
+        ]
+      },
+      "seeds": [
+        "substance dualism",
+        "property dualism"
+      ],
+      "floatingTerms": [
+        "interactionism",
+        "epiphenomenalism"
+      ],
+      "terms": [
+        "substance dualism",
+        "property dualism",
+        "interactionism",
+        "epiphenomenalism"
+      ]
+    },
+    {
+      "id": "physicalism-varieties",
+      "name": "Varieties of Physicalism",
+      "color": "blue",
+      "fact": "Physicalist frameworks hold that everything concrete is physical — ranging from strict neural type-identity and eliminativism to functionalism and non-reductive physicalism built around multiple realizability.",
+      "termInfo": {
+        "eliminative materialism": {
+          "text": "The radical physicalist view that everyday folk-psychological concepts like beliefs, desires, or qualia are mistaken prescientific constructs that a mature neuroscience will eliminate rather than reduce.",
+          "links": [
+            {
+              "href": "wiki:Eliminative materialism"
+            }
+          ]
+        },
+        "functionalism": {
+          "text": "The theory defining mental states not by their internal material makeup, but by the causal roles they play mediating sensory inputs, other mental states, and behavioral outputs.",
+          "links": [
+            {
+              "href": "wiki:Functionalism (philosophy of mind)"
+            }
+          ]
+        },
+        "mind-brain identity theory": {
+          "text": "Strong type-physicalism holding that each type of mental state (such as pain) is strictly identical to a single type of physical brain state (such as C-fiber firing).",
+          "links": [
+            {
+              "href": "wiki:Type physicalism"
+            }
+          ]
+        },
+        "multiple realizability": {
+          "text": "Hilary Putnam's observation that the same mental state — such as pain or belief — can be realized by very different physical substrates across humans, octopuses, or silicon hardware.",
+          "links": [
+            {
+              "href": "wiki:Multiple realizability"
+            }
+          ]
+        },
+        "non-reductive physicalism": "The widely held weak property physicalism maintaining that every concrete mental event is realized in physical states without mental types reducing neatly to single physical types."
+      },
+      "info": {
+        "text": "Positions holding that everything that exists — including minds and mental properties — is physical, reduced to or realized in basic physical states.",
+        "links": [
+          {
+            "href": "wiki:Physicalism"
+          }
+        ]
+      },
+      "seeds": [
+        "mind-brain identity theory",
+        "functionalism"
+      ],
+      "floatingTerms": [
+        "non-reductive physicalism",
+        "eliminative materialism",
+        "multiple realizability"
+      ],
+      "terms": [
+        "mind-brain identity theory",
+        "functionalism",
+        "non-reductive physicalism",
+        "eliminative materialism",
+        "multiple realizability"
+      ]
+    },
+    {
+      "id": "non-materialist-monisms",
+      "name": "Idealism, Panpsychism, and Neutral Monism",
+      "color": "amber",
+      "fact": "Non-materialist monisms avoid splitting reality into two substances without reducing mind to dead matter — treating reality as fundamentally mental, ubiquitously proto-experiential, or built from a single neutral substrate.",
+      "termInfo": {
+        "idealism": {
+          "text": "The metaphysical thesis — famously defended by George Berkeley and examined in Bertrand Russell's The Problems of Philosophy — that reality is fundamentally mental or dependent on minds and ideas.",
+          "links": [
+            {
+              "href": "wiki:Idealism"
+            }
+          ]
+        },
+        "neutral monism": {
+          "text": "The view, developed by William James and Bertrand Russell, that both mind and matter are different organizational patterns of a single underlying reality that is intrinsically neither mental nor physical.",
+          "links": [
+            {
+              "href": "wiki:Neutral monism"
+            }
+          ]
+        },
+        "panpsychism": {
+          "text": "The view that consciousness or rudimentary proto-experiential quality is a fundamental, ubiquitous feature of physical reality rather than an accidental latecomer restricted to complex brains.",
+          "links": [
+            {
+              "href": "wiki:Panpsychism"
+            }
+          ]
+        }
+      },
+      "info": {
+        "text": "Single-substance ontologies that reject both Cartesian dualism and reductive materialism by placing mind, experience, or a neutral base at the foundation of reality.",
+        "links": [
+          {
+            "href": "wiki:Monism"
+          }
+        ]
+      },
+      "seeds": [
+        "idealism",
+        "panpsychism"
+      ],
+      "floatingTerms": [
+        "neutral monism"
+      ],
+      "terms": [
+        "idealism",
+        "panpsychism",
+        "neutral monism"
+      ]
+    },
+    {
+      "id": "puzzles-of-consciousness",
+      "name": "The Consciousness Challenges",
+      "color": "magenta",
+      "fact": "Consciousness and thought resist standard physical models through raw subjective feels, intentional directedness, thought experiments like Mary's Room and philosophical zombies, and the explanatory gap at the core of the hard problem.",
+      "termInfo": {
+        "Mary's Room": {
+          "text": "Frank Jackson's knowledge argument: if a color scientist locked in a monochrome room learns every physical fact about vision yet still learns something new upon first seeing red, physical facts appear incomplete.",
+          "links": [
+            {
+              "href": "wiki:Knowledge argument"
+            }
+          ]
+        },
+        "explanatory gap": {
+          "text": "Joseph Levine's observation that even knowing every neural correlate of pain leaves an unbridged conceptual gulf explaining why those physical firings feel painful rather than blank.",
+          "links": [
+            {
+              "href": "wiki:Explanatory gap"
+            }
+          ]
+        },
+        "hard problem of consciousness": {
+          "text": "David Chalmers's distinction between 'easy' functional problems (discrimination, report, attention) and the hard problem of explaining how and why physical processing is accompanied by subjective experience at all.",
+          "links": [
+            {
+              "href": "wiki:Hard problem of consciousness"
+            }
+          ]
+        },
+        "intentionality": {
+          "text": "Franz Brentano's hallmark of the mental: the 'aboutness' by which thoughts, beliefs, and perceptions are directed toward objects, states of affairs, or nonexistent things beyond themselves.",
+          "links": [
+            {
+              "href": "wiki:Intentionality"
+            }
+          ]
+        },
+        "philosophical zombies": {
+          "text": "Conceivable molecule-for-molecule physical duplicates of conscious humans that behave identically yet experience complete inner darkness — used to test whether physical facts logically entail consciousness.",
+          "links": [
+            {
+              "href": "wiki:Philosophical zombie"
+            }
+          ]
+        },
+        "qualia": {
+          "text": "The intrinsic, first-person felt qualities of conscious experience — Thomas Nagel's 'what it is like' to taste coffee, feel a sharp ache, or see vivid crimson.",
+          "links": [
+            {
+              "href": "wiki:Qualia"
+            }
+          ]
+        }
+      },
+      "info": {
+        "text": "The phenomena, arguments, and thought experiments that make subjective experience and mental representation uniquely difficult for physical metaphysics.",
+        "links": [
+          {
+            "href": "wiki:Philosophy of mind"
+          }
+        ]
+      },
+      "seeds": [
+        "hard problem of consciousness",
+        "qualia"
+      ],
+      "floatingTerms": [
+        "philosophical zombies",
+        "Mary's Room",
+        "intentionality",
+        "explanatory gap"
+      ],
+      "terms": [
+        "hard problem of consciousness",
+        "qualia",
+        "philosophical zombies",
+        "Mary's Room",
+        "intentionality",
+        "explanatory gap"
+      ]
+    }
+  ],
+  "bridges": [
+    {
+      "id": "supervenience",
+      "term": "supervenience",
+      "clusters": [
+        "dualism-varieties",
+        "physicalism-varieties"
+      ],
+      "fact": "Supervenience — no mental difference without a physical difference — is embraced by both non-reductive physicalists and many property dualists, who disagree sharply over whether that dependence holds with metaphysical necessity or merely as a contingent law of nature.",
+      "info": {
+        "text": "The asymmetric dependence relation stating that two systems cannot differ in their mental properties without differing in their underlying physical properties.",
+        "links": [
+          {
+            "href": "wiki:Supervenience"
+          }
+        ]
+      },
+      "relationKind": "contrast",
+      "idealTerms": {
+        "dualism-varieties": "property dualism",
+        "physicalism-varieties": "non-reductive physicalism"
+      }
+    },
+    {
+      "id": "reductive-explanation",
+      "term": "reductive explanation",
+      "clusters": [
+        "physicalism-varieties",
+        "puzzles-of-consciousness"
+      ],
+      "fact": "Strong naturalism expects every high-level phenomenon to yield to reductive functional explanation, whereas the hard problem and explanatory gap argue that subjective experience resists explanation in purely structural and functional terms.",
+      "info": {
+        "text": "Accounting for a higher-level phenomenon wholly in terms of the structure, mechanisms, and causal roles of its lower-level physical components.",
+        "links": [
+          {
+            "href": "wiki:Reductionism"
+          }
+        ]
+      },
+      "relationKind": "contrast",
+      "idealTerms": {
+        "physicalism-varieties": "functionalism",
+        "puzzles-of-consciousness": "explanatory gap"
+      }
+    },
+    {
+      "id": "combination-problem",
+      "term": "combination problem",
+      "clusters": [
+        "non-materialist-monisms",
+        "puzzles-of-consciousness"
+      ],
+      "fact": "While panpsychism sidesteps generating experience out of wholly non-conscious matter, the combination problem asks how countless micro-experiences could ever fuse into a unified human subject with cohesive qualia.",
+      "info": "The central challenge for panpsychism: explaining how elementary experiential features of basic matter combine to form unified macro-level human consciousness.",
+      "relationKind": "evaluation",
+      "idealTerms": {
+        "non-materialist-monisms": "panpsychism",
+        "puzzles-of-consciousness": "hard problem of consciousness"
+      }
+    }
+  ],
+  "lenses": [
+    {
+      "id": "flexible-physicalism",
+      "prompt": "Which three physicalist concepts allow a mental state like pain to occur across different physical substrates — rejecting both strict neural type-identity and the elimination of folk-mental states?",
+      "explanation": "Functionalism defines mental states by causal roles rather than hardware, multiple realizability shows that identical mental kinds can arise in different physical substrates, and non-reductive physicalism treats mental tokens as physically realized without collapsing mental types into one neural blueprint. Mind-brain identity theory insists on strict neural type-identity, eliminative materialism discards folk-mental states rather than realizing them across architectures, and supervenience is a dependence relation debated across both dualism and physicalism.",
+      "label": "Realizing Mind Across Architectures",
+      "targets": [
+        "functionalism",
+        "non-reductive physicalism",
+        "multiple realizability"
+      ]
+    },
+    {
+      "id": "anti-physicalist-thought-experiments",
+      "prompt": "Which two classic thought experiments challenge physicalism by imagining either a physically identical creature with complete inner darkness or a complete vision scientist encountering red for the first time?",
+      "explanation": "Philosophical zombies test physicalism by imagining a physically identical human duplicate devoid of subjective experience, while Mary's Room (Frank Jackson's knowledge argument) tests physicalism by imagining a complete vision scientist encountering red for the first time. Qualia and intentionality are features of mental states, while the hard problem of consciousness and explanatory gap name broader philosophical problems rather than thought experiments.",
+      "label": "Consciousness Thought Experiments",
+      "targets": [
+        "philosophical zombies",
+        "Mary's Room"
+      ]
+    },
+    {
+      "id": "one-stuff-irreducible-mind",
+      "prompt": "Which two rival ontologies — paired directly across the supervenience debate — reject immaterial souls and strict type-identity reduction alike, yet disagree over whether mental properties are fundamentally distinct from basic physical ones?",
+      "explanation": "Property dualism and non-reductive physicalism share substance physicalism (no immaterial Cartesian souls) and reject strict type-identity reduction — sitting on opposite sides of the supervenience debate over whether mental properties are fundamentally distinct from basic physics or wholly realized in physical states. Substance dualism posits an immaterial mind, mind-brain identity theory is type-reductive, functionalism defines states by causal role (compatible in principle with multiple ontologies), and interactionism and epiphenomenalism concern mental-physical causation rather than this property-ontology divide.",
+      "label": "One Physical Stuff, Opposite Sides of Supervenience",
+      "targets": [
+        "property dualism",
+        "non-reductive physicalism"
+      ]
+    },
+    {
+      "id": "explanatory-hurdles-synthesis",
+      "prompt": "Which four concepts explicitly name the explanatory standard or explanatory hurdles surrounding consciousness — strong naturalism's functional reduction, the conceptual gulf between neural mechanism and feeling, Chalmers's overarching problem of subjective experience, and panpsychism's puzzle of fusing micro-subjects?",
+      "explanation": "Reductive explanation sets the strong-naturalist standard of accounting for high-level phenomena purely via lower-level structure and function; the explanatory gap names the resulting conceptual gulf between neural mechanism and felt experience; the hard problem of consciousness frames Chalmers's overarching puzzle of why physical processing feels like anything at all; and the combination problem poses panpsychism's mirror hurdle of fusing micro-experiences into one unified conscious subject. Qualia and intentionality are phenomena rather than explanatory hurdles, Mary's Room and philosophical zombies are thought experiments, and supervenience is a dependence relation.",
+      "label": "Explanatory Standards and Bottlenecks",
+      "targets": [
+        "reductive explanation",
+        "explanatory gap",
+        "hard problem of consciousness",
+        "combination problem"
+      ]
+    }
+  ],
+  "relatedPuzzles": {
+    "entries": [
+      {
+        "id": "metaphysics-being-universals-and-identity",
+        "reason": "Builds the underlying vocabulary of substances, properties, universals, and personal identity that the mind-body debate relies on."
+      },
+      {
+        "id": "metaphysics-causation-time-and-modality",
+        "reason": "Explores causal laws, counterfactuals, and determinism — the exact backdrop behind mental causation, epiphenomenalism, and supervenience."
+      },
+      {
+        "id": "philosophy-branches",
+        "reason": "Connects metaphysics of mind to epistemology, ethics, and logic across the broader structure of philosophy."
+      }
+    ]
+  },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "How subjective experience fits into the physical world",
+    "summary": "Compare dualism, physicalism, and non-materialist monisms against the core metaphysical challenges of consciousness, qualia, and mental causation.",
+    "estimatedMinutes": 5,
+    "content": {
+      "text": "::: {.epigraph}\r\nIn essence, the hard problem of consciousness is the challenge of explaining how and why we have phenomenal experiences (qualia).\r\n\r\n— James B. Glattfelder, *Information—Consciousness—Reality*\r\n:::\r\n\r\nEvery other object in the physical world can be mapped from the outside: mass, charge, circuitry, metabolism. Yet when you taste espresso or feel a sudden jolt of pain, there is an unmistakable *inside* — what Thomas Nagel called \"something it is like\" to be a conscious creature. The mind-body problem asks how that inner life fits into a universe described by physics.\r\n\r\n## Dualism: Mind Beyond Basic Physics\r\n\r\n**Substance dualism**, articulated by René Descartes, cuts reality cleanly into two kinds of stuff: spatially extended physical matter and unextended thinking minds. If minds and bodies are distinct substances, however, how can a non-physical decision move a physical arm? **Interactionism** defends two-way causal exchange despite that puzzle, while **epiphenomenalism** concedes physical causal closure and treats conscious feelings as real yet causally powerless byproducts of brain activity — like the whistle of a steam locomotive.\r\n\r\nMost contemporary philosophers accept substance physicalism (\"if you took away all the atoms, nothing would be left behind,\" as The Open University's *Introducing consciousness* notes). Even then, **property dualism** argues that organized physical brains generate genuinely non-physical mental properties over and above basic physical facts: fixing every atom in the universe still requires an extra, contingent law of nature to attach conscious feelings to neural patterns.\r\n\r\n## Physicalism and Multiple Realizability\r\n\r\n**Physicalism** responds that once basic physical facts are fixed, all facts are fixed. The strongest early version, **mind-brain identity theory**, identified each mental type (pain) with one specific neural type. **Multiple realizability** broke that rigid match: if octopuses, humans, or hypothetical silicon minds can all experience pain using entirely different hardware, mental types cannot equal a single neural kind.\r\n\r\nTwo more flexible physicalisms emerged. **Functionalism** defines mental states by their causal roles linking inputs, internal states, and outputs; **non-reductive physicalism** (weak property physicalism) holds that every mental token is realized in physical states without mental kinds reducing cleanly to one physical blueprint. At the opposite extreme, **eliminative materialism** argues that everyday concepts of belief or raw feeling are prescientific myths that neuroscience will discard rather than explain. Across the border between physicalism and property dualism sits **supervenience**: both camps typically accept that no mental change happens without a physical change, yet disagree over whether that link is metaphysically necessary or merely a contingent natural law.\r\n\r\n## Non-Materialist Monisms\r\n\r\nWhat if both Cartesian dualism and reductive materialism start from a false premise about dead matter? Three single-substrate alternatives reframe the debate:\r\n- **Idealism** (examined in Bertrand Russell's *The Problems of Philosophy*) treats minds and ideas as the sole fundamental reality, making physical objects patterns within or dependent upon experience.\r\n- **Panpsychism** keeps the physical universe real while proposing that elementary consciousness or proto-experience is an intrinsic feature of basic physical reality all the way down.\r\n- **Neutral monism** (William James, Bertrand Russell) holds that mind and matter are two ways of organizing a single deeper substrate that is intrinsically neither mental nor physical.\r\n\r\n## Why Consciousness Remains So Stubborn\r\n\r\nFour linked challenges explain why the mind-body debate stays alive despite rapid advances in neuroscience. First, experience has **qualia** (felt subjective qualities) and **intentionality** (the \"aboutness\" by which thoughts aim at objects beyond themselves). Second, as David Chalmers framed the **hard problem of consciousness**, even solving every \"easy\" functional problem — attention, report, sensory discrimination — leaves an **explanatory gap** between objective neural processing and felt experience, challenging strong naturalism's demand for **reductive explanation**. Third, two famous thought experiments sharpen that gap: **Mary's Room** asks whether a color-deprived neuroscientist who knows every physical fact about color vision still discovers a new fact upon first seeing red, and **philosophical zombies** ask whether a physically identical duplicate with no inner life is genuinely conceivable. Finally, non-materialist alternatives face their own hurdle: the **combination problem** asks panpsychists how billions of microscopic experiential specks could ever fuse into one unified human point of view.\r\n\r\n::: {.note .insight}\r\nEvery metaphysics of mind buys clarity at a price: substance dualism struggles with mental-physical interaction, physicalism faces the explanatory gap of qualia, and panpsychism trades the hard problem of generating mind from dead matter for the combination problem of building one mind out of many.\r\n:::"
+    },
+    "article": {
+      "url": "https://essay.majerus.us/mind-and-world-dualism-physicalism-and-the-stubbornness-of-consciousness/",
+      "title": "Mind and World: Dualism, Physicalism, and the Stubbornness of Consciousness",
+      "summary": "An extended Metaphysics lesson tracing the mind-body problem across dualism, physicalism, and non-materialist monisms — weighing qualia, Mary's Room, philosophical zombies, and the combination problem.",
+      "estimatedMinutes": 8
+    }
+  },
+  "provenance": {
+    "collaboration": "ai",
+    "contributors": [
+      {
+        "name": "Google Antigravity (Gemini 4 Neon)",
+        "kind": "generative",
+        "reasoning": "high"
+      }
+    ]
+  }
+}

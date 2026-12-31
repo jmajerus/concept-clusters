@@ -369,6 +369,51 @@ import theMarxianCritique from "./economics/the-marxian-critique.js";
 import attentionAndWorkingMemory from "./psychology/attention-and-working-memory.js";
 import emotionAndMemory from "./neuroscience/emotion-and-memory.js";
 import sleepAndMemory from "./neuroscience/sleep-and-memory.js";
+import algorithmDesignAndComplexity from "./computer-science/algorithm-design-and-complexity.js";
+import architectureArchesAndVaults from "./architecture/architecture-arches-and-vaults.js";
+import architectureBuildingMaterials from "./architecture/architecture-building-materials.js";
+import architectureDaylightAndShadow from "./architecture/architecture-daylight-and-shadow.js";
+import architectureFramesAndShells from "./architecture/architecture-frames-and-shells.js";
+import architecturePlansAndTypologies from "./architecture/architecture-plans-and-typologies.js";
+import architectureProportionAndOrders from "./architecture/architecture-proportion-and-orders.js";
+import artCanonPowerAndReproduction from "./art/art-canon-power-and-reproduction.js";
+import artReadingFormAndSigns from "./art/art-reading-form-and-signs.js";
+import beyondSimpleDominance from "./biology/beyond-simple-dominance.js";
+import chromosomalInheritance from "./biology/chromosomal-inheritance.js";
+import climatologyClimateModelsAndAttribution from "./atmospheric-science/climatology-climate-models-and-attribution.js";
+import climatologyEnergyBalanceAndFeedbacks from "./atmospheric-science/climatology-energy-balance-and-feedbacks.js";
+import climatologyPaleoclimateAndIceAges from "./atmospheric-science/climatology-paleoclimate-and-ice-ages.js";
+import controlCompensationAndRobustTradeoffs from "./engineering/control-compensation-and-robust-tradeoffs.js";
+import controlModelingAndFrequencyAnalysis from "./engineering/control-modeling-and-frequency-analysis.js";
+import disinfoAffectAndInoculation from "./media-information-literacy/disinfo-affect-and-inoculation.js";
+import disinfoNetworkedAmplification from "./media-information-literacy/disinfo-networked-amplification.js";
+import disinfoStateInfluenceOperations from "./media-information-literacy/disinfo-state-influence-operations.js";
+import earthsGlobalWinds from "./atmospheric-science/earths-global-winds.js";
+import linearAndAssociativeStructures from "./computer-science/linear-and-associative-structures.js";
+import mechFluidFlowAndTurbomachinery from "./engineering/mech-fluid-flow-and-turbomachinery.js";
+import mechHeatTransferAndThermalDesign from "./engineering/mech-heat-transfer-and-thermal-design.js";
+import mechKinematicsAndMechanisms from "./engineering/mech-kinematics-and-mechanisms.js";
+import mendelianInheritance from "./biology/mendelian-inheritance.js";
+import metaphysicsBeingUniversalsAndIdentity from "./philosophy/metaphysics-being-universals-and-identity.js";
+import metaphysicsCausationTimeAndModality from "./philosophy/metaphysics-causation-time-and-modality.js";
+import metaphysicsMindAndWorld from "./philosophy/metaphysics-mind-and-world.js";
+import morphologyGrammaticalCategories from "./linguistics/morphology-grammatical-categories.js";
+import morphologyProcessesAndTypology from "./linguistics/morphology-processes-and-typology.js";
+import oceanCirculation from "./oceanography-marine-science/ocean-circulation.js";
+import phoneticsAcousticsAndProsody from "./linguistics/phonetics-acoustics-and-prosody.js";
+import phonologyProcessesAndAlternations from "./linguistics/phonology-processes-and-alternations.js";
+import phonologySoundChange from "./linguistics/phonology-sound-change.js";
+import pragmaticsInteractionAndPoliteness from "./linguistics/pragmatics-interaction-and-politeness.js";
+import sacredTextsMaterialAndPerformative from "./religion/sacred-texts-material-and-performative.js";
+import semanticsLexicalRelations from "./linguistics/semantics-lexical-relations.js";
+import semanticsSentenceMeaning from "./linguistics/semantics-sentence-meaning.js";
+import sociolinguisticsContactAndCreoles from "./linguistics/sociolinguistics-contact-and-creoles.js";
+import sociolinguisticsShiftAndRevitalization from "./linguistics/sociolinguistics-shift-and-revitalization.js";
+import sociolinguisticsStandardizationAndPolicy from "./linguistics/sociolinguistics-standardization-and-policy.js";
+import standingBetween from "./peace-conflict-studies/standing-between.js";
+import syntaxValencyAndClauses from "./linguistics/syntax-valency-and-clauses.js";
+import transitionMetalCoordination from "./chemistry/transition-metal-coordination.js";
+import treesHeapsAndGraphs from "./computer-science/trees-heaps-and-graphs.js";
 
 export const PUZZLES = [
   energyFlow,
@@ -733,6 +778,51 @@ export const PUZZLES = [
   attentionAndWorkingMemory,
   emotionAndMemory,
   sleepAndMemory,
+  algorithmDesignAndComplexity,
+  architectureArchesAndVaults,
+  architectureBuildingMaterials,
+  architectureDaylightAndShadow,
+  architectureFramesAndShells,
+  architecturePlansAndTypologies,
+  architectureProportionAndOrders,
+  artCanonPowerAndReproduction,
+  artReadingFormAndSigns,
+  beyondSimpleDominance,
+  chromosomalInheritance,
+  climatologyClimateModelsAndAttribution,
+  climatologyEnergyBalanceAndFeedbacks,
+  climatologyPaleoclimateAndIceAges,
+  controlCompensationAndRobustTradeoffs,
+  controlModelingAndFrequencyAnalysis,
+  disinfoAffectAndInoculation,
+  disinfoNetworkedAmplification,
+  disinfoStateInfluenceOperations,
+  earthsGlobalWinds,
+  linearAndAssociativeStructures,
+  mechFluidFlowAndTurbomachinery,
+  mechHeatTransferAndThermalDesign,
+  mechKinematicsAndMechanisms,
+  mendelianInheritance,
+  metaphysicsBeingUniversalsAndIdentity,
+  metaphysicsCausationTimeAndModality,
+  metaphysicsMindAndWorld,
+  morphologyGrammaticalCategories,
+  morphologyProcessesAndTypology,
+  oceanCirculation,
+  phoneticsAcousticsAndProsody,
+  phonologyProcessesAndAlternations,
+  phonologySoundChange,
+  pragmaticsInteractionAndPoliteness,
+  sacredTextsMaterialAndPerformative,
+  semanticsLexicalRelations,
+  semanticsSentenceMeaning,
+  sociolinguisticsContactAndCreoles,
+  sociolinguisticsShiftAndRevitalization,
+  sociolinguisticsStandardizationAndPolicy,
+  standingBetween,
+  syntaxValencyAndClauses,
+  transitionMetalCoordination,
+  treesHeapsAndGraphs,
 ];
 
 export default PUZZLES;

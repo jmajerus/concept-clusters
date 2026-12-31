@@ -18,7 +18,47 @@ const puzzle = definePuzzle(import.meta.url, {
     "science-technology-society": "automation-accountability"
   },
   "info": {
-    "text": "Algorithmic targeting compresses the kill chain into machine time, erodes the human checkpoints meant to catch error, and lets a doctrine of clean, riskless precision go unexamined even as it fails on its own terms."
+    "text": "Algorithmic targeting compresses the kill chain into machine time, erodes the human checkpoints meant to catch error, and lets a doctrine of clean, riskless precision go unexamined even as it fails on its own terms.",
+    "citations": [
+      {
+        "title": "Army of None: Autonomous Weapons and the Future of War",
+        "author": "Scharre, Paul",
+        "publisher": "W. W. Norton",
+        "year": "2018"
+      },
+      {
+        "title": "Killer Robots",
+        "author": "Sparrow, Robert",
+        "publisher": "Journal of Applied Philosophy 24(1)",
+        "year": "2007",
+        "pages": "62–77"
+      },
+      {
+        "title": "Zero-casualty warfare",
+        "author": "Rogers, A. P. V.",
+        "publisher": "International Review of the Red Cross 82(837)",
+        "year": "2000",
+        "url": "https://international-review.icrc.org/sites/default/files/S1560775500075453a.pdf"
+      },
+      {
+        "title": "Living Under Drones: Death, Injury, and Trauma to Civilians from US Drone Practices in Pakistan",
+        "author": "International Human Rights and Conflict Resolution Clinic (Stanford Law School); Global Justice Clinic (NYU School of Law)",
+        "year": "2012"
+      },
+      {
+        "title": "Mind the Gap: The Lack of Accountability for Killer Robots",
+        "author": "Human Rights Watch; International Human Rights Clinic, Harvard Law School",
+        "year": "2015",
+        "url": "https://hls.harvard.edu/today/human-rights-clinic-releases-report-accountability-killer-robots"
+      },
+      {
+        "title": "Meaningful Human Control over Autonomous Systems: A Philosophical Account",
+        "author": "Santoni de Sio, Filippo; van den Hoven, Jeroen",
+        "publisher": "Frontiers in Robotics and AI 5",
+        "year": "2018",
+        "url": "https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2018.00015/full"
+      }
+    ]
   },
   "clusters": [
     {
@@ -122,7 +162,7 @@ const puzzle = definePuzzle(import.meta.url, {
           ]
         },
         "Meaningful Human Control": {
-          "text": "Santoni de Sio and van den Hoven's principle that humans, not algorithms, should remain in control of -- and morally responsible for -- lethal decisions.",
+          "text": "The standard, first proposed by the NGO Article 36 in 2013 and developed philosophically by Santoni de Sio and van den Hoven, that humans should remain in control of, and morally responsible for, lethal decisions.",
           "links": [
             {
               "href": "https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2018.00015/full"
@@ -329,7 +369,7 @@ const puzzle = definePuzzle(import.meta.url, {
       "reasons": {
         "Chain of Command": "The traditional structure that target verification and meaningful human control were meant to run through.",
         "Human-in-the-Loop": "This bridge's subject; names exactly the safeguard combat speed pressures out.",
-        "Meaningful Human Control": "Russell's own standard for the oversight a lethal decision is supposed to require.",
+        "Meaningful Human Control": "The standard Article 36 proposed, and Santoni de Sio and van den Hoven developed, for the oversight a lethal decision is supposed to require.",
         "Target Verification": "Rogers' own procedural safeguard, explicitly this bridge's subject."
       }
     },
@@ -353,11 +393,19 @@ const puzzle = definePuzzle(import.meta.url, {
       }
     }
   ],
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "content": {
+      "mediaType": "text/markdown",
+      "text": "## The kill chain in machine time\r\n\r\nMilitary planners describe an attack as a cycle: find the target, fix its location, track it, decide to target it, engage it, and assess the result. Every stage once ran through human judgment, and automation is compressing each one. Sensor fusion combines radar, video, and signals data into a single picture with less uncertainty than any one sensor alone. Automatic target recognition then classifies what that picture shows.\r\n\r\nThe case for automating further rests on speed. Strategists borrowed John Boyd's observe–orient–decide–act loop to argue that whoever completes the cycle faster wins. When machines fight machines, a person deliberating is the slowest link.\r\n\r\nPaul Scharre's *Army of None* (2018) sorts weapons by where the person sits:\r\n\r\n- **In the loop:** a human chooses each target.\r\n- **On the loop:** the system selects and engages targets on its own, and a human supervises and can stop it.\r\n- **Out of the loop:** no one is positioned to intervene.\r\n\r\nThe pressure of speed pushes from the first arrangement toward the third. *Slaughterbots*, a 2017 short film made with the computer scientist Stuart Russell, showed where that leads: swarms of cheap drones using facial recognition to find and kill individuals.\r\n\r\n## The promise of precision\r\n\r\nPrecision-guided munitions steer themselves by GPS, laser, or infrared. They made possible the surgical strike, an attack meant to destroy one target and nothing around it. The military lawyer A. P. V. Rogers called the larger aspiration zero-casualty warfare, meaning precision and legal restraint working together to minimize deaths on every side.\r\n\r\nPrecision has limits that the word hides. It is measured statistically. Circular error probable is the radius within which half of a weapon's shots are expected to land, so the other half land outside it.\r\n\r\nPrecision about where a munition lands also says nothing about whether the right target was chosen. International humanitarian law requires an attacker to do everything feasible to verify that a target is a military objective. Rogers treats that verification as what gives a claim of precision its legal meaning.\r\n\r\nThe signature strike shows what happens when verification thins out. It targets a person whose identity is unknown, on the strength of an observed \"pattern of life.\" In 2012, human rights clinics at Stanford and NYU published *Living Under Drones*, documenting the civilian deaths and everyday fear that such strikes produced in northwest Pakistan.\r\n\r\n## The responsibility gap\r\n\r\nThe laws of war assign blame for crimes to individuals. Responsibility runs along the chain of command, from the soldier who acts to the officers who ordered or failed to prevent the act.\r\n\r\nIn 2007 the philosopher Robert Sparrow argued that autonomous weapons break this arrangement, a problem he called the responsibility gap. Suppose a machine selects and kills a target that no person chose. The programmer did not foresee that particular act, the commander did not order it, and the machine cannot be punished. Human Rights Watch and Harvard's International Human Rights Clinic reached the same conclusion about existing law in *Mind the Gap* (2015): programmers, manufacturers, and military personnel could all escape liability.\r\n\r\nThe main proposal for closing the gap is meaningful human control. The British NGO Article 36 put the standard forward in 2013. The philosophers Filippo Santoni de Sio and Jeroen van den Hoven later developed it into an account of what such control requires. Its core demand is that a person remain able to understand each lethal decision, intervene in it, and answer for it."
+    }
+  },
   "provenance": {
     "collaboration": "ai",
     "contributors": [
       {
-        "name": "Claude"
+        "name": "Claude (Opus 5.5)",
+        "kind": "generative"
       }
     ]
   }
@@ -370,98 +418,98 @@ puzzle.layout = {
       "puzzleId": "human-out-of-the-loop",
       "puzzleRevision": "fnv1a32:342b44a1",
       "board": {
-        "width": 960,
-        "height": 620
+        "width": 1010,
+        "height": 650
       },
       "nodes": {
         "term:Sensor Fusion": {
-          "x": 433.73,
-          "y": 164.7,
+          "x": 458.73,
+          "y": 179.7,
           "pinned": false
         },
         "term:Target Recognition": {
-          "x": 552.82,
-          "y": 80.89,
+          "x": 577.82,
+          "y": 95.89,
           "pinned": false
         },
         "term:Algorithmic Combat Speed": {
-          "x": 275.66,
-          "y": 224.55,
+          "x": 300.66,
+          "y": 239.55,
           "pinned": false
         },
         "term:Facial-Recognition Targeting": {
-          "x": 209.46,
-          "y": 23.38,
+          "x": 234.46,
+          "y": 38.38,
           "pinned": false
         },
         "term:Micro-Drone Swarms": {
-          "x": 402.35,
-          "y": 23,
+          "x": 427.35,
+          "y": 38,
           "pinned": false
         },
         "term:Chain of Command": {
-          "x": 411.07,
-          "y": 457.42,
+          "x": 436.07,
+          "y": 472.42,
           "pinned": false
         },
         "term:Meaningful Human Control": {
-          "x": 307.5,
-          "y": 597,
+          "x": 332.5,
+          "y": 612,
           "pinned": false
         },
         "term:Algorithmic Decision-Making": {
-          "x": 529.99,
-          "y": 597,
+          "x": 554.99,
+          "y": 612,
           "pinned": false
         },
         "term:Programmer Liability": {
-          "x": 129.74,
-          "y": 540.45,
+          "x": 154.74,
+          "y": 555.45,
           "pinned": false
         },
         "term:War Crime Attribution": {
-          "x": 252.66,
-          "y": 412.9,
+          "x": 277.66,
+          "y": 427.9,
           "pinned": false
         },
         "term:Surgical Strike": {
-          "x": 688.04,
-          "y": 317.11,
+          "x": 713.04,
+          "y": 332.11,
           "pinned": false
         },
         "term:Zero-Casualty Warfare": {
-          "x": 706.57,
-          "y": 499.72,
+          "x": 731.57,
+          "y": 514.72,
           "pinned": false
         },
         "term:Precision-Guided Munitions": {
-          "x": 856.1,
-          "y": 372.98,
+          "x": 881.1,
+          "y": 387.98,
           "pinned": false
         },
         "term:Circular Error Probable": {
-          "x": 715.24,
-          "y": 151.63,
+          "x": 740.24,
+          "y": 166.63,
           "pinned": false
         },
         "term:Collateral Damage": {
-          "x": 884.45,
-          "y": 191.75,
+          "x": 909.45,
+          "y": 206.75,
           "pinned": false
         },
         "term:Target Verification": {
-          "x": 560.45,
-          "y": 405.28,
-          "pinned": false
+          "x": 605.49,
+          "y": 418.28,
+          "pinned": true
         },
         "term:Human-in-the-Loop": {
-          "x": 432.38,
-          "y": 307.05,
-          "pinned": false
+          "x": 434.33,
+          "y": 324.05,
+          "pinned": true
         },
         "term:Signature Strike": {
-          "x": 566.85,
-          "y": 236.29,
+          "x": 591.85,
+          "y": 251.29,
           "pinned": false
         }
       },
@@ -471,14 +519,14 @@ puzzle.layout = {
         "boundsViolations": 0,
         "lineCrossings": 0,
         "edgeNodeIntersections": 0,
-        "totalLength": 3743.36,
-        "score": 3743.3576442153944
+        "totalLength": 3723.26,
+        "score": 3723.2598385719457
       },
-      "solutionLayout": "pretty",
+      "solutionLayout": null,
       "capturedSolved": true,
-      "source": "auto",
       "fixed": true,
-      "savedAt": "2026-10-08T01:30:54.607Z"
+      "source": "author",
+      "savedAt": "2026-12-18T05:25:18.922Z"
     },
     "sets": {
       "schemaVersion": 1,
@@ -669,9 +717,10 @@ puzzle.layout = {
     }
   },
   "board": {
-    "sizeFactor": 1,
-    "source": "auto",
-    "savedAt": "2026-10-08T01:30:51.422Z"
+    "sizeFactor": 1.05,
+    "source": "author",
+    "savedAt": "2026-12-18T05:25:03.231Z",
+    "lensFlowTrace": true
   }
 };
 puzzle.starLayout = puzzle.layout?.modes?.star || null;

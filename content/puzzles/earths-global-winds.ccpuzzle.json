@@ -1,0 +1,418 @@
+{
+  "id": "earths-global-winds",
+  "title": "Earth’s Global Winds",
+  "category": "atmospheric-science",
+  "subcategories": {
+    "atmospheric-science": "meteorology"
+  },
+  "info": {
+    "text": "Follow air from the equator to the poles and from the ground to the jet streams. Explain how uneven heating and Earth’s rotation organize the winds, rainy belts, and dry subtropics.",
+    "citations": [
+      {
+        "title": "Net Radiation",
+        "author": "NASA Earth Observatory",
+        "publisher": "NASA Science",
+        "url": "https://science.nasa.gov/earth/earth-observatory/global-maps/net-radiation/"
+      },
+      {
+        "title": "Pressure",
+        "author": "National Weather Service",
+        "url": "https://www.weather.gov/source/zhu/ZHU_Training_Page/winds/pressure_winds/Pressure.htm"
+      },
+      {
+        "title": "Large-Scale Circulation and Climate Variability",
+        "author": "J. Perlwitz, T. Knutson, J. P. Kossin, and A. N. LeGrande",
+        "publisher": "U.S. Global Change Research Program",
+        "year": "2017",
+        "pages": "161–163, fig. 5.1",
+        "url": "https://repository.library.noaa.gov/view/noaa/32293/noaa_32293_DS1.pdf#page=2"
+      },
+      {
+        "title": "Global Circulation Patterns",
+        "author": "Met Office",
+        "url": "https://weather.metoffice.gov.uk/learn-about/weather/atmosphere/global-circulation-patterns"
+      },
+      {
+        "title": "Inter-Tropical Convergence Zone",
+        "author": "National Oceanic and Atmospheric Administration",
+        "publisher": "NOAA JetStream",
+        "url": "https://www.noaa.gov/jetstream/tropical/convergence-zone"
+      },
+      {
+        "title": "Glossary of Climate-Related Terms",
+        "author": "NOAA Physical Sciences Laboratory",
+        "url": "https://psl.noaa.gov/enso/glossary.html"
+      },
+      {
+        "title": "The Transition to a Subtropical Jet Regime and Its Maintenance",
+        "author": "Orli Lachmy and Nili Harnik",
+        "publisher": "Journal of the Atmospheric Sciences",
+        "year": "2014",
+        "pages": "1389–1409",
+        "url": "https://cris.tau.ac.il/en/publications/the-transition-to-a-subtropical-jet-regime-and-its-maintenance/"
+      },
+      {
+        "title": "What Is the Jet Stream?",
+        "author": "NASA Jet Propulsion Laboratory and NOAA NESDIS",
+        "publisher": "NOAA NESDIS",
+        "year": "2025",
+        "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/what-the-jet-stream"
+      },
+      {
+        "title": "Longwaves and Shortwaves",
+        "author": "National Oceanic and Atmospheric Administration",
+        "publisher": "NOAA JetStream",
+        "url": "https://www.noaa.gov/jetstream/upper-air-charts/longwaves-and-shortwaves"
+      }
+    ]
+  },
+  "clusters": [
+    {
+      "id": "wind-drivers",
+      "name": "What Drives and Slows Air",
+      "color": "teal",
+      "fact": "Air accelerates horizontally toward lower pressure under the pressure-gradient force. A parcel that is less dense than its surroundings can rise under buoyancy, and drag near the ground slows horizontal wind.",
+      "termInfo": {
+        "Uneven solar heating": "The tropics receive more solar energy per unit area over a year than polar regions do.",
+        "Pressure-gradient force": "The force caused by a change in pressure over distance. It points from higher toward lower pressure.",
+        "Buoyancy": "The tendency of an air parcel less dense than its surroundings to accelerate upward.",
+        "Surface friction": "Drag caused by interactions between moving air and the surface, acting mainly in the lowest part of the atmosphere."
+      },
+      "info": {
+        "text": "Energy differences drive circulation. Pressure differences, density differences, and drag shape how individual air parcels move.",
+        "links": [
+          {
+            "href": "https://science.nasa.gov/earth/earth-observatory/global-maps/net-radiation/",
+            "label": "NASA’s maps of Earth’s radiation balance"
+          },
+          {
+            "href": "https://www.weather.gov/source/zhu/ZHU_Training_Page/winds/pressure_winds/Pressure.htm",
+            "label": "How pressure differences and surface drag affect wind"
+          }
+        ]
+      },
+      "seeds": [
+        "Uneven solar heating",
+        "Pressure-gradient force"
+      ],
+      "floatingTerms": [
+        "Buoyancy",
+        "Surface friction"
+      ],
+      "terms": [
+        "Uneven solar heating",
+        "Pressure-gradient force",
+        "Buoyancy",
+        "Surface friction"
+      ]
+    },
+    {
+      "id": "overturning-cells",
+      "name": "Overturning Cells",
+      "color": "blue",
+      "fact": "The Hadley cell sinks at its subtropical edge and the Polar cell sinks at its polar edge. Between them, the Ferrel cell has the reverse sense of circulation and is maintained in part by midlatitude storms and waves.",
+      "termInfo": {
+        "Hadley cell": "Tropical overturning. Air rises near the equator, moves poleward aloft, and sinks in the subtropics.",
+        "Polar cell": "High-latitude overturning. Air sinks near the pole and returns toward lower latitudes near the surface.",
+        "Ferrel cell": "Mean midlatitude overturning. Air moves poleward near the surface, rises toward the poleward edge, and returns equatorward aloft."
+      },
+      "info": {
+        "text": "One view of global circulation traces average vertical and north–south motion in each hemisphere.",
+        "links": [
+          {
+            "href": "https://repository.library.noaa.gov/view/noaa/32293/noaa_32293_DS1.pdf#page=2",
+            "label": "Three-cell model shown from above and in cross-section"
+          }
+        ]
+      },
+      "seeds": [
+        "Hadley cell",
+        "Polar cell"
+      ],
+      "floatingTerms": [
+        "Ferrel cell"
+      ],
+      "terms": [
+        "Hadley cell",
+        "Polar cell",
+        "Ferrel cell"
+      ]
+    },
+    {
+      "id": "surface-winds",
+      "name": "Prevailing Surface Winds",
+      "color": "amber",
+      "fact": "The trade winds and polar easterlies generally flow toward lower latitudes and westward. The midlatitude westerlies generally have an eastward component.",
+      "termInfo": {
+        "Trade winds": "Tropical surface winds that generally approach the equator from the northeast in the Northern Hemisphere and from the southeast in the Southern Hemisphere.",
+        "Prevailing westerlies": "The dominant winds in midlatitudes, generally blowing from west to east.",
+        "Polar easterlies": "High-latitude surface winds with an east-to-west component as air flows away from polar high pressure."
+      },
+      "info": {
+        "text": "A prevailing wind is the dominant wind over time in a region. Its name gives the direction it comes from.",
+        "links": [
+          {
+            "href": "https://weather.metoffice.gov.uk/learn-about/weather/atmosphere/global-circulation-patterns",
+            "label": "Met Office diagrams of winds and circulation cells"
+          }
+        ]
+      },
+      "seeds": [
+        "Trade winds",
+        "Prevailing westerlies"
+      ],
+      "floatingTerms": [
+        "Polar easterlies"
+      ],
+      "terms": [
+        "Trade winds",
+        "Prevailing westerlies",
+        "Polar easterlies"
+      ]
+    },
+    {
+      "id": "pressure-belts",
+      "name": "Surface Pressure Belts",
+      "color": "magenta",
+      "fact": "The equatorial and subpolar low-pressure belts are associated with rising air and more frequent cloud or storms. Descending air is associated with the subtropical and polar high-pressure belts.",
+      "termInfo": {
+        "Intertropical Convergence Zone": "The low-pressure belt near the equator where trade winds meet and moist air rises. Its position shifts with the seasons.",
+        "Subtropical highs": "Broad high-pressure regions near 30° north and south, associated with descending air.",
+        "Subpolar lows": "Belts of low average surface pressure around 50°–60° latitude, where traveling storms are common.",
+        "Polar highs": "High surface pressure associated in the three-cell model with sinking air at the highest latitudes."
+      },
+      "info": {
+        "text": "Averaging surface pressure across longitudes and over time reveals broad belts of relatively high and low pressure.",
+        "links": [
+          {
+            "href": "https://repository.library.noaa.gov/view/noaa/32293/noaa_32293_DS1.pdf#page=2",
+            "label": "Where the model places the four pressure belts"
+          }
+        ]
+      },
+      "seeds": [
+        "Intertropical Convergence Zone",
+        "Subtropical highs"
+      ],
+      "floatingTerms": [
+        "Subpolar lows",
+        "Polar highs"
+      ],
+      "terms": [
+        "Intertropical Convergence Zone",
+        "Subtropical highs",
+        "Subpolar lows",
+        "Polar highs"
+      ]
+    },
+    {
+      "id": "upper-level-winds",
+      "name": "Jets and Upper-Level Flow",
+      "color": "olive",
+      "fact": "The subtropical jet typically forms near the poleward edge of the Hadley cell. The polar-front jet is sustained by momentum carried by midlatitude weather systems. The two may appear as separate bands or merge.",
+      "termInfo": {
+        "Subtropical jet": "A band of fast upper-level westerly wind near the poleward edge of the tropical overturning circulation.",
+        "Polar-front jet": "An upper-level westerly jet typically farther poleward, sustained by midlatitude storms and waves.",
+        "Tropopause": "The transition between the troposphere and stratosphere, near the altitude of the main weather-related jets.",
+        "Rossby waves": "Large-scale waves visible as poleward and equatorward bends in the upper-level flow."
+      },
+      "info": {
+        "text": "Weather maps can show two bands of fast upper-level wind in each hemisphere. Both change position over time.",
+        "links": [
+          {
+            "href": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/what-the-jet-stream",
+            "label": "NOAA’s jet stream illustrations"
+          },
+          {
+            "href": "https://www.noaa.gov/jetstream/upper-air-charts/longwaves-and-shortwaves",
+            "label": "An upper-air map of Rossby waves"
+          }
+        ]
+      },
+      "seeds": [
+        "Subtropical jet",
+        "Polar-front jet"
+      ],
+      "floatingTerms": [
+        "Tropopause",
+        "Rossby waves"
+      ],
+      "terms": [
+        "Subtropical jet",
+        "Polar-front jet",
+        "Tropopause",
+        "Rossby waves"
+      ]
+    }
+  ],
+  "bridges": [
+    {
+      "id": "coriolis-effect",
+      "term": "Coriolis effect",
+      "clusters": [
+        "wind-drivers",
+        "surface-winds"
+      ],
+      "fact": "Pressure differences can start air moving. Earth’s rotation then deflects the flow rightward in the Northern Hemisphere and leftward in the Southern Hemisphere. That turns equatorward motion westward in both hemispheres, shaping the trade winds and polar easterlies.",
+      "info": "Earth’s rotation gives moving air a sideways deflection when viewed from the surface.",
+      "relationKind": "dynamic",
+      "idealTerms": {
+        "wind-drivers": "Pressure-gradient force"
+      },
+      "direction": {
+        "kind": "through",
+        "from": "wind-drivers",
+        "to": "surface-winds"
+      }
+    },
+    {
+      "id": "low-level-convergence",
+      "term": "Low-level convergence",
+      "clusters": [
+        "surface-winds",
+        "pressure-belts"
+      ],
+      "fact": "As the trade winds from both hemispheres converge near the equator, air rises and cools. This helps produce the cloud and rain belt that marks the Intertropical Convergence Zone.",
+      "info": {
+        "text": "Convergence occurs where more air flows horizontally into an area than flows out.",
+        "links": [
+          {
+            "href": "https://www.noaa.gov/jetstream/tropical/convergence-zone",
+            "label": "Satellite image and seasonal rainfall examples"
+          }
+        ]
+      },
+      "relationKind": "dynamic",
+      "idealTerms": {
+        "surface-winds": "Trade winds",
+        "pressure-belts": "Intertropical Convergence Zone"
+      },
+      "direction": {
+        "kind": "through",
+        "from": "surface-winds",
+        "to": "pressure-belts"
+      }
+    },
+    {
+      "id": "subtropical-subsidence",
+      "term": "Subtropical subsidence",
+      "clusters": [
+        "overturning-cells",
+        "pressure-belts"
+      ],
+      "fact": "Air sinking in the poleward branch of the Hadley cell helps form the subtropical highs. As it sinks, compression warms it and lowers its relative humidity, so clouds are less likely to persist.",
+      "info": "Subsidence is downward air motion over a broad region.",
+      "relationKind": "dynamic",
+      "idealTerms": {
+        "overturning-cells": "Hadley cell",
+        "pressure-belts": "Subtropical highs"
+      },
+      "direction": {
+        "kind": "through",
+        "from": "overturning-cells",
+        "to": "pressure-belts"
+      }
+    },
+    {
+      "id": "angular-momentum",
+      "term": "Angular momentum",
+      "clusters": [
+        "overturning-cells",
+        "upper-level-winds"
+      ],
+      "fact": "Poleward flow high in the Hadley cell carries angular momentum away from the tropics. As the air approaches Earth’s spin axis, approximate conservation of angular momentum increases its eastward speed relative to the ground, helping form the subtropical jet.",
+      "info": {
+        "text": "Angular momentum about Earth’s spin axis depends on both an air parcel’s east–west motion and its distance from that axis.",
+        "links": [
+          {
+            "href": "https://psl.noaa.gov/enso/glossary.html",
+            "label": "NOAA’s explanation of angular momentum"
+          }
+        ]
+      },
+      "relationKind": "dynamic",
+      "idealTerms": {
+        "overturning-cells": "Hadley cell",
+        "upper-level-winds": "Subtropical jet"
+      },
+      "direction": {
+        "kind": "through",
+        "from": "overturning-cells",
+        "to": "upper-level-winds"
+      }
+    }
+  ],
+  "lenses": [
+    {
+      "id": "westward-surface-winds",
+      "prompt": "Which prevailing near-surface winds generally have a westward component in both hemispheres?",
+      "explanation": "In both hemispheres the trades and polar easterlies generally blow toward lower latitudes and westward. The prevailing westerlies have an eastward component. Wind names tell you where the wind comes from.",
+      "targets": [
+        "Trade winds",
+        "Polar easterlies"
+      ],
+      "reasons": {
+        "Trade winds": "The northeast and southeast trades both carry air westward as they approach the equator.",
+        "Polar easterlies": "The return flow near the surface turns west as it heads away from the poles."
+      }
+    },
+    {
+      "id": "poleward-side-sinking",
+      "prompt": "In the three-cell model, which overturning cells have sinking air on their poleward side?",
+      "explanation": "The Hadley cell sinks in the subtropics and the Polar cell sinks near the poles. The Ferrel cell rises on its poleward side and sinks on its equatorward side.",
+      "targets": [
+        "Hadley cell",
+        "Polar cell"
+      ],
+      "reasons": {
+        "Hadley cell": "Air moves away from the tropics aloft and descends near the subtropical highs.",
+        "Polar cell": "Air descends at the highest latitudes and heads toward lower latitudes near the surface."
+      }
+    },
+    {
+      "id": "from-tropical-ascent-to-jet",
+      "prompt": "Follow the upper flow that leaves the tropics and gains eastward speed near 30° latitude. Select the overturning cell, the physical quantity the air tends to conserve, and the jet this motion helps create.",
+      "explanation": "Air rises in the tropics and moves poleward aloft in the Hadley cell. Conserving angular momentum about the spin axis as the air moves closer to that axis increases its eastward speed. This contributes to the subtropical jet. Midlatitude storms and waves help sustain the polar-front jet through a different mechanism.",
+      "targets": [
+        "Hadley cell",
+        "Angular momentum",
+        "Subtropical jet"
+      ],
+      "reasons": {
+        "Hadley cell": "Its upper branch carries air from the tropics toward higher latitudes.",
+        "Angular momentum": "As the distance to the axis decreases, approximately conserving this quantity increases the air’s eastward speed.",
+        "Subtropical jet": "The fast eastward winds are concentrated near the poleward edge of the Hadley cell."
+      }
+    }
+  ],
+  "relatedPuzzles": {
+    "entries": [
+      {
+        "id": "earths-atmosphere",
+        "reason": "See why a rising parcel cools and a sinking parcel warms. That pressure–temperature relationship explains what happens to moisture in the rising and sinking branches of atmospheric circulation."
+      },
+      {
+        "id": "tropical-cyclone-threat",
+        "reason": "Apply the idea of large-scale steering winds to a tropical cyclone, then see how forecasters account for uncertainty in where it will go."
+      }
+    ]
+  },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "From the trade winds to the jet streams",
+    "summary": "Trace a tropical rain belt, explain the dry subtropics, and see why the fastest winds overhead can blow in the opposite direction from the trades.",
+    "estimatedMinutes": 5,
+    "content": {
+      "text": "On a satellite image, a broken band of bright clouds often stretches across the tropical Atlantic. Look north toward the Sahara and the sky may be nearly clear. To explain the contrast, follow air as it rises, moves toward higher latitudes, and sinks. Then look at what Earth’s rotation does to that moving air.\n\n## Why air starts moving\n\nSunlight strikes low latitudes more directly. Near the poles, the same beam spreads across a larger area. This **uneven solar heating** contributes to an energy surplus in the tropics and a deficit near the poles over the course of a year. The atmosphere and oceans carry energy toward higher latitudes.\n\nWhen an air parcel is less dense than the air around it, **buoyancy** can make it rise. For horizontal motion, think about two places at the same height with different pressures. Air on the high-pressure side pushes harder. This difference produces the **pressure-gradient force**, which accelerates air toward lower pressure.\n\nOnce air moves, the **Coriolis effect** deflects it to the right of its motion north of the equator and to the left south of it. The horizontal deflection weakens toward the equator. For air heading toward the equator from either hemisphere, it points west. Winds are named for where they come from, so a wind blowing from east to west is an easterly.\n\nClose to the ground, **surface friction** slows the wind, weakening that sideways deflection. This lets the wind cross lines of equal pressure toward lower pressure. Farther aloft, it often blows roughly parallel to those lines.\n\n## Follow the air from the tropics to the poles\n\nThe three-cell model shows average air motion in each hemisphere. An **overturning cell** has a rising branch, horizontal flow aloft, a sinking branch, and a return flow near the surface. The belts in the model shift and break up with the seasons, land and ocean patterns, and passing weather systems.\n\nIn the **Hadley cell**, moist air rises near the equator. Air moves poleward high in the troposphere, sinks in the subtropics, and returns toward the equator near the ground as the **trade winds**. Where the trades meet, **low-level convergence** concentrates moisture and helps lift the air. Their meeting place and the band of rising air above it mark the **Intertropical Convergence Zone** (ITCZ). As the air rises it expands and cools, forming clouds and frequent showers. Around 30° north and south, **subtropical subsidence** warms descending air by compression and lowers its relative humidity. The **subtropical highs** are regions of relatively high surface pressure beneath this descending air, where clouds tend to be sparse.\n\nAcross the midlatitudes, the **Ferrel cell** has average motion toward the poles near the surface and toward the equator aloft. Passing storms and waves help maintain this circulation by moving heat and momentum. Near the surface the dominant winds are **prevailing westerlies**, which have an eastward component. The **Polar cell** has sinking air over the high latitudes, contributing to **polar highs**. Its near-surface return flow heads toward lower latitudes and turns west, forming the **polar easterlies**. Around 50°–60°, the model places **subpolar lows**, belts of lower average surface pressure where storms are common.\n\n::: {.sidebar .example}\nFollow rainfall northward through Nigeria. When the tropical rain belt shifts inland in Northern Hemisphere summer, the rains reach Kano in the north. Lagos, closer to the coast, has a longer rainy season. The timing changes because the rain belt migrates through the year.\n:::\n\n## Look for fast winds aloft\n\nJet streams are narrow bands of especially fast wind near the **tropopause**, the boundary between the troposphere and stratosphere. The **subtropical jet** forms near the poleward edge of the Hadley cell. Air moving poleward aloft gets closer to Earth’s spin axis. If it approximately conserves its **angular momentum** about that axis, it gains eastward speed relative to the ground. Think of a skater turning faster after drawing their arms in.\n\nThe **polar-front jet** is typically farther poleward. Storms and waves that grow where colder polar air lies next to warmer air help sustain this jet by moving momentum. The two jets can shift and sometimes merge. **Rossby waves** are large north–south bends in the upper-level flow. As these bends change, storm paths can shift too.\n\n::: {.note .insight}\nAn eastbound flight can get a tailwind from a jet stream, even while trade winds farther south carry air westward near the ocean. Before comparing two winds, ask where they are, how high they are, and whether you’re looking at a long-term average or today’s weather.\n:::"
+    }
+  },
+  "provenance": {
+    "collaboration": "ai",
+    "contributors": [
+      {
+        "name": "Codex (GPT-6.2 Sol)",
+        "reasoning": "high"
+      }
+    ]
+  }
+}

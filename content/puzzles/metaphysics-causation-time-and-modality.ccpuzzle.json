@@ -1,0 +1,474 @@
+{
+  "id": "metaphysics-causation-time-and-modality",
+  "title": "How the World Holds Together — Causation, Time, and Possibility",
+  "category": "philosophy",
+  "subcategories": {
+    "philosophy": "metaphysics"
+  },
+  "info": {
+    "citations": [
+      {
+        "title": "Cause and Explanation in Ancient Philosophy",
+        "author": "Ross, Alberto (ed.)",
+        "publisher": "Taylor & Francis",
+        "year": "2024",
+        "pages": "Chapter 5 ('Cause and Explanation in Aristotle') and Chapter 10 ('Theories of Causation in Early Stoicism')"
+      },
+      {
+        "title": "Philosophy of Science",
+        "author": "Schurz, Gerhard",
+        "publisher": "Taylor & Francis",
+        "year": "2026",
+        "pages": "Sections 3.6, 3.10, 6.5, and 6.6 ('Lawlikeness' and 'Causality')"
+      },
+      {
+        "title": "Zen Time",
+        "author": "Steineck, Raji C.",
+        "publisher": "SUNY Press",
+        "year": "2025",
+        "pages": "Chapter 1 ('From uji to Philosophy and Back')"
+      },
+      {
+        "title": "Causality",
+        "url": "https://en.wikipedia.org/wiki/Causality"
+      },
+      {
+        "title": "Philosophy of space and time",
+        "url": "https://en.wikipedia.org/wiki/Philosophy_of_space_and_time"
+      },
+      {
+        "title": "Free will",
+        "url": "https://en.wikipedia.org/wiki/Free_will"
+      },
+      {
+        "title": "Modal logic",
+        "url": "https://en.wikipedia.org/wiki/Modal_logic"
+      }
+    ]
+  },
+  "clusters": [
+    {
+      "id": "theories-of-causation",
+      "name": "Theories of Causation",
+      "color": "teal",
+      "fact": "Accounts of causation range from Aristotle's four explanatory principles and inherent causal powers to empiricist regularities, counterfactual dependence, physical mark transmission, and surgical intervention.",
+      "termInfo": {
+        "Aristotle's four causes": {
+          "text": "Aristotle's four explanatory principles (aitiai) answering 'why?' — material (what it is made of), formal (its structure), efficient (what initiates change), and final (its end or purpose).",
+          "links": [
+            {
+              "href": "wiki:Four causes"
+            }
+          ]
+        },
+        "Humean regularity": {
+          "text": "The empiricist view, inspired by David Hume, that causation consists in constant conjunction and regular succession of event-types without any hidden necessary connection.",
+          "links": [
+            {
+              "href": "wiki:Regularity theory"
+            }
+          ]
+        },
+        "causal powers": {
+          "text": "The realist view that objects possess intrinsic dispositional capacities — such as fragility or electric charge — whose manifestation directly produces causal effects.",
+          "links": [
+            {
+              "href": "wiki:Disposition"
+            }
+          ]
+        },
+        "causal process theory": "Wesley Salmon's physical account distinguishing genuine causal processes (which transmit marks or conserved quantities through spacetime) from mere pseudo-processes like a moving shadow.",
+        "counterfactual causation": {
+          "text": "David Lewis's analysis defining singular causation by difference-making: event A caused B when B would not have occurred in the nearest possible worlds where A failed to occur.",
+          "links": [
+            {
+              "href": "wiki:Counterfactual conditional"
+            }
+          ]
+        },
+        "interventionism": {
+          "text": "James Woodward's non-reductive account treating X as a cause of Y when an idealized surgical intervention on X would systematically alter the probability or value of Y.",
+          "links": [
+            {
+              "href": "wiki:Causal inference"
+            }
+          ]
+        }
+      },
+      "info": {
+        "text": "Rival metaphysical analyses of what makes one event or factor genuinely produce another rather than merely precede it.",
+        "links": [
+          {
+            "href": "wiki:Causality"
+          }
+        ]
+      },
+      "seeds": [
+        "Aristotle's four causes",
+        "Humean regularity"
+      ],
+      "floatingTerms": [
+        "counterfactual causation",
+        "causal process theory",
+        "interventionism",
+        "causal powers"
+      ],
+      "terms": [
+        "Aristotle's four causes",
+        "Humean regularity",
+        "counterfactual causation",
+        "causal process theory",
+        "interventionism",
+        "causal powers"
+      ]
+    },
+    {
+      "id": "metaphysics-of-time",
+      "name": "The Metaphysics of Time",
+      "color": "blue",
+      "fact": "Theories of time ask whether past, present, and future mark an objective moving boundary of existence or merely perspectives on a tenseless four-dimensional block where every moment is equally real.",
+      "termInfo": {
+        "A-series and B-series": {
+          "text": "J. M. E. McTaggart's distinction between tensed temporal positions (past, present, future) and tenseless relational orderings (earlier than, simultaneous with, later than).",
+          "links": [
+            {
+              "href": "wiki:The Unreality of Time"
+            }
+          ]
+        },
+        "eternalism": {
+          "text": "The block-universe ontology holding that past, present, and future events all exist equally, so 'now' is a perspective indexical much like 'here'.",
+          "links": [
+            {
+              "href": "wiki:Eternalism (philosophy of time)"
+            }
+          ]
+        },
+        "growing block theory": {
+          "text": "The temporal ontology holding that both the fixed past and the advancing present exist, while the future does not yet exist until it comes into being.",
+          "links": [
+            {
+              "href": "wiki:Growing block universe"
+            }
+          ]
+        },
+        "presentism": {
+          "text": "The temporal ontology holding that only presently existing objects and events are real; past events no longer exist and future events do not yet exist.",
+          "links": [
+            {
+              "href": "wiki:Philosophical presentism"
+            }
+          ]
+        }
+      },
+      "info": {
+        "text": "Ontological debates over whether time objectively passes and which temporal regions — past, present, or future — truly exist.",
+        "links": [
+          {
+            "href": "wiki:Philosophy of space and time"
+          }
+        ]
+      },
+      "seeds": [
+        "presentism",
+        "eternalism"
+      ],
+      "floatingTerms": [
+        "A-series and B-series",
+        "growing block theory"
+      ],
+      "terms": [
+        "presentism",
+        "eternalism",
+        "A-series and B-series",
+        "growing block theory"
+      ]
+    },
+    {
+      "id": "modality-and-necessity",
+      "name": "Modality and Necessity",
+      "color": "amber",
+      "fact": "Modal metaphysics analyzes what makes a claim necessary, contingent, or possible — debating whether other possible worlds are concrete realities or abstract constructs, and separating natural law from absolute necessity.",
+      "termInfo": {
+        "actualism": {
+          "text": "The view that only the actual world concretely exists, so talk of other 'possible worlds' refers to abstract entities such as maximal consistent sets of propositions or unrealized states of affairs.",
+          "links": [
+            {
+              "href": "wiki:Actualism"
+            }
+          ]
+        },
+        "de re and de dicto": {
+          "text": "The modal scope distinction between necessity attaching to a proposition as a whole (de dicto) and necessity belonging to an individual thing's own essential property (de re).",
+          "links": [
+            {
+              "href": "wiki:De dicto and de re"
+            }
+          ]
+        },
+        "modal realism": {
+          "text": "David Lewis's thesis that every logically possible world is a concrete physical universe just as real as our own, merely spatiotemporally isolated from it.",
+          "links": [
+            {
+              "href": "wiki:Modal realism"
+            }
+          ]
+        },
+        "nomological necessity": "Necessity relative to the laws of nature — holding in every physically lawful world, yet narrower than metaphysical or logical necessity because nature's laws could have been different.",
+        "possible worlds": {
+          "text": "Complete, coherent ways the entire cosmos might have been, used in modal logic and metaphysics to give truth conditions for necessity, possibility, and counterfactuals.",
+          "links": [
+            {
+              "href": "wiki:Possible world"
+            }
+          ]
+        }
+      },
+      "info": {
+        "text": "The metaphysics of possibility, necessity, and contingency, and what grounds truths about how reality could have been otherwise.",
+        "links": [
+          {
+            "href": "wiki:Modal logic"
+          }
+        ]
+      },
+      "seeds": [
+        "possible worlds",
+        "modal realism"
+      ],
+      "floatingTerms": [
+        "actualism",
+        "nomological necessity",
+        "de re and de dicto"
+      ],
+      "terms": [
+        "possible worlds",
+        "modal realism",
+        "actualism",
+        "nomological necessity",
+        "de re and de dicto"
+      ]
+    },
+    {
+      "id": "free-will-and-agency",
+      "name": "Free Will and Agency",
+      "color": "magenta",
+      "fact": "Positions on free will divide over whether moral agency can coexist with a causally fixed world, whether genuine choice requires indeterministic alternatives, or whether neither determinism nor randomness supports ultimate responsibility.",
+      "termInfo": {
+        "compatibilism": {
+          "text": "The view — traced from early Stoics like Chrysippus through Hume to contemporary philosophy — that free will is compatible with causal determinism when actions flow from an agent's own uncoerced motives and reasons.",
+          "links": [
+            {
+              "href": "wiki:Compatibilism"
+            }
+          ]
+        },
+        "hard incompatibilism": {
+          "text": "The view that genuine free will and basic desert moral responsibility are impossible whether the universe is deterministic or indeterministic.",
+          "links": [
+            {
+              "href": "wiki:Incompatibilism"
+            }
+          ]
+        },
+        "metaphysical libertarianism": {
+          "text": "The incompatibilist view that humans genuinely possess free will, which therefore requires causal indeterminism or irreducible agent causation at the moment of choice.",
+          "links": [
+            {
+              "href": "wiki:Libertarianism (metaphysics)"
+            }
+          ]
+        }
+      },
+      "info": {
+        "text": "Metaphysical stances on whether human agents possess free will and moral responsibility in relation to determinism and indeterminism.",
+        "links": [
+          {
+            "href": "wiki:Free will"
+          }
+        ]
+      },
+      "seeds": [
+        "compatibilism",
+        "metaphysical libertarianism"
+      ],
+      "floatingTerms": [
+        "hard incompatibilism"
+      ],
+      "terms": [
+        "compatibilism",
+        "metaphysical libertarianism",
+        "hard incompatibilism"
+      ]
+    }
+  ],
+  "bridges": [
+    {
+      "id": "laws-of-nature",
+      "term": "laws of nature",
+      "clusters": [
+        "theories-of-causation",
+        "modality-and-necessity"
+      ],
+      "fact": "Laws of nature sit between causation and modality: Humean regularity accounts treat laws as concise summaries of observed patterns, whereas necessitarians treat laws as governing relations that separate genuine nomological necessity from accidental generalizations.",
+      "info": {
+        "text": "The general principles that govern or summarize regular physical behavior, distinguishing what must happen physically from mere coincidence.",
+        "links": [
+          {
+            "href": "wiki:Scientific law"
+          }
+        ]
+      },
+      "relationKind": "foundation",
+      "idealTerms": {
+        "theories-of-causation": "Humean regularity",
+        "modality-and-necessity": "nomological necessity"
+      }
+    },
+    {
+      "id": "arrow-of-time",
+      "term": "arrow of time",
+      "clusters": [
+        "theories-of-causation",
+        "metaphysics-of-time"
+      ],
+      "fact": "The arrow of time links causal asymmetry (causes precede effects) to temporal ontology — asking whether time's past-to-future direction reflects an intrinsic flow of becoming or thermodynamic entropy gradients within a tenseless universe.",
+      "info": {
+        "text": "The asymmetric directionality of time from past to future, linked to both thermodynamic entropy and the priority of cause over effect.",
+        "links": [
+          {
+            "href": "wiki:Arrow of time"
+          }
+        ]
+      },
+      "relationKind": "cross-cutting"
+    },
+    {
+      "id": "causal-determinism",
+      "term": "causal determinism",
+      "clusters": [
+        "theories-of-causation",
+        "free-will-and-agency"
+      ],
+      "fact": "Causal determinism — the thesis that prior world-states and natural laws uniquely fix every future event — turns the structure of physical causation into the central challenge for free will and moral responsibility.",
+      "info": {
+        "text": "The doctrine that every event, including human decisions, is necessitated by antecedent conditions together with the laws of nature.",
+        "links": [
+          {
+            "href": "wiki:Determinism"
+          }
+        ]
+      },
+      "relationKind": "dynamic",
+      "direction": {
+        "kind": "through",
+        "from": "theories-of-causation",
+        "to": "free-will-and-agency"
+      }
+    },
+    {
+      "id": "open-future",
+      "term": "open future",
+      "clusters": [
+        "metaphysics-of-time",
+        "free-will-and-agency"
+      ],
+      "fact": "Whether the future is ontologically open — affirmed by presentism and the growing block theory yet challenged by eternalism's fixed block universe — directly shapes whether agents face genuinely unsettled alternatives.",
+      "info": "The metaphysical thesis that future outcomes are not yet ontologically settled, leaving genuine branching possibilities ahead of the present.",
+      "relationKind": "foundation",
+      "idealTerms": {
+        "metaphysics-of-time": "growing block theory",
+        "free-will-and-agency": "metaphysical libertarianism"
+      }
+    }
+  ],
+  "lenses": [
+    {
+      "id": "reductive-empiricist-causation",
+      "prompt": "Which two theories of causation analyze causal links without appealing to intrinsic Aristotelian powers, physical mark transmission, or non-reductive interventions — reducing causation either to constant regularities or to difference-making across nearest worlds?",
+      "explanation": "Both Humean regularity theory and Lewis's counterfactual causation aim to analyze causal relations without positing irreducible causal powers — reducing causation either to regular succession of event-types or to difference-making across nearest possible worlds. Causal powers explicitly posit intrinsic dispositions, Aristotle's four causes form a broader fourfold explanatory typology, causal process theory appeals to physical mark/energy transmission, and Woodward's interventionism is explicitly non-reductive because intervention itself is a causal notion.",
+      "label": "Regularity and Counterfactual Accounts",
+      "targets": [
+        "Humean regularity",
+        "counterfactual causation"
+      ]
+    },
+    {
+      "id": "unsettled-future-ontologies",
+      "prompt": "Which two temporal ontologies deny that future events already exist alongside the present — holding either that only the present is real or that reality accumulates as the present advances?",
+      "explanation": "Presentism holds that only the present exists, and growing block theory holds that past and present exist while the future does not yet exist — so both deny that future events are already real. Eternalism treats past, present, and future as equally real; A-series and B-series is McTaggart's distinction between tensed and tenseless orderings rather than an existential ontology; and open future names the resulting thesis of an unsettled future rather than one of the two rival temporal ontologies.",
+      "label": "Ontologies Without a Real Future",
+      "targets": [
+        "presentism",
+        "growing block theory"
+      ]
+    },
+    {
+      "id": "incompatibilist-stances",
+      "prompt": "Which two positions on free will agree that genuine free will cannot coexist with causal determinism — even though one affirms human freedom and the other denies it?",
+      "explanation": "Metaphysical libertarianism and hard incompatibilism both accept incompatibilism — the thesis that free will cannot coexist with causal determinism — while parting company over whether humans actually possess free will (libertarians affirm it via indeterminism; hard incompatibilists deny it under both determinism and randomness). Compatibilism rejects incompatibilism, and causal determinism names the physical thesis itself rather than a stance on freedom.",
+      "label": "Incompatibilist Stances on Freedom",
+      "targets": [
+        "metaphysical libertarianism",
+        "hard incompatibilism"
+      ]
+    },
+    {
+      "id": "possible-worlds-apparatus",
+      "prompt": "Which four concepts explicitly introduce, contest the ontological status of, or apply possible worlds — spanning modal apparatus, concrete-versus-abstract accounts of worlds, and Lewis's nearest-world semantics for singular causation?",
+      "explanation": "Possible worlds provide the semantic apparatus of modal metaphysics; modal realism and actualism are the two rival ontological accounts of whether those worlds are concrete universes or abstract representations; and counterfactual causation uses similarity orderings over nearest possible worlds (David Lewis) to define singular causation. Nomological necessity and de re and de dicto are modal distinctions rather than ontological stances on possible worlds or nearest-world causal semantics.",
+      "label": "Possible-Worlds Semantics and Ontology",
+      "targets": [
+        "possible worlds",
+        "modal realism",
+        "actualism",
+        "counterfactual causation"
+      ]
+    },
+    {
+      "id": "causal-bridges-to-time-and-agency",
+      "prompt": "Which two concepts connect physical causation directly to neighboring metaphysical debates — one asserting that prior states and laws fix every future event, the other linking causal priority to the past-to-future direction of time?",
+      "explanation": "Causal determinism carries physical causation directly into the free-will debate by asking whether prior states and laws fix every future action, while the arrow of time links causal priority (causes before effects) to the past-to-future direction of time. Laws of nature separate nomological necessity from accidental regularities rather than tying causation to agency or temporal direction, and open future concerns whether future truths are unsettled rather than causal fixation or temporal asymmetry.",
+      "label": "Causal Constraints on Time and Agency",
+      "targets": [
+        "causal determinism",
+        "arrow of time"
+      ]
+    }
+  ],
+  "relatedPuzzles": {
+    "entries": [
+      {
+        "id": "metaphysics-being-universals-and-identity",
+        "reason": "Steps back to the entities themselves — asking what concrete substances, shared properties, and persisting objects are before examining how they interact."
+      },
+      {
+        "id": "metaphysics-mind-and-world",
+        "reason": "Applies causal closure, mental causation, and ontological dependence to the mind-body problem and consciousness."
+      },
+      {
+        "id": "induction-and-abduction",
+        "reason": "Examines how we infer causal hypotheses and lawlike generalizations from finite empirical evidence."
+      }
+    ]
+  },
+  "learningIntroduction": {
+    "requirement": "recommended",
+    "title": "Causation, time, possibility, and the problem of agency",
+    "summary": "Examine how causation, temporal ontology, modal possibility, and free will interlock across four core debates in metaphysics.",
+    "estimatedMinutes": 4,
+    "content": {
+      "text": "It is one thing to catalogue what objects exist; it is another to explain how events bind together across time and how reality could have unfolded otherwise. Metaphysics links four tightly connected questions here: what makes one event *cause* another, what kind of existence past and future moments have, what grounds *possibility* and *necessity*, and whether human agency survives if prior causes fix what comes next.\r\n\r\n## Theories of Causation\r\n\r\nAncient philosophy treated causation broadly as explanation. As Alberto Ross outlines in *Cause and Explanation in Ancient Philosophy*, **Aristotle's four causes** (*aitiai*) answer four distinct \"why?\" questions: the material out of which something is made, the formal structure that organizes it, the efficient agent that initiates change, and the final end toward which it aims. Modern science narrowed \"cause\" largely to efficient production, prompting David Hume's empiricist challenge: we observe one event regularly following another, never a visible thread of necessary connection. **Humean regularity** theories therefore analyze causation as lawlike regular succession.\r\n\r\nLater philosophers found pure regularities too thin to distinguish real causes from joint effects of a common cause, inspiring four major alternatives surveyed in Gerhard Schurz's *Philosophy of Science*:\r\n- **Counterfactual causation** (David Lewis) defines singular causation by difference-making: event *A* caused *B* if *B* would not have occurred in the nearest possible worlds where *A* did not occur.\r\n- **Causal process theory** (Wesley Salmon) grounds causation in physical processes that transmit marks or conserved quantities through spacetime, separating real signals from mere moving shadows.\r\n- **Interventionism** (James Woodward) abandons reductive empiricism altogether, defining *X* as a cause of *Y* whenever a surgical intervention on *X* would change *Y*.\r\n- **Causal powers** return closer to Aristotle, arguing that objects possess intrinsic dispositional capacities — such as fragility or electric charge — whose exercise produces effects directly.\r\n\r\n::: {.sidebar .example}\r\n**Laws vs. Accidents:** In *Philosophy of Science*, Gerhard Schurz contrasts *\"All bodies attract each other\"* with *\"All apples in this basket are red.\"* Both are true universal statements, yet only the first carries **nomological necessity** and supports counterfactuals (*if a green apple were placed in this basket, it would not turn red*). Distinguishing genuine **laws of nature** from local accidents is where causation meets modality.\r\n:::\r\n\r\n## Time, Modality, and Necessity\r\n\r\nTime enters causal metaphysics immediately through the **arrow of time** — the asymmetry by which causes precede effects and closed physical systems move toward higher entropy. Yet philosophers disagree sharply over what time *is*. Following J. M. E. McTaggart's distinction between the **A-series and B-series**, tensed descriptions (*past, present, future*) shift continually while tenseless orderings (*earlier than, later than*) stay fixed. Three temporal ontologies divide the terrain: **presentism** holds that only the present exists; **eternalism** views past, present, and future as equally real regions of a four-dimensional block universe; and **growing block theory** keeps the past and advancing present real while leaving the future nonexistent until it arrives. (Comparative work such as Raji C. Steineck's *Zen Time* reminds us that process-based traditions also challenge static chronometric models of time.)\r\n\r\nModal metaphysics asks what makes claims about what *must* or *might* happen true. Philosophers model necessity and possibility via **possible worlds** — complete, coherent ways reality could have been. **Modal realism** (David Lewis) takes those worlds literally as concrete universes causally isolated from ours, whereas **actualism** insists only our actual world concretely exists and treats other possible worlds as abstract representations. Within modal statements, **de re and de dicto** separate necessity belonging to a proposition as a whole from necessity attaching to an individual thing's own essence, while **nomological necessity** marks what follows from natural laws rather than absolute logical necessity.\r\n\r\n## Determinism and Human Agency\r\n\r\nWhen natural laws and prior states are combined into **causal determinism** — the thesis that the complete past plus the laws of nature uniquely fix one future — causation collides directly with agency. **Compatibilism** (with roots reaching back to early Stoics like Chrysippus) replies that freedom consists in acting from one's own uncoerced reasons and character, which determinism need not destroy. **Metaphysical libertarianism** disagrees, insisting that genuine freedom demands an **open future** and indeterministic alternatives at the point of decision. **Hard incompatibilism** agrees that determinism excludes free will, yet argues that sheer randomness cannot rescue ultimate moral responsibility either.\r\n\r\n::: {.note .insight}\r\nYour theory of causation quietly reshapes your view of laws, time, and freedom: treat laws as mere summaries of events and determinism looks less like an iron force; treat the cosmos as an eternal block and an ontologically open future becomes far harder to defend.\r\n:::"
+    }
+  },
+  "provenance": {
+    "collaboration": "ai",
+    "contributors": [
+      {
+        "name": "Google Antigravity (Gemini 4 Neon)",
+        "kind": "generative",
+        "reasoning": "high"
+      }
+    ]
+  }
+}
