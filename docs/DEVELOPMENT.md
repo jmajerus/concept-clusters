@@ -206,7 +206,22 @@ next section.
 `save_essay` and `get_essay` refuse an essay that is still only here, so none
 is ever in two places.
 
-With them set (`publisherEssays.js`):
+To copy them (`essayCopy.js`; nothing is changed or deleted here):
+
+1. Give Concept Clusters a key in the app's settings, as `PUBLISHER_APP_KEYS`,
+   and the same one here, as `ESSAY_PUBLISHER_KEY`.
+2. `npm run essays:copy -- write essays.json` writes them to a file. It names
+   any whose credit is still waiting to be recorded.
+3. In iasp-publisher, `npm run import -- essay essays.json` says what it would
+   do, and does it with `--apply`.
+4. `npm run essays:copy -- compare http://iasp-essay.localdomain:8000` compares
+   each copy with its original: the source, what it is for, the render options,
+   the credit, the Ghost post, and whether it is published.
+5. Set `ESSAY_PUBLISHER_URL` and deploy. Then compare once more: if an essay was
+   saved here in between, repeat from step 2. The import leaves alone any that
+   was changed in the app.
+
+With the settings in place (`publisherEssays.js`):
 
 - **`save_essay`** checks that the catalogue or puzzle exists, and that a puzzle
   has a lesson to extend. Then it saves the source in the app and sends it for
@@ -454,6 +469,7 @@ anything ever imports from it directly):
 | `ghostEssayLinks.js` | `POST /hooks/ghost`: verifies Ghost's `X-Ghost-Signature` against `AUTHORING_GHOST_WEBHOOK_SECRET` and links a published essay as the article of the catalogue or puzzle its `#cc-…` tag names, publishing its kept source | — |
 | `provenanceEditorElement.js` | Mounts provenance-mcp's `<provenance-editor>` on the puzzle page and in the essay panel; browser-safe | — |
 | `provenanceEditService.js` | The editor's server side: proxies the element and its preview, and applies its fields on Save through provenance-mcp's `/api/edit` | provenance-mcp |
+| `essayCopy.js` | The essays as a file for the publishing app's import, and comparing each copy with its original (`npm run essays:copy`) | — |
 | `essays.js` | Essay documents (an essay's IASP source, kept as the master copy) and the service behind `save_essay`, `get_essay`, the webhook's publish, and `npm run essays:rerender` | — |
 | `iaspClient.js` | iasp-mcp's Ghost tools over MCP (`IASP_MCP_URL`), the LAN workspace's essay service (here or in the publishing app), and the essay admin routes | — |
 | `publisherClient.js` | The publishing app's agent API (`ESSAY_PUBLISHER_URL`, `ESSAY_PUBLISHER_KEY`) | iasp-publisher |
