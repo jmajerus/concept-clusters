@@ -1,6 +1,5 @@
 import { join } from "node:path";
-import { createEssayService } from "./essays.js";
-import { iaspClientFromEnv } from "./iaspClient.js";
+import { essayServiceFor } from "./iaspClient.js";
 import {
   createContentInterchangeService,
   DEFAULT_REPOSITORY_ROOT
@@ -211,11 +210,7 @@ export function createConceptClustersMcpServer({
     contentDocumentsConfigured: Boolean(contentDocuments) || !remnantDraftStore,
     // Essays live in Postgres; a file-backed remnant has none.
     essays: authoringDatabaseUrl(env) && !remnantDraftStore
-      ? createEssayService({
-        contentDocuments: sharedContentDocuments,
-        puzzleDrafts: sharedDraftRepository,
-        iasp: iaspClientFromEnv(env)
-      })
+      ? essayServiceFor({ contentDocuments: sharedContentDocuments, draftRepository: sharedDraftRepository }, env)
       : null
   });
 

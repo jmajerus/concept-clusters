@@ -126,6 +126,10 @@ function renderArgs(options = {}) {
 }
 
 // --- the service --------------------------------------------------------------
+//
+// Once ESSAY_PUBLISHER_URL is set, publisherEssays.js takes this one's place:
+// the publishing app keeps the essays. What stays here then is what an essay is
+// for and whether that can have one (createTargetCheck).
 
 async function orNull(read, NotFound) {
   try {
@@ -137,20 +141,15 @@ async function orNull(read, NotFound) {
 }
 
 /**
- * @param {{ contentDocuments: object, puzzleDrafts?: object|null, iasp: object|null }} deps
+ * Why a target can't have an essay, or null when it can. The catalogue or
+ * puzzle must exist, and a puzzle needs the lesson an extended lesson
+ * continues; otherwise publishing couldn't link it.
  */
-export function createEssayService({ contentDocuments, puzzleDrafts = null, iasp }) {
-  const published = (kind, id) => orNull(() => contentDocuments.getPublished({ kind, id }), ContentDocumentNotFoundError);
-  const workingCopy = (id, actor) => orNull(() => contentDocuments.getDraft({ kind: ESSAY_KIND, id, actor }), DraftNotFoundError);
-
-  function requireAvailable() {
-    if (!iasp || !contentDocuments) throw new EssaysUnavailableError();
-  }
-
-  // The catalogue or puzzle must exist, and a puzzle needs the lesson an
-  // extended lesson continues; otherwise publishing couldn't link it.
-  async function assertTarget(target, actor) {
-    const live = await published(target.kind, target.id);
+export function createTargetCheck({ contentDocuments, puzzleDrafts = null }) {
+  return async function targetProblem(target, actor) {
+    const live = await orNull(
+      () => contentDocuments.getPublished({ kind: target.kind, id: target.id }), ContentDocumentNotFoundError
+    );
     let document = live && !live.withdrawnAt ? live.document : null;
     if (!document && target.kind === "catalogue") {
       document = (await orNull(
@@ -160,14 +159,24 @@ export function createEssayService({ contentDocuments, puzzleDrafts = null, iasp
     if (!document && target.kind === "puzzle" && puzzleDrafts) {
       document = (await orNull(() => puzzleDrafts.get({ draftId: target.id, actor }), DraftNotFoundError))?.document || null;
     }
-    if (!document) {
-      throw new Error(`There is no ${target.kind} '${target.id}', published or as a working copy.`);
-    }
+    if (!document) return `There is no ${target.kind} '${target.id}', published or as a working copy.`;
     if (target.kind === "puzzle" && !document.learningIntroduction) {
-      throw new Error(
-        `Puzzle '${target.id}' has no learningIntroduction, and an extended lesson continues one. Add the lesson first.`
-      );
+      return `Puzzle '${target.id}' has no learningIntroduction, and an extended lesson continues one. Add the lesson first.`;
     }
+    return null;
+  };
+}
+
+/**
+ * @param {{ contentDocuments: object, puzzleDrafts?: object|null, iasp: object|null }} deps
+ */
+export function createEssayService({ contentDocuments, puzzleDrafts = null, iasp }) {
+  const targetProblem = createTargetCheck({ contentDocuments, puzzleDrafts });
+  const published = (kind, id) => orNull(() => contentDocuments.getPublished({ kind, id }), ContentDocumentNotFoundError);
+  const workingCopy = (id, actor) => orNull(() => contentDocuments.getDraft({ kind: ESSAY_KIND, id, actor }), DraftNotFoundError);
+
+  function requireAvailable() {
+    if (!iasp || !contentDocuments) throw new EssaysUnavailableError();
   }
 
   // Reading needs only the store, not iasp-mcp.
@@ -191,7 +200,8 @@ export function createEssayService({ contentDocuments, puzzleDrafts = null, iasp
     // not reach Ghost either.
     EssayDocumentSchema.shape.source.parse(markdown);
     const id = essayIdFor(target);
-    await assertTarget(target, actor);
+    const problem = await targetProblem(target, actor);
+    if (problem) throw new Error(problem);
     const [copy, live] = await Promise.all([workingCopy(id, actor), published(ESSAY_KIND, id)]);
     const prior = copy?.document || live?.document || null;
     // The caller stamps who made this save (save_essay: the agent, from the

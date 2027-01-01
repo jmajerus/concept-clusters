@@ -30,6 +30,7 @@ async function main(argv) {
   const workspace = await resolveLocalAuthoringWorkspace({ repositoryRoot });
   const essays = essayServiceFor(workspace);
   if (!essays) throw new Error("No Postgres content store: essays live there (AUTHORING_DATABASE_URL).");
+  if (essays.inPublisher) throw new Error("Essays are in the publishing app now (ESSAY_PUBLISHER_URL), so there is nothing to render from here.");
   const results = await essays.rerender({ ids, apply, actor: workspace.actor });
   if (!results.length) console.log("No published essays with a Ghost rendering.");
   for (const r of results) {
