@@ -106,6 +106,7 @@ import {
 import { CC, ONTOLOGY_PUZZLE_GRAPH_PREFIX, ONTOLOGY_TAXONOMY_GRAPH } from "./ontologyGraph.js";
 import { OntologyStoreError } from "./ontologyStore.js";
 import { ESSAY_SOURCE_MAX_LENGTH, EssaysUnavailableError, essayIdFor } from "./essays.js";
+import { publisherEssayTools } from "./publisherEssays.js";
 import { stampsOfKind } from "./provenancePending.js";
 import { mcpClientInfo } from "./provenanceStampService.js";
 import { openPuzzleWorkingCopy, upsertCatalogueDraft, upsertCategoryDraft } from "./contentDocumentSeed.js";
@@ -2863,7 +2864,12 @@ export function createAuthoringMcpServer({
     id: z.string().min(1).describe("The catalogue or puzzle id")
   }).describe("What the essay is for");
 
-  server.registerTool("save_essay", {
+  // Essays that the publishing app keeps have tools of their own, under the same names.
+  const inPublisher = essays?.inPublisher
+    ? publisherEssayTools({ essays, essayTargetSchema, success, server, actor, annotations: { read: READ_ONLY, write: WRITE } })
+    : null;
+
+  server.registerTool("save_essay", inPublisher?.save.config || {
     title: "Save an essay (catalogue essay or extended lesson)",
     description:
       "Save the IASP Markdown source of a catalogue's companion essay or a puzzle's extended lesson. Concept Clusters keeps the source as " +
@@ -2886,7 +2892,7 @@ export function createAuthoringMcpServer({
       bibtex_content: z.string().optional().describe("Inline BibTeX for a source the library doesn't hold")
     }),
     annotations: WRITE
-  }, tracked("save_essay", safe(async ({ for: target, markdown, title, excerpt, tags, stage, csl, bibtex_content }, ctx) => {
+  }, tracked("save_essay", safe(inPublisher?.save.handler || (async ({ for: target, markdown, title, excerpt, tags, stage, csl, bibtex_content }, ctx) => {
     if (!essays) throw new EssaysUnavailableError();
     const essayId = essayIdFor(target);
     // The agent is credited here, from the MCP frame, as on a puzzle save:
@@ -2939,16 +2945,16 @@ export function createAuthoringMcpServer({
         next: "Publishing the post in Ghost links it and publishes this source. Don't set the article field yourself."
       }
     );
-  })));
+  }))));
 
-  server.registerTool("get_essay", {
+  server.registerTool("get_essay", inPublisher?.get.config || {
     title: "Get an essay's source",
     description:
       "Read the IASP Markdown source Concept Clusters keeps for a catalogue's companion essay or a puzzle's extended lesson: the working copy " +
       "(the latest save) and the published copy (what readers see), each with its Ghost rendering. Use it before revising an essay with save_essay.",
     inputSchema: z.object({ for: essayTargetSchema }),
     annotations: READ_ONLY
-  }, tracked("get_essay", safe(async ({ for: target }) => {
+  }, tracked("get_essay", safe(inPublisher?.get.handler || (async ({ for: target }) => {
     if (!essays) throw new EssaysUnavailableError();
     const { id, workingCopy, published } = await essays.get({ for: target, actor });
     const view = row => row ? { revision: row.revision, document: row.document } : null;
@@ -2956,7 +2962,7 @@ export function createAuthoringMcpServer({
       workingCopy || published ? `Essay ${id}.` : `No essay source is kept for ${target.kind} '${target.id}'.`,
       { id, workingCopy: view(workingCopy), published: view(published) }
     );
-  })));
+  }))));
 
   server.registerTool("update_meta_catalogue", {
     title: "Update meta catalogue",

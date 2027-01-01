@@ -10,6 +10,9 @@ import { isSameOriginRequest } from "./draftReviewSubmit.js";
 import { syncEssayFromGhost } from "./ghostEssayLinks.js";
 import { essayPanelSummary } from "./essayPanel.js";
 import { authoringDatabaseUrl } from "./postgresPool.js";
+import { essaysInPublisher, publisherClientFromEnv } from "./publisherClient.js";
+import { createPublisherEssayService } from "./publisherEssays.js";
+import { authoringAdminNav, authoringAdminPage } from "./authoringAdminIndex.js";
 import { renderProvenanceL1, renderProvenanceL2 } from "./authoringProvenance.js";
 import {
   applyProvenanceFields,
@@ -19,6 +22,12 @@ import {
   readBoundedForm,
   RequestTooLargeError
 } from "./provenanceEditService.js";
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+  })[char]);
+}
 
 function toolJson(result, name) {
   const text = result?.content?.filter(part => part.type === "text").map(part => part.text).join("\n") || "";
@@ -53,19 +62,16 @@ export function iaspClientFromEnv(env = process.env) {
   return url ? createIaspClient({ url }) : null;
 }
 
-
-/**
- * The essay service for a LAN workspace, or null when it has no Postgres
- * content store. Without IASP_MCP_URL it still publishes a kept source when
- * Ghost publishes its post, but can't save or render essays.
- */
 /**
  * The essay panel's summary for a catalogue or puzzle (modules/essayPanel.js),
  * or `{ available: false }` without the Postgres store. Reading needs no
- * iasp-mcp.
+ * iasp-mcp. Essays in the publishing app are read from there, and the summary
+ * says so when it can't be reached.
  */
 export async function loadEssayPanelSummary({ contentDocuments, target, actor, env = process.env, draftStore = null }) {
-  if (!contentDocuments || !authoringDatabaseUrl(env)) return { available: false };
+  const service = essayServiceFor({ contentDocuments }, env);
+  if (!service) return { available: false };
+  if (service.inPublisher) return service.summary({ for: target, actor });
   const essays = createEssayService({ contentDocuments, iasp: null });
   const [{ workingCopy, published }, stamps] = await Promise.all([
     essays.get({ for: target, actor }),
@@ -101,6 +107,25 @@ export function essayCreditSummary(document) {
 const ESSAY_ADMIN_PATH = /^\/admin\/essays\/(catalogue|puzzle)\/([a-z0-9]+(?:-[a-z0-9]+)*)\/(summary\.json|source\.md|sync|credit)$/;
 
 /**
+ * /admin/essays, when the publishing app keeps the essays: those that match no
+ * catalogue or puzzle here, which nobody would otherwise notice.
+ */
+export function renderUnmatchedEssays({ total, unmatched, problem = null }) {
+  const rows = (unmatched || []).map(essay => `<tr>
+      <td><a href="${escapeHtml(essay.pageUrl)}" target="_blank" rel="noopener">${escapeHtml(essay.title)} ↗</a><br><span class="meta">${escapeHtml(essay.name)}</span></td>
+      <td>${escapeHtml(essay.reason)}</td>
+      <td>${escapeHtml(String(essay.savedAt || "").slice(0, 10))}</td></tr>`).join("");
+  return authoringAdminPage("Essays", `<h1>Essays</h1>
+    <p class="meta">${authoringAdminNav()}</p>
+    ${problem
+      ? `<p><strong>The essays can't be listed.</strong> ${escapeHtml(problem)}</p>`
+      : rows
+        ? `<p>${unmatched.length} of ${total} essays in the publishing app can't be linked to anything here. Open one there to change what it is for.</p>
+    <table><thead><tr><th>Essay</th><th>Why</th><th>Last saved</th></tr></thead><tbody>${rows}</tbody></table>`
+        : `<p>Every essay in the publishing app (${total}) has its catalogue or puzzle here.</p>`}`);
+}
+
+/**
  * GET /admin/essays/<kind>/<id>/summary.json: the essay panel's summary
  * (catalogueStudio.js fetches it). GET …/source.md: the IASP source, the
  * working copy's (else the published one's), for reading. Read-only.
@@ -111,7 +136,22 @@ export async function handleEssayAdminRequest(req, res, {
   // provenance-mcp's editor endpoint (provenanceEditService.js); a test passes its own.
   provenanceEdits = currentEnv => provenanceEditClientFromEnv(currentEnv)
 }) {
-  const match = ESSAY_ADMIN_PATH.exec(new URL(req.url, "http://local").pathname);
+  const { pathname } = new URL(req.url, "http://local");
+  if (pathname === "/admin/essays" && essaysInPublisher(env)) {
+    if (req.method !== "GET") {
+      res.writeHead(405, { Allow: "GET" }).end();
+      return true;
+    }
+    const workspace = await loadWorkspace();
+    const essays = essayServiceFor(workspace, env);
+    const list = essays
+      ? await essays.unmatched({ actor: workspace.actor }).catch(error => ({ problem: error.message }))
+      : { problem: new EssaysUnavailableError().message };
+    res.writeHead(list.problem ? 503 : 200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
+    res.end(renderUnmatchedEssays(list));
+    return true;
+  }
+  const match = ESSAY_ADMIN_PATH.exec(pathname);
   if (!match) return false;
   const writes = match[3] === "sync" || match[3] === "credit";
   const method = writes ? "POST" : "GET";
@@ -134,6 +174,10 @@ export async function handleEssayAdminRequest(req, res, {
       const workspace = await loadWorkspace();
       const essays = essayServiceFor(workspace, env);
       if (!essays) throw new EssaysUnavailableError();
+      if (essays.inPublisher) {
+        send(409, "application/json; charset=utf-8", JSON.stringify({ credit: "refused", note: "Essays are in the publishing app now. Change the credit there." }));
+        return true;
+      }
       const { workingCopy, published } = await essays.get({ for: target, actor: workspace.actor });
       const latest = workingCopy?.document || published?.document;
       if (!latest) {
@@ -198,7 +242,7 @@ export async function handleEssayAdminRequest(req, res, {
     }
     const essays = essayServiceFor(workspace, env);
     const essay = essays && await essays.get({ for: target, actor: workspace.actor });
-    const source = essay?.workingCopy?.document.source ?? essay?.published?.document.source;
+    const source = essays?.inPublisher ? essay?.source : essay?.workingCopy?.document.source ?? essay?.published?.document.source;
     if (source === undefined) send(404, "text/plain; charset=utf-8", `No essay source is kept for ${target.kind} '${target.id}'.\n`);
     else send(200, "text/markdown; charset=utf-8", source);
   } catch (error) {
@@ -215,9 +259,26 @@ export async function handleEssayAdminRequest(req, res, {
   return true;
 }
 
+/**
+ * The essay service for a LAN workspace, or null when it has no Postgres
+ * content store. With ESSAY_PUBLISHER_URL, essays are in the publishing app
+ * (`inPublisher`), and that service has no setProvenance, publishFromGhost or
+ * rerender: the app does what those did. Without it they are kept here, and
+ * without IASP_MCP_URL too, a kept source is still published when Ghost
+ * publishes its post, but essays can't be saved or rendered.
+ */
 export function essayServiceFor(workspace, env = process.env) {
   // Essays live only in Postgres; a D1 workspace has none.
   if (!workspace?.contentDocuments || !authoringDatabaseUrl(env)) return null;
+  const publisher = publisherClientFromEnv(env);
+  if (publisher) {
+    return createPublisherEssayService({
+      publisher,
+      contentDocuments: workspace.contentDocuments,
+      puzzleDrafts: workspace.draftRepository || null,
+      iasp: iaspClientFromEnv(env)
+    });
+  }
   return createEssayService({
     contentDocuments: workspace.contentDocuments,
     puzzleDrafts: workspace.draftRepository || null,

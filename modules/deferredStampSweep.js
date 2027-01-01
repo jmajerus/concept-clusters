@@ -188,7 +188,8 @@ export async function sweepDeferredStamps({
       }));
     }
   }
-  if (!essays || !contentDocuments || typeof draftRepository.listPendingDeferredStamps !== "function") {
+  // The publishing app credits its essays itself: its service has no setProvenance.
+  if (!essays?.setProvenance || !contentDocuments || typeof draftRepository.listPendingDeferredStamps !== "function") {
     return summary;
   }
   const essayKeys = new Map();

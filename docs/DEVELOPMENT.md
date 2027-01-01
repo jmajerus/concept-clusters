@@ -187,7 +187,49 @@ example `https://corpus-mcp.example.org/admin`); a category page's "Corpus
 books tagged" link uses the first. Unset, those links are left out. They
 reach the LAN server with the rest of `.env` (`npm run authoring:deploy -- --env`).
 
+### Essays in the publishing app
+
+Essays are moving to iasp-publisher, a separate app on the LAN that keeps
+their source, versions and credit, and where a person reviews and publishes
+them. iasp-mcp's design document has the reasons
+([Concept Clusters uses the app](https://github.com/jmajerus/iasp-mcp/blob/main/docs/editor-and-resolved-document.md#concept-clusters-uses-the-app)).
+
+Two settings in `.env` turn this on. Without them, essays stay here, as in the
+next section.
+
+| Setting | What it is |
+|---|---|
+| `ESSAY_PUBLISHER_URL` | The essay instance's address, such as `http://iasp-essay.localdomain:8000`. This alone is the switch |
+| `ESSAY_PUBLISHER_KEY` | The key it has for Concept Clusters in its `PUBLISHER_APP_KEYS` |
+
+**Don't set them until every essay kept here has been copied to the app.**
+`save_essay` and `get_essay` refuse an essay that is still only here, so none
+is ever in two places.
+
+With them set (`publisherEssays.js`):
+
+- **`save_essay`** checks that the catalogue or puzzle exists, and that a puzzle
+  has a lesson to extend. Then it saves the source in the app and sends it for
+  review. Revising an essay takes `base_version`, from `get_essay`: if someone
+  saved in between, nothing is saved and the answer has the newer text. If a
+  save can't be sent, such as for an error in the markup, the answer says why.
+- **The app treats what an essay is for as a label** and asks nothing here.
+  `/admin/essays` lists the essays whose label matches nothing, such as one
+  saved through iasp-mcp with a mistyped id.
+- **The essay panel** shows where the essay stands and links to its page in the
+  app. Its credit is changed there.
+- **The link still comes from Ghost's webhook**, as below, and so does
+  **Sync from Ghost**, for the post that the app names.
+- **While the app is down**, pages open and the panel says so, `save_essay`
+  fails without saving here, and players notice nothing.
+- **Turning it on changes the two tools' arguments**, so sync the MCP portal
+  and reconnect clients afterwards.
+- `npm run essays:rerender` and the hourly credit replay leave essays alone.
+
 ### Essays linked from Ghost
+
+This is how essays work while Concept Clusters keeps them. The webhook and its
+links stay the same with the publishing app.
 
 An essay for a catalogue or a puzzle's extended lesson is IASP Markdown that
 Concept Clusters keeps as the master copy: an `essay` document (id
@@ -413,7 +455,9 @@ anything ever imports from it directly):
 | `provenanceEditorElement.js` | Mounts provenance-mcp's `<provenance-editor>` on the puzzle page and in the essay panel; browser-safe | — |
 | `provenanceEditService.js` | The editor's server side: proxies the element and its preview, and applies its fields on Save through provenance-mcp's `/api/edit` | provenance-mcp |
 | `essays.js` | Essay documents (an essay's IASP source, kept as the master copy) and the service behind `save_essay`, `get_essay`, the webhook's publish, and `npm run essays:rerender` | — |
-| `iaspClient.js` | iasp-mcp's Ghost tools over MCP (`IASP_MCP_URL`), the LAN workspace's essay service, and the essay admin routes | — |
+| `iaspClient.js` | iasp-mcp's Ghost tools over MCP (`IASP_MCP_URL`), the LAN workspace's essay service (here or in the publishing app), and the essay admin routes | — |
+| `publisherClient.js` | The publishing app's agent API (`ESSAY_PUBLISHER_URL`, `ESSAY_PUBLISHER_KEY`) | iasp-publisher |
+| `publisherEssays.js` | Essays kept in the publishing app: the service behind `save_essay`, `get_essay`, the panel, and the list of essays that match nothing | `essays.js`, `publisherClient.js` |
 | `essayPanel.js` | The essay panel on the puzzle and catalogue edit screens (state and links, no editing); loaded by the browser too | — |
 | `authoringDeployPlan.js` | `npm run authoring:deploy` argument parsing, PR-to-branch resolution, and the remote script that redeploys or switches, fast-forwards, installs changed packages, and refuses to restart on a branch that does not include `origin/main` | — |
 | `authoringEnvSync.js` | `npm run authoring:deploy -- --env`: the `.env` sent to the LAN authoring server (all but `AUTHORING_DEPLOY_PASSWORD`), the names-only comparison with the server's copy, and the remote scripts that read its digests and overwrite it in place | — |

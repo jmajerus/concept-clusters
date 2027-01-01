@@ -142,8 +142,60 @@ function renderPendingCredit(pending) {
   return `<p class="review-note" data-essay-credit-pending>${escapeHtml(sentence)} The essay is saved; the credit is replayed hourly while its Ghost post is a draft, or on the next save_essay.</p>`;
 }
 
+// Essays in the publishing app (publisherEssays.js): where each stands, and a
+// link to its page there, where a person reads, credits, reviews and publishes it.
+const PUBLISHER_STATE_TEXT = {
+  draft: ["not sent for review", "An agent or a person can send it for review."],
+  "in review": ["awaiting review", "It waits for your decision."],
+  "changes requested": ["changes requested", "You asked for changes. A new version has to be saved and sent."],
+  "changed since approval": ["newer version not reviewed", "It was changed after you approved it, and the change hasn't been sent for review."]
+};
+const READERS_HAVE_TEXT = {
+  this: "Readers have this version.",
+  earlier: "Readers have an earlier version.",
+  "not approved": "Readers have a version that was never approved."
+};
+
+function renderPublisherPanel(summary, { hasArticle }) {
+  const { target, state } = summary;
+  const call = `<code>${escapeHtml(`save_essay (for: { kind: "${target.kind}", id: "${target.id}" })`)}</code>`;
+  if (state === "none") {
+    return `<div class="essay-panel" data-essay-panel>
+      <p class="meta"><strong>Essay:</strong> none in the publishing app. ${hasArticle
+        ? "The one linked here isn't kept there."
+        : `An agent starts one with ${call}. Publishing it links it here.`}</p>
+    </div>`;
+  }
+  if (state === "unavailable") {
+    return `<div class="essay-panel" data-essay-panel>
+      <p class="meta"><strong>Essay:</strong> its state can't be shown. ${escapeHtml(summary.note)}${hasArticle ? " Players still have the link." : ""}</p>
+    </div>`;
+  }
+  const [label, explanation] = state === "approved"
+    ? summary.readersHave === "this" ? ["published", ""] : ["approved, not published", "Publish it in the app when you are ready."]
+    : PUBLISHER_STATE_TEXT[state] || [state, ""];
+  const look = state === "approved" && summary.readersHave === "this" ? "published" : "draft";
+  const page = httpUrl(state === "in review" ? summary.reviewUrl : summary.pageUrl);
+  const links = [
+    page && `<a href="${escapeHtml(page)}" target="_blank" rel="noopener">${state === "in review" ? "Review it in the publishing app" : "Open in the publishing app"} ↗</a>`,
+    httpUrl(summary.publicUrl) && `<a href="${escapeHtml(summary.publicUrl)}" target="_blank" rel="noopener">Read published ↗</a>`
+  ].filter(Boolean).join(" · ");
+  const sync = essaySyncPath(target);
+  return `<div class="essay-panel" data-essay-panel data-essay-state="${look}">
+      <p><strong>Essay:</strong> ${escapeHtml(summary.title)}
+        <span class="badge">${escapeHtml(label)}</span>
+        <span class="meta">about ${escapeHtml(Number(summary.words).toLocaleString("en-US"))} words · saved ${escapeHtml(formatDate(summary.savedAt))} by ${escapeHtml(summary.savedBy)}</span></p>
+      <p class="meta">${escapeHtml([explanation, READERS_HAVE_TEXT[summary.readersHave]].filter(Boolean).join(" "))}</p>
+      <p>${links}</p>
+      ${summary.hasGhostPost ? `<p><button type="button" data-essay-sync="${escapeHtml(sync)}"
+        title="Links the post published in Ghost here, for when Ghost's publish notice was missed.">Sync from Ghost</button>
+        <span class="meta" data-essay-sync-status role="status">${escapeHtml(storedSyncNote(sync))}</span></p>` : ""}
+    </div>`;
+}
+
 export function renderEssayPanel(summary, { hasArticle = false } = {}) {
   if (!summary || summary.available === false) return "";
+  if (summary.inPublisher) return renderPublisherPanel(summary, { hasArticle });
   const { target } = summary;
   const call = `save_essay (for: { kind: "${target.kind}", id: "${target.id}" })`;
   if (summary.state === "none") {

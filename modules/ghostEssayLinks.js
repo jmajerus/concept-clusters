@@ -303,12 +303,12 @@ export async function applyEssayLinks(deps, payload) {
     } catch (error) {
       results.push({ ...target, action: "link", error: error?.message || String(error) });
     }
-    // The essay's source, when Concept Clusters keeps it (modules/essays.js),
-    // is published by the same act: one review covers the link and the source.
+    // The essay's source, when Concept Clusters keeps it (modules/essays.js) and
+    // not the publishing app, is published by the same act: one review covers the link and the source.
     // Only the act of publishing: an edit to a live post (a re-render saving a
     // new body, or a person's fix in Ghost) doesn't publish the source again,
     // and a re-render records its own new body.
-    if (deps.essays && plan.justPublished) {
+    if (deps.essays?.publishFromGhost && plan.justPublished) {
       try {
         const done = await deps.essays.publishFromGhost({ target, post: payload.post.current, actor: deps.actor });
         results.push({ ...target, action: "essay", ...done });

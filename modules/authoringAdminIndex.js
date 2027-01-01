@@ -7,6 +7,8 @@ import {
   parseFreezeConfirm
 } from "./contentFreezePlan.js";
 
+import { essaysInPublisher } from "./publisherClient.js";
+
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
@@ -103,7 +105,8 @@ export function authoringAdminNav() {
   return `<a href="/admin">Admin</a>
     · <a href="/admin/drafts">Puzzles</a>
     · <a href="/admin/catalogues">Catalogues</a>
-    · <a href="/admin/categories">Categories</a>
+    · <a href="/admin/categories">Categories</a>${essaysInPublisher() ? `
+    · <a href="/admin/essays">Essays</a>` : ""}
     · <a href="/admin/link-health">Link health</a>${siblings.length ? `
     | ${siblings.join(" · ")}` : ""}`;
 }
@@ -731,6 +734,9 @@ function freezeResultShell(title, body) {
 <body>${body}</body>
 </html>`;
 }
+
+/** A page of /admin with this one's look. `body` is HTML. */
+export const authoringAdminPage = freezeResultShell;
 
 export function renderFreezeResultPage({ result = null, error = null } = {}) {
   if (error) {
